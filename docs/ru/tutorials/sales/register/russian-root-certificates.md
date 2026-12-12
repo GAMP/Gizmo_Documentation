@@ -39,7 +39,7 @@ System.Exception: The SSL connection could not be established, see inner excepti
 
 > [!TIP]
 >
-> Шаги 1 и 2 можно выполнить автоматически скриптом. Скачайте архив **[ССЫЛКА: install-russian-trust.zip]**, распакуйте оба файла (`install-russian-trust.bat` и `install-russian-trust.ps1`) в одну папку и запустите `install-russian-trust.bat` от имени администратора. Скрипт скачает сертификаты с официального сайта, установит их, проверит соединение с платёжным сервисом и сохранит лог в `install-russian-trust.log` рядом с собой.
+> Шаги 1 и 2 можно выполнить автоматически скриптом. Скачайте архив **\[[ССЫЛКА: install-russian-trust.zip](https://disk.yandex.ru/d/1faDpdZ7Elexnw)\]**, распакуйте оба файла (`install-russian-trust.bat` и `install-russian-trust.ps1`) в одну папку и запустите `install-russian-trust.bat` от имени администратора. Скрипт скачает сертификаты с официального сайта, установит их, проверит соединение с платёжным сервисом и сохранит лог в `install-russian-trust.log` рядом с собой.
 
 ## Шаг 3. Перезапустите Gizmo Server
 
