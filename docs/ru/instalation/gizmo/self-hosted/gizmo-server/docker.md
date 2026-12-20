@@ -30,7 +30,7 @@ sudo chown -R 1654:1654 /opt/gizmo
 
 ## Шаг 3. Запустите контейнер
 
-Значения в угловых скобках замените на свои. В примере база PostgreSQL; для MS SQL укажите `DATABASE_TYPE=1` и строку подключения для MS SQL (см. ниже).
+Значения в угловых скобках замените на свои. В примере база PostgreSQL; для MS SQL укажите `DATABASE_TYPE=2` и строку подключения для MS SQL (см. ниже).
 
 **Linux:**
 
@@ -77,7 +77,7 @@ docker logs gizmo-server
 
 | Переменная {width=230px} | Что указать {width=556px} |
 |---|---|
-| `DATABASE_TYPE` | Тип базы данных: `5` -- PostgreSQL, `1` -- Microsoft SQL Server Express. Те же значения, что и `DbType` в `service.json` |
+| `DATABASE_TYPE` | Тип базы данных: `5` -- PostgreSQL, `2` -- Microsoft SQL Server Express. Те же значения, что и `DbType` в `service.json` |
 | `CONNECTION_STRING` | Строка подключения к базе данных, см. ниже |
 | `MOUNT_POINT` | Папка для внешних файлов внутри контейнера. По умолчанию `mount`, то есть `/app/mount`. Менять не нужно |
 | `ASPNETCORE_HTTP_PORTS` | HTTP-порт внутри контейнера. По умолчанию `8080`. Менять не нужно |
@@ -92,7 +92,7 @@ docker logs gizmo-server
   Host=<адрес сервера>;Port=5432;Database=<имя базы>;Username=<логин>;Password=<пароль>
   ```
 
-- Microsoft SQL Server Express (`DATABASE_TYPE=1`):
+- Microsoft SQL Server Express (`DATABASE_TYPE=2`):
 
   ```
   Data Source=<адрес сервера>,1433;Initial Catalog=<имя базы>;User ID=<логин>;Password=<пароль>;Trust Server Certificate=True

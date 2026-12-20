@@ -69,7 +69,7 @@ chmod +x ./dotnet-install.sh
    - `{DB_LOGIN}` -- логин для доступа к базе данных;
    - `{DB_PASSWORD}` -- пароль для доступа к базе данных.
 
-   Проверьте `DbType`: `5` -- PostgreSQL, `1` -- MS SQL Server Express. Примеры строк подключения -- в разделе [«Подключение Gizmo Server к базе данных»](./../../databases/_index.md).
+   Проверьте `DbType`: `5` -- PostgreSQL, `2` -- MS SQL Server Express. Примеры строк подключения -- в разделе [«Подключение Gizmo Server к базе данных»](./../../databases/_index.md).
 
 Не забудьте сохранить изменения: в `nano` -- <cmd text="Ctrl+O" />, <cmd text="Enter" />, затем выход <cmd text="Ctrl+X" />.
 

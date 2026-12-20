@@ -19,4 +19,4 @@ docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=<пароль>" -e "MSSQL_PI
 - `-p 1433:1433` -- порт SQL Server на хосте Docker.
 - `-v mssql-data:/var/opt/mssql` -- хранение данных вне контейнера. При пересоздании контейнера база сохранится.
 
-Параметры для Gizmo Server: логин `sa`, пароль из `MSSQL_SA_PASSWORD`, порт `1433`, тип базы `DbType` = `1`. Так как Gizmo Server подключается к SQL Server по логину, в строке подключения не используйте `Integrated Security=True`. См. раздел [«Подключение Gizmo Server к базе данных»](./../_index.md#подключение-gizmo-server-к-базе-данных).
+Параметры для Gizmo Server: логин `sa`, пароль из `MSSQL_SA_PASSWORD`, порт `1433`, тип базы `DbType` = `2`. Так как Gizmo Server подключается к SQL Server по логину, в строке подключения не используйте `Integrated Security=True`. См. раздел [«Подключение Gizmo Server к базе данных»](./../_index.md#подключение-gizmo-server-к-базе-данных).
