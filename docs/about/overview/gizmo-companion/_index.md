@@ -3,7 +3,7 @@ title: Gizmo Companion
 order: 2
 ---
 
-**Gizmo Companion** is a bridge app that connects the club's POS and retail hardware to the Gizmo server. A PC with Companion installed becomes a point of sale.
+**Gizmo Companion** is a bridge app that connects the club's POS and retail hardware to the Gizmo server. A PC with Companion installed becomes a point of sale. Gizmo Companion is also installed on any PC from which files need to be sent to PCs running Gizmo Client.
 
 ## <icon code="info" /> In short
 
@@ -17,7 +17,7 @@ order: 2
 </td>
 <td>
 
-On every PC used for sales (usually the administrator's PC)
+On every PC used for sales (usually the administrator's PC) or a PC from which files need to be sent to PCs running Gizmo Client
 
 </td>
 </tr>
@@ -29,7 +29,10 @@ On every PC used for sales (usually the administrator's PC)
 </td>
 <td>
 
-It runs in the background: the operator sells in Gizmo Manager, and Companion sends the commands to the hardware
+It runs in the background:
+
+- the operator sells in Gizmo Manager, and Companion sends the commands to the hardware;
+- an operator exchanges files between their PC and a PC running Gizmo Client.
 
 </td>
 </tr>
@@ -49,10 +52,11 @@ A connection to [Gizmo Server](./../gizmo-server.md) and a link to a register in
 
 ## <icon code="plug" /> Why you need Gizmo Companion
 
-Gizmo Companion handles the communication between the Gizmo server and the club's POS and retail hardware:
+Gizmo Companion handles the communication between the Gizmo server and the club's POS and retail hardware, and takes part in file exchange between the PC it is installed on and PCs running Gizmo Client:
 
 - **card terminals** -- to accept card payments;
-- **POS peripherals** -- cash drawers, barcode scanners, smart card readers and receipt printers.
+- **POS peripherals** -- cash drawers, barcode scanners, smart card readers and receipt printers;
+- **file exchange** -- sending files between the PC it is installed on and PCs running Gizmo Client.
 
 ![](./gizmo-companion.webp "Gizmo Companion"){width=1865px height=866px}
 

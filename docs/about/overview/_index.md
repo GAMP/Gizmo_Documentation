@@ -109,7 +109,7 @@ Guests
 </td>
 <td>
 
-Sends commands to POS and retail hardware
+Sends commands to POS and retail hardware; also used to send files from the PC it is installed on to PCs running Gizmo Client
 
 </td>
 <td>
@@ -129,7 +129,7 @@ Runs in the background
 
 - **Gizmo Server** works together with a **database** (PostgreSQL or Microsoft SQL Server) that stores all club information: guest profiles, balances, prices, purchase history.
 - **Gizmo Manager** and all gaming PCs with **Gizmo Client** connect to Gizmo Server over the club network.
-- **Gizmo Companion** is installed on every point of sale, connects to the server and is linked to a register in Gizmo Manager. Without it, card payments and receipt printing are not available.
+- **Gizmo Companion** is installed on every point of sale, connects to the server and is linked to a register in Gizmo Manager. Without it, card payments and receipt printing are not available. It is also needed to send files to PCs running Gizmo Client.
 
 ## <icon code="hourglass" /> In development
 

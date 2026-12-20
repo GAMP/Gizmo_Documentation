@@ -178,6 +178,10 @@ Hardware requirements depend on what you chose to install on -- here they are fo
 
 For a walkthrough of all setup wizard settings, see [Gizmo Server setup wizard](./gizmo/self-hosted/gizmo-server/windows/setup-wizard.md).
 
+> [!NOTE]
+>
+> You can also link the server to your Gizmo account in Gizmo Manager: **Settings -> Organization -> Subscription**. See [Subscription](./../configure/organization/subscription.md).
+
 **IMAGE: ConfigurationTool window with the setup wizard and the Gizmo Service Management section**
 
 **Now you can move on to the main club settings!**
