@@ -55,6 +55,8 @@ order: 2
 
 </html>
 
+&nbsp;
+
 When you sell products through Gizmo, you often need to keep an eye on their stock -- to notice in time that it is time to restock, and to find discrepancies caused by mistakes or dishonest operators. This is what the warehouse is for: it counts product stock and lets you restock and write off products.
 
 First we will create a warehouse, link it to a register and turn on product tracking, and then go through stock operations, stock counts and stock reports.

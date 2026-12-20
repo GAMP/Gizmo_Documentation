@@ -55,6 +55,8 @@ order: 2.5
 
 </html>
 
+&nbsp;
+
 A regular guest comes for the whole evening and wants to pay once -- at the end, instead of topping up the deposit before every match. For such guests, the club can open credit: the guest plays and buys on credit and settles the debt later.
 
 In Gizmo, credit is set up for a user group, in the **Credit** block of its card: members of the group can be allowed to buy on credit -- without a limit or up to a set amount. The debt is shown in the customer's **Balance**: a negative value means a debt. In the overview of loyalty tools, this feature is called a "credit line" -- it is opened for privileged users.

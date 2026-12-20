@@ -55,6 +55,8 @@ order: 1.7
 
 </html>
 
+&nbsp;
+
 Gizmo Server is the main component of Gizmo: all client PCs and Gizmo Manager connect to it. You rarely need to restart it, but sometimes you do: for example, after adding, removing, enabling or disabling integrations, after installing a new SSL certificate or when support asks you to. Changes to these settings do not take effect until the server is restarted.
 
 While the server restarts, client PCs lose connection to it. If guests are playing in the club at that moment, it is important to set up in advance what happens to their sessions -- otherwise a restart can log out the whole room. Let's look at how to prepare and how to restart the server in each run mode.

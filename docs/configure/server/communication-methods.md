@@ -29,16 +29,117 @@ Click <cmd text="Save"/> to apply the changes or <cmd text="Cancel"/> to discard
 
 ## Example: Gmail
 
-| Field | Value |
-|---|---|
-| **Enable** | on |
-| **SMTP Host** | `smtp.gmail.com` |
-| **SMTP Port** | `465` |
-| **SMTP Security** | SSL |
-| **SMTP Authentication** | on |
-| **Login** | your Gmail address |
-| **Password** | a Google [app password](https://myaccount.google.com/apppasswords), not your account password. App passwords are available only when 2-Step Verification is turned on |
-| **Reply to address** | the same Gmail address |
+<table header="row">
+<colgroup><col width="126"/><col width="660"/></colgroup>
+<tr>
+<td>
+
+Field
+
+</td>
+<td>
+
+Value
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Enable**
+
+</td>
+<td>
+
+on
+
+</td>
+</tr>
+<tr>
+<td>
+
+**SMTP Host**
+
+</td>
+<td>
+
+`smtp.gmail.com`
+
+</td>
+</tr>
+<tr>
+<td>
+
+**SMTP Port**
+
+</td>
+<td>
+
+`465`
+
+</td>
+</tr>
+<tr>
+<td>
+
+**SMTP Security**
+
+</td>
+<td>
+
+SSL
+
+</td>
+</tr>
+<tr>
+<td>
+
+**SMTP Authentication**
+
+</td>
+<td>
+
+on
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Login**
+
+</td>
+<td>
+
+your Gmail address
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Password**
+
+</td>
+<td>
+
+a Google [app password](https://myaccount.google.com/apppasswords), not your account password. App passwords are available only when 2-Step Verification is turned on
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Reply to address**
+
+</td>
+<td>
+
+the same Gmail address
+
+</td>
+</tr>
+</table>
 
 **"Username and password not accepted" error:**
 

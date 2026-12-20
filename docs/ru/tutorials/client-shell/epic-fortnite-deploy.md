@@ -17,11 +17,57 @@ Fortnite обновляется часто, и скачивать каждое �
 
 Откройте исполняемый файл Fortnite, перейдите на вкладку **Развертывания** и создайте три профиля кнопкой **+ Создать новую установку**:
 
-| Что развёртывается | Источник и пункт назначения |
-|---|---|
-| Файлы Epic Games Launcher | `C:\Program Files (x86)\Epic Games\Launcher\` |
-| Статус обновления Fortnite | `C:\ProgramData\Epic\` |
-| Файлы игры Fortnite | `C:\Program Files\Epic Games\Fortnite\` |
+<table header="row">
+<colgroup><col width="288"/><col width="498"/></colgroup>
+<tr>
+<td>
+
+Что развёртывается
+
+</td>
+<td>
+
+Источник и пункт назначения
+
+</td>
+</tr>
+<tr>
+<td>
+
+Файлы Epic Games Launcher
+
+</td>
+<td>
+
+`C:\Program Files (x86)\Epic Games\Launcher\`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Статус обновления Fortnite
+
+</td>
+<td>
+
+`C:\ProgramData\Epic\`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Файлы игры Fortnite
+
+</td>
+<td>
+
+`C:\Program Files\Epic Games\Fortnite\`
+
+</td>
+</tr>
+</table>
 
 Пути указаны по умолчанию -- если лаунчер или игра установлены в другие папки, укажите свои. Как заполнить профиль -- в инструкции [«Как настроить автоматическое обновление игр»](./game-auto-update.md).
 

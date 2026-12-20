@@ -111,6 +111,8 @@ order: 1
 
 </html>
 
+&nbsp;
+
 
 **After installation, you need to start the server. The app can run in two modes.**
 

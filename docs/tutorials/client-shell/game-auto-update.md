@@ -55,6 +55,8 @@ order: 1.6
 
 </html>
 
+&nbsp;
+
 A patch for a popular game is out -- updating it manually on each of the club's twenty PCs takes a long time, and meanwhile guests cannot join servers with the old version. Gizmo lets you update the game once and roll the update out to client PCs automatically.
 
 This is done with **deployment profiles**. You update the game in a folder on the server, and Gizmo compares it with the folder on the client PC by itself and copies only the changed files, and if needed deletes files on the client that are no longer in the source. Deployment runs before the launch of the game whose executable the profile is attached to.

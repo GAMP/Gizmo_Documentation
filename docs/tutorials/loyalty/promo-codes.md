@@ -55,6 +55,8 @@ order: 5
 
 </html>
 
+&nbsp;
+
 A permanent discount suits those who already come to you regularly. But if you want to treat a guest once -- hand out flyers at the opening of a new branch or give a discount to your social media followers -- a promo code is more convenient: the guest enters it once and gets their offer.
 
 In Gizmo, promo codes are created as part of promotions -- promotional campaigns on the **Marketing -> Promotions** tab. A promo code activates a discount or a whole discount group for the user once. The customer can activate a promo code with the admin or on their own -- through the client shell.

@@ -55,6 +55,8 @@ order: 2
 
 </html>
 
+&nbsp;
+
 Not all your guests are the same -- and this is not only about personality, but also about the terms on which they play at your club. A regular customer, a one-time guest off the street, a tournament participant and your own employee who decided to play during a free shift -- all of them most likely need different rules: different tariffs, different discounts, different access to time products. User groups are exactly the tool that lets you sort all these people into different buckets and set up terms for each of them without touching the others.
 
 Without groups, all customers in the system are equal -- the same tariffs and time products for everyone, no exceptions. With groups you can, for example:

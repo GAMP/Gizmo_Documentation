@@ -17,13 +17,111 @@ For games from launchers, the **Executable Path** points to the **launcher** fil
 
 Below, `<ID>` is the game's ID in the launcher: substitute it without the angle brackets.
 
-| Launcher | Executable Path | Arguments |
-|---|---|---|
-| Steam | `...\Steam\steam.exe` | `steam://rungameid/<ID>` |
-| Epic Games | `...\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe` | `com.epicgames.launcher://apps/<ID>?action=launch&silent=false` |
-| Riot Games | `...\Riot Client\RiotClientServices.exe` | `--launch-product=<ID> --launch-patchline=live` |
-| Ubisoft Connect | `...\Ubisoft Game Launcher\UbisoftConnect.exe` | `uplay://launch/<ID>` |
-| Battle.net | `...\Battle.net\Battle.net Launcher.exe` | Not specified -- the launcher does not support launching a game by argument |
+<table header="row">
+<colgroup><col width="90"/><col width="341"/><col width="355"/></colgroup>
+<tr>
+<td>
+
+Launcher
+
+</td>
+<td>
+
+Executable Path
+
+</td>
+<td>
+
+Arguments
+
+</td>
+</tr>
+<tr>
+<td>
+
+Steam
+
+</td>
+<td>
+
+`...\Steam\steam.exe`
+
+</td>
+<td>
+
+`steam://rungameid/<ID>`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Epic Games
+
+</td>
+<td>
+
+`...\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe`
+
+</td>
+<td>
+
+`com.epicgames.launcher://apps/<ID>?action=launch&silent=false`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Riot Games
+
+</td>
+<td>
+
+`...\Riot Client\RiotClientServices.exe`
+
+</td>
+<td>
+
+`--launch-product=<ID> --launch-patchline=live`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Ubisoft Connect
+
+</td>
+<td>
+
+`...\Ubisoft Game Launcher\UbisoftConnect.exe`
+
+</td>
+<td>
+
+`uplay://launch/<ID>`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Battle.net
+
+</td>
+<td>
+
+`...\Battle.net\Battle.net Launcher.exe`
+
+</td>
+<td>
+
+Not specified -- the launcher does not support launching a game by argument
+
+</td>
+</tr>
+</table>
 
 ### Steam
 
@@ -76,12 +174,119 @@ The ID is the game name in lowercase letters, with spaces replaced by underscore
 
 ## Other apps
 
-| App | Executable Path | Arguments | Working Directory |
-|---|---|---|---|
-| Discord | `%LocalAppData%\Discord\Update.exe` | `--processStart Discord.exe` | `%LocalAppData%\Discord` |
-| NVIDIA Control Panel | `C:\Windows\explorer.exe` | `shell:AppsFolder\NVIDIACorp.NVIDIAControlPanel_56jybvy8sckqj!NVIDIACorp.NVIDIAControlPanel` | `C:\Windows\` |
-| Windows mouse settings | `C:\Windows\system32\control.exe` | `Main.cpl` | `C:\Windows\system32\` |
-| Windows sound settings | `C:\Windows\system32\control.exe` | `mmsys.cpl` | `C:\Windows\system32\` |
+<table header="row">
+<colgroup><col width="100"/><col width="159"/><col width="418"/><col width="109"/></colgroup>
+<tr>
+<td>
+
+App
+
+</td>
+<td>
+
+Executable Path
+
+</td>
+<td>
+
+Arguments
+
+</td>
+<td>
+
+Working Directory
+
+</td>
+</tr>
+<tr>
+<td>
+
+Discord
+
+</td>
+<td>
+
+`%LocalAppData%\Discord\Update.exe`
+
+</td>
+<td>
+
+`--processStart Discord.exe`
+
+</td>
+<td>
+
+`%LocalAppData%\Discord`
+
+</td>
+</tr>
+<tr>
+<td>
+
+NVIDIA Control Panel
+
+</td>
+<td>
+
+`C:\Windows\explorer.exe`
+
+</td>
+<td>
+
+`shell:AppsFolder\NVIDIACorp.NVIDIAControlPanel_56jybvy8sckqj!NVIDIACorp.NVIDIAControlPanel`
+
+</td>
+<td>
+
+`C:\Windows\`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Windows mouse settings
+
+</td>
+<td>
+
+`C:\Windows\system32\control.exe`
+
+</td>
+<td>
+
+`Main.cpl`
+
+</td>
+<td>
+
+`C:\Windows\system32\`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Windows sound settings
+
+</td>
+<td>
+
+`C:\Windows\system32\control.exe`
+
+</td>
+<td>
+
+`mmsys.cpl`
+
+</td>
+<td>
+
+`C:\Windows\system32\`
+
+</td>
+</tr>
+</table>
 
 > [!WARNING]
 >

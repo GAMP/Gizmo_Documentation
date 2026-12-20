@@ -55,6 +55,8 @@ order: 1
 
 </html>
 
+&nbsp;
+
 Friday evening: all PCs are taken, and three more guests are waiting at the front desk. So that the operator does not have to remember who came first and who only agrees to the VIP zone, Gizmo has a **waiting line**. The operator adds a guest to the line, and Gizmo itself calculates when a suitable seat will be free and which one.
 
 First, we will set up the line rules for the whole club once, then give operators permission to work with it and add the first guest to the line.

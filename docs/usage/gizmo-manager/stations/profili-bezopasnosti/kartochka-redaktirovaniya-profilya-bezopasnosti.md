@@ -32,14 +32,93 @@ Lets you create custom restrictions. When you click "+ Create Restriction", a pa
 
    -  Tray icon -- special codes for hiding icons in the system tray. In the **Parameter** field, enter the icon name or its code:
 
-      | Icon | Code |
-      |---|---|
-      | Action Center | `7820ae76-23e3-4229-82c1-e41cb67d5b9c` |
-      | Volume | `7820ae73-23e3-4229-82c1-e41cb67d5b9c` |
-      | Network | `7820ae74-23e3-4229-82c1-e41cb67d5b9c` |
-      | Power | `7820ae75-23e3-4229-82c1-e41cb67d5b9c` |
-      | Clock | `7820ae72-23e3-4229-82c1-e41cb67d5b9c` |
-      | Language | `A59B00B9-F6CD-4FED-A1DC-0F4064A12831` |
+<table header="row">
+<colgroup><col width="200"/><col width="586"/></colgroup>
+<tr>
+<td>
+
+Icon
+
+</td>
+<td>
+
+Code
+
+</td>
+</tr>
+<tr>
+<td>
+
+Action Center
+
+</td>
+<td>
+
+`7820ae76-23e3-4229-82c1-e41cb67d5b9c`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Volume
+
+</td>
+<td>
+
+`7820ae73-23e3-4229-82c1-e41cb67d5b9c`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Network
+
+</td>
+<td>
+
+`7820ae74-23e3-4229-82c1-e41cb67d5b9c`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Power
+
+</td>
+<td>
+
+`7820ae75-23e3-4229-82c1-e41cb67d5b9c`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Clock
+
+</td>
+<td>
+
+`7820ae72-23e3-4229-82c1-e41cb67d5b9c`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Language
+
+</td>
+<td>
+
+`A59B00B9-F6CD-4FED-A1DC-0F4064A12831`
+
+</td>
+</tr>
+</table>
 
 You can use wildcards (\*, ?) to restrict several executables with one restriction. For example, adding **Cheat Engine\*** as a Windowname blocks all versions of [Cheat engine](https://www.cheatengine.org/).
 

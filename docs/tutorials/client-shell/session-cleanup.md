@@ -55,6 +55,8 @@ order: 4
 
 </html>
 
+&nbsp;
+
 A familiar situation: a guest leaves, the next one sits down at the PC -- and finds someone else's Steam account still online, with a saved library and possibly a linked card. At best this is awkward, at worst it is grounds for a real complaint against the club. Guests almost never sign out of games and launchers themselves, and counting on their conscientiousness is pointless -- it makes more sense to set up automatic cleanup once and forget about the problem.
 
 Setting this up once when you launch the club is much easier than explaining to an unhappy guest later why someone else's game progress turned up in their session.
@@ -246,19 +248,153 @@ rmdir /S /Q "%LocalAppData%\ExitLag"
 
 If the launcher you need is not on the list, find the file where it stores the sign-in, and delete or clear it with a task:
 
-| Launcher or program | Where the sign-in is stored |
-|---|---|
-| Steam | `<Steam folder>\config\loginusers.vdf` |
-| Epic Games Launcher | `%LocalAppData%\EpicGamesLauncher\Saved\Config\Windows\GameUserSettings.ini` (or the `WindowsEditor` folder) |
-| Battle.net | `%AppData%\Battle.net\Battle.net.config` |
-| Riot Client | `%LocalAppData%\Riot Games\Riot Client\Data\RiotClientPrivateSettings.yaml` |
-| EA app (EA Desktop) | `%LocalAppData%\Electronic Arts\EA Desktop\cookie.ini` |
-| Ubisoft Connect | `%LocalAppData%\Ubisoft Game Launcher\settings.yml` |
-| Wargaming Game Center | `%AppData%\Wargaming.net\GameCenter\user_info.xml` |
-| Rockstar Games Launcher | `%UserProfile%\Documents\Rockstar Games\Social Club\Profiles` |
-| Minecraft | `%AppData%\.minecraft\launcher_accounts.json` |
-| Discord | `%AppData%\Discord` |
-| FACEIT AC | Registry: `HKEY_CURRENT_USER\Software\FACEIT\FACEIT Client` |
+<table header="row">
+<colgroup><col width="138"/><col width="648"/></colgroup>
+<tr>
+<td>
+
+Launcher or program
+
+</td>
+<td>
+
+Where the sign-in is stored
+
+</td>
+</tr>
+<tr>
+<td>
+
+Steam
+
+</td>
+<td>
+
+`<Steam folder>\config\loginusers.vdf`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Epic Games Launcher
+
+</td>
+<td>
+
+`%LocalAppData%\EpicGamesLauncher\Saved\Config\Windows\GameUserSettings.ini` (or the `WindowsEditor` folder)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Battle.net
+
+</td>
+<td>
+
+`%AppData%\Battle.net\Battle.net.config`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Riot Client
+
+</td>
+<td>
+
+`%LocalAppData%\Riot Games\Riot Client\Data\RiotClientPrivateSettings.yaml`
+
+</td>
+</tr>
+<tr>
+<td>
+
+EA app (EA Desktop)
+
+</td>
+<td>
+
+`%LocalAppData%\Electronic Arts\EA Desktop\cookie.ini`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Ubisoft Connect
+
+</td>
+<td>
+
+`%LocalAppData%\Ubisoft Game Launcher\settings.yml`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Wargaming Game Center
+
+</td>
+<td>
+
+`%AppData%\Wargaming.net\GameCenter\user_info.xml`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Rockstar Games Launcher
+
+</td>
+<td>
+
+`%UserProfile%\Documents\Rockstar Games\Social Club\Profiles`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Minecraft
+
+</td>
+<td>
+
+`%AppData%\.minecraft\launcher_accounts.json`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Discord
+
+</td>
+<td>
+
+`%AppData%\Discord`
+
+</td>
+</tr>
+<tr>
+<td>
+
+FACEIT AC
+
+</td>
+<td>
+
+Registry: `HKEY_CURRENT_USER\Software\FACEIT\FACEIT Client`
+
+</td>
+</tr>
+</table>
 
 ## Result
 

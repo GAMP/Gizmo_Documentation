@@ -31,13 +31,92 @@ Providers that are already added to the system are marked **Already added** and 
 
 Besides the general fields (**Name**, **Manager**, **Client**), an online payment method has the settings of the provider itself, such as keys, IDs and passwords. Their values come from your account dashboard of the payment service.
 
-| Provider | Fields |
-|---|---|
-| Stripe | **Secret key**, **Webhook secret key** |
-| OPay | **Public key**, **Private key**, **Merchant ID** |
-| Kaspi | **Service ID**, **Refer host** |
-| Click.uz | **Service ID**, **Secret key**, **Merchant ID**, **Merchant user ID** |
-| BPay QR MIA | **Merchant ID**, **Secret key**, **Callback URL**, **Test environment**, **Point ID**, **QR TTL** (seconds) |
-| Bakai | **Token**, **Link TTL** (seconds) |
+<table header="row">
+<colgroup><col width="90"/><col width="696"/></colgroup>
+<tr>
+<td>
+
+Provider
+
+</td>
+<td>
+
+Fields
+
+</td>
+</tr>
+<tr>
+<td>
+
+Stripe
+
+</td>
+<td>
+
+**Secret key**, **Webhook secret key**
+
+</td>
+</tr>
+<tr>
+<td>
+
+OPay
+
+</td>
+<td>
+
+**Public key**, **Private key**, **Merchant ID**
+
+</td>
+</tr>
+<tr>
+<td>
+
+Kaspi
+
+</td>
+<td>
+
+**Service ID**, **Refer host**
+
+</td>
+</tr>
+<tr>
+<td>
+
+Click.uz
+
+</td>
+<td>
+
+**Service ID**, **Secret key**, **Merchant ID**, **Merchant user ID**
+
+</td>
+</tr>
+<tr>
+<td>
+
+BPay QR MIA
+
+</td>
+<td>
+
+**Merchant ID**, **Secret key**, **Callback URL**, **Test environment**, **Point ID**, **QR TTL** (seconds)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Bakai
+
+</td>
+<td>
+
+**Token**, **Link TTL** (seconds)
+
+</td>
+</tr>
+</table>
 
 For step-by-step provider setup, see [How to set up payment methods](./../../../tutorials/sales/register/payment-methods.md).

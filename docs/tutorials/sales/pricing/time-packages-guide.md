@@ -55,6 +55,8 @@ order: 2
 
 </html>
 
+&nbsp;
+
 Time products bring the club more than ordinary hourly billing -- the guest sees a good deal and buys it, even if they originally planned to stay for less time. The time product card has many fields, but below is only what you really need to get started.
 
 ## Step 1. Fill in the time product details

@@ -55,6 +55,8 @@ order: 2
 
 </html>
 
+&nbsp;
+
 If you run a chain of clubs -- say, one location in one part of town and another one elsewhere -- the first thought is usually "so I need a second server". Actually, you don't: you can run all clubs of the chain from one Gizmo Server by adding each one as a separate **branch**. This is easier to maintain, cheaper and more convenient for you as the owner.
 
 One server for the whole chain means one customer database: a regular guest who usually goes to the club near home but happens to be near the second location is still recognized by the system, and their balance and status are visible in both clubs. You also get unified reporting for the whole chain at once -- no need to combine numbers from two different panels by hand, and tariffs, time products and permissions are set up once in one place instead of being repeated in every club. At the same time, each branch can have its own specifics -- its own address, time zone, even its own legal entity and tax settings if needed.

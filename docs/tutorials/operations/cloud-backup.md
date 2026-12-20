@@ -55,6 +55,8 @@ order: 2
 
 </html>
 
+&nbsp;
+
 The built-in backup in Gizmo Server reliably saves copies of the database -- but locally, on the server's own disk (see [Backup](./../../configure/server/backup.md) for details). This protects you well against database damage: a file got corrupted, an update went wrong, someone cleaned the wrong folder by mistake -- the copy is right there, you restore it and keep working. But if the power supply burns out and takes the disk with it, or someone simply steals the server from the club with all the copies inside, local copies are useless -- they burned or left together with the server.
 
 Gizmo does not have a separate cloud backup feature yet, but building one yourself is easier than it seems -- you just reuse a setting that already exists. You can point the backup storage path (the **Storage** field) not to the system disk, but to a folder that syncs with the cloud. The cloud client then does all the dirty work, and you only need to set everything up once.

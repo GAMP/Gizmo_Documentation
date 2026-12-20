@@ -32,17 +32,140 @@ order: 1
 
 У онлайн-способа оплаты, кроме общих полей (**Имя**, **Менеджер**, **Клиент**, **Фискальный**, **Вид платежа фискального чека** -- наличные или банковская карта), есть настройки самого провайдера. Их значения берутся из личного кабинета платёжного сервиса.
 
-| Провайдер | Поля |
-|---|---|
-| YooKassa (ЮKassa) | **shopId**, **secretKey**, **Поддержка СБП**, **Только СБП** |
-| Tinkoff (Т-Банк) | **TerminalID**, **Пароль**, **Только СБП** |
-| Cloud Payments | **Public ID**, **Пароль** |
-| Pay Selection | **ID сайта**, **Секретный ключ** |
-| Stripe | **Secret key**, **Webhook secret key** |
-| OPay | **Public key**, **Private key**, **Merchant ID** |
-| Kaspi | **Service ID**, **Refer host** |
-| Click.uz | **Service ID**, **Secret key**, **Merchant ID**, **Merchant user ID** |
-| BPay QR MIA | **Merchant ID**, **Secret key**, **Callback URL**, **Тестовая среда**, **Point ID**, **QR TTL** (секунды) |
-| Bakai | **Токен**, **TTL ссылки** (секунды) |
+<table header="row">
+<colgroup><col width="110"/><col width="676"/></colgroup>
+<tr>
+<td>
+
+Провайдер
+
+</td>
+<td>
+
+Поля
+
+</td>
+</tr>
+<tr>
+<td>
+
+YooKassa (ЮKassa)
+
+</td>
+<td>
+
+**shopId**, **secretKey**, **Поддержка СБП**, **Только СБП**
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tinkoff (Т-Банк)
+
+</td>
+<td>
+
+**TerminalID**, **Пароль**, **Только СБП**
+
+</td>
+</tr>
+<tr>
+<td>
+
+Cloud Payments
+
+</td>
+<td>
+
+**Public ID**, **Пароль**
+
+</td>
+</tr>
+<tr>
+<td>
+
+Pay Selection
+
+</td>
+<td>
+
+**ID сайта**, **Секретный ключ**
+
+</td>
+</tr>
+<tr>
+<td>
+
+Stripe
+
+</td>
+<td>
+
+**Secret key**, **Webhook secret key**
+
+</td>
+</tr>
+<tr>
+<td>
+
+OPay
+
+</td>
+<td>
+
+**Public key**, **Private key**, **Merchant ID**
+
+</td>
+</tr>
+<tr>
+<td>
+
+Kaspi
+
+</td>
+<td>
+
+**Service ID**, **Refer host**
+
+</td>
+</tr>
+<tr>
+<td>
+
+Click.uz
+
+</td>
+<td>
+
+**Service ID**, **Secret key**, **Merchant ID**, **Merchant user ID**
+
+</td>
+</tr>
+<tr>
+<td>
+
+BPay QR MIA
+
+</td>
+<td>
+
+**Merchant ID**, **Secret key**, **Callback URL**, **Тестовая среда**, **Point ID**, **QR TTL** (секунды)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Bakai
+
+</td>
+<td>
+
+**Токен**, **TTL ссылки** (секунды)
+
+</td>
+</tr>
+</table>
 
 Пошаговая настройка провайдеров -- в инструкции [«Как настроить способы оплаты»](./../../../tutorials/sales/register/payment-methods.md).

@@ -17,14 +17,128 @@ order: 1.1
 
 Ниже `<ID>` -- идентификатор игры в лаунчере: подставьте его без угловых скобок.
 
-| Лаунчер | Путь к исполняемому файлу | Аргументы |
-|---|---|---|
-| Steam | `...\Steam\steam.exe` | `steam://rungameid/<ID>` |
-| Epic Games | `...\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe` | `com.epicgames.launcher://apps/<ID>?action=launch&silent=false` |
-| Riot Games | `...\Riot Client\RiotClientServices.exe` | `--launch-product=<ID> --launch-patchline=live` |
-| Ubisoft Connect | `...\Ubisoft Game Launcher\UbisoftConnect.exe` | `uplay://launch/<ID>` |
-| VK Play | `...\GameCenter\GameCenter.exe` | `vkplay://play/<ID>` |
-| Battle.net | `...\Battle.net\Battle.net Launcher.exe` | Не указываются -- лаунчер не поддерживает запуск игры по аргументу |
+<table header="row">
+<colgroup><col width="90"/><col width="350"/><col width="346"/></colgroup>
+<tr>
+<td>
+
+Лаунчер
+
+</td>
+<td>
+
+Путь к исполняемому файлу
+
+</td>
+<td>
+
+Аргументы
+
+</td>
+</tr>
+<tr>
+<td>
+
+Steam
+
+</td>
+<td>
+
+`...\Steam\steam.exe`
+
+</td>
+<td>
+
+`steam://rungameid/<ID>`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Epic Games
+
+</td>
+<td>
+
+`...\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe`
+
+</td>
+<td>
+
+`com.epicgames.launcher://apps/<ID>?action=launch&silent=false`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Riot Games
+
+</td>
+<td>
+
+`...\Riot Client\RiotClientServices.exe`
+
+</td>
+<td>
+
+`--launch-product=<ID> --launch-patchline=live`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Ubisoft Connect
+
+</td>
+<td>
+
+`...\Ubisoft Game Launcher\UbisoftConnect.exe`
+
+</td>
+<td>
+
+`uplay://launch/<ID>`
+
+</td>
+</tr>
+<tr>
+<td>
+
+VK Play
+
+</td>
+<td>
+
+`...\GameCenter\GameCenter.exe`
+
+</td>
+<td>
+
+`vkplay://play/<ID>`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Battle.net
+
+</td>
+<td>
+
+`...\Battle.net\Battle.net Launcher.exe`
+
+</td>
+<td>
+
+Не указываются -- лаунчер не поддерживает запуск игры по аргументу
+
+</td>
+</tr>
+</table>
 
 ### Steam
 
@@ -77,12 +191,119 @@ ID -- название игры строчными буквами, пробел�
 
 ## Другие приложения
 
-| Приложение | Путь к исполняемому файлу | Аргументы | Рабочий каталог |
-|---|---|---|---|
-| Discord | `%LocalAppData%\Discord\Update.exe` | `--processStart Discord.exe` | `%LocalAppData%\Discord` |
-| Панель управления NVIDIA | `C:\Windows\explorer.exe` | `shell:AppsFolder\NVIDIACorp.NVIDIAControlPanel_56jybvy8sckqj!NVIDIACorp.NVIDIAControlPanel` | `C:\Windows\` |
-| Параметры мыши Windows | `C:\Windows\system32\control.exe` | `Main.cpl` | `C:\Windows\system32\` |
-| Параметры звука Windows | `C:\Windows\system32\control.exe` | `mmsys.cpl` | `C:\Windows\system32\` |
+<table header="row">
+<colgroup><col width="108"/><col width="157"/><col width="413"/><col width="108"/></colgroup>
+<tr>
+<td>
+
+Приложение
+
+</td>
+<td>
+
+Путь к исполняемому файлу
+
+</td>
+<td>
+
+Аргументы
+
+</td>
+<td>
+
+Рабочий каталог
+
+</td>
+</tr>
+<tr>
+<td>
+
+Discord
+
+</td>
+<td>
+
+`%LocalAppData%\Discord\Update.exe`
+
+</td>
+<td>
+
+`--processStart Discord.exe`
+
+</td>
+<td>
+
+`%LocalAppData%\Discord`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Панель управления NVIDIA
+
+</td>
+<td>
+
+`C:\Windows\explorer.exe`
+
+</td>
+<td>
+
+`shell:AppsFolder\NVIDIACorp.NVIDIAControlPanel_56jybvy8sckqj!NVIDIACorp.NVIDIAControlPanel`
+
+</td>
+<td>
+
+`C:\Windows\`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Параметры мыши Windows
+
+</td>
+<td>
+
+`C:\Windows\system32\control.exe`
+
+</td>
+<td>
+
+`Main.cpl`
+
+</td>
+<td>
+
+`C:\Windows\system32\`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Параметры звука Windows
+
+</td>
+<td>
+
+`C:\Windows\system32\control.exe`
+
+</td>
+<td>
+
+`mmsys.cpl`
+
+</td>
+<td>
+
+`C:\Windows\system32\`
+
+</td>
+</tr>
+</table>
 
 > [!WARNING]
 >

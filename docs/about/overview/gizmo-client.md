@@ -7,10 +7,45 @@ order: 4
 
 ## <icon code="info" /> In short
 
-| **Where it runs** | On every gaming PC in the club |
-|---|---|
-| **Who uses it** | Club guests |
-| **What it needs** | A connection to [Gizmo Server](./gizmo-server.md) over the club network |
+<table header="row">
+<colgroup><col width="152"/><col width="634"/></colgroup>
+<tr>
+<td>
+
+**Where it runs**
+
+</td>
+<td>
+
+On every gaming PC in the club
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Who uses it**
+
+</td>
+<td>
+
+Club guests
+
+</td>
+</tr>
+<tr>
+<td>
+
+**What it needs**
+
+</td>
+<td>
+
+A connection to [Gizmo Server](./gizmo-server.md) over the club network
+
+</td>
+</tr>
+</table>
 
 ![](./gizmo-client.webp "Gizmo Client (Grafit skin)"){width=1600px height=900px}
 

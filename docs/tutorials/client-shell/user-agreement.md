@@ -114,6 +114,8 @@ aliases:
 
 </html>
 
+&nbsp;
+
 A user agreement sets out the terms on which the club provides its services: the guest sees it in Gizmo Client when signing in and, if the agreement is mandatory, does not get access to the shell until they confirm their consent. An agreement is not only for legal documents -- it is also a convenient way to show the guest the club rules.
 
 Clubs usually create two or more agreements -- for example, "Club rules" and "Privacy agreement". Agreements are shared by the whole organization: all active agreements are shown in all branches.

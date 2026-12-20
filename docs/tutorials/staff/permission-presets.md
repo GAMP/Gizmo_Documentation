@@ -55,6 +55,8 @@ order: 3
 
 </html>
 
+&nbsp;
+
 Setting up a new employee and ticking checkboxes by hand in dozens of permission categories is a job for a whole evening, not for the day when the new admin is already standing at the front desk waiting for access. Fortunately, Gizmo Manager has ready-made permission sets "out of the box" -- you can assign one to an operator right away, without a single extra click.
 
 The full list of individual permissions in Gizmo is long -- dozens of categories such as "Sales", "Shift", "Stock", "Management" and so on (the full breakdown is in the [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md) article). Setting this up by hand for every new employee takes a long time and is risky -- it is easy to forget an important checkbox and then wonder why the operator cannot close a shift. The ready-made sets are already put together for typical club roles and are assigned right when you create an operator, in <cmd text="Settings"/> -> <cmd text="Operators and permissions"/> -> <cmd text="Permissions"/>.

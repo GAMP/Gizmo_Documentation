@@ -7,12 +7,69 @@ Our technical support works **around the clock, 24/7, with no days off** -- we a
 
 ## <icon code="life-buoy" /> Where to turn
 
-| Situation | Where to look |
-|---|---|
-| A typical question about using or setting up Gizmo | [FAQ](./../faq.md) |
-| You need to complete a specific task | [Tutorials](./../tutorials/_index.md) |
-| Operator work at the front desk | [Operator quick guide](./../tutorials/operations/operator-guide.md) |
-| The knowledge base has no answer | Contact us -- see the options below |
+<table header="row">
+<colgroup><col width="336"/><col width="450"/></colgroup>
+<tr>
+<td>
+
+Situation
+
+</td>
+<td>
+
+Where to look
+
+</td>
+</tr>
+<tr>
+<td>
+
+A typical question about using or setting up Gizmo
+
+</td>
+<td>
+
+[FAQ](./../faq.md)
+
+</td>
+</tr>
+<tr>
+<td>
+
+You need to complete a specific task
+
+</td>
+<td>
+
+[Tutorials](./../tutorials/_index.md)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Operator work at the front desk
+
+</td>
+<td>
+
+[Operator quick guide](./../tutorials/operations/operator-guide.md)
+
+</td>
+</tr>
+<tr>
+<td>
+
+The knowledge base has no answer
+
+</td>
+<td>
+
+Contact us -- see the options below
+
+</td>
+</tr>
+</table>
 
 ## <icon code="message-circle" /> How to contact support
 

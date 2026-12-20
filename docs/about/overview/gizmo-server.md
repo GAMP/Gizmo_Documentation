@@ -7,10 +7,45 @@ order: 1
 
 ## <icon code="info" /> In short
 
-| **Where it runs** | On the club server: Windows, Linux or Docker |
-|---|---|
-| **Who uses it** | The club administrator -- during installation and maintenance |
-| **What it needs** | A PostgreSQL or Microsoft SQL Server database |
+<table header="row">
+<colgroup><col width="171"/><col width="615"/></colgroup>
+<tr>
+<td>
+
+**Where it runs**
+
+</td>
+<td>
+
+On the club server: Windows, Linux or Docker
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Who uses it**
+
+</td>
+<td>
+
+The club administrator -- during installation and maintenance
+
+</td>
+</tr>
+<tr>
+<td>
+
+**What it needs**
+
+</td>
+<td>
+
+A PostgreSQL or Microsoft SQL Server database
+
+</td>
+</tr>
+</table>
 
 ## <icon code="cloud" /> Gizmo Server versions
 

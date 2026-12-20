@@ -55,6 +55,8 @@ order: 1
 
 </html>
 
+&nbsp;
+
 A guest waves from the far corner: the game froze and will not close. Or you need to put a new config on every PC in the room, and there are thirty of them. The **Management** section solves these problems from the front desk: here you can see which programs are running on a guest's PC, close a frozen one, transfer files to hosts and back, and run a prepared task on them -- a script, a notification or a program launch.
 
 Let's go step by step: give the operator permissions, learn to select hosts and connect to their screen, then work with processes, files and tasks. At the end, we will set up tasks that run on their own, without the operator.

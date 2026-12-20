@@ -7,10 +7,45 @@ order: 1
 
 ## <icon code="info" /> Кратко
 
-| **Где работает** | На сервере клуба: Windows, Linux или Docker |
-|---|---|
-| **Кто использует** | Администратор клуба -- при установке и обслуживании |
-| **Что нужно для работы** | База данных PostgreSQL или Microsoft SQL Server |
+<table header="row">
+<colgroup><col width="252"/><col width="534"/></colgroup>
+<tr>
+<td>
+
+**Где работает**
+
+</td>
+<td>
+
+На сервере клуба: Windows, Linux или Docker
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Кто использует**
+
+</td>
+<td>
+
+Администратор клуба -- при установке и обслуживании
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Что нужно для работы**
+
+</td>
+<td>
+
+База данных PostgreSQL или Microsoft SQL Server
+
+</td>
+</tr>
+</table>
 
 ## <icon code="cloud" /> Версии Gizmo Server
 

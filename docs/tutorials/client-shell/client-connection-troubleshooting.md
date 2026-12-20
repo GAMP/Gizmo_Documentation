@@ -55,6 +55,8 @@ order: 2
 
 </html>
 
+&nbsp;
+
 Gizmo Client is stuck on the loading screen forever, the server icon in the bottom left corner of the screen is red, the PC does not appear in <cmd text="Hosts"/> -> <cmd text="Computers"/> in Gizmo Manager at all, or it shows as disconnected on the club map? Before you write to support, go through a basic checklist -- nine times out of ten, the cause is one of the reasons below.
 
 Go through the checks in order: licenses, network, the client itself and the PC's assignment in Gizmo Manager.

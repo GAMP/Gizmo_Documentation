@@ -37,12 +37,69 @@ In Gizmo Manager, controllers are added in **Hosts -> Controllers** and linked t
 
 **LED strip color by the guest's remaining time:**
 
-| Color | Time left |
-|---|---|
-| Green | More than 30 minutes |
-| Yellow | 20--30 minutes |
-| Red | 10--20 minutes |
-| Blinking red | Less than 10 minutes |
+<table header="row">
+<colgroup><col width="295"/><col width="491"/></colgroup>
+<tr>
+<td>
+
+Color
+
+</td>
+<td>
+
+Time left
+
+</td>
+</tr>
+<tr>
+<td>
+
+Green
+
+</td>
+<td>
+
+More than 30 minutes
+
+</td>
+</tr>
+<tr>
+<td>
+
+Yellow
+
+</td>
+<td>
+
+20--30 minutes
+
+</td>
+</tr>
+<tr>
+<td>
+
+Red
+
+</td>
+<td>
+
+10--20 minutes
+
+</td>
+</tr>
+<tr>
+<td>
+
+Blinking red
+
+</td>
+<td>
+
+Less than 10 minutes
+
+</td>
+</tr>
+</table>
 
 ## Example scenarios
 

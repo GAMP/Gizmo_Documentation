@@ -55,6 +55,8 @@ order: 3.5
 
 </html>
 
+&nbsp;
+
 Gizmo Server and Gizmo Manager are available over the network via http and https, and https requires an SSL certificate. By default, the server uses a built-in self-signed certificate -- the browser may not trust it and may show a certificate error when connecting to the server.
 
 To get rid of the error, install your own trusted SSL certificate in PFX format on the server. You do this once in the server's network settings.

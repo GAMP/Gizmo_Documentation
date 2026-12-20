@@ -20,6 +20,7 @@ aliases:
 ## <icon code="book-open" /> How to use the knowledge base
 
 <table header="row">
+<colgroup><col width="170"/><col width="290"/><col width="326"/></colgroup>
   <tr><td>Section</td><td>Purpose</td><td>What's inside</td></tr>
   <tr>
     <td>[About](./about/_index.md)</td>

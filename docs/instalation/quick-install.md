@@ -113,6 +113,8 @@ aliases:
 
 </html>
 
+&nbsp;
+
 > <color color="#99B1E6">**Welcome! Maybe your club will see its first customers in a few days, maybe you are preparing well in advance, or maybe you are moving over from another system. Either way, by opening day everything should run as if the club had been open for a year -- the technical side is set up, the register works without a hitch, and the staff know how to use the app.**</color>
 >
 > <color color="#99B1E6">**Here we will walk the whole way to that point together -- set up the server, the admin panel and the client PCs, prepare hourly pricing and time products, add products and apps -- in short, get everything ready so you could open tomorrow.**</color>
@@ -175,6 +177,10 @@ Hardware requirements depend on what you chose to install on -- here they are fo
 - In ConfigurationTool, in the **Gizmo Service Management** section, install the service and start it -- this keeps the server always running in the background and starting together with the system. [More about server run modes](./../usage/gizmo-server/run-modes.md).
 
 For a walkthrough of all setup wizard settings, see [Gizmo Server setup wizard](./gizmo/self-hosted/gizmo-server/windows/setup-wizard.md).
+
+> [!NOTE]
+>
+> You can also link the server to your Gizmo account in Gizmo Manager: **Settings -> Organization -> Subscription**. See [Subscription](./../configure/organization/subscription.md).
 
 **IMAGE: ConfigurationTool window with the setup wizard and the Gizmo Service Management section**
 

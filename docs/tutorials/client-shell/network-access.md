@@ -55,6 +55,8 @@ order: 3
 
 </html>
 
+&nbsp;
+
 At the front desk, Gizmo Manager opens at `gizmo.local` -- and this works without any magic simply because the server is a couple of meters away from you, on the same machine or on the same local network with the default name. But sooner or later you will need to open the Manager from another PC -- for example, a second administrator wants to open the club map from their own seat without leaving the register. Or you are connecting a device that knows nothing about the name `gizmo.local`, such as Companion at the register. And then it turns out you need the server's real network address -- its local IP.
 
 ## Step 1. Find the server's local IP

@@ -48,6 +48,7 @@ Enter the full path to the folder, and keep in mind that paths are written diffe
 ### Default paths
 
 <table header="row">
+<colgroup><col width="262"/><col width="262"/><col width="262"/></colgroup>
 <tr>
 <td>
 

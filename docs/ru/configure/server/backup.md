@@ -48,6 +48,7 @@ order: 6
 ### Пути по умолчанию
 
 <table header="row">
+<colgroup><col width="262"/><col width="262"/><col width="262"/></colgroup>
 <tr>
 <td>
 

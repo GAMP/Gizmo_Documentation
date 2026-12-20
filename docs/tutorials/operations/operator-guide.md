@@ -55,6 +55,8 @@ order: 0.5
 
 </html>
 
+&nbsp;
+
 This is a cheat sheet for the front-desk operator: everything you do during a shift, in order, from opening the register to closing it. Open a shift, register a guest, sell a time product or a product, top up a deposit, log a guest in on a PC, reserve a seat, close a frozen game, reconcile the money and close the shift.
 
 It covers only the operator's basic actions. How the administrator sets all of this up is described in the other guides of this section -- each step has links.

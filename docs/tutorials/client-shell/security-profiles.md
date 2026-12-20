@@ -55,6 +55,8 @@ order: 5
 
 </html>
 
+&nbsp;
+
 Without a security profile, a guest can do anything with a gaming PC, up to turning off the shell itself -- these are standard Windows capabilities, and you can block them only by restricting access to the corresponding system settings. A security profile is a set of such restrictions that is assigned to a whole host group.
 
 ## Step 1. Set up host groups for the gaming zones
@@ -117,13 +119,111 @@ To block a specific program, in the security profile, in the **Restrictions** se
 
 Ready-made restrictions for common cases:
 
-| What to block | Restriction Type | Value |
-|---|---|---|
-| Network (network neighborhood) | Window Title | `Network` |
-| Windows Settings | File Name | `SystemSettingsBroker.exe` |
-| Computer Management, Disk Management and other MMC snap-ins | Class Name | `MMCMainFrame` |
-| Microsoft Store | File Name | `WinStore.App.exe` |
-| All versions of Cheat Engine | Window Title | `Cheat Engine*` |
+<table header="row">
+<colgroup><col width="459"/><col width="125"/><col width="202"/></colgroup>
+<tr>
+<td>
+
+What to block
+
+</td>
+<td>
+
+Restriction Type
+
+</td>
+<td>
+
+Value
+
+</td>
+</tr>
+<tr>
+<td>
+
+Network (network neighborhood)
+
+</td>
+<td>
+
+Window Title
+
+</td>
+<td>
+
+`Network`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Windows Settings
+
+</td>
+<td>
+
+File Name
+
+</td>
+<td>
+
+`SystemSettingsBroker.exe`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Computer Management, Disk Management and other MMC snap-ins
+
+</td>
+<td>
+
+Class Name
+
+</td>
+<td>
+
+`MMCMainFrame`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Microsoft Store
+
+</td>
+<td>
+
+File Name
+
+</td>
+<td>
+
+`WinStore.App.exe`
+
+</td>
+</tr>
+<tr>
+<td>
+
+All versions of Cheat Engine
+
+</td>
+<td>
+
+Window Title
+
+</td>
+<td>
+
+`Cheat Engine*`
+
+</td>
+</tr>
+</table>
 
 Control Panel, the taskbar context menu and much more are closed with ready-made policies -- their list is in [Security profile card](./../../usage/gizmo-manager/stations/profili-bezopasnosti/kartochka-redaktirovaniya-profilya-bezopasnosti.md). How to hide the taskbar completely is explained in [Useful task scripts](./../../articles/useful-task-scripts.md).
 

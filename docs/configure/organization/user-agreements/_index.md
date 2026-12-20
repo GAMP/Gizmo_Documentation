@@ -17,11 +17,57 @@ To create an agreement, click <cmd text="Create User Agreement"/> in the corner 
 
 The section shows a table of the agreements you have created:
 
-| Column    | Description                                        |
-|-----------|----------------------------------------------------|
-| Name      | the name of the user agreement                     |
-| Consent   | whether the guest must accept this document        |
-| Enable    | whether the agreement is shown to the guest        |
+<table header="row">
+<colgroup><col width="110"/><col width="676"/></colgroup>
+<tr>
+<td>
+
+Column
+
+</td>
+<td>
+
+Description
+
+</td>
+</tr>
+<tr>
+<td>
+
+Name
+
+</td>
+<td>
+
+the name of the user agreement
+
+</td>
+</tr>
+<tr>
+<td>
+
+Consent
+
+</td>
+<td>
+
+whether the guest must accept this document
+
+</td>
+</tr>
+<tr>
+<td>
+
+Enable
+
+</td>
+<td>
+
+whether the agreement is shown to the guest
+
+</td>
+</tr>
+</table>
 
 In the table you can:
 

@@ -36,11 +36,57 @@ System.Exception: The SSL connection could not be established, see inner excepti
 
 Откройте [страницу сертификатов на Госуслугах](https://www.gosuslugi.ru/landing/crt) и выберите **Windows**. В инструкции для Windows скачайте каждый сертификат отдельно.
 
-| Файл | Куда установить на локальном компьютере |
-|---|---|
-| `Russian_Trusted_Root_CA.cer` | Доверенные корневые центры сертификации |
-| `Russian_Trusted_Sub_CA.cer` | Промежуточные центры сертификации |
-| `Russian_Trusted_Sub_CA_2024.cer` | Промежуточные центры сертификации |
+<table header="row">
+<colgroup><col width="360"/><col width="426"/></colgroup>
+<tr>
+<td>
+
+Файл
+
+</td>
+<td>
+
+Куда установить на локальном компьютере
+
+</td>
+</tr>
+<tr>
+<td>
+
+`Russian_Trusted_Root_CA.cer`
+
+</td>
+<td>
+
+Доверенные корневые центры сертификации
+
+</td>
+</tr>
+<tr>
+<td>
+
+`Russian_Trusted_Sub_CA.cer`
+
+</td>
+<td>
+
+Промежуточные центры сертификации
+
+</td>
+</tr>
+<tr>
+<td>
+
+`Russian_Trusted_Sub_CA_2024.cer`
+
+</td>
+<td>
+
+Промежуточные центры сертификации
+
+</td>
+</tr>
+</table>
 
 ### Установите корневой сертификат
 

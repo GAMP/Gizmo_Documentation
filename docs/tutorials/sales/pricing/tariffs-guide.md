@@ -55,6 +55,8 @@ order: 1
 
 </html>
 
+&nbsp;
+
 Tariffs are how the club earns money every hour: a tariff sets the hourly price for a gaming zone, and schedules let you change that price in the evenings or on weekends. Before you create a tariff, decide which gaming zones will have their own price.
 
 ## Step 1. Create a tariff for a gaming zone

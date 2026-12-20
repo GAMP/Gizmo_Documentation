@@ -9,12 +9,69 @@ This guide is for Gizmo Server on Windows. If you are moving from Gizmo V2, use 
 
 ## What to update
 
-| Component | How it is updated |
-|---|---|
-| **Gizmo Server** | Manually: install the new version over the old one -- steps 3--5 |
-| **Gizmo Manager** | No update needed. The Manager opens in a browser and is updated together with the server, also when it is [installed as an app](./../gizmomanager-as-an-app.md) |
-| **Gizmo Client** | Automatically, if automatic shell update is on -- step 6 |
-| **Gizmo Companion** | Manually at each point of sale -- step 7 |
+<table header="row">
+<colgroup><col width="107"/><col width="679"/></colgroup>
+<tr>
+<td>
+
+Component
+
+</td>
+<td>
+
+How it is updated
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Gizmo Server**
+
+</td>
+<td>
+
+Manually: install the new version over the old one -- steps 3--5
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Gizmo Manager**
+
+</td>
+<td>
+
+No update needed. The Manager opens in a browser and is updated together with the server, also when it is [installed as an app](./../gizmomanager-as-an-app.md)
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Gizmo Client**
+
+</td>
+<td>
+
+Automatically, if automatic shell update is on -- step 6
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Gizmo Companion**
+
+</td>
+<td>
+
+Manually at each point of sale -- step 7
+
+</td>
+</tr>
+</table>
 
 ## Step 1. Check whether you need an update
 

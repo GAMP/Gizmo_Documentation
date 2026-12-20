@@ -55,6 +55,8 @@ order: 1
 
 </html>
 
+&nbsp;
+
 The map is the operator's main working screen. It is a floor plan where each gaming station is shown as a tile with a number and its current state. From the map, the operator sees how many seats are free, logs a guest in on a PC, sells them time, restarts a frozen machine or connects to its screen -- without leaving the desk.
 
 First, we will sort the gaming stations into layouts once and place them on the map the same way they stand in the room. Then we will look at what the operator does on the map every day.
