@@ -55,6 +55,8 @@ order: 8
 
 </html>
 
+&nbsp;
+
 Achievements mark what a guest has already done, while challenges push them to do something more: "come five times this month and get an hour of play as a gift". A challenge is a set of achievements; when the guest completes it, they get a reward: points, a product or time. You can limit a challenge by dates and by the number of completions, and give the reward automatically or manually at the operator's desk.
 
 Below we will create the "Top-up week" challenge: a guest who has got the "Daily deposit top-up" achievement five times gets 100 points.

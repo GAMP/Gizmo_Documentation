@@ -55,6 +55,8 @@ order: 1.5
 
 </html>
 
+&nbsp;
+
 Operators take turns at the front desk, and at the end of the day the owner needs to know who sold how much and whether the register balances. For this, Gizmo has **shifts**: an operator works on a register within their shift, and after it is closed, the totals -- sales, voids, cash pay ins and pay outs -- are shown in reports separately for each shift.
 
 First, we will set whether a shift is required for each operator and prepare the register and permissions. Then we will look at where to check shift totals.

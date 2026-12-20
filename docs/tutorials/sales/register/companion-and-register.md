@@ -55,6 +55,8 @@ order: 1
 
 </html>
 
+&nbsp;
+
 Tariffs and time products are set up, but there is nothing to sell them through yet: you need a point of sale -- a PC from which the admin sells products and time products. **Gizmo Companion** turns it into a point of sale -- an app that works as a bridge between the Gizmo server and the POS hardware: card terminal, cash drawer, barcode scanner, receipt printer. Sales will not work without Companion.
 
 The setup works like this: each point of sale gets its own Companion, which connects to the server and is then linked to a **register** in Gizmo Manager. A club can have several registers. The card terminal and receipt printer can be connected right away or later -- they do not affect the Companion and register setup. For more about Companion, see [Gizmo Companion](./../../../about/overview/gizmo-companion/_index.md).

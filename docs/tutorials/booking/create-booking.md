@@ -55,6 +55,8 @@ order: 2
 
 </html>
 
+&nbsp;
+
 A guest calls on Friday afternoon and asks you to hold a spot for the evening -- and by the evening the club usually has no free spots left. A reservation assigns a specific gaming station to the guest for the time they need, and nobody else takes it before the guest arrives.
 
 First we will set up the reservation rules for the whole club once, and then create the reservation itself. How reservations work in general is described in the [Reserving gaming stations](./../../articles/booking.md) article.

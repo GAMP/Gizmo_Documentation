@@ -55,6 +55,8 @@ order: 1
 
 </html>
 
+&nbsp;
+
 Reports answer the club owner's questions: how much the club earned in a shift, a day or a month, and from what -- time, time products or products; how busy the gaming stations are; and which operator sold how much. All of this is collected in the **Reports** section of Gizmo Manager.
 
 You do not have to open reports manually every day: Gizmo can send them by email on a schedule -- for example, so that yesterday's totals reach the owner every morning. First, let's look at where to find which numbers, and then set up the mailing.

@@ -111,6 +111,8 @@ order: 9.5
 
 </html>
 
+&nbsp;
+
 > [!NOTE]
 >
 > There is no full desktop application for Gizmo V3 -- it uses a web architecture that lets you manage the club from any device with a browser.

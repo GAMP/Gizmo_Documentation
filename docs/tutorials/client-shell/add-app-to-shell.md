@@ -55,6 +55,8 @@ order: 1
 
 </html>
 
+&nbsp;
+
 The Gizmo Client shell is just a nice storefront until there is something to launch in it. You will install games on client PCs as usual, through Steam, Epic or any other launcher -- but for guests to see them right in the club interface and launch them with one click, you need to add each game to Gizmo Manager as an app. Let's go through this with a Steam game as an example -- the principle is exactly the same for any other launcher.
 
 An app in Gizmo is a game or program that a guest can launch from the client shell. It is set up in <cmd text="Hosts"/> -> <cmd text="Apps"/> and consists of two related but different entities: the **app card** -- what the guest sees (icon, name, category), created once -- and the **executable** inside the card -- what actually runs on the client PC (the path to the game and the launch options). One card can have several executables -- for example, if the game is installed in different paths on different club PCs (this happens when client PC images were built at different times or by different people). This split is intentional: you do not need to set up the cover and name again for each PC, and the launch path can be adjusted flexibly for specific machines.

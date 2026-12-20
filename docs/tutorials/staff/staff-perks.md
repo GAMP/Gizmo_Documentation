@@ -55,6 +55,8 @@ order: 4
 
 </html>
 
+&nbsp;
+
 A good admin often chooses to work at a club partly because they love being there and playing. Give them this opportunity officially instead of turning a blind eye when they quietly sit down at a free PC between shifts -- otherwise you lose both control over what is going on and a chance to thank your employee once more. Such a perk costs the club almost nothing (employees already spend part of their free time at the workplace), but it noticeably improves the atmosphere in the team -- people appreciate being thought of not only in terms of their duties.
 
 The operator account you create to log in to Gizmo Manager gives access only there -- it has nothing to do with logging in to the client shell on the gaming PCs. So for perk play you need a separate client account with special terms. Gizmo has no ready-made "make this employee a perk user" button -- instead, the perk is put together from tools you already know: a separate user group, time product availability rules for this group, and discounts. It sounds like an extra step, but in practice it takes a couple of minutes and gives you full control over what exactly is available to employees and on what terms.

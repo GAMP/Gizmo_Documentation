@@ -55,6 +55,8 @@ order: 1.3
 
 </html>
 
+&nbsp;
+
 A guest played through half of a campaign, and on the next visit sat down at a different PC -- or the same one, but after a restart -- and found that the progress is gone. Most games store their saves locally on the PC, so without extra setup the saves do not carry over between sessions and gaming stations.
 
 For this, Gizmo has **personal user files (PUF)**. Gizmo saves the specified folder from the client PC on the server and returns it when the guest launches the game or signs in on any PC in the club. This way, saves are not lost even if the PC restarts after every session, and they are synchronized between gaming stations and branches. PUF are set up separately for each game -- in its executable.

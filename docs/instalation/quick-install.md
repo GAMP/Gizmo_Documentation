@@ -113,6 +113,8 @@ aliases:
 
 </html>
 
+&nbsp;
+
 > <color color="#99B1E6">**Welcome! Maybe your club will see its first customers in a few days, maybe you are preparing well in advance, or maybe you are moving over from another system. Either way, by opening day everything should run as if the club had been open for a year -- the technical side is set up, the register works without a hitch, and the staff know how to use the app.**</color>
 >
 > <color color="#99B1E6">**Here we will walk the whole way to that point together -- set up the server, the admin panel and the client PCs, prepare hourly pricing and time products, add products and apps -- in short, get everything ready so you could open tomorrow.**</color>

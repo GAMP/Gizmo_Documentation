@@ -55,6 +55,8 @@ order: 5
 
 </html>
 
+&nbsp;
+
 Without a security profile, a guest can do anything with a gaming PC, up to turning off the shell itself -- these are standard Windows capabilities, and you can block them only by restricting access to the corresponding system settings. A security profile is a set of such restrictions that is assigned to a whole host group.
 
 ## Step 1. Set up host groups for the gaming zones

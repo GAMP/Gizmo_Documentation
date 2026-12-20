@@ -55,6 +55,8 @@ order: 5.5
 
 </html>
 
+&nbsp;
+
 The Gizmo Client shell blocks the guest's access to Windows: if **Prevent Shell Minimizing** is turned on in the security profile, the guest cannot minimize it like a regular app. But from time to time the administrator needs to exit the shell -- for example, to install a game or check system settings -- and sometimes to remove Gizmo Client from the PC completely.
 
 There are two ways to do this. The first is **administrator mode**: it is turned on remotely from Gizmo Manager, removes all security and minimizes the shell. The second is **maintenance mode** on the PC itself: you enter it through a hidden Gizmo Client window with the manager password, and in it you can minimize the shell, deactivate or uninstall Gizmo Client.

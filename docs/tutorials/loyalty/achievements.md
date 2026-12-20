@@ -55,6 +55,8 @@ order: 6
 
 </html>
 
+&nbsp;
+
 A guest has come to the club for the tenth time, played their hundredth hour or topped up the deposit with a large amount -- all of these are reasons to recognize them. Achievements in Gizmo capture such moments automatically: the system tracks the guest's actions and gives them an achievement when they meet the condition. The guest sees their achievements in Gizmo Client, and the club gets one more reason for people to come back.
 
 An achievement is the basic element of the loyalty program. [Privilege levels](./ladder.md) -- automatically moving a guest to a group with better terms -- and [challenges](./challenges.md) -- tasks with a reward -- are built on it. That is why you start setting up the loyalty program with achievements. Below we will create the "Daily deposit top-up" achievement: a guest gets it if they top up their deposit by $20 or more in a day.

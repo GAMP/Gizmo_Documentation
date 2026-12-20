@@ -55,6 +55,8 @@ order: 7
 
 </html>
 
+&nbsp;
+
 Many clubs have statuses like "Newcomer", "Regular" and "VIP" -- the more a guest plays, the better their terms. If you manage such statuses by hand, the operator has to watch every guest and move them from group to group. Privilege levels do this automatically: the guest earns achievements, and the system moves them to the next level.
 
 Each level is linked to a user group, and the group has its own privileges: a discount group, access to certain host groups, separate games and apps. So first we will prepare the groups and achievements, and then build a ladder of levels from them.

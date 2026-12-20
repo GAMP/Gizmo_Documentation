@@ -55,6 +55,8 @@ order: 1
 
 </html>
 
+&nbsp;
+
 The **Users** tab is the database of all the club's customers: regular guests with a login and password, and one-time visitors from guest groups. For each account you can see which group it belongs to, how much money, time and points the guest has, and whether they are sitting at a host right now.
 
 A regular guest is better off with their own account: money on the deposit, purchased time and points are kept between visits, and discounts and access to hosts are defined by their group. Below is how to prepare the rules, create an account, assign a group and top up the deposit.

@@ -55,6 +55,8 @@ order: 2
 
 </html>
 
+&nbsp;
+
 One guest pays in cash at the front desk, another by card, a third spends points on a time product right from their PC. Payment methods define which of these options are available in the club and where: to the admin in Gizmo Manager, to the guest in Gizmo Client, or in both.
 
 Gizmo has four built-in payment methods. You can add your own to them -- for example, payment through an online payment provider. All settings are on one page: **Settings -> Finances -> Payment methods**.

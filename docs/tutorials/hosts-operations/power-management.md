@@ -55,6 +55,8 @@ order: 1
 
 </html>
 
+&nbsp;
+
 In the morning before opening, you need to turn on the whole room, and at night -- turn it off. Walking up to every PC in turn takes a long time, especially if the seats are on different floors. In Gizmo Manager, you do this from the club map: select the seats you need -- and turn them on, restart or shut them down with one command.
 
 Shutdown and restart work on PCs that are turned on. Turning on a PC that is off works through Wake On LAN -- you need to prepare it once on the client PCs themselves.

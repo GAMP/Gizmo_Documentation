@@ -55,6 +55,8 @@ order: 2
 
 </html>
 
+&nbsp;
+
 Besides gaming PCs, clubs often have seats where you cannot install Gizmo Client: a PlayStation zone, a racing simulator, a pool table. So that such seats do not drop out of the POS and reports, you add them to Gizmo as **endpoints**. Gizmo does not control an endpoint directly, but it tracks its time and sales.
 
 A gaming PC appears in the host list by itself when Gizmo Client first connects to the server. An endpoint cannot do this -- like a controller, it is created **only manually**. You need a controller if you want to turn the HDMI signal on the seat's screen on and off remotely -- this is how time on consoles is most often controlled.

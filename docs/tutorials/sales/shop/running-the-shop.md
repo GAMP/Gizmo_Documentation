@@ -55,6 +55,8 @@ order: 1
 
 </html>
 
+&nbsp;
+
 The shop is the club's range of goods (drinks, snacks, accessories) and the warehouse that counts the stock. Each product is set up once through its card -- after that it is simply sold at the register or in the client shell.
 
 You can combine several products into a bundle -- a combo at a lower price, or a composite product: when it is sold, all the items in it are written off from the warehouse.

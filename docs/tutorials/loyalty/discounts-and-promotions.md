@@ -55,6 +55,8 @@ order: 4
 
 </html>
 
+&nbsp;
+
 A guest who comes to you every week will sooner or later ask: "Do I get a discount?" In Gizmo you do not need to keep discounts in your head and apply them by hand -- you set a rule once, and it applies by itself: to products, time products, tariffs and even to per-minute billing, because per-minute billing also works through invoices.
 
 A discount reaches the customer through a chain of three links: the **discount** -- the rule for what becomes cheaper and by how much; the **discount group** -- a set of discounts; the **user group** -- a category of customers that the discount group is assigned to. Below we will go through all three links using the example of a 10% discount on time products for regular customers. Loyalty points rewards are set up separately -- in [Loyalty points for customers](./loyalty-program.md).

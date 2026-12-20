@@ -110,6 +110,8 @@ order: 10
 
 </html>
 
+&nbsp;
+
 > [!NOTE]
 >
 > <color color="#fc7b03">**This guide is complex, and some steps may cause difficulties. If you have questions, [contact support](./../about/support.md) -- or leave the upgrade to us: send a request, and we will move your club to V3 for free.**</color>

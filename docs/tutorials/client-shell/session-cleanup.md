@@ -55,6 +55,8 @@ order: 4
 
 </html>
 
+&nbsp;
+
 A familiar situation: a guest leaves, the next one sits down at the PC -- and finds someone else's Steam account still online, with a saved library and possibly a linked card. At best this is awkward, at worst it is grounds for a real complaint against the club. Guests almost never sign out of games and launchers themselves, and counting on their conscientiousness is pointless -- it makes more sense to set up automatic cleanup once and forget about the problem.
 
 Setting this up once when you launch the club is much easier than explaining to an unhappy guest later why someone else's game progress turned up in their session.

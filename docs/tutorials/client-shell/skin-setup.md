@@ -55,6 +55,8 @@ order: 6
 
 </html>
 
+&nbsp;
+
 The shell is the first thing a guest sees when sitting down at a PC. By default, Gizmo uses a neutral skin designed for any club. If you replace its background, logo and login screen, the shell looks like part of your club rather than a standard program.
 
 The shell's appearance is set by a **skin profile** -- a set of backgrounds, a logo and display settings. The profile is assigned to a host group, so different zones of the club, such as Standard and VIP, can have their own look.
