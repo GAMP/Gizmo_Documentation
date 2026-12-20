@@ -41,6 +41,7 @@ The added integrations are shown as a list:
 ## Setting up SMS providers
 
 <table header="row">
+<colgroup><col width="200"/><col width="380"/><col width="206"/></colgroup>
   <tr><td>Provider</td><td>What you need for setup</td><td>Features</td></tr>
   <tr><td>**Twilio**</td><td>Account SID, auth token and sender number</td><td>SMS only</td></tr>
 </table>
@@ -55,11 +56,57 @@ If your SMS provider is not in the list, choose **Custom** and enter the provide
 
 Example URLs for popular providers (replace the capitalized values with your own):
 
-| Provider | URL |
-|---|---|
-| [Vonage (Nexmo)](https://developer.vonage.com/) | `https://rest.nexmo.com/sms/json?api_key=APIKEY&api_secret=APISECRET&from={FROM}&to={TO}&text={MESSAGE}` |
-| [Twilio](https://www.twilio.com/docs/sms/api) | `https://TWILIO_ACCOUNT_SID:TWILIO_AUTH_TOKEN@api.twilio.com/2010-04-01/Accounts/TWILIO_ACCOUNT_SID/Messages.json?From={FROM}&To=+{TO}&Body={MESSAGE}` |
-| [sms.etc.uz](http://sms.etc.uz/) | `http://sms.etc.uz:8083/http2sms?login=LOGIN&pwd=PASSWORD&CgPN=SENDER&CdPN={TO}&text={MESSAGE}` |
+<table header="row">
+<colgroup><col width="221"/><col width="565"/></colgroup>
+<tr>
+<td>
+
+Provider
+
+</td>
+<td>
+
+URL
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Vonage (Nexmo)](https://developer.vonage.com/)
+
+</td>
+<td>
+
+`https://rest.nexmo.com/sms/json?api_key=APIKEY&api_secret=APISECRET&from={FROM}&to={TO}&text={MESSAGE}`
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Twilio](https://www.twilio.com/docs/sms/api)
+
+</td>
+<td>
+
+`https://TWILIO_ACCOUNT_SID:TWILIO_AUTH_TOKEN@api.twilio.com/2010-04-01/Accounts/TWILIO_ACCOUNT_SID/Messages.json?From={FROM}&To=+{TO}&Body={MESSAGE}`
+
+</td>
+</tr>
+<tr>
+<td>
+
+[sms.etc.uz](http://sms.etc.uz/)
+
+</td>
+<td>
+
+`http://sms.etc.uz:8083/http2sms?login=LOGIN&pwd=PASSWORD&CgPN=SENDER&CdPN={TO}&text={MESSAGE}`
+
+</td>
+</tr>
+</table>
 
 ### Android phone as an SMS gateway
 

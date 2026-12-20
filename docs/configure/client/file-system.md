@@ -41,16 +41,127 @@ To add a drive, click <cmd text="Add Drive"/>. To delete a drive, use the trash 
 
 **Which type to choose:**
 
-| Task | Type |
-|---|---|
-| Share a folder from the server with guests (for example, videos or images) as read-only | **Virtual Drive** without direct access, with **Read Only**. It does not create Windows shares and does not hit the 20-connection limit |
-| Link a folder on the client to a shared folder on the server (for example, the downloads folder) | **Virtual Folder** without **Read Only**; the folder on the clients must be empty |
-| Attach an existing share on a file server or NAS | **Virtual Drive** with direct access or **Network Drive**, with credentials if needed |
+<table header="row">
+<colgroup><col width="349"/><col width="437"/></colgroup>
+<tr>
+<td>
 
-| | Virtual drive or folder without direct access | Virtual drive or folder with direct access | Network drive |
-|---|---|---|---|
-| Pros | Simple setup, no shares needed | Faster: the client reads data directly | Faster: the client reads data directly |
-| Cons | Slower: data goes through the server | You need to create shares and set permissions | You need to create shares and set permissions |
+Task
+
+</td>
+<td>
+
+Type
+
+</td>
+</tr>
+<tr>
+<td>
+
+Share a folder from the server with guests (for example, videos or images) as read-only
+
+</td>
+<td>
+
+**Virtual Drive** without direct access, with **Read Only**. It does not create Windows shares and does not hit the 20-connection limit
+
+</td>
+</tr>
+<tr>
+<td>
+
+Link a folder on the client to a shared folder on the server (for example, the downloads folder)
+
+</td>
+<td>
+
+**Virtual Folder** without **Read Only**; the folder on the clients must be empty
+
+</td>
+</tr>
+<tr>
+<td>
+
+Attach an existing share on a file server or NAS
+
+</td>
+<td>
+
+**Virtual Drive** with direct access or **Network Drive**, with credentials if needed
+
+</td>
+</tr>
+</table>
+
+<table header="row">
+<colgroup><col width="90"/><col width="194"/><col width="251"/><col width="251"/></colgroup>
+<tr>
+<td>
+
+
+
+</td>
+<td>
+
+Virtual drive or folder without direct access
+
+</td>
+<td>
+
+Virtual drive or folder with direct access
+
+</td>
+<td>
+
+Network drive
+
+</td>
+</tr>
+<tr>
+<td>
+
+Pros
+
+</td>
+<td>
+
+Simple setup, no shares needed
+
+</td>
+<td>
+
+Faster: the client reads data directly
+
+</td>
+<td>
+
+Faster: the client reads data directly
+
+</td>
+</tr>
+<tr>
+<td>
+
+Cons
+
+</td>
+<td>
+
+Slower: data goes through the server
+
+</td>
+<td>
+
+You need to create shares and set permissions
+
+</td>
+<td>
+
+You need to create shares and set permissions
+
+</td>
+</tr>
+</table>
 
 ## Deployment
 

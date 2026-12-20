@@ -7,10 +7,45 @@ order: 2
 
 ## <icon code="info" /> In short
 
-| **Where it runs** | On every PC used for sales (usually the administrator's PC) |
-|---|---|
-| **Who uses it** | It runs in the background: the operator sells in Gizmo Manager, and Companion sends the commands to the hardware |
-| **What it needs** | A connection to [Gizmo Server](./../gizmo-server.md) and a link to a register in Gizmo Manager |
+<table header="row">
+<colgroup><col width="104"/><col width="682"/></colgroup>
+<tr>
+<td>
+
+**Where it runs**
+
+</td>
+<td>
+
+On every PC used for sales (usually the administrator's PC)
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Who uses it**
+
+</td>
+<td>
+
+It runs in the background: the operator sells in Gizmo Manager, and Companion sends the commands to the hardware
+
+</td>
+</tr>
+<tr>
+<td>
+
+**What it needs**
+
+</td>
+<td>
+
+A connection to [Gizmo Server](./../gizmo-server.md) and a link to a register in Gizmo Manager
+
+</td>
+</tr>
+</table>
 
 ## <icon code="plug" /> Why you need Gizmo Companion
 

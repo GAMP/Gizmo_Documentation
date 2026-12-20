@@ -7,10 +7,45 @@ order: 4
 
 ## <icon code="info" /> Кратко
 
-| **Где работает** | На каждом игровом пк клуба |
-|---|---|
-| **Кто использует** | Гости клуба |
-| **Что нужно для работы** | Подключение к [Gizmo Server](./gizmo-server.md) по сети клуба |
+<table header="row">
+<colgroup><col width="222"/><col width="564"/></colgroup>
+<tr>
+<td>
+
+**Где работает**
+
+</td>
+<td>
+
+На каждом игровом пк клуба
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Кто использует**
+
+</td>
+<td>
+
+Гости клуба
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Что нужно для работы**
+
+</td>
+<td>
+
+Подключение к [Gizmo Server](./gizmo-server.md) по сети клуба
+
+</td>
+</tr>
+</table>
 
 ![](./gizmo-client.webp "Gizmo Client"){width=1600px height=900px}
 

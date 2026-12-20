@@ -112,6 +112,7 @@ The set of available filters depends on the signal.
 The table shows which filters are available for each signal.
 
 <table header="row">
+<colgroup><col width="260"/><col width="526"/></colgroup>
   <tr><td>Signal</td><td>Filters</td></tr>
   <tr>
     <td>Deposits Made</td>

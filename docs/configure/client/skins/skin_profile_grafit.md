@@ -102,16 +102,117 @@ In the profile card, find the **Others** block and paste this line into the **Cu
 
 Instead of `purple`, you can use any of these:
 
-| Value | Colour |
-|---|---|
-| `blue` | blue (default) |
-| `purple` | purple |
-| `red` | red |
-| `orange` | orange |
-| `amber` | amber |
-| `green` | green |
-| `teal` | teal |
-| `pink` | pink |
+<table header="row">
+<colgroup><col width="286"/><col width="500"/></colgroup>
+<tr>
+<td>
+
+Value
+
+</td>
+<td>
+
+Colour
+
+</td>
+</tr>
+<tr>
+<td>
+
+`blue`
+
+</td>
+<td>
+
+blue (default)
+
+</td>
+</tr>
+<tr>
+<td>
+
+`purple`
+
+</td>
+<td>
+
+purple
+
+</td>
+</tr>
+<tr>
+<td>
+
+`red`
+
+</td>
+<td>
+
+red
+
+</td>
+</tr>
+<tr>
+<td>
+
+`orange`
+
+</td>
+<td>
+
+orange
+
+</td>
+</tr>
+<tr>
+<td>
+
+`amber`
+
+</td>
+<td>
+
+amber
+
+</td>
+</tr>
+<tr>
+<td>
+
+`green`
+
+</td>
+<td>
+
+green
+
+</td>
+</tr>
+<tr>
+<td>
+
+`teal`
+
+</td>
+<td>
+
+teal
+
+</td>
+</tr>
+<tr>
+<td>
+
+`pink`
+
+</td>
+<td>
+
+pink
+
+</td>
+</tr>
+</table>
 
 Want the exact colour of your club's logo? Enter its code — the shell will work out all the shades it needs on its own:
 

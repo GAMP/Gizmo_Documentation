@@ -44,6 +44,7 @@ searchPhrases:
 ## Настройка SMS-провайдеров
 
 <table header="row">
+<colgroup><col width="200"/><col width="380"/><col width="206"/></colgroup>
   <tr><td>Провайдер</td><td>Что нужно для настройки</td><td>Возможности</td></tr>
   <tr><td>**Red SMS**</td><td>Логин учётной записи и API-ключ (есть на странице настроек в кабинете RedSMS). **Длина флэш-звонка** -- сколько цифр (4 или 6) гость вводит при подтверждении</td><td>SMS и флэш-звонки</td></tr>
   <tr><td>**SMS Aero RU**</td><td>Email учётной записи, API-ключ и подпись (подпись отправителя оформляется по запросу у провайдера)</td><td>Только SMS</td></tr>
@@ -61,13 +62,81 @@ searchPhrases:
 
 Примеры URL для популярных провайдеров (замените заглавные значения на свои):
 
-| Провайдер | URL |
-|---|---|
-| [Vonage (Nexmo)](https://developer.vonage.com/) | `https://rest.nexmo.com/sms/json?api_key=APIKEY&api_secret=APISECRET&from={FROM}&to={TO}&text={MESSAGE}` |
-| [Twilio](https://www.twilio.com/docs/sms/api) | `https://TWILIO_ACCOUNT_SID:TWILIO_AUTH_TOKEN@api.twilio.com/2010-04-01/Accounts/TWILIO_ACCOUNT_SID/Messages.json?From={FROM}&To=+{TO}&Body={MESSAGE}` |
-| [SMS Traffic](https://www.smstraffic.ru/) | `https://api.smstraffic.ru/multi.php?login=ACCOUNTNAME&password=ACCOUNTPASSWORD&originator={FROM}&phones={TO}&message={MESSAGE}` |
-| [SMStraf](https://smstraf.ru/api) | `http://billing.smstraf.ru/sys/send.php?login=ACCOUNTNAME&psw=ACCOUNTPASSWORD&sender={FROM}&phones={TO}&mes={MESSAGE}` |
-| [sms.etc.uz](http://sms.etc.uz/) | `http://sms.etc.uz:8083/http2sms?login=LOGIN&pwd=PASSWORD&CgPN=SENDER&CdPN={TO}&text={MESSAGE}` |
+<table header="row">
+<colgroup><col width="221"/><col width="565"/></colgroup>
+<tr>
+<td>
+
+Провайдер
+
+</td>
+<td>
+
+URL
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Vonage (Nexmo)](https://developer.vonage.com/)
+
+</td>
+<td>
+
+`https://rest.nexmo.com/sms/json?api_key=APIKEY&api_secret=APISECRET&from={FROM}&to={TO}&text={MESSAGE}`
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Twilio](https://www.twilio.com/docs/sms/api)
+
+</td>
+<td>
+
+`https://TWILIO_ACCOUNT_SID:TWILIO_AUTH_TOKEN@api.twilio.com/2010-04-01/Accounts/TWILIO_ACCOUNT_SID/Messages.json?From={FROM}&To=+{TO}&Body={MESSAGE}`
+
+</td>
+</tr>
+<tr>
+<td>
+
+[SMS Traffic](https://www.smstraffic.ru/)
+
+</td>
+<td>
+
+`https://api.smstraffic.ru/multi.php?login=ACCOUNTNAME&password=ACCOUNTPASSWORD&originator={FROM}&phones={TO}&message={MESSAGE}`
+
+</td>
+</tr>
+<tr>
+<td>
+
+[SMStraf](https://smstraf.ru/api)
+
+</td>
+<td>
+
+`http://billing.smstraf.ru/sys/send.php?login=ACCOUNTNAME&psw=ACCOUNTPASSWORD&sender={FROM}&phones={TO}&mes={MESSAGE}`
+
+</td>
+</tr>
+<tr>
+<td>
+
+[sms.etc.uz](http://sms.etc.uz/)
+
+</td>
+<td>
+
+`http://sms.etc.uz:8083/http2sms?login=LOGIN&pwd=PASSWORD&CgPN=SENDER&CdPN={TO}&text={MESSAGE}`
+
+</td>
+</tr>
+</table>
 
 ### Телефон Android как SMS-шлюз
 

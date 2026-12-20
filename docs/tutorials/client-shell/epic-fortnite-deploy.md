@@ -17,11 +17,57 @@ Install Epic Games Launcher and Fortnite on the PC with Gizmo Server and update 
 
 Open the Fortnite executable, go to the **Deployments** tab and create three profiles with the **+ Create New Deployment** button:
 
-| What is deployed | Source and destination |
-|---|---|
-| Epic Games Launcher files | `C:\Program Files (x86)\Epic Games\Launcher\` |
-| Fortnite update status | `C:\ProgramData\Epic\` |
-| Fortnite game files | `C:\Program Files\Epic Games\Fortnite\` |
+<table header="row">
+<colgroup><col width="281"/><col width="505"/></colgroup>
+<tr>
+<td>
+
+What is deployed
+
+</td>
+<td>
+
+Source and destination
+
+</td>
+</tr>
+<tr>
+<td>
+
+Epic Games Launcher files
+
+</td>
+<td>
+
+`C:\Program Files (x86)\Epic Games\Launcher\`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Fortnite update status
+
+</td>
+<td>
+
+`C:\ProgramData\Epic\`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Fortnite game files
+
+</td>
+<td>
+
+`C:\Program Files\Epic Games\Fortnite\`
+
+</td>
+</tr>
+</table>
 
 These are the default paths -- if the launcher or the game is installed in other folders, enter your own. How to fill in a profile is explained in [How to set up automatic game updates](./game-auto-update.md).
 

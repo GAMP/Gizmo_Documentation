@@ -234,19 +234,153 @@ order: 4
 
 Если нужного лаунчера нет в списке, найдите файл, в котором он хранит вход, и удаляйте или очищайте его задачей:
 
-| Лаунчер или программа | Где хранится авторизация |
-|---|---|
-| Steam | `<папка Steam>\config\loginusers.vdf` |
-| Epic Games Launcher | `%LocalAppData%\EpicGamesLauncher\Saved\Config\Windows\GameUserSettings.ini` (или папка `WindowsEditor`) |
-| Battle.net | `%AppData%\Battle.net\Battle.net.config` |
-| Riot Client | `%LocalAppData%\Riot Games\Riot Client\Data\RiotClientPrivateSettings.yaml` |
-| EA app (EA Desktop) | `%LocalAppData%\Electronic Arts\EA Desktop\cookie.ini` |
-| Ubisoft Connect | `%LocalAppData%\Ubisoft Game Launcher\settings.yml` |
-| Wargaming Game Center | `%AppData%\Wargaming.net\GameCenter\user_info.xml` |
-| Rockstar Games Launcher | `%UserProfile%\Documents\Rockstar Games\Social Club\Profiles` |
-| Minecraft | `%AppData%\.minecraft\launcher_accounts.json` |
-| Discord | `%AppData%\Discord` |
-| FACEIT AC | Реестр: `HKEY_CURRENT_USER\Software\FACEIT\FACEIT Client` |
+<table header="row">
+<colgroup><col width="142"/><col width="644"/></colgroup>
+<tr>
+<td>
+
+Лаунчер или программа
+
+</td>
+<td>
+
+Где хранится авторизация
+
+</td>
+</tr>
+<tr>
+<td>
+
+Steam
+
+</td>
+<td>
+
+`<папка Steam>\config\loginusers.vdf`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Epic Games Launcher
+
+</td>
+<td>
+
+`%LocalAppData%\EpicGamesLauncher\Saved\Config\Windows\GameUserSettings.ini` (или папка `WindowsEditor`)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Battle.net
+
+</td>
+<td>
+
+`%AppData%\Battle.net\Battle.net.config`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Riot Client
+
+</td>
+<td>
+
+`%LocalAppData%\Riot Games\Riot Client\Data\RiotClientPrivateSettings.yaml`
+
+</td>
+</tr>
+<tr>
+<td>
+
+EA app (EA Desktop)
+
+</td>
+<td>
+
+`%LocalAppData%\Electronic Arts\EA Desktop\cookie.ini`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Ubisoft Connect
+
+</td>
+<td>
+
+`%LocalAppData%\Ubisoft Game Launcher\settings.yml`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Wargaming Game Center
+
+</td>
+<td>
+
+`%AppData%\Wargaming.net\GameCenter\user_info.xml`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Rockstar Games Launcher
+
+</td>
+<td>
+
+`%UserProfile%\Documents\Rockstar Games\Social Club\Profiles`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Minecraft
+
+</td>
+<td>
+
+`%AppData%\.minecraft\launcher_accounts.json`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Discord
+
+</td>
+<td>
+
+`%AppData%\Discord`
+
+</td>
+</tr>
+<tr>
+<td>
+
+FACEIT AC
+
+</td>
+<td>
+
+Реестр: `HKEY_CURRENT_USER\Software\FACEIT\FACEIT Client`
+
+</td>
+</tr>
+</table>
 
 ## Результат
 

@@ -117,13 +117,111 @@ order: 5
 
 Готовые ограничения для частых случаев:
 
-| Что заблокировать | Тип ограничения | Параметр |
-|---|---|---|
-| Сетевое окружение | Название окна | `Network` |
-| Параметры Windows | Имя файла | `SystemSettingsBroker.exe` |
-| «Управление компьютером», «Управление дисками» и другие оснастки MMC | Название класса | `MMCMainFrame` |
-| Microsoft Store | Имя файла | `WinStore.App.exe` |
-| Все версии Cheat Engine | Название окна | `Cheat Engine*` |
+<table header="row">
+<colgroup><col width="491"/><col width="108"/><col width="187"/></colgroup>
+<tr>
+<td>
+
+Что заблокировать
+
+</td>
+<td>
+
+Тип ограничения
+
+</td>
+<td>
+
+Параметр
+
+</td>
+</tr>
+<tr>
+<td>
+
+Сетевое окружение
+
+</td>
+<td>
+
+Название окна
+
+</td>
+<td>
+
+`Network`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Параметры Windows
+
+</td>
+<td>
+
+Имя файла
+
+</td>
+<td>
+
+`SystemSettingsBroker.exe`
+
+</td>
+</tr>
+<tr>
+<td>
+
+«Управление компьютером», «Управление дисками» и другие оснастки MMC
+
+</td>
+<td>
+
+Название класса
+
+</td>
+<td>
+
+`MMCMainFrame`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Microsoft Store
+
+</td>
+<td>
+
+Имя файла
+
+</td>
+<td>
+
+`WinStore.App.exe`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Все версии Cheat Engine
+
+</td>
+<td>
+
+Название окна
+
+</td>
+<td>
+
+`Cheat Engine*`
+
+</td>
+</tr>
+</table>
 
 Панель управления, контекстное меню панели задач и многое другое закрываются готовыми политиками -- их список в статье [«Карточка профиля безопасности»](./../../usage/gizmo-manager/stations/profili-bezopasnosti/kartochka-redaktirovaniya-profilya-bezopasnosti.md). Как скрыть панель задач целиком -- в статье [«Полезные скрипты для задач»](./../../articles/useful-task-scripts.md).
 

@@ -18,6 +18,7 @@ order: 1
 ## <icon code="book-open" /> Как пользоваться базой знаний
 
 <table header="row">
+<colgroup><col width="170"/><col width="290"/><col width="326"/></colgroup>
   <tr><td>Раздел</td><td>Назначение</td><td>Что внутри</td></tr>
   <tr>
     <td>[О продукте](./about/_index.md)</td>

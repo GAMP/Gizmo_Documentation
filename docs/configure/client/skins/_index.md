@@ -12,10 +12,45 @@ In this section you set up skin profiles for the Gizmo Client interface -- with 
 
 Below is a table with all the skin profiles you have created:
 
-| Column | What it means                                                          |
-|--------|------------------------------------------------------------------------|
-| Name   | The profile name. The default profile is marked with the "Default" label. |
-| Branch | The branch or branches the profile is linked to.                       |
+<table header="row">
+<colgroup><col width="90"/><col width="696"/></colgroup>
+<tr>
+<td>
+
+Column
+
+</td>
+<td>
+
+What it means
+
+</td>
+</tr>
+<tr>
+<td>
+
+Name
+
+</td>
+<td>
+
+The profile name. The default profile is marked with the "Default" label.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Branch
+
+</td>
+<td>
+
+The branch or branches the profile is linked to.
+
+</td>
+</tr>
+</table>
 
 To manage a profile, click **"..."** next to it -- a menu with actions opens:
 

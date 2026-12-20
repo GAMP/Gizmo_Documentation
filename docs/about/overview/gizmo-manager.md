@@ -7,10 +7,45 @@ order: 3
 
 ## <icon code="info" /> In short
 
-| **Where it runs** | In a browser on any device: it opens at the server's address |
-|---|---|
-| **Who uses it** | Club operators and administrators |
-| **What it needs** | An installed [Gizmo Server](./gizmo-server.md) and an operator account |
+<table header="row">
+<colgroup><col width="154"/><col width="632"/></colgroup>
+<tr>
+<td>
+
+**Where it runs**
+
+</td>
+<td>
+
+In a browser on any device: it opens at the server's address
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Who uses it**
+
+</td>
+<td>
+
+Club operators and administrators
+
+</td>
+</tr>
+<tr>
+<td>
+
+**What it needs**
+
+</td>
+<td>
+
+An installed [Gizmo Server](./gizmo-server.md) and an operator account
+
+</td>
+</tr>
+</table>
 
 > [!NOTE]
 >

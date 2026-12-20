@@ -108,6 +108,7 @@ order: 1
 Соответствие фильтров и сигналов приведено в таблице.
 
 <table header="row">
+<colgroup><col width="260"/><col width="526"/></colgroup>
   <tr><td>Сигнал</td><td>Фильтры</td></tr>
   <tr>
     <td>Внесенные депозиты</td>

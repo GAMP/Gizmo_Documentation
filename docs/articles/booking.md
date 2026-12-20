@@ -68,11 +68,90 @@ Both parameters affect which hosts the system offers for a reservation at the se
 
 ## Where to find what
 
-| What | Where |
-|---|---|
-| Reservation, payment, cancellation and notification rules | **Settings -> Policies -> Reservations** -- see [Reservations](./../configure/policies/reservations.md) |
-| Making reservations and station occupancy | **Reservations -> Calendar** -- see [Calendar](./../usage/gizmo-manager/reservations/calendar.md) |
-| Reservation history, reservation and payment statuses | **Reservations -> Reservation Log** -- see [Reservation log](./../usage/gizmo-manager/reservations/reservation-log.md) |
-| Guest notification in the shell | **Settings -> Client -> Notifications** -- see [Notifications](./../configure/client/notifications.md) |
-| Time products for paying for a reservation | Time product card, the **Available for Reservations** field |
-| Operator permissions for reservations | **Settings -> Operators and Permissions -> Permissions**, the **Reservations** block |
+<table header="row">
+<colgroup><col width="256"/><col width="530"/></colgroup>
+<tr>
+<td>
+
+What
+
+</td>
+<td>
+
+Where
+
+</td>
+</tr>
+<tr>
+<td>
+
+Reservation, payment, cancellation and notification rules
+
+</td>
+<td>
+
+**Settings -> Policies -> Reservations** -- see [Reservations](./../configure/policies/reservations.md)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Making reservations and station occupancy
+
+</td>
+<td>
+
+**Reservations -> Calendar** -- see [Calendar](./../usage/gizmo-manager/reservations/calendar.md)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Reservation history, reservation and payment statuses
+
+</td>
+<td>
+
+**Reservations -> Reservation Log** -- see [Reservation log](./../usage/gizmo-manager/reservations/reservation-log.md)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Guest notification in the shell
+
+</td>
+<td>
+
+**Settings -> Client -> Notifications** -- see [Notifications](./../configure/client/notifications.md)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Time products for paying for a reservation
+
+</td>
+<td>
+
+Time product card, the **Available for Reservations** field
+
+</td>
+</tr>
+<tr>
+<td>
+
+Operator permissions for reservations
+
+</td>
+<td>
+
+**Settings -> Operators and Permissions -> Permissions**, the **Reservations** block
+
+</td>
+</tr>
+</table>
