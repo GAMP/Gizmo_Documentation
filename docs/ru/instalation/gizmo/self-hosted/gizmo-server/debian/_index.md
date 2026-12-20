@@ -47,25 +47,21 @@ chmod +x ./dotnet-install.sh
    ```bash
    unzip gizmo-service.zip
    ```
-
 3. Переместите программу в папку `/opt`:
 
    ```bash
    sudo mv gizmo-service /opt/
    ```
-
 4. Если Gizmo будет работать не от `root`, сделайте этого пользователя владельцем папки (вместо `USERNAME` -- его логин):
 
    ```bash
    sudo chown -R USERNAME:USERNAME /opt/gizmo-service
    ```
-
 5. Откройте файл конфигурации:
 
    ```bash
    sudo nano /opt/gizmo-service/service.json
    ```
-
 6. В разделе `Database` укажите параметры подключения к базе:
    - `{SERVER}` -- DNS-имя или IP-адрес сервера базы данных;
    - `{PORT}` -- порт сервера базы данных;
@@ -139,6 +135,6 @@ sudo systemctl status gizmo.service
 
 ## Шаг 4. Привяжите сервер к аккаунту
 
-Откройте Gizmo Manager в браузере по IP-адресу сервера: `https://<IP сервера>/apps/manager/signin`. Подробнее -- в статье [«Gizmo Manager»](./../../../gizmo-manager.md).
+Откройте Gizmo Manager в браузере по IP-адресу сервера: `https://<IP сервера>/apps/manager/signin`. Подробнее -- в статье [«Gizmo Manager»](./../../../../gizmo-manager.md).
 
 Привязка к аккаунту Gizmo выполняется в Gizmo Manager: **Настройки -> Организация -> Подписка**. Подробнее -- в статье [«Подписка»](./../../../../../configure/organization/subscription.md).

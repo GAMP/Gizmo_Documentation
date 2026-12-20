@@ -3,7 +3,7 @@ title: Windows
 order: 1
 ---
 
-Microsoft SQL Server Express -- рекомендуемая база данных для Gizmo Server на Windows. Редакция Express бесплатна. У неё есть ограничения, но для большинства клубов они не важны.
+Microsoft SQL Server Express -- рекомендуемая база данных для Gizmo Server на Windows. Редакция Express бесплатна. У неё есть ограничения, но для большинства они не важны.
 
 ## Установка
 

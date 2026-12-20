@@ -18,4 +18,3 @@ docker run --name gizmo-postgres -e POSTGRES_PASSWORD=<пароль> -p 5432:543
 - `-v pgdata:/var/lib/postgresql` -- хранение данных вне контейнера. При пересоздании контейнера база сохранится.
 
 Параметры для Gizmo Server: логин `postgres`, пароль из `POSTGRES_PASSWORD`, порт `5432`, тип базы `DbType` = `5`. См. раздел [«Подключение Gizmo Server к базе данных»](./../_index.md#подключение-gizmo-server-к-базе-данных).
-

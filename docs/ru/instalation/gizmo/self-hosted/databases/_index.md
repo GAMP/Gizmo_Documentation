@@ -5,9 +5,8 @@ order: 0.8
 
 Для запуска Self-hosted версии Gizmo Server потребуется установленная база данных. Gizmo Server поддерживает следующие СУБД:
 
--  [PostgreSQL](./postgresql/_index.md)
-
--  [Microsoft SQL](./microsoft-sql/_index.md)
+- [PostgreSQL](./postgresql/_index.md)
+- [Microsoft SQL](./microsoft-sql/_index.md)
 
 Для локальной установки на Windows рекомендуем Microsoft SQL Server Express.
 
@@ -51,7 +50,6 @@ order: 0.8
   ```
   Data Source=localhost\SQLEXPRESS;Initial Catalog=<имя базы>;Integrated Security=True;Trust Server Certificate=True
   ```
-
 - **На другом компьютере, на Linux или в Docker** -- вход по логину и паролю SQL Server:
 
   ```
@@ -62,7 +60,7 @@ order: 0.8
 
 > [!IMPORTANT]
 >
-> Параметр `DbType` должен соответствовать типу базы: `5` -- PostgreSQL, `1` -- MS SQL Server Express. С неверным значением сервер не подключится к базе.
+> Параметр `DbType` должен соответствовать типу базы: `5` -- PostgreSQL, `2` -- MS SQL Server Express. С неверным значением сервер не подключится к базе.
 
 Для создания новой базы укажите имя базы, которой ещё нет на сервере. Gizmo создаст её сам, создавать базу вручную не нужно.
 

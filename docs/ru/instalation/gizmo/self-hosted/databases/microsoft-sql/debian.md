@@ -3,7 +3,7 @@ title: Debian
 order: 2
 ---
 
-Microsoft SQL Server 2025 Express устанавливается на Debian 12 по инструкции Microsoft для Ubuntu, из репозитория для Ubuntu 24.04. Редакция Express бесплатна. У неё есть ограничения, но для большинства клубов они не важны.
+Microsoft SQL Server 2025 Express устанавливается на Debian 12 по инструкции Microsoft для Ubuntu, из репозитория для Ubuntu 24.04. Редакция Express бесплатна. У неё есть ограничения, но для большинства они не важны.
 
 Установку выполняйте от `root`. Переключиться на `root`:
 
@@ -45,7 +45,7 @@ systemctl status mssql-server --no-pager
 
 ## Параметры для Gizmo Server
 
-- Тип базы `DbType` -- `1`.
+- Тип базы `DbType` -- `2`.
 - Логин -- `sa`, пароль -- заданный на шаге 3.
 - Порт -- `1433`.
 

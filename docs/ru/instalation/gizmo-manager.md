@@ -1,6 +1,9 @@
 ---
 title: Gizmo Manager
-order: 1
+order: 0.9
+aliases:
+  - { path: instalation/gizmo/gizmo-manager, moved: "2026-12-20T19:35:08Z" }
+  - { path: instalation/gizmo/self-hosted/gizmo-manager, moved: "2026-12-20T19:47:19Z" }
 ---
 
 Gizmo Manager устанавливается вместе с Gizmo Server и работает в браузере. Адрес для входа зависит от того, как установлен сервер.
@@ -13,13 +16,13 @@ Gizmo Manager устанавливается вместе с Gizmo Server и р�
 https://gizmo.local/apps/manager/signin
 ```
 
-С другого устройства в той же сети:
+Альтернативный вариант:
 
 ```
 http://<локальный IP сервера>/apps/manager/signin
 ```
 
-Как узнать IP сервера -- в инструкции [«Доступ к Gizmo по сети»](./../../tutorials/client-shell/network-access.md).
+Как узнать IP сервера -- в инструкции [«Доступ к Gizmo по сети»](./../tutorials/client-shell/network-access.md).
 
 ## Linux
 
@@ -42,4 +45,4 @@ https://<IP хоста>:8081/apps/manager
 
 ## Вход
 
-Вход выполняется под учётной записью оператора. Логин и пароль по умолчанию описаны в разделе [«Быстрый старт»](./../quick-install.md).
+Вход выполняется под учётной записью оператора. Логин и пароль по умолчанию описаны в разделе [«Быстрый старт»](./quick-install.md).
