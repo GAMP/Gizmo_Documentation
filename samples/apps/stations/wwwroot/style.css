@@ -1,0 +1,8 @@
+body { font: 16px system-ui, sans-serif; margin: 40px auto; max-width: 640px; padding: 0 16px; }
+#login { display: grid; gap: 12px; max-width: 280px; }
+#login[hidden] { display: none; }
+#logout { float: right; }
+#error { color: #c0392b; }
+input, button { font: inherit; padding: 8px 12px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }

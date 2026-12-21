@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Must be exactly "/": the server replaces it with "/apps/<folder name>/". -->
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form id="login" hidden>
+    <h1>Stations</h1>
+    <input name="username" placeholder="Operator" autocomplete="username" required>
+    <input name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button>Sign in</button>
+    <p id="error" role="alert"></p>
+  </form>
+
+  <main id="stations" hidden>
+    <button id="logout">Sign out</button>
+    <h1>Stations</h1>
+    <table>
+      <thead><tr><th>Number</th><th>Name</th><th>State</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
