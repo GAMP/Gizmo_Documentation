@@ -7,4 +7,4 @@ order: 7
 
 Группы эндпоинтов: `Carts`, `DepositPayments`, `DepositTransactions`, `DiscountGroups`, `Discounts`, `Fiscalizations`, `InvoicePayments`, `Invoices`, `MonetaryUnits`, `PaymentIntents`, `PaymentMethods`, `PaymentProviders`, `Payments`, `PointsTransactions`, `PresetReservationTime`, `PresetTimeSale`, `PresetTimeSaleMoney`, `PresetTopUp`, `ProductOrders`, `Promotions`, `Receipts`, `SalePresets`.
 
-<openapi src="./../../../../assets/openapi/v3/sales.json"/>
+<openapi src="./../../../../assets/openapi/ru/v3/sales.json"/>

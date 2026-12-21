@@ -6,9 +6,14 @@
  *  - downloads openapi/v2.json and openapi/v3.json from a Gizmo Server
  *    (the same files the Scalar page at /doc uses);
  *  - splits each spec into topic groups (see GROUPS) and writes one
- *    self-contained spec per group to docs/assets/openapi/<version>/<group>.json:
+ *    self-contained spec per group and language: docs/assets/openapi/<version>/<group>.json
+ *    for English pages and docs/assets/openapi/ru/<version>/<group>.json for Russian ones:
  *    only the operations of that group plus the schemas they reference;
- *    the `servers` block is removed, so no server address gets published;
+ *    the real `servers` block is replaced with a placeholder address in the
+ *    language of the pages, so no server address gets published;
+ *    the security schemes are removed too, so the viewer shows no Authorize
+ *    button (there is no public server to send requests to); the leading "v"
+ *    is cut from info.version, because the viewer adds its own "v";
  *  - creates the reference pages in docs/for-developers/api-reference/<version>/
  *    and docs/ru/for-developers/api-reference/<version>/ with a Gramax
  *    <openapi> block. Existing pages are NOT overwritten, so text edited in
@@ -186,11 +191,20 @@ function collectRefs(spec, node, need) {
 	}
 }
 
-function buildSubset(spec, ver, group, paths) {
+// The viewer always shows a server field ("relative" when the spec has no
+// servers), so each spec gets a placeholder in the language of its pages.
+const SERVER_PLACEHOLDER = {
+	en: { url: "http://<server-address>", description: "Address of your Gizmo Server" },
+	ru: { url: "http://<адрес-сервера>", description: "Адрес вашего Gizmo Server" },
+};
+
+// English pages use assets/openapi/<version>/, Russian pages assets/openapi/ru/<version>/.
+const jsonDirFor = (lang, ver) => path.join(DOCS, "assets", "openapi", ...(lang === "ru" ? ["ru"] : []), ver);
+
+function buildSubset(spec, ver, group, paths, lang) {
 	const need = new Set();
 	collectRefs(spec, paths, need);
 	const components = {};
-	if (spec.components?.securitySchemes) components.securitySchemes = spec.components.securitySchemes;
 	for (const key of [...need].sort()) {
 		const [kind, name] = key.split("/");
 		components[kind] ??= {};
@@ -200,9 +214,13 @@ function buildSubset(spec, ver, group, paths) {
 	for (const item of Object.values(paths)) for (const op of Object.values(item)) (op.tags || []).forEach((t) => usedTags.add(t));
 	const out = {
 		openapi: spec.openapi,
-		info: { ...spec.info, title: `${spec.info?.title ?? "Gizmo API"} ${ver}: ${group.en}` },
+		info: {
+			...spec.info,
+			title: `${spec.info?.title ?? "Gizmo API"} ${ver}: ${lang === "ru" ? group.ru : group.en}`,
+			...(spec.info?.version ? { version: String(spec.info.version).replace(/^v/i, "") } : {}),
+		},
+		servers: [SERVER_PLACEHOLDER[lang]],
 	};
-	if (spec.security) out.security = spec.security;
 	if (spec.tags) out.tags = spec.tags.filter((t) => usedTags.has(t.name));
 	out.paths = paths;
 	out.components = components;
@@ -288,8 +306,7 @@ async function main() {
 			throw new Error(`${ver}: tags without a group: ${[...unmapped].join(", ")}. Add them to GROUPS.`);
 		}
 
-		const jsonDir = path.join(DOCS, "assets", "openapi", ver);
-		if (!args.dryRun) fs.mkdirSync(jsonDir, { recursive: true });
+		if (!args.dryRun) for (const lang of ["en", "ru"]) fs.mkdirSync(jsonDirFor(lang, ver), { recursive: true });
 		console.log(`\n${ver} (${spec.info?.version ?? "?"})`);
 
 		let order = 1;
@@ -297,19 +314,20 @@ async function main() {
 			const paths = byGroup.get(g.slug);
 			const opCount = Object.values(paths).reduce((n, item) => n + Object.keys(item).filter((k) => METHODS.includes(k)).length, 0);
 			if (!opCount) continue;
-			const subset = buildSubset(spec, ver, g, paths);
-			const json = JSON.stringify(subset);
 			const tags = [];
 			for (const item of Object.values(paths))
 				for (const [m, op] of Object.entries(item)) if (METHODS.includes(m)) for (const t of op.tags || []) if (!tags.includes(t)) tags.push(t);
-			console.log(`  ${g.slug.padEnd(14)} ${String(opCount).padStart(4)} operations  ${(json.length / 1024).toFixed(0).padStart(5)} KB`);
-			if (!args.dryRun) fs.writeFileSync(path.join(jsonDir, `${g.slug}.json`), json);
 
 			for (const lang of ["en", "ru"]) {
+				const json = JSON.stringify(buildSubset(spec, ver, g, paths, lang));
+				const jsonFile = path.join(jsonDirFor(lang, ver), `${g.slug}.json`);
+				if (lang === "en") console.log(`  ${g.slug.padEnd(14)} ${String(opCount).padStart(4)} operations  ${(json.length / 1024).toFixed(0).padStart(5)} KB`);
+				if (!args.dryRun) fs.writeFileSync(jsonFile, json);
+
 				const verDir = path.join(DOCS, lang === "ru" ? "ru" : "", "for-developers", "api-reference", ver);
 				writeIfMissing(path.join(verDir, "_index.md"), indexText(lang, ver, spec), args.dryRun, created);
 				const rel = path
-					.relative(verDir, path.join(jsonDir, `${g.slug}.json`))
+					.relative(verDir, jsonFile)
 					.split(path.sep)
 					.join("/");
 				writeIfMissing(path.join(verDir, `${g.slug}.md`), pageText(lang, ver, g, order, tags, "./" + rel), args.dryRun, created);

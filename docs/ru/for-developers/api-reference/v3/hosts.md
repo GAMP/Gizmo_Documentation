@@ -7,4 +7,4 @@ order: 4
 
 Группы эндпоинтов: `AssistanceRequests`, `AssistanceRequestTypes`, `ClientOptions`, `ClientTasks`, `Companions`, `Devices`, `HostComputers`, `HostGroups`, `HostIcons`, `HostLayoutGroups`, `Hosts`, `RemoteControl`, `Sessions`, `Tasks`, `WaitingLines`.
 
-<openapi src="./../../../../assets/openapi/v3/hosts.json"/>
+<openapi src="./../../../../assets/openapi/ru/v3/hosts.json"/>

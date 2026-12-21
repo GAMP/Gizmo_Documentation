@@ -7,4 +7,4 @@ order: 10
 
 Группы эндпоинтов: `ActionCenter`, `Events`, `Logs`, `ReportModules`, `ReportPresets`, `Reports`.
 
-<openapi src="./../../../../assets/openapi/v3/reports.json"/>
+<openapi src="./../../../../assets/openapi/ru/v3/reports.json"/>

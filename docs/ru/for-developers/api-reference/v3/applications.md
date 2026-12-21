@@ -7,4 +7,4 @@ order: 5
 
 Группы эндпоинтов: `ApplicationCategories`, `ApplicationDeployments`, `ApplicationEnterprises`, `ApplicationExecutables`, `ApplicationGroups`, `ApplicationLicenses`, `ApplicationLinks`, `ApplicationPersonalFiles`, `Applications`, `ApplicationStats`, `ApplicationTasks`, `PluginLibrary`, `Skins`.
 
-<openapi src="./../../../../assets/openapi/v3/applications.json"/>
+<openapi src="./../../../../assets/openapi/ru/v3/applications.json"/>

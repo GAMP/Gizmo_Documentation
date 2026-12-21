@@ -7,4 +7,4 @@ order: 6
 
 Группы эндпоинтов: `Assets`, `AssetTransactions`, `AssetTypes`, `Inventories`, `InventoryAdjustmentReasons`, `ProductGroups`, `Products`, `ProductStocks`, `StockCounts`, `Stocks`, `StockTransactions`, `Taxes`, `TimeProducts`.
 
-<openapi src="./../../../../assets/openapi/v3/products.json"/>
+<openapi src="./../../../../assets/openapi/ru/v3/products.json"/>

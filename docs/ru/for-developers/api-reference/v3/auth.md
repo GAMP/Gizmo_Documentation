@@ -7,4 +7,4 @@ order: 1
 
 Группы эндпоинтов: `ApiKeys`, `Auth`, `DeviceAuth`, `Recoveries`, `SecurityProfiles`, `Tokens`, `VerificationCodes`, `VerificationComplete`, `VerificationMethods`, `Verifications`.
 
-<openapi src="./../../../../assets/openapi/v3/auth.json"/>
+<openapi src="./../../../../assets/openapi/ru/v3/auth.json"/>

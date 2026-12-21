@@ -7,4 +7,4 @@ order: 12
 
 Группы эндпоинтов: `AchievementLadder`, `Achievements`, `AssistanceRequests`, `Auth`, `Balance`, `Carts`, `News`, `Options`, `PendingUserAgreements`, `Profile`, `Recoveries`, `Registrations`, `Reservations`, `Tokens`, `UserAgreements`, `Users`, `Validations`, `Verifications`.
 
-<openapi src="./../../../../assets/openapi/v3/user-api.json"/>
+<openapi src="./../../../../assets/openapi/ru/v3/user-api.json"/>

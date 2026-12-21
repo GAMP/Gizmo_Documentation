@@ -5,4 +5,4 @@ order: 3
 
 Группы эндпоинтов: `Operators`, `Registers`, `RegisterTransactions`, `Shift`, `ShiftCount`.
 
-<openapi src="./../../../../assets/openapi/v2/operators.json"/>
+<openapi src="./../../../../assets/openapi/ru/v2/operators.json"/>

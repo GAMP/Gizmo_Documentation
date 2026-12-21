@@ -7,4 +7,4 @@ order: 8
 
 Группы эндпоинтов: `Reservations`, `Schedules`.
 
-<openapi src="./../../../../assets/openapi/v3/reservations.json"/>
+<openapi src="./../../../../assets/openapi/ru/v3/reservations.json"/>

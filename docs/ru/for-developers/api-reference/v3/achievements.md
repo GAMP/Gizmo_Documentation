@@ -7,4 +7,4 @@ order: 9
 
 Группы эндпоинтов: `AchievementChallenges`, `AchievementLadder`, `AchievementRewards`, `Achievements`.
 
-<openapi src="./../../../../assets/openapi/v3/achievements.json"/>
+<openapi src="./../../../../assets/openapi/ru/v3/achievements.json"/>

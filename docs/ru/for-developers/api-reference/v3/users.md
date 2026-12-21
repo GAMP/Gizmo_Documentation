@@ -7,4 +7,4 @@ order: 2
 
 Группы эндпоинтов: `AgeRestrictions`, `Attributes`, `BanLogs`, `BanReasons`, `BillingProfiles`, `Documents`, `DocumentTypes`, `UserAgreements`, `UserGroups`, `UserGuests`, `UserPermissionSets`, `Users`, `UserSessions`.
 
-<openapi src="./../../../../assets/openapi/v3/users.json"/>
+<openapi src="./../../../../assets/openapi/ru/v3/users.json"/>
