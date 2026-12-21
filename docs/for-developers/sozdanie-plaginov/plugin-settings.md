@@ -109,10 +109,6 @@ The length attributes `[MinLength]`, `[MaxLength]` and `[StringLength]` don't af
 
 ## Things to keep in mind
 
-> [!WARNING]
->
-> `[ModuleConfigSensitive]` hides the value only on the screen. The integration settings store it as plain text, and the `GET /api/v3/integrations` response shows it. Give API access only to people you trust.
-
 If you create two integrations from one plugin, they share `IOptions<T>` and `IOptionsMonitor<T>`: both get the values of one of them. When you need different settings, read them from `ModuleContext`, which is separate for each integration:
 
 ```csharp
