@@ -13,14 +13,17 @@ For this, Gizmo Server runs server scripts, and the scripts send a command to th
 
 ## How power scripts work
 
-The server's `batch` folder contains scripts that Gizmo Server runs on actions with gaming stations:
+The server's `batch` folder contains scripts that Gizmo Server runs on the server itself:
 
-- `PowerOn.bat` -- when you click **Turn On** for a seat in Gizmo Manager;
-- `PowerOff.bat` -- when you click **Shut Down**.
+- `PowerOn.bat` -- when the first guest logs in on the seat, and when you click **Turn on** for the seat in Gizmo Manager;
+- `PowerOff.bat` -- when the last guest on the seat logs out, and when you click **Turn off** for the seat;
+- `UserLogin.bat` and `UserLogout.bat` -- when any guest logs in on the seat or logs out.
 
-Gizmo passes the seat number to the script -- in the script, it is available as `%1`. The script uses this number to decide which device to control.
+So the relay turns the console on when a guest's session starts and turns it off when the session ends -- the operator does not have to do anything. For endpoints the scripts always run. For PCs they run only if the **Execute batch files on computers** option is on in **Settings -> Client -> Shell** -- see [Shell](./../../configure/client/shell.md).
 
-The default folder on Windows is `C:\Program Files\NETProjects\Gizmo Server\batch`. On Linux and in Docker, `.sh` files are used instead of `.bat`.
+Gizmo passes the seat number to the script -- in the script, it is available as `%1`. The script uses this number to decide which device to control. `UserLogin` and `UserLogout` also get the slot number (`%2`) and the username (`%3`).
+
+The folder is `batch` in the Gizmo Server folder; on Windows by default it is `C:\Program Files\NETProjects\Gizmo Server\batch`. In Docker, the folder is in the mount folder. On Linux and in Docker, `.sh` files are used instead of `.bat`.
 
 > [!IMPORTANT]
 >
@@ -36,7 +39,7 @@ Any Sonoff relay that supports **DIY** mode works -- see the list in the [Sonoff
 
 ### Step 1. Prepare the utilities on the server
 
-1. Download the utilities archive: **[LINK: Sonoff utilities archive]**.
+1. Download the [archive with the Sonoff utilities](https://disk.yandex.ru/d/FMKZVq4Zla1E1A).
 2. Copy `PowerOn.bat`, `PowerOff.bat` and `SonoffPowerManager.exe` to the server's `batch` folder. If files with these names are already there, replace them.
 3. Put the `tool_01DIY85(3.3.0).exe` utility in any convenient place on the server.
 
@@ -174,13 +177,14 @@ The following EnerGenie network sockets are supported:
 You can control each socket of the device separately -- for example, to turn on the power of a TV, a console or the lights.
 
 1. Connect the EnerGenie to the club network.
-2. Download the scripts archive -- **[LINK: energenie.zip]** -- and unpack it to the server's `batch` folder.
+2. Get the archive with the EnerGenie scripts from [Gizmo support](./../../about/support.md) and unpack it to the server's `batch` folder.
 3. Open `PowerOn.bat` in a text editor and match seats to sockets: for example, console No. 1 in Gizmo is the first EnerGenie socket, console No. 2 is the second one, and so on.
 4. Do the same for `PowerOff.bat`.
 
 ## Check that it works
 
 1. Open the **Map** in Gizmo Manager and choose a console seat.
-2. Click **Turn On** -- the device should turn on. Then click **Shut Down**.
+2. Click **Turn on** -- the device should turn on. The command requires the **Turn on endpoints** operator permission.
+3. Log a guest in on the seat and then log them out: the device should turn on at login and turn off after logout.
 
 If nothing happens, check the seat number in the script, the device's IP address and that the server sees the device over the network. For how to control seat power, see [How to turn on, restart and shut down PCs remotely](./power-management.md).

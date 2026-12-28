@@ -59,7 +59,7 @@ order: 5
 
 A permanent discount suits those who already come to you regularly. But if you want to treat a guest once -- hand out flyers at the opening of a new branch or give a discount to your social media followers -- a promo code is more convenient: the guest enters it once and gets their offer.
 
-In Gizmo, promo codes are created as part of promotions -- promotional campaigns on the **Marketing -> Promotions** tab. A promo code activates a discount or a whole discount group for the user once. The customer can activate a promo code with the admin or on their own -- through the client shell.
+In Gizmo, promo codes are created as part of promotions -- promotional campaigns on the **Marketing -> Promotions** tab. A promo code activates a discount or a whole discount group for the user within the promotion limits. The customer can activate a promo code with the admin or on their own -- in Gizmo Client, in the **Discount code** field of the cart, with the **Apply** button.
 
 All fields of the promotion card are described in [Promotions](./../../usage/gizmo-manager/marketing/promotions.md).
 
@@ -91,9 +91,9 @@ A promo code does not set the size of the discount by itself -- it activates an 
 If the guest gives a promo code at the front desk:
 
 1. Open **POS -> Sales**, select the guest and add the items to the cart.
-2. Enter the code in the **Enter promo code** field under the cart and click **Apply Promo Code**.
+2. Enter the code in the **Enter a promocode** field under the cart and click **Apply promocode**.
 3. Check the **Discount** line in the cart totals and click **Payment**.
 
 ## Result
 
-The guest enters the promo code with the admin or in the client shell and gets the discount or discount group linked to the promotion once.
+The guest enters the promo code with the admin or in the client shell and gets the discount or discount group linked to the promotion. How many times the code can be used depends on the promotion limits.

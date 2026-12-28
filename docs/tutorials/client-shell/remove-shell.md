@@ -82,10 +82,10 @@ The manager password opens maintenance mode on any client PC, so first of all, r
 This method does not require you to walk up to the PC and enter a password.
 
 1. Open the **Map** section and select a gaming station -- or several at once.
-2. In the **Hosts** category, open **Shell** and click **Enable Administrator Mode**. The PC switches to full access mode: all security is removed, the client shell is minimized, and access to the operating system opens.
-3. When you are done working on the PC, click **Disable Administrator Mode** in the same place -- the PC exits full access mode.
+2. In the **Hosts** category, open **Shell** and click **Admin mode on**. The PC switches to full access mode: all security is removed, the client shell is minimized, and access to the operating system opens.
+3. When you are done working on the PC, click **Admin mode off** in the same place -- the PC exits full access mode.
 
-If you only need to remove the security profile restrictions without minimizing the shell, use the **Disable Security** and **Enable Security** actions in the **Hosts -> System** category. To restart the shell itself without restarting the PC, use **Hosts -> Restart Shell**.
+If you only need to remove the security profile restrictions without minimizing the shell, use the **Security disable** and **Security enable** actions in the **Hosts -> System** category. To restart the shell itself without restarting the PC, use **Hosts -> Restart shell**.
 
 All actions with gaming stations are in [Map](./../../usage/gizmo-manager/map/_index.md).
 
@@ -93,16 +93,17 @@ All actions with gaming stations are in [Map](./../../usage/gizmo-manager/map/_i
 
 Maintenance mode opens in a special hidden Gizmo Client window with the manager password.
 
-1. On the client PC, press **Ctrl + Alt + Shift + A** -- the hidden window opens. The shortcut works on the login screen, during a guest session and in maintenance mode.
+1. On the client PC, press **Ctrl + Alt + Shift + A** -- the hidden window opens (**Ctrl + Alt + Shift + ~** opens it too). The shortcut works on the login screen, during a guest session and in maintenance mode.
 2. Enter the manager password from step 1.
 
 In maintenance mode, these actions are available:
 
 - **minimize** the Gizmo Client shell;
 - **deactivate** Gizmo Client -- the client is turned off until the next PC restart or the next client start;
-- **uninstall** Gizmo Client -- see step 4.
+- **uninstall** Gizmo Client -- see step 4;
+- **change the server connection settings**.
 
-Two more shortcuts work only on the login screen and in maintenance mode:
+Two more shortcuts work only when no guest is logged in on the PC:
 
 - **Ctrl + Alt + Shift + R** -- restart the PC;
 - **Ctrl + Alt + Shift + S** -- shut down the PC.

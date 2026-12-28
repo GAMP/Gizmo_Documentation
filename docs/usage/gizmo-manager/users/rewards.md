@@ -17,7 +17,7 @@ The tab opens from <cmd text="Users" /> in the left menu, the **Rewards** tab.
 
 -  **Pending** -- the reward is waiting for automatic delivery. If the status stays, delivery failed and will be retried.
 
--  **Awaiting claim** -- the reward must be handed over by the operator: a product, time or a reward marked for manual handover in the challenge card.
+-  **Awaiting claim** -- the reward must be handed over by the operator. Product rewards always get this status; points and time -- only if **Claim at counter** is checked in the challenge card.
 
 -  **Delivered** -- the system delivered the reward automatically.
 

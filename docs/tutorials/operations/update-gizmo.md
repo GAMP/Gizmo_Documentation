@@ -93,7 +93,7 @@ If something goes wrong, the database copy returns the club to its original stat
 
 ## Step 3. Stop Gizmo Server
 
-- **If the server runs as a service** -- open ConfigurationTool (`C:\Program Files\NETProjects\Gizmo Server\tools\configuration`), go to the **"Manage Gizmo Service"** section and stop the service.
+- **If the server runs as a service** -- open ConfigurationTool with the **Gizmo Server Configuration Wizard** shortcut on the desktop (do not start it directly from the `tools\configuration` folder -- then it does not find the server configuration), go to the **"Manage Gizmo Service"** section and stop the service.
 - **If the server runs as a console application** -- close the console window.
 
 If you do not know how your server runs, see [Run Modes](./../../usage/gizmo-server/run-modes.md).
@@ -109,14 +109,14 @@ If you do not know how your server runs, see [Run Modes](./../../usage/gizmo-ser
 
 ## Step 5. Start Gizmo Server
 
-- **Service** -- in ConfigurationTool, in the **"Manage Gizmo Service"** section, start the service.
+- **Service** -- in ConfigurationTool (the **Gizmo Server Configuration Wizard** shortcut), in the **"Manage Gizmo Service"** section, start the service.
 - **Console application** -- start the server with the desktop shortcut or from the `C:\Program Files\NETProjects\Gizmo Server` folder.
 
 Open Gizmo Manager in a browser and check the version in **Settings -> Other -> About**. If the browser still shows the old page, reload it (Ctrl + F5).
 
 ## Step 6. Update the client PCs
 
-1. Check that **Automatic Shell Update** is turned on in **Settings -> Client -> Shell -> System**. Then Gizmo Client updates itself when the new server version requires a client update. For details, see [Shell](./../../configure/client/shell.md).
+1. Check that **Automatically update client module** is turned on in **Settings -> Client -> Shell**, **Miscellaneous** block. Then Gizmo Client updates itself when the new server version requires a client update. For details, see [Shell](./../../configure/client/shell.md).
 2. Turn on or restart the client PCs.
 3. In **Hosts -> Computers**, make sure the **Version** column shows the new client version for all PCs.
 

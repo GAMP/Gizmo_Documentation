@@ -63,8 +63,8 @@ For this, Gizmo has **personal user files (PUF)**. Gizmo saves the specified fol
 
 ## Step 1. Check where the server stores personal files
 
-1. Open **Settings -> Client -> File System**, **Server-Side File System** block.
-2. In the **User Storage Path** field, check or specify the directory on the server where personal user files will be stored.
+1. Open **Settings -> Client -> File System**, **File system on server side** block.
+2. In the **User storage path** field, check or specify the directory on the server where personal user files will be stored.
 
 The section's fields are described in [File System](./../../configure/client/file-system.md).
 
@@ -72,7 +72,7 @@ The section's fields are described in [File System](./../../configure/client/fil
 
 1. Open **Hosts -> Apps**, then the card of the game you need and its executable.
 2. Go to the **Personal Files** tab.
-3. Click **+ Create New Personal File** -- the PUF card opens. If a suitable PUF already exists, attach it in the **Select Personal File** field.
+3. Click **Create new personal file** -- the PUF card opens. If a suitable PUF already exists, attach it in the **Select personal file** field.
 
 If the game is not in the shell yet, first add it using [How to add a game to the client shell](./add-app-to-shell.md).
 
@@ -89,8 +89,8 @@ If the game is not in the shell yet, first add it using [How to add a game to th
 
 In the **Activation** field, select an option:
 
-- **On Startup** -- the files are copied to the PC when the game the PUF is attached to is launched;
-- **On Login** -- the files are copied to the PC when the guest signs in to their account. If the guest has many PUF, sign-in may be noticeably delayed.
+- **On launch** (default) -- the files are copied to the PC when the game the PUF is attached to is launched;
+- **On login** -- the files are copied to the PC when the guest signs in to their account. If the guest has many PUF, sign-in may be noticeably delayed.
 
 **How much space to allocate**
 
@@ -100,25 +100,26 @@ In the **Activation** field, select an option:
 >
 > If the compressed size of the save is larger than the quota, it will not be written to the server.
 
-**Additional settings** -- as needed:
+**Additional settings** (all off by default):
 
-- **Available** -- whether to show the PUF to the guest in the shell with the option to select it. Even if it is turned off, the PUF keeps working -- the guest just does not see it in the launch options.
-- **Clean Up** -- before restoring the files, Gizmo deletes all contents of the destination directory.
-- **Include Subdirectories** -- save nested folders and files inside the source folder.
-- **Include Files**, **Include Directories**, **Exclude Files**, **Exclude Directories** -- which files and folders go into the copy. Wildcards are supported, and items are separated with ";".
+- **Storeable** -- be sure to turn it on: when the guest signs out, Gizmo Client saves the PUF to the server. If the option is off, saves do not reach the server.
+- **Accessible** -- whether to show the PUF to the guest in the shell with the option to select it. Even if it is turned off, the PUF keeps working -- the guest just does not see it in the launch options.
+- **Cleanup** -- before restoring the files, Gizmo deletes all contents of the destination directory.
+- **Include Sub-Directories** -- save nested folders and files inside the source folder.
+- **Include files**, **Include directories**, **Exclude files**, **Exclude directories** -- which files and folders go into the copy. Wildcards are supported, and items are separated with ";".
 
 Save the PUF card and the executable. All fields are described in [PUF card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/lichnye-fayly-polzovateley.md).
 
 ## Step 4. Check the saving
 
-Copying from the client PC to the server always happens when the guest signs out. To check the setup, sign in with a test account, launch the game and save, sign out, then sign in with the same account on another PC and launch the game -- the save should be there.
+When the guest signs out, Gizmo Client copies the PUF from the client PC to the server -- if the **Storeable** option is on in the PUF card. Only the PUF deployed during this session are saved. To check the setup, sign in with a test account, launch the game and save, sign out, then sign in with the same account on another PC and launch the game -- the save should be there.
 
 ## Personal storage for a group
 
 Besides PUF for individual games, members of a user group can get personal storage -- a personal folder whose files are kept between sessions:
 
-- in the group card (**Users -> User Groups**), in the **Settings** block, turn on **Personal Storage**;
-- in **Settings -> Client -> File System**, there is the **User Personal Storage** option and the **Default User Path** field -- the default folder for new users on their first sign-in.
+- in the group card (**Users -> User Groups**), in the **Settings** block, turn on **Personal storage**;
+- in **Settings -> Client -> File System**, turn on the **User personal storage** option.
 
 How personal storage differs from PUF:
 
@@ -128,20 +129,20 @@ How personal storage differs from PUF:
 Personal storage features:
 
 - available only to guests with a user account -- guest (one-time) accounts do not have it;
-- turned on only for the user groups where **Personal Storage** is checked;
+- turned on only for the user groups where **Personal storage** is checked;
 - does not use Windows shared folders and does not require a server edition of Windows;
 - no space is reserved on the server in advance -- the storage takes exactly as much as the guest's files weigh;
-- the files on the server are stored in the folder from the **User Storage Path** field without compression or encryption -- the server administrator can access them.
+- the files on the server are stored in the folder from the **User storage path** field without compression or encryption -- the server administrator can access them.
 
 **How to set up personal storage**
 
-1. In **Settings -> Client -> File System**, turn on **User Personal Storage** and in the **Drives** section set the drive letter (`U:` by default) and the drive settings. More in [File System](./../../configure/client/file-system.md).
-2. Check the **User Storage Path** field -- the guests' files will be in this folder on the server.
-3. Turn on **Personal Storage** in the cards of the user groups you need.
+1. In **Settings -> Client -> File System**, turn on **User personal storage** and in the same block set the **Drive letter** (`U:` by default) and **Storage size [MB]**. More in [File System](./../../configure/client/file-system.md).
+2. Check the **User storage path** field -- the guests' files will be in this folder on the server.
+3. Turn on **Personal storage** in the cards of the user groups you need.
 
-When the guest signs in, a drive with the selected letter appears on the PC. On the server, its contents are in the `<User Storage Path>\<guest login>\Documents` folder.
+The storage is attached only if the virtual file system driver is installed on the client PC. When the guest signs in, a drive with the selected letter appears on the PC. On the server, its contents are in the `<User storage path>\<guest login>\Documents` folder.
 
-Special Windows folders -- **Documents**, **Pictures**, **Desktop** and so on -- can be redirected to the personal drive: then, for example, the guest's **Documents** folder will be on the `U:` drive.
+Special Windows folders -- **Documents**, **Pictures**, **Desktop** and so on -- can be redirected to the personal drive with the **Video**, **Music**, **Pictures**, **Documents**, **Desktop**, **Downloads** and **Saves** checkboxes in the **User personal storage** block: then, for example, the guest's **Documents** folder will be on the `U:` drive.
 
 > [!WARNING]
 >
@@ -159,15 +160,15 @@ No. PUF are transferred over Gizmo's own protocol: Windows shared folders are no
 
 **Can new guests get default PUF?**
 
-Yes. Put the files you need -- for example, ready-made game settings -- in the folder from the **Default User Path** field in **Settings -> Client -> File System**. New guests get them on their first sign-in. More in [File System](./../../configure/client/file-system.md).
+Yes. Prepare an archive with the files you need -- for example, ready-made game settings -- name it after the PUF (`<PUF name>.zip`) and put it in the folder from the **User defaults path** field (**Settings -> Client -> File System**, **File system on server side** block). A user who does not have their own save of this PUF yet gets this archive; guest accounts always get it. More in [File System](./../../configure/client/file-system.md).
 
 **Can the folder be cleaned before PUF are restored?**
 
-Yes, turn on the **Clean Up** option in the PUF card -- then Gizmo cleans the folder before restoring the guest's files. More in [PUF card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/lichnye-fayly-polzovateley.md).
+Yes, turn on the **Cleanup** option in the PUF card -- then Gizmo cleans the folder before restoring the guest's files. More in [PUF card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/lichnye-fayly-polzovateley.md).
 
 ## Result
 
-- When the guest signs out, the folder with the saves is copied to the server.
+- When the guest signs out, the folder with the saves is copied to the server (with the **Storeable** option on).
 - When the guest launches the game or signs in on any PC in the club, Gizmo returns their saves to this PC -- the progress is not lost after a restart or when the guest moves to another station.
 
 How to clear other guests' launcher sessions between guests is explained in [Cleaning up game and launcher sessions](./session-cleanup.md). All executable tabs are in [Executable card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/_index.md).

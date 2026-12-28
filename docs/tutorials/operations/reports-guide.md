@@ -66,66 +66,64 @@ You do not have to open reports manually every day: Gizmo can send them by email
 Access to reports is defined by the operator's permission set.
 
 1. Open **Settings -> Operators and permissions -> Permissions** and choose a permission set.
-2. Turn on the permissions in the **Reports** category -- they give access to the reports module.
+2. Turn on the **Access** permission in the **Reports** category -- without it, the **Reports** section is not shown.
 3. Save the permission set.
 
 For all permissions, see [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md).
 
 ## Step 2. Look at the club summary
 
-Open the **Reports** section on the left panel -- the **Overview** tab opens first.
+Open the **Reports** section on the left panel -- **Overview** opens first.
 
-1. Choose a period: **Day**, **Week**, **Month**, **Year**, **Custom** for any range, or **More Than** / **Less Than** for open-ended ranges.
+1. Choose a period: **Daily**, **Weekly**, **Monthly**, **Yearly**, **Custom** for any range, or **Is Greater Than** / **Is Less Than** for open-ended ranges.
 2. Study the summary blocks:
-   - **Operators** -- a table by shift: who worked, when the shift started and ended, how many hours, products, time products and bundles were sold, how many sales were voided, and the **Total** for the shift;
-   - **Utilization (%)** -- the average load of gaming stations (**Utilization AVG**) and attendance: unique logins and the average number of visits per day, separately for registered users and for guests;
-   - **Users** -- how many accounts there are in total, and how many are new and blocked in the period;
-   - **Revenue** -- the average revenue from guests and registered users, **Revenue per Group** and **Total Revenue** for the period.
+   - **Operators** -- one row per operator for the whole period: who worked, the total length of their shifts (**Shift hours**), how many hours, products, time products and bundles were sold, how many invoices were voided, and the **Total**;
+   - **Utilization (%)** -- the average load of gaming stations (**AVG utilization**) and attendance: unique logins and the average session length (**AVG daily member visit** / **AVG daily guest visit**), separately for registered users and for guests;
+   - **Users** -- how many accounts there are in total, how many were created in the period and how many of them are banned now;
+   - **Average revenue** -- the revenue per session from guests and registered users;
+   - **Revenue per group** -- revenue by user group, with **Total revenue** and **Financial total** at the bottom.
 
 ## Step 3. Break down the money in the financial report
 
 When you need to understand what the revenue consists of and how much cash went through the register, open the financial report.
 
-1. Go to the **All Reports** tab and choose **Financial Report**.
+1. In the **All reports** list, choose **Financial**.
 2. Set the filters at the top of the screen:
    - **Operator** -- to see the operations of one staff member;
-   - **Cashier Station** -- to see the operations of one register;
+   - **Register** -- to see the operations of one register;
    - **Report Type** -- the level of detail, **Simple** by default;
    - **Period** -- a preset interval or a custom range of dates and times.
-3. Click **Apply Filters**.
+3. Click **Apply filters**.
 
-The report shows deposit top-ups and charges, sales for the period (the **Sales** block), **Payments for Past Sales**, **Voids**, cash pay ins and pay outs (**Pay Ins and Pay Outs**) and the final **Balances** by payment method.
+The report shows deposit top-ups and charges, sales for the period (the **Sales** block), **Payments For Past Sales**, **Voids**, cash pay ins and pay outs (**Pay Ins-Outs**) and the final **Balances** by payment method.
 
 > [!TIP]
 >
 > If the report is empty, check:
 >
-> - whether you clicked **Apply Filters** after choosing the parameters;
+> - whether you clicked **Apply filters** after choosing the parameters;
 > - whether the period is right -- if no shifts and sales fall into it, the report is empty;
-> - whether the filters are too narrow -- with an **Operator** or **Cashier Station** selected, the report includes only their operations;
-> - whether the correct **Time Zone** and **Default Working Schedule** are set in **Settings -> Organization -> General** -- the time zone defines the date and time of records, and the schedule is used to build reports.
+> - whether the filters are too narrow -- with an **Operator** or **Register** selected, the report includes only their operations;
+> - whether the correct **Time Zone** and **Working schedule defaults** are set in **Settings -> Organization -> General** -- the time zone defines the date and time of records, and the schedule is used to build reports.
 
 For all report blocks, see [Financial report](./../../usage/gizmo-manager/otchety/finansovyy.md). For the time zone and schedule, see [General](./../../configure/organization/general.md).
 
 ## Step 4. Find the log you need
 
-The other tabs of the **Reports** section are operation logs. The most useful ones in everyday work:
+Besides the summary and the financial report, the **All reports** list contains operation logs. The most useful ones in everyday work:
 
-- **Shift Log** -- opening and closing of shifts;
+- **Shifts Log** -- opening and closing of shifts;
 - **Z Log** -- Z-reports, that is, the totals of closed shifts per register;
-- **Transaction Log** -- money operations;
-- **Order Log** -- order history. Look for issued invoices in the **Invoice Log** on the **All Reports** tab;
-- **Product Log** and **Stock** -- product movements and warehouse stock;
+- **Transactions Log** -- money operations;
+- **Orders Log** -- order history;
+- **Invoices Log** -- issued invoices;
+- **Products log** and **Stock** -- product movements and warehouse stock (visible only with the **Stock level** permission);
 - **Assets Log** -- what happened to hosts and equipment;
 - **Licenses** -- usage of app licenses.
 
-Reports marked for quick access are collected on the **Favorites** tab. The full list is on the **All Reports** tab: Overview, Apps, Products, User Registrations, Sessions, Order Statistics, Top Users, Financial Report and Hosts. For what the Apps, Products and Sessions reports show, see [Reports](./../../usage/gizmo-manager/otchety/_index.md).
+The **All reports** list has 18 reports: Applications, Assets Log, Financial, Hosts, Invoices Log, Licenses, Orders Log, Orders Statistics, Overview, Products, Products log, Sessions, Shifts Log, Stock, Top Users, Transactions Log, User Registration, Z Log. Saved report presets for quick access are collected in the **Favorites** list.
 
-> [!NOTE]
->
-> This section is under development.
-
-For a description of the tabs, see [Reports](./../../usage/gizmo-manager/otchety/_index.md).
+For a description of the reports, see [Reports](./../../usage/gizmo-manager/otchety/_index.md).
 
 ## Step 5. Set up the mail server
 
@@ -135,13 +133,9 @@ To send emails, Gizmo needs a mail server. Without these settings, no mail leave
 2. Turn on the **Enable** toggle.
 3. Enter the **SMTP Host** -- the address of the mail server that will send the emails.
 4. Check **SMTP Port** and **SMTP Security**. The defaults are port **465** -- the secure connection port -- and **SSL** encryption. Check the right values with your email provider.
-5. In the **Reply-To Address** field, enter the address that will receive replies to emails from the club.
+5. In the **Reply to address** field, enter the address that will receive replies to emails from the club.
 6. Turn on **SMTP Authentication** if the mail server requires you to identify yourself before it accepts an email. Most external email services require this.
 7. Click **Save**.
-
-> [!NOTE]
->
-> This section is under development.
 
 For details, see [Communication methods](./../../configure/server/communication-methods.md).
 
@@ -149,7 +143,7 @@ For details, see [Communication methods](./../../configure/server/communication-
 
 Gizmo sends the emails themselves through the **System SMTP** integration. It takes the mail server parameters from step 5 and does not store its own.
 
-1. Open **Settings -> Server -> Plugins**.
+1. Open **Settings -> Server -> Plugins and Integrations**.
 2. In the **Integrations** block, click **Add**.
 3. In the "Select integration type" window, choose **System SMTP** and fill in its parameters.
 4. Save the integration.
@@ -169,18 +163,14 @@ For all fields, see [Operator card](./../../configure/operators-and-permissions/
 
 ## Step 8. Create a report delivery rule
 
-1. Open **Settings -> Policies -> Report Schedules** and click **Create Delivery Rule** in the corner of the page.
+1. Open **Settings -> Policies -> Report schedules** and click **Create delivery rule** in the corner of the page.
 2. Enter the rule **Name**, for example "Daily totals for the owner". The field is required.
-3. In the **Reports** block, click **+ Select Report**, choose the report you need from the list and click **Save**. Its **Name** and **Report Subtype** appear in the table. Repeat if the mailing should include several reports.
-4. In the **Report Delivery Scheduling** block, set the **Time** -- the time of day when reports are sent -- and the **Type**: how often to send them, for example daily.
-5. In the **Recipients** block, click **+ Add Recipient**, choose an operator from the list and click **Save**. The table shows the **Method** -- the delivery method -- and the **Value** -- the recipient's address, for example an email. Check that the recipient is **Enabled**.
+3. In the **Reports** block, click **+ Select report**, choose the report you need from the list and click **Save**. Its **Name** and **Report subtype** appear in the table. Repeat if the mailing should include several reports.
+4. In the **Schedule report delivery** block, set the **Time** -- the time of day when reports are sent -- and the **Type**: how often to send them, for example daily.
+5. In the **Recipients** block, click **+ Add recipient**, choose an operator from the list and click **Save**. The table shows the **Method** -- the delivery method -- and the **Value** -- the recipient's address, for example an email. Check that the recipient is **Enabled**.
 6. Save the rule.
 
-> [!NOTE]
->
-> This section is under development.
-
-The rule appears in the table on the **Report Schedules** page with its **Time**, **Frequency** and **Enabled** status. To change the rule, click its row.
+The rule appears in the table on the **Report schedules** page with its **Time**, **Frequency** and **Enabled** status. To change the rule, click its row.
 
 For a description of all fields, see [Report schedules](./../../configure/policies/report-schedule/_index.md) and [Schedule rule card](./../../configure/policies/report-schedule/scheduler-card.md).
 

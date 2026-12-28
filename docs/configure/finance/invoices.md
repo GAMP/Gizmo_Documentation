@@ -11,7 +11,7 @@ This section sets how invoices are issued and paid in Gizmo.
 
 -  **Withhold deposits for unpaid session time** -- when on, the part of the deposit that equals the cost of the unpaid time of the current session is blocked: it cannot be spent at the register or withdrawn from the deposit. This option is on by default.
 
--  **Auto-Login guests (After Deposit/Time Sale)** -- when on, after a deposit top-up or a time product sale in the Gizmo Manager POS, a guest with a host reservation is signed in automatically on the reserved host. Guests without a reservation and guests who already have an active session are skipped. This option is off by default.
+-  **Auto-Login guests (After Deposit/Time Sale)** -- when on, after a deposit top-up or a time product sale in the Gizmo Manager POS, a guest with a host reservation is signed in automatically on the reserved host. Guests without a reservation and guests who already have an active session are skipped. In a new database this option is on.
 
 -  **Auto-Delivery from Manager** -- when on, products and time products sold through Gizmo Manager are marked as delivered automatically, without the operator's confirmation. This option is on by default.
 
@@ -29,4 +29,4 @@ The table has these columns:
 
 -  **Auto pay from deposits** -- when on, the issued invoice is paid automatically from the user's deposit.
 
-All automatic invoicing options are off by default, and the time is 0.
+In a new database **Auto invoice** and **Auto pay from deposits** are on for both rows, and **After minutes** is 0.

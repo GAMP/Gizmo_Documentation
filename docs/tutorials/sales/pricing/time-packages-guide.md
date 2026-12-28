@@ -61,59 +61,66 @@ Time products bring the club more than ordinary hourly billing -- the guest sees
 
 ## Step 1. Fill in the time product details
 
-1. Go to <cmd text="Settings"/> -> <cmd text="Financial" /> -> <cmd text="Time offers"/> -> <cmd text="Create Time Product"/>.
-2. In the **Details** block, specify:
+1. Go to <cmd text="Settings"/> -> <cmd text="Financial" /> -> <cmd text="Time offers"/> -> <cmd text="Create time offer"/>.
+2. In the **Time offer details** block, specify:
 
    - **Name** -- choose one format for all time products, for example "\[zone\] + duration": Standard 3 hours, VIP 5 hours.
    - **Product group** -- the category the time product belongs to (set up in <cmd text="Shop"/> -> <cmd text="Product Groups"/>).
-   - The **Amount** of time the time product gives and, if needed, a description.
+   - **Quantity** and **Format** -- the amount of time the time product gives and its unit (for example, 3 and hours). If needed, add a description.
 
 ## Step 2. Set up the availability of the time product
 
+A new time product is available everywhere at once: **Available for reservation** is on, all host groups are added with the **Order** switch on, all user groups are added and **Non-customer** is on. Remove what you don't need.
+
 In the **Availability** block:
 
-- **Available for reservations** -- whether a PC reservation can be paid with this time product.
-- **Show in client shell** -- whether the time product appears in the shop on the client PCs.
-- In the table below, add only the branches and host groups where the time product should actually be sold -- for example, do not link the Standard 3 hours time product to the VIP zone, or guests will buy it cheaper and use it in the more expensive zone. To let guests buy the time product right in the client shell, turn on the **Order** switch next to each host group you added.
-- **Unregistered** -- turn it on if one-time (guest) accounts can also use the time product.
-- In the **User Group** table, mark who can use the time product. Usually it is easier to give access to all groups, unless you have a reason to restrict it.
+- **Available for reservation** -- whether a PC reservation can be paid with this time product.
+- **Show in client Shell** -- whether the time product appears in the shop on the client PCs.
+- In the **By host group** table, keep only the branches and host groups where the time product should actually be sold and used, and delete the other rows -- for example, do not leave the Standard 3 hours time product in the VIP zone, or guests will buy it cheaper and use it in the more expensive zone. The **Order** switch next to a host group lets guests buy the time product right in the client shell of that group.
+- In the **By user group** block, **Non-customer** allows selling the time product to one-time (guest) accounts, and the table lists the user groups that can buy it. These settings restrict the purchase, not the use of a time product already bought. Usually it is easier to keep all groups, unless you have a reason to restrict sales.
 
 > [!NOTE]
 > 
 > A user group is a category of customers with its own prices, discounts and access. For example, you can create "Registered" for regular customers, "Guests" for one-time accounts, "VIP" for premium customers with a 10% discount and "Staff" for employees with a 100% discount and no system restrictions.
 
-**IMAGE: the Availability block of the time product card with the host group table, the Order switches, the Unregistered option and the user group table**
+**IMAGE: the Availability block of the time product card with the host group table, the Order switches, the Non-customer option and the user group table**
 
-## Step 3. Turn on the time product in the branches you need
+## Step 3. Check the branches
 
-The **Availability in branches** block is a similar setting, but at the level of a whole branch: it defines in which clubs of the chain the time product can be used at all. It is off by default -- turn it on for the branches you need.
+The **Availability by branch** block is a similar setting, but at the level of a whole branch: the time product is sold only in the branches where it is turned on. In a new time product all branches are turned on -- turn off the branches where it should not be sold.
 
 ## Step 4. Restrict the time product by date and time if needed
 
-In the **Usage range** and **Sales schedule** blocks, two fields restrict the time product by date or time:
+Two blocks restrict the time product by date and time:
 
-- **Date range** -- specific dates when the time product can be bought or used. Useful for promotional time products with a limited period.
-- **Time range** -- the days of the week and hours when the time product can be bought or used. If it is off, there are no restrictions.
+- **Use range** -- when a purchased time product can be used.
+- **Purchase range** -- when the time product can be bought.
+
+Each block has two fields:
+
+- **Date range** -- specific dates (start date -- end date). Useful for promotional time products with a limited period.
+- **Time range** -- periods within the week: for each period you set the start day and time and the end day and time. If it is off, there are no restrictions.
 
 ## Step 5. Set the lifetime of the time product
 
-In the **Time product lifetime** block, you set the conditions under which the time product expires. This motivates the guest to use up the time product instead of putting it off.
+In the **Package lifetime** block, you set the conditions under which the time product expires. This motivates the guest to use up the time product instead of putting it off. The block has three independent switches, and you can turn on several of them at once:
 
-1. Choose when the countdown starts:
-   - **From purchase** -- the countdown starts right after payment.
-   - **From use** -- the countdown starts when the guest starts using the time product.
-2. Choose one of three expiration types:
-   - **Expires after** -- the time product expires after the set period.
-   - **Expires at** -- the time product expires the next time the set time of day comes.
-   - **Expires at logout** -- the time product expires right after the guest's session ends. Be careful: an accidental logout also removes the time product.
+- **Expire after** -- the time product expires after the set period.
+- **Expire at day time** -- the time product expires the next time the set time of day comes.
+- **Expire at logout** -- the time product expires after the session in which it was used ends. A time product that was bought but not used yet does not expire at logout.
 
-The most common option is for the time product to expire after its own number of hours from the start of use. For example, for a 5-hour time product: **Expires after** -- 5, format -- hours, countdown -- **From use**.
+In **Expires as of**, choose when the countdown for **Expire after** and **Expire at day time** starts:
 
-**IMAGE: the Time product lifetime block with Expires after set to 5 hours and the countdown set to From use**
+- **From purchase** -- the countdown starts right after payment.
+- **From use** -- the countdown starts when the guest starts using the time product.
+
+The most common option is for the time product to expire after its own number of hours from the start of use. For example, for a 5-hour time product: **Expire after** -- 5, format -- hours, **Expires as of** -- **From use**.
+
+**IMAGE: the Package lifetime block with Expire after set to 5 hours and Expires as of set to From use**
 
 ## Step 6. Set the price of the time product
 
-In the **Pricing** block, enter the price of the time product in money and, if needed, in points. If guests can pay either with money or with points, switch **And** to **Or**.
+In the **Pricing** block, enter the price of the time product in money and, if needed, in points. If guests can pay either with money or with points, switch **Option** from **And** to **Or**.
 
 > [!IMPORTANT]
 > 

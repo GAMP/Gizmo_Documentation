@@ -67,63 +67,69 @@ You set the rules once, and they apply to all reservations. Open **Settings -> P
 
 **General rules**
 
-- **Block User Login Before Reservation Start** -- how many minutes before the reservation starts other guests can no longer sit at this station. Set a time that is enough for a guest to free the PC -- for example, 15 minutes.
-- **Block User Login After Reservation Start** -- how many minutes after the reservation starts the station stays closed to other guests while it waits for its owner.
-- **Expire on No Login** -- after how many minutes of delay the reservation is canceled and the station becomes free for others.
-- **Allow Multi-Host Reservations** -- turn it on if guests reserve stations as a group, for example for five people at once.
+- **Block user login before** -- how many minutes before the reservation starts other guests can no longer log in to this station. Set a time that is enough for a guest to free the PC -- for example, 15 minutes.
+- **Block user login after** -- how many minutes after the reservation **ends** the station stays closed to other guests, so that the next guest does not sit down right when the reservation is over.
+- **Expire if no login** -- after how many minutes of delay the reservation is canceled and the station becomes free for others. This is how long the station waits for a late owner.
+- **Allow multi-host reservations** -- turn it on if guests reserve stations as a group, for example for five people at once.
+
+The same block also has **Deficit factor** and **Expected session time** -- they affect how Gizmo calculates which hosts are free; you can usually leave them as they are.
 
 **Purchase options**
 
-- **Select Purchase Option** -- what can be paid for with a reservation: time and time products, time only, or time products only.
-- **Minimum Time** and **Maximum Time** -- the period a reservation can be made for, in minutes.
-- **Select Fee Type** -- whether the club charges for the reservation itself: a fixed amount, a percentage of the cost, or nothing.
-- **Minimum Payment Percentage** -- what part of the cost the guest must pay in advance.
-- **Apply Discounts** -- turn it on if current discounts should apply to reservations.
+- **Select purchase option** -- what can be paid for with a reservation: time and time products, time only, or time products only.
+- **Min time [Minutes]** and **Max time [Minutes]** -- the period a reservation can be made for.
+- **Select fee type** -- whether the club charges for the reservation itself: a fixed amount, a percentage of the cost, or nothing.
+- **Min payment percentage [%]** -- what part of the cost the guest must pay in advance.
+- **Reservation payment expiration time** -- how many minutes the guest has to complete the payment after the reservation is created. Default: 15 minutes.
+- **Enable discounts** -- turn it on if current discounts should apply to reservations.
 
 **Cancellation policy**
 
-- **Cancellation Grace Period** -- how many minutes before the start the guest can cancel the reservation without a penalty.
-- **Refund on Cancellation** -- what percentage of the payment is returned to the guest on cancellation.
+- **Cancellation grace period** -- how many minutes before the start the guest can cancel the reservation and get a refund.
+- **Refund on cancellation** -- what percentage of the payment is returned to the guest on cancellation.
 
 Save the settings. Each field is described in the [Reservations](./../../configure/policies/reservations.md) article of the Configure section.
 
 > [!TIP]
 >
-> If reservations can be paid for with time products, turn on **Available for reservations** in the card of each such time product -- otherwise the time product is not offered when a reservation is created. For more details, see [Time packages](./../sales/pricing/time-packages-guide.md).
+> If reservations can be paid for with time products, turn on **Available for reservation** in the card of each such time product -- otherwise the time product is not offered when a reservation is created. For more details, see [Time packages](./../sales/pricing/time-packages-guide.md).
 
 ## Step 2. Set up reservation notifications
 
-A guest sitting at a reserved station should know in advance that they will soon be asked to free the PC.
+A guest sitting at a reserved station should know in advance that the station will soon be taken. When the **Block user login before** window starts, Gizmo Server ends the session of any guest on the station who is not the reservation owner.
 
 There are two different settings here:
 
-- In **Settings -> Policies -> Reservations**, in the **Notifications** block, set how many minutes before the reservation starts a general reservation alert appears on the screen of the reserved PC (**Client Reservation Alert Time**) and when the operator gets a notification (**Manager Reservation Alert Time**).
-- In **Settings -> Client -> Notifications**, in the **Reservation Alert** block, you set up the messages for the guest who is already sitting at this PC: that another customer's reservation will start soon. For each message you set the text, the time before it is shown and the type -- visual, sound or both. For more details, see [Notifications](./../../configure/client/notifications.md).
+- In **Settings -> Policies -> Reservations**, in the **Notifications** block, set how many minutes before the reservation starts a general reservation alert appears on the screen of the reserved PC (**Client reservation alert time**) and when the host is marked in Gizmo Manager as having an upcoming reservation (**Manager reservation alert time**). The operator does not get a separate notification.
+- In **Settings -> Client -> Notifications**, in the **Reservation alert** block, you set up the alerts for the guest who is already sitting at this PC: that another customer's reservation will start soon. The text (**Reservation alert message**) is one for the whole block, and for each alert in the list you set **Minutes before alert**, **Minimize windows** and **Notification type** -- visual, audible or both. For more details, see [Notifications](./../../configure/client/notifications.md).
 
 ## Step 3. Create the reservation
 
 1. Open the **Reservations** section in the left panel -- the **Calendar** tab opens first. It shows the club's hosts vertically and dates and half-hour intervals horizontally.
-2. Find a free station for the time you need. To find your way faster, use the filters above the grid: **Date**, **Branch** and **Host Group**.
-3. Click **Create Reservation** in the top right corner and choose an option:
-   - **With Payment** -- the guest pays for the reservation right when it is created;
-   - **Without Payment** -- the reservation is created without money, and the guest pays later.
-4. In the **Reservation Details** block, enter the **Start Date and Time** and the **Duration** -- it is chosen in half-hour steps.
-5. In the **Owner Information** block, use the switch to choose who the reservation is for: a guest from the database or a person without an account. For a guest without an account, select their group in the **Owner** field, for example **Guests**. If needed, enter an **Additional Phone** for contact.
+2. Find a free station for the time you need. To find your way faster, use the filters above the grid: **Date**, **Branch** and **Host group**.
+3. Click **Create reservation** in the top right corner and choose an option:
+   - **With offer** -- the guest pays for the reservation right when it is created;
+   - **Without offer** -- the reservation is created without money, and the guest pays later.
+4. In the **Booking details** block, enter the **Date and start time** and the **Duration** -- it is chosen in half-hour steps.
+5. In the **Owner details** block, use the switch to choose who the reservation is for: a guest from the database or a person without an account. For a guest without an account, select their group in the **Owner** field, for example **Guests**. If needed, enter an **Additional phone** for contact.
 6. If needed, add a note in the **Notes** block -- for example, "coming with a friend, needs adjacent stations".
-7. The list of **Available Hosts** appears on the right -- the hosts that are free at that time. Mark one or several, if reservations for several hosts are allowed in the rules. The **Expand All** button expands all host groups.
+7. The list of **Available hosts** appears on the right -- the hosts that are free at that time. Mark one or several, if reservations for several hosts are allowed in the rules. The **Expand all** button expands all host groups.
 8. Check the details and click **Continue** in the top right corner.
-9. Check the reservation summary and click **Save**. If you chose **With Payment**, the reservation requires payment when it is created.
+9. If you chose **With offer**, the **Offers** step opens: select one of the offers (each shows **Total**, **Discount**, **Fee** and **Minimal payment**) and click **Continue**.
+10. Check the reservation summary and click **Save**. With **With offer**, the payment of the reservation in the POS opens next.
 
 > [!NOTE]
 >
 > The list of available hosts appears only after the date, the duration and the owner of the reservation are filled in. Until then, a hint is shown in its place.
+
+**Operator permissions.** The **Create reservation** button is visible only with the **Reservations -> Create** permission. The choice between **With offer** and **Without offer** appears only with the **Create reservations without payments** permission; without it, the button opens the **With offer** form directly. The switch between a registered user and a guest reservation requires the **Create reservations for guests** permission.
 
 All form fields are described in the [Reservation card](./../../usage/gizmo-manager/reservations/reservation-card.md) article.
 
 ## Step 4. Check the reservation
 
 - **In the calendar** -- the reservation appears in the grid as a rectangle where the host and the time cross. The **User** filter leaves only the selected guest's reservations in the grid.
-- **In the reservation log** -- the next tab collects all the club's reservations, future and past, with two statuses: the **reservation status** and the **payment status**. A reservation you have just created gets the "Pending" status, and a reservation whose time has passed gets "Expired". The payment status is "Unpaid" or "Paid".
+- **In the reservation log** -- the next tab collects all the club's reservations, future and past, with two statuses: the **reservation status** and the **payment status**. A reservation you have just created gets the "Waiting" status, and a reservation whose time has passed gets "Expired". The payment status is "Without payment", "Unpaid" or "Paid".
 
 > [!NOTE]
 >
@@ -135,6 +141,6 @@ For more details, see the [Calendar](./../../usage/gizmo-manager/reservations/ca
 
 The station is assigned to the guest for the selected time. When the reservation time comes:
 
-- Other guests can no longer log in to the reserved station for the time set in the rules.
-- The guest sitting at this station gets a reservation notification.
-- If the reservation owner does not arrive within the **Expire on No Login** time, the reservation is canceled and the station is available to everyone again.
+- Other guests can no longer log in to the reserved station for the time set in the rules, and the session of a guest who is still sitting at it is ended.
+- Before that, the guest sitting at this station gets a reservation notification.
+- If the reservation owner does not arrive within the **Expire if no login** time, the reservation is canceled and the station is available to everyone again.

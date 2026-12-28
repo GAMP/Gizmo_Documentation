@@ -57,7 +57,7 @@ order: 1
 
 &nbsp;
 
-Tariffs and time products are set up, but there is nothing to sell them through yet: you need a point of sale -- a PC from which the admin sells products and time products. **Gizmo Companion** turns it into a point of sale -- an app that works as a bridge between the Gizmo server and the POS hardware: card terminal, cash drawer, barcode scanner, receipt printer. Sales will not work without Companion.
+Tariffs and time products are set up, but there is nothing to sell them through yet: you need a point of sale -- a PC from which the admin sells products and time products. **Gizmo Companion** turns it into a point of sale -- an app that works as a bridge between the Gizmo server and the POS hardware: card terminal, cash drawer, barcode scanner, receipt printer. Without Companion, receipt printing, the card terminal and the other POS devices do not work.
 
 The setup works like this: each point of sale gets its own Companion, which connects to the server and is then linked to a **register** in Gizmo Manager. A club can have several registers. The card terminal and receipt printer can be connected right away or later -- they do not affect the Companion and register setup. For more about Companion, see [Gizmo Companion](./../../../about/overview/gizmo-companion/_index.md).
 
@@ -82,11 +82,11 @@ For more details, see [About](./../../../configure/others/about.md).
 ## Step 3. Connect Companion to the server
 
 1. On the point-of-sale PC, open the Companion interface -- with the desktop shortcut or at [https://localhost:8000](https://localhost:8000) in a browser on the same PC.
-2. In the connection settings, specify:
+2. Open **Settings** in the left panel. In the server connection block, specify:
    - **Protocol**;
-   - **Host name** -- the local IP of the Gizmo server;
+   - **Hostname** -- the local IP of the Gizmo server;
    - **Port** -- 80 by default.
-3. Paste the token from step 1, make sure the value in the field has changed, and save.
+3. In the **Companion** block, paste the token from step 1 into the **ID** field (you can use the paste-from-clipboard button), make sure the value in the field has changed, and save.
 4. Go back to Gizmo Manager, to **Settings -> Server -> Companions**, and check that the **Status** column says **Connected**. If it does not, go through the steps again.
 
 To find out the local IP of the server, see [Network access to Gizmo](./../../client-shell/network-access.md).
@@ -109,26 +109,27 @@ Do not touch the register connection section in Companion yet -- it is covered i
 
 By default, most scanners work in keyboard emulation mode. To work with Companion, the scanner must be switched to COM port mode:
 
-1. Connect the scanner to the point-of-sale PC and install the virtual COM port driver for your model -- it is available on the scanner manufacturer's website. The driver for scanners, using the SB2108 Plus as an example: **[LINK: virtual COM port driver]**.
+1. Connect the scanner to the point-of-sale PC and install the virtual COM port driver for your model -- it is available on the scanner manufacturer's website.
 2. Switch the scanner to COM port emulation mode -- to do this, scan the service barcode from the scanner's manual.
 3. Open **Device Manager -> Ports (COM & LPT)**: the scanner appears there with its COM port number. Specify this port in the **POS Devices** section of Companion.
 4. Set the **CRLF** (Enter) suffix -- the scanner sends data in the `<prefix>data<suffix>` format, and without the suffix the product is not added to the cart automatically. The suffix is also set with a service barcode from the scanner's manual.
 
 > [!NOTE]
 >
-> If it is not clear what data the scanner sends, use the ScannerTest utility -- **[LINK: ScannerTest]**. Run it, select the scanner's COM port, click **Start** and scan a product: the utility shows the scanner output in ASCII and HEX. Before you run it, close other programs that use this COM port.
+> If it is not clear what data the scanner sends, use a COM port test utility, for example ScannerTest. Run it, select the scanner's COM port, click **Start** and scan a product: the utility shows the scanner output in ASCII and HEX. Before you run it, close other programs that use this COM port.
 
 ## Step 5. Link Companion to a register
 
-1. Open **Settings -> Financial -> Registers**. There may already be registers here -- these are the names of all PCs that have ever connected to the server.
-2. Open the register of the point-of-sale PC. If it is not there, click **Create Register**.
+1. Open **Settings -> Financial -> Registers**. A new database already has one default register. In a database upgraded from Gizmo v2, the registers created in v2 are here.
+2. Open the register of the point-of-sale PC. If it is not there, click **Create register**.
 3. Fill in the fields:
+   - **Name** -- any convenient name, a required field;
    - **Branch** -- a required field;
+   - **Stock** -- the stock that products sold on this register are written off from;
    - **Companion** -- the Companion from step 1;
    - **Number** -- the sequence number of the register among all points of sale;
-   - **Name** -- any convenient name, a required field;
-   - **Shift starting cash** -- leave 0, or enter an amount if the register should already hold cash at the start of a shift.
-4. If the club has only one point of sale, turn on **Default register for the branch**.
+   - **Start Cash** -- you can leave 0.
+4. If the club has only one point of sale, turn on **Default register for branch**.
 5. Do not touch the terminal and printer number fields yet -- you need them only to connect a card terminal and a receipt printer.
 6. Save the changes.
 
@@ -144,7 +145,7 @@ All register fields are described in the [Register card](./../../../configure/fi
 
 The technical connection of the card terminal and the receipt printer is a separate process, and support helps with it remotely. On the Gizmo Manager side, do the following:
 
-1. In **Settings -> Financial -> Registers**, open the register of the point of sale and enter the **Payment terminal number** and/or the **Receipt printer number**.
+1. In **Settings -> Financial -> Registers**, open the register of the point of sale and enter the **Payment Terminal Number** and/or the **Receipt Printer Number**. Receipt printers are numbered in the Companion interface, on the **Receipt Printers** page: add a printer, set its number and select the device -- the register addresses the printer by this number.
 2. In **Settings -> Organization -> Taxes & Currency**, set the currency and fill in the tax settings -- these parameters are used when receipts are printed. If the branches belong to different legal entities, their taxes are reassigned in the **Branches** section. For more details, see [Taxes & Currency](./../../../configure/organization/taxes-and-currency.md).
 3. Save the changes.
 
@@ -158,7 +159,7 @@ The technical connection of the card terminal and the receipt printer is a separ
 
 Error details are in the Companion logs: the Companion installation folder, the `Logs` subfolder.
 
-To make card payments go through the terminal, turn it on in the payment methods -- see [How to set up payment methods](./payment-methods.md).
+As soon as the register has a **Payment Terminal Number**, **Credit Card** payments on this register go through the terminal automatically. Payment methods are described in [How to set up payment methods](./payment-methods.md).
 
 ## Result
 

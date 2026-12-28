@@ -59,7 +59,7 @@ order: 2
 
 One guest pays in cash at the front desk, another by card, a third spends points on a time product right from their PC. Payment methods define which of these options are available in the club and where: to the admin in Gizmo Manager, to the guest in Gizmo Client, or in both.
 
-Gizmo has four built-in payment methods. You can add your own to them -- for example, payment through an online payment provider. All settings are on one page: **Settings -> Financial -> Payment methods**.
+Gizmo has four built-in payment methods. You can add your own to them -- for example, payment through an online payment provider. All settings are on one page: **Settings -> Financial -> Payment Methods**.
 
 ## Step 1. Set up the standard payment methods
 
@@ -76,24 +76,17 @@ For each method, set three switches:
 - **Manager** -- whether it is available to the admin in Gizmo Manager;
 - **Client** -- whether it is available to the guest in Gizmo Client.
 
+**Manager** and **Client** can be changed only while **Enabled** is on.
+
 For example, if cash is accepted only at the front desk, leave **Manager** on for **Cash** and turn **Client** off.
 
-## Step 2. Turn on card payments through the terminal
+## Step 2. Card payments through the terminal
 
-You need this step if a payment terminal is connected to the register. How to connect a terminal to the register is described in [How to connect Companion and set up a register](./companion-and-register.md).
-
-1. Turn on **Use payment terminal for credit card payments** -- card payments will now go through the connected terminal.
-2. Choose the terminal mode: **Offline** or **Online**.
-
-Which mode to choose and how they differ in practice:
-
-> [!NOTE]
->
-> This section is under development.
+There is no separate switch for the payment terminal on this page. A **Credit Card** payment goes through the terminal automatically if the register it is made on has a **Payment Terminal Number**. If the field is empty, the payment is recorded without the terminal. How to connect a terminal and fill in the register is described in [How to connect Companion and set up a register](./companion-and-register.md).
 
 ## Step 3. Add your own payment method
 
-You need your own payment method if guests pay with something that is not among the standard ones. In the **Additional payment methods** block, click **+ Create Payment Method** and choose the type.
+You need your own payment method if guests pay with something that is not among the standard ones. In the **Additional payment methods** block, click **Create payment method** and choose the type.
 
 <tabs>
 
@@ -111,7 +104,7 @@ A method for accepting payments without integration with an external payment sys
 
 A method for online payment through a payment provider. The guest uses it to top up the deposit from Gizmo Client, and the operator can use it to pay for a sale or a reservation in Gizmo Manager.
 
-1. The **Payment Providers** page opens with the list of available integrations -- online payment providers are connected here as payment-method integrations (for example, Stripe, Kaspi, Click.uz, OPay, Bakai and BPay QR MIA).
+1. The **Payment providers** page opens with the list of available integrations -- online payment providers are connected here as payment-method integrations (for example, Stripe, Kaspi, Click.uz, OPay, Bakai and Bpay QR MIA).
 2. Click the card of the provider you need and follow the instructions to set up the integration. Providers marked "Already added" cannot be selected again. Step-by-step setup for each provider -- in [How to connect online payments](./online-payments.md).
 
 **What you need for online payments**
@@ -139,13 +132,13 @@ The card fields are described in the [Payment method card](./../../../configure/
 
 ## Step 4. Set up deposit top-ups from the client shell
 
-If guests top up their deposit themselves, through Gizmo Client, set the rules in the **Online deposit settings for the shell** block:
+If guests top up their deposit themselves, through Gizmo Client, set the rules in the **Online deposit settings for Shell** block:
 
-1. **Allow custom top-up amount** -- turn it on if the guest can enter any amount within the limits.
-2. **Minimum amount** and **Maximum amount** -- the limits of a single top-up.
-3. **Presets** -- the amounts the guest sees as quick-select buttons. Click **+ Add Preset**, enter the amount and click **Done**. For example, 10, 20 and 50.
+1. **Allow custom amount** -- turn it on if the guest can enter any amount within the limits.
+2. **Minimum amount** and **Maximum amount** -- the limits of a single top-up. The fields are available only while **Allow custom amount** is on.
+3. **Presets** -- the amounts the guest sees as quick-select buttons. Click **Add preset**, enter the amount and click **Done**. For example, 10, 20 and 50.
 
-In the **Others** block, specify the pages the guest is taken to after an online payment: **Success payment URL** and **Failed payment URL**.
+In the **Others** block, specify the pages the guest is taken to after an online payment: **Payment success URL** and **Payment failure URL**.
 
 ## Step 5. Save the settings
 
@@ -154,7 +147,7 @@ Save the changes on the payment methods page and check that the right methods ar
 ## Result
 
 - The admin and the guest see only the payment methods you turned on for them.
-- Card payments at the front desk go through the payment terminal, if it is connected and turned on.
+- Card payments at the front desk go through the payment terminal, if the register has a payment terminal number.
 - The guest can top up the deposit from the client shell within the set limits.
 
 All fields are described in the [Payment methods](./../../../configure/finance/paymet-methods/_index.md) article of the Configure section.

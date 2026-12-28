@@ -30,9 +30,9 @@ Group loyalty tools are all the tools tied to a user group, namely:
 
 Personalized loyalty tools include the following:
 
-- Promotions. A tool that lets you create promotional campaigns with promo codes. A promo code activates a discount or a discount group for the user once -- see [Promo codes](./promo-codes.md).
+- Promotions. A tool that lets you create promotional campaigns with promo codes. A promo code activates a discount or a discount group for the user within the promotion limits -- see [Promo codes](./promo-codes.md).
 - Achievements. A tool that lets you mark a user's progress in the venue. Achievement progress can be counted in the privilege levels and in challenges. The system has a ready-made set of achievements (money spent, time, points collected, time since registration and others), but you can also create your own custom achievements, for example an achievement for following the club on social media -- see [How to set up achievements](./achievements.md).
-- Challenges. This tool lets you motivate users to complete achievements. Challenges can have time limits and limits on the number of completions. For a challenge, the user can be given a prize in the form of a product, a service or free time. The prize can be given automatically or manually by the operator -- see [How to set up challenges](./challenges.md).
+- Challenges. This tool lets you motivate users to complete achievements. Challenges can have time limits and limits on the number of completions. For a challenge, the user can be given a reward in points, a product or time. The prize can be given automatically or manually by the operator -- see [How to set up challenges](./challenges.md).
 
 ## Guides in this section
 

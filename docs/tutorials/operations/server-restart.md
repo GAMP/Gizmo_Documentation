@@ -57,7 +57,7 @@ order: 1.7
 
 &nbsp;
 
-Gizmo Server is the main component of Gizmo: all client PCs and Gizmo Manager connect to it. You rarely need to restart it, but sometimes you do: for example, after adding, removing, enabling or disabling integrations, after installing a new SSL certificate or when support asks you to. Changes to these settings do not take effect until the server is restarted.
+Gizmo Server is the main component of Gizmo: all client PCs and Gizmo Manager connect to it. You rarely need to restart it, but sometimes you do: for example, after adding, removing, enabling or disabling integrations, after installing a new SSL certificate, after changing the protocol and ports or the **Behind reverse proxy** and **Auto discovery** settings on the **Network** page, or when support asks you to. Changes to these settings do not take effect until the server is restarted. For details, see [Network](./../../configure/server/network.md).
 
 While the server restarts, client PCs lose connection to it. If guests are playing in the club at that moment, it is important to set up in advance what happens to their sessions -- otherwise a restart can log out the whole room. Let's look at how to prepare and how to restart the server in each run mode.
 
@@ -70,21 +70,25 @@ This defines how to restart it.
 
 For how the modes differ and how to install the service, see [Run Modes](./../../usage/gizmo-server/run-modes.md).
 
-Both modes apply to a server installed on Windows. Gizmo Server can also be installed on Linux and in Docker -- for these options, see step 4. A cloud version of the server is under development.
+Both modes apply to a server installed on Windows. Gizmo Server can also be installed on Linux and in Docker -- for these options, see step 4.
 
 ## Step 2. Set up session behavior on connection loss in advance
 
-What happens to guest sessions while the server is unavailable is defined by the shell settings. Open **Settings -> Client -> Shell**, **User Session** block:
+What happens to guest sessions while the server is unavailable is defined by the shell settings. Open **Settings -> Client -> Shell**, **User session** block:
 
-- **Log Out Disconnected Clients** -- if turned on, the guest's session ends in Gizmo Client itself when the connection to the server is lost.
-- **End Pending Sessions** -- if turned on, the guest's session ends in Gizmo Server and Gizmo Manager when the connection is lost.
+- **Logout disconnected clients** -- if turned on, the guest's session ends in Gizmo Client itself when the connection to the server is lost.
+- **Terminate pending sessions** -- if turned on, the guest's session ends in Gizmo Server and Gizmo Manager when the connection is lost.
 - **Timeout [Seconds]** -- how many seconds Gizmo waits for the connection to come back before ending the session according to one of the options above. 180 seconds by default.
+
+On a new database, both options are **on**, so by default you have 180 seconds for a restart.
 
 If both options are off, guest sessions do not end automatically because of a lost connection. If at least one is on, the session ends when the connection is lost for longer than the **Timeout**.
 
+The same block has **Automatic relogin members** and **Automatic relogin guests**. They decide what happens when a PC reconnects to the server while a pending session of a member or a guest is still on it: if the option is on, the user is logged back in and the session continues; if it is off, the pending session ends. Both options are off by default.
+
 > [!IMPORTANT]
 >
-> Changes to the **Timeout**, **Log Out Disconnected Clients** and **End Pending Sessions** options apply only after Gizmo Client restarts. You cannot change them "on the fly" right before restarting the server -- set them up in advance. To apply the settings without restarting the PCs themselves, select the gaming stations on the **Map** and click **Restart Shell** -- Gizmo Client restarts without restarting the computer.
+> **Terminate pending sessions** and the timeout on the server side apply right away. **Logout disconnected clients** and its timeout reach Gizmo Client when it connects to the server, so on PCs that are already running they apply only after the shell restarts. Set them up in advance, not right before restarting the server. To apply the settings without restarting the PCs themselves, select the gaming stations on the **Map** and click **Restart shell** -- Gizmo Client restarts without restarting the computer.
 
 For details, see [Shell](./../../configure/client/shell.md).
 
@@ -101,7 +105,7 @@ For details, see [Shell](./../../configure/client/shell.md).
 
 **If the server runs as a service**
 
-1. On the server PC, start the ConfigurationTool configurator. It is in the `C:\Program Files\NETProjects\Gizmo Server\tools\configuration` folder.
+1. On the server PC, open ConfigurationTool with the **Gizmo Server Configuration Wizard** shortcut on the desktop. Do not start it directly from the `tools\configuration` folder: then it does not find the server configuration. For details, see [Configuration Tool](./../../usage/gizmo-server/configuration-tool.md).
 2. Go to the **"Manage Gizmo Service"** section.
 3. Stop the service and start it again.
 
@@ -116,9 +120,10 @@ For details, see [Shell](./../../configure/client/shell.md).
 
 **If the server is installed on Linux or in Docker**
 
-> [!NOTE]
->
-> This section is under development.
+- **Linux** -- the server runs as a systemd service (`gizmo.service` if you installed it by the instructions). Restart it with `sudo systemctl restart gizmo.service` and check the state with `sudo systemctl status gizmo.service`.
+- **Docker** -- restart the container: `docker restart gizmo-server`.
+
+For details, see [Gizmo Server](./../../usage/gizmo-server/_index.md).
 
 ## Step 5. Check that everything works
 

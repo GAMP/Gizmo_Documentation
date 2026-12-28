@@ -15,7 +15,7 @@ Install Epic Games Launcher and Fortnite on the PC with Gizmo Server and update 
 
 ## Step 2. Create three deployment profiles
 
-Open the Fortnite executable, go to the **Deployments** tab and create three profiles with the **+ Create New Deployment** button:
+Open the Fortnite executable, go to the **Deployments** tab and create three profiles with the **+ Create new deployment** button:
 
 <table header="row">
 <colgroup><col width="281"/><col width="505"/></colgroup>
@@ -73,7 +73,7 @@ These are the default paths -- if the launcher or the game is installed in other
 
 > [!WARNING]
 >
-> If the deployment fails, exclude the `FortniteGame\PersistentDownloadDir` folder: in the game files profile, add `PersistentDownloadDir` to the **Exclude Directories** field.
+> If the deployment fails, exclude the `FortniteGame\PersistentDownloadDir` folder: in the game files profile, add `PersistentDownloadDir` to the **Exclude directories** field.
 
 Done: when a guest launches Fortnite, Gizmo first updates the launcher, the status and the game, and then launches it.
 
@@ -81,10 +81,10 @@ Done: when a guest launches Fortnite, Gizmo first updates the launcher, the stat
 
 If on client PCs Fortnite is deployed to a different folder than on the server (for example, to another drive), Epic Games Launcher will not find the game. Create a link from the standard folder to the actual one:
 
-1. On the executable's **Tasks** tab, create a task of the **Folder Redirection** type.
-2. In the **Path to Redirected Folder** field, enter the folder where the launcher looks for the game -- `C:\Program Files\Epic Games\Fortnite`.
-3. In the **Path to Destination Folder** field, enter the folder the game is deployed to on the client PC.
-4. Assign the task to the **Pre-Deployment Tasks** event.
+1. On the executable's **Tasks** tab, create a task of the **Junction** type.
+2. In the **Junction Point** field, enter the folder where the launcher looks for the game -- `C:\Program Files\Epic Games\Fortnite`.
+3. In the **Destination Path** field, enter the folder the game is deployed to on the client PC.
+4. Assign the task to the **Pre Deploy** event.
 
 More about tasks is in [Task card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/kartochka-zadachi.md).
 

@@ -234,7 +234,7 @@ In the provider's dashboard:
 **Stripe**
 
 1. In the Stripe Dashboard, add a webhook endpoint with the URL `https://<server address>:<port>/api/payments/stripe/callback`.
-2. Select the events `checkout.session.completed` and `checkout.session.expired`.
+2. Select the events `checkout.session.completed` and `checkout.session.expired`. If you use payment methods with delayed confirmation, also select `checkout.session.async_payment_succeeded`.
 3. Copy the endpoint's signing secret -- it goes to the **Web hook secret key** field. The **Secret key** field takes the secret API key of your Stripe account.
 
 > [!WARNING]
@@ -266,11 +266,12 @@ Set the minimum and maximum top-up amount and the preset amounts -- see Step 4 i
 
 The guest tops up the deposit from Gizmo Client through the chosen payment service. Gizmo receives the payment confirmation at the callback URL and credits the money to the deposit.
 
-To check, make a test top-up and open **POS -> Electronic payments** in Gizmo Manager. The payment is shown with its status: **Pending** while Gizmo waits for confirmation, **Completed** after the provider confirms it. The list can be filtered by date, payment method, status, branch and user.
+To check, make a test top-up and open **POS -> Electronic payments** in Gizmo Manager. The payment is shown with its status: **Pending** while Gizmo waits for confirmation, **Captured** after the provider confirms it, and **Completed** after the money is credited to the deposit. A payment that did not go through gets the status **Declined**, **Expired** or **Failed**. The list can be filtered by date, payment method, status, branch, operator and user.
 
 If a payment does not go through, check:
 
 - the callback URL in the provider's dashboard: the server address, the port and the provider value in the path;
 - port forwarding and access to the server from the internet over https;
 - the values of the provider fields in Gizmo -- they are easy to mix up when copying;
+- the payment amount: if the amount confirmed by the provider differs from the amount in Gizmo, the payment gets the **Failed** status and the money is not credited;
 - for Stripe -- that the webhook endpoint is registered and the **Web hook secret key** is the signing secret of that endpoint.

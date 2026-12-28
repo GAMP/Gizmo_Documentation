@@ -82,59 +82,61 @@ Levels are counted by achievements, so before you set up the ladder, create the 
 
 Open **Marketing -> Ladder** -- this is where privilege levels are set up -- and set the general parameters.
 
-1. **Counting Mode** -- how the system determines the guest's level:
-   - **points** -- each achievement is given a number of points, and each level has a points threshold. The guest can collect the required sum of points with different achievements;
-   - **requirements** -- each level has a list of achievements the guest must get.
+1. **Scoring mode** -- how the system determines the guest's level:
+   - **Points** -- each achievement is given a number of points, and each level has a points threshold. The guest can collect the required sum of points with different achievements;
+   - **Requirements** -- each level has a list of achievements the guest must get.
 
-   If the selected mode is not the current one, click **Activate Mode**.
-2. **Qualification Period** -- the period over which the guest's achievements are counted: **Week**, **Month**, **Quarter** or **Year**.
-3. **Promote Only at End of Season** -- off by default, and the level goes up as soon as the guest meets the conditions. If you turn it on, the promotion happens at the end of the season: the privileges in the current period depend on the achievements in the previous one.
+   If the selected mode is not the current one, set it up and click **Activate points mode** or **Activate requirements mode**. The button is available only when the mode's configuration has no issues:
+   - there are at least two levels;
+   - each level has its own target user group;
+   - in the **Points** mode, levels do not share the same points threshold;
+   - in the **Requirements** mode, each level except the entry level has required achievements;
+   - the **Range** of each achievement used is not longer than the qualification period.
+2. **Qualification period** -- the period over which the guest's achievements are counted: **Week**, **Month**, **Quarter** or **Year**.
+3. **Promote on season end only** -- off by default, and the level goes up as soon as the guest meets the conditions. If you turn it on, the promotion happens at the end of the season: the privileges in the current period depend on the achievements in the previous one.
 
 > [!IMPORTANT]
 >
 > **Example.** The qualification period is a year.
 >
-> - **Promote Only at End of Season** is off: an achievement earned in 2025 is not counted when the level for 2026 is calculated.
-> - **Promote Only at End of Season** is on: an achievement earned in 2025 does not raise the level in 2025, but it is counted when the level for 2026 is calculated.
+> - **Promote on season end only** is off: an achievement earned in 2025 is not counted when the level for 2026 is calculated.
+> - **Promote on season end only** is on: an achievement earned in 2025 does not raise the level in 2025, but it is counted when the level for 2026 is calculated.
 
 ## Step 4. Assign points to achievements (points mode)
 
-You need this step only for the points counting mode -- the **Achievements** block is shown on the page only in this mode.
+You need this step only for the **Points** scoring mode -- the **Achievements in this ladder** block is shown on the page only in this mode.
 
-1. In the **Achievements** block, find the achievement you need with the search bar and add it to the list. The filter lets you show only active achievements.
+1. In the **Achievements in this ladder** block, find the achievement you need in the **Add achievements** field and add it to the list. The **Show active only** filter hides inactive achievements.
 2. For each achievement in the list, enter the number of points the guest gets for it.
 3. To remove an extra achievement, use the **…** menu in its row. The same menu takes you to the achievement card.
 
 ## Step 5. Create levels
 
-1. Click **Add Level** -- the level card opens.
+1. Click **Add level** -- the level card opens.
 2. Fill in the fields:
-   - **Level Icon** -- shown in Gizmo Client;
-   - **Level Name**;
-   - **Target User Group** -- the group from step 1 that guests who reach the level are moved to automatically;
-   - **Level Description** -- the guest sees it in Gizmo Client.
-3. Set the condition for getting the level -- it depends on the counting mode:
-   - in the points mode -- **Points Threshold**, how many points the guest needs to collect;
-   - in the requirements mode -- **Requirements**, the list of achievements the guest needs to get.
+   - **Level badge** -- shown in Gizmo Client;
+   - **Target user group** -- the group from step 1 that guests who reach the level are moved to automatically. Each level needs its own group. The **Level name** field is read-only: the level name is taken from this group;
+   - **Description (customer-facing)** -- the guest sees it in Gizmo Client.
+3. Set the condition for getting the level -- it depends on the scoring mode:
+   - in the **Points** mode -- **Points threshold**, how many points the guest needs to collect. For the entry level, enter 0;
+   - in the **Requirements** mode -- **Required achievements** in the **Requirements to earn this level** block, the list of achievements the guest needs to get.
 4. Repeat for each level.
 
 > [!NOTE]
 >
-> For the starting level in the requirements mode, no list of achievements is specified.
+> For the entry level in the **Requirements** mode, no list of achievements is specified.
 
-The levels you created are shown on the page as badges: number, name, user group and the points threshold or requirements. You can edit and delete a level through the **…** menu on the right side of the badge. In the requirements mode, you can move a level with the drag handle <icon code="grip-vertical" /> to the left of its number.
+The levels you created are shown on the page as badges: number, name, user group and the points threshold or requirements. You can edit and delete a level through the **…** menu on the right side of the badge. In the **Requirements** mode, you can move a level with the drag handle <icon code="grip-vertical" /> to the left of its number.
 
 ## Step 6. Turn on the system
 
-Set the **System Status** to "Active". While the system is inactive, the guests' levels are not calculated.
+Set the **Ladder system** switch to **Active**. While the system is **Inactive**, the guests' levels are not calculated: achievement progress is kept, and guests keep their current levels.
 
 ## Level demotion
 
-What the system does with a guest who did not collect enough points or achievements in the new qualification period:
+A guest's level goes down only at the boundary of the qualification period. When a period ends, the system recalculates the level of each guest by the results of the period that has just ended: if the guest did not collect enough points or achievements in it, they are moved to the level they did qualify for and to its user group. A guest who was absent for several periods gets the level earned in the immediately previous period -- usually the entry level.
 
-> [!NOTE]
->
-> This section is under development.
+The recalculation happens when the guest logs in, and also in the background every 5 minutes for guests whose level has not been recalculated for the new period yet. During the period itself, the level does not go down -- regardless of the **Promote on season end only** setting.
 
 ## Result
 

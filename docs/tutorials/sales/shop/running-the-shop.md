@@ -63,24 +63,27 @@ You can combine several products into a bundle -- a combo at a lower price, or a
 
 ## Step 1. Create a product and fill in the basic data
 
-1. Open <cmd text="Shop"/> -> <cmd text="Products"/> -> <cmd text="Create Product"/>. The card is split into several blocks -- what is in each of them is explained below.
-2. In the **General** block, enter the name and the product group of this product. If needed, also mark how it should behave on the receipt:
-   - **Is a service** -- when the receipt is generated, Gizmo treats this item as a service rather than a product.
+1. Open <cmd text="Shop"/> -> <cmd text="Products"/> -> <cmd text="Create product"/>. The card is split into several blocks -- what is in each of them is explained below.
+2. In the first block of the card, enter the name and the product group of this product. If needed, also mark how it should behave on the receipt:
+   - **Is service** -- when the receipt is generated, Gizmo treats this item as a service rather than a product.
 3. Attach a product image -- it is visible both in the client shop and to the admin in the product card.
 
 ## Step 2. Set up the availability of the product
 
+A new product is available everywhere at once: all host groups are added with the **Order** switch on, all user groups and **Non-customer** are added, and all branches are turned on. Remove what you don't need.
+
 In the **Availability** block:
 
-- **Show in client shell** -- whether the product card appears in the shell shop for guests.
-- **Branch** -- the branch the product is available in. Be sure to turn on the branch you need, otherwise the product cannot be sold.
-- **Unregistered** -- whether the product can be sold to customers with a one-time (guest) account. We recommend turning it on.
-- **User Group** -- which customer groups the product is available to. We recommend marking all groups, unless you have a reason to restrict it.
+- **Show in client Shell** -- whether the product card appears in the shell shop for guests. Without it, the product is available only to the cashier.
+- **By host group** -- the host groups where the product is available. In the client shell, the product is shown only on hosts of the listed groups, and the **Order** switch lets guests order it themselves. Delete the groups where the product should not be sold.
+- **By user group** -- **Non-customer** allows selling the product to customers with a one-time (guest) account, and the table lists the customer groups the product is available to. We recommend keeping all groups, unless you have a reason to restrict it.
 
-## Step 3. Set the price, the sales schedule and the reward
+In the **Availability by branch** block, the **Enable** switch defines in which branches the product is sold. Make sure it is on for the branches you need.
+
+## Step 3. Set the price, the purchase range and the reward
 
 1. In the **Pricing** block, fill in the **Price** -- the cost of the product in money and/or points.
-2. In the **Sales schedule** block, restrict sales if needed:
+2. In the **Purchase range** block, restrict sales if needed:
    - **Date range** -- specific dates when the product can be bought. Turn it on only if you need to limit sales to certain dates.
    - **Time range** -- the days of the week and hours when the product can be sold. If it is off, there are no restrictions.
 3. In the **Award** block, enter the **Points** -- how many points the customer gets for buying this product.
@@ -90,23 +93,22 @@ In the **Availability** block:
 In the **Stock** block:
 
 - **Barcode** -- the product's barcode. Useful for finding the product quickly by barcode.
-- **Stock tracking** -- whether the product is tracked in the warehouse. If you turn it on, three more settings become available:
-   - **Disallow sale when out of stock** -- does not let you sell the product if its stock in the warehouse is zero.
-   - **Stock level notification** -- warns the admin when the quantity of the product drops below a critical threshold.
+- **Stock control** -- whether the product is tracked in the warehouse. If you turn it on, three more settings become available:
+   - **Disallow sale out of stock** -- does not let you sell the product if its stock in the warehouse is zero.
+   - **Stock alert** -- warns the admin when the quantity of the product drops to the threshold.
    - **Stock options** -- what exactly is written off on a sale:
       - **Default** -- only the product itself is written off.
-      - **Target** -- along with the product, another selected product is written off in the set quantity -- for example, a cup or a straw when a drink is sold.
+      - **Target different** -- instead of this product, another product selected in **Item** is written off in the quantity set in **Value** -- for example, a "Cola (promo)" item that is written off from the stock of the regular "Cola".
 
 ## Step 5. Put together a bundle if needed
 
 Bundles let you combine several products into one combo. For example, "Energy drink + Night time product at a lower price". Bundles are also useful for composite products from your real range -- say, you have a sandwich that guests can add an extra portion of cheese to, and the cheese is tracked as a separate product. In this case, create a bundle of the "Sandwich" and "Cheese" products -- when the bundle is sold, both items are written off from the warehouse.
 
-1. Open <cmd text="Shop"/> -> <cmd text="Bundles"/> -> <cmd text="Create Bundle"/>.
-2. Set up the bundle the same way as a regular product, with two differences:
-   - Below the availability block, use the search to select which products or time products are included in this bundle.
-   - By default, selling a bundle writes off the products included in it from the warehouse. If instead the bundle should be tracked in the warehouse as a separate item, regardless of the stock of its products, turn on **Stock tracking** at the bottom of the bundle card and select the **Own stock** type.
-
-A product can also be sold only as part of a bundle and not separately -- if the bundle does not track stock.
+1. Open <cmd text="Shop"/> -> <cmd text="Bundles"/> -> <cmd text="Create bundle"/>.
+2. Set up the bundle the same way as a regular product, with these differences:
+   - Below the availability block, use the search field to select which products or time products are included in this bundle. Each pick adds the product with quantity 1 and its current price.
+   - The bundle **Price** cannot be entered: it is calculated automatically as the sum of the **Total** column of the bundle contents. To give a discount on the combo, lower the **Cost** of the included products.
+   - By default, selling a bundle writes off the products included in it from the warehouse. If instead the bundle should be tracked in the warehouse as a separate item, regardless of the stock of its products, turn on **Stock control** at the bottom of the bundle card and select the **Self stock** option.
 
 ## Result
 

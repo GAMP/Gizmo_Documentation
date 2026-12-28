@@ -67,50 +67,51 @@ Keep the current version of the game in a separate folder on the PC with Gizmo S
 
 How to organize the source folder and update the game in it:
 
-> [!NOTE]
->
-> This section is under development.
+- Keep each game in its own folder, for example `D:\Games\<game name>`. This folder is the **Source** of the deployment profile (step 3).
+- Update the game **only in the source folder** -- for example, with the game's launcher on the PC where the folder is. If you update the game on a client PC, its files stop matching the source, and the next deployment copies them again.
+- Gizmo does not check the game version or the integrity of its files: it only makes the folder on the client PC an exact copy of the source, even if a file in the source is older. Make sure the game in the source folder is up to date and works.
+- The first deployment copies the whole game, even if it is already installed on the client PC: the files on different PCs have different dates. After that, only the changed files are copied.
 
 ## Step 2. Limit disk usage on client PCs
 
-So that an update does not fill up the client PC's disk, set a minimum amount of free space to keep:
+So that an update does not fill up the client PC's disk, set how much of the partition to keep free:
 
 1. Open **Settings -> Client -> File System**, **Deployment** block.
-2. Set the **Always leave % of free disk space when using deployment profiles** parameter.
+2. Set the **Always keep % of target's partition disk space free when deploying profiles** parameter.
 
-If less free space than this value would remain after deployment, the operation is aborted. More in [File System](./../../configure/client/file-system.md).
+The default is 0 %: Gizmo does not clean up the disk, and if a profile does not fit on the partition, the deployment stops with an error. With a value above 0 %, if a profile does not fit, Gizmo first deletes the least used deployments from this partition (except profiles with the **Ignore Cleanup** flag), and only if space is still short does the deployment stop. Then Gizmo tries to free the set share of the partition; if that fails, it writes an error to the log, and the deployment goes on. More in [File System](./../../configure/client/file-system.md).
 
 ## Step 3. Create a deployment profile
 
 1. Open **Hosts -> Apps**, then the game's card and its executable.
-2. Go to the **Deployments** tab and click **+ Create New Deployment** -- the deployment card opens. If a suitable profile already exists, attach it in the **Select Deployment** field.
+2. Go to the **Deployments** tab and click **+ Create new deployment** -- the deployment card opens. If a suitable profile already exists, attach it in the **Select deployment** field.
 3. Fill in the card:
    - **Name** -- the name of the deployment profile;
-   - **Source** -- the folder with the current version of the game on the PC with Gizmo Server (step 1);
+   - **Source** -- the folder with the current version of the game (step 1). With the **Direct Access** option off, the path must be accessible to Gizmo Server (for example, its local folder); with it on, the path must be accessible to the client PC (a network drive or a network path);
    - **Destination** -- the game folder on the client PC that the source is compared with and where differing files are copied.
 4. Select the **Comparison Mode**. The more thorough the comparison, the lower the chance of an error, but the slower the update:
-   - **Fast** -- compares files and folders only by length and attributes;
-   - **Standard** -- by last modification time, length and attributes;
-   - **Standard without attributes** -- by modification time and length;
-   - **Thorough** -- the slowest and most reliable: it also calculates and compares the file hashes.
-5. If needed, limit what is deployed with the **Include Files**, **Include Directories**, **Exclude Files** and **Exclude Directories** fields -- wildcards are supported, and items are separated with ";". In the **Registry** field, you can specify a registry script that runs during deployment.
+   - **Fast | Length - Attributes** -- compares files and folders only by length and attributes;
+   - **Standard | LastWriteTime - Length - Attributes** -- by last modification time, length and attributes;
+   - **Standard [No Attributes] | LastWriteTime - Length** -- by modification time and length;
+   - **Thorough | LastWriteTime - Length - Attributes - Hash** -- the slowest and most reliable: it also calculates and compares the file hashes.
+5. If needed, limit what is deployed with the **Include files**, **Include directories**, **Exclude files** and **Exclude directories** fields -- wildcards are supported, and items are separated with ";". In the **Registry** field, you can specify a registry script that runs during deployment.
 6. Save the deployment card and the executable.
 
 All fields are described in [Deployment card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/razvertyvaniya.md).
 
 > [!TIP]
 >
-> If a script needs to run before deployment, assign it to the **Pre-Deployment Tasks** event on the **Tasks** tab of the same executable. More in [Executable card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/_index.md).
+> If a script needs to run before deployment, assign it to the **Pre Deploy** event on the **Tasks** tab of the same executable. More in [Executable card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/_index.md).
 
 ## Step 4. Turn on launching the game right after the update
 
-On the executable's **Main** tab, in the **Launch Options Organization** block, turn on **Auto Launch**. Then the game launches right after deployment. If this option is off, the guest has to click twice: the first time to run the deployment, the second time to confirm the launch.
+On the executable's **Main** tab, in the **Executable organization** block, select **Auto Launch** in the **Executable Options** field. Then the game launches right after deployment. If this option is off, the guest has to click twice: the first time to run the deployment, the second time to confirm the launch.
 
 ## Result
 
 - When a guest launches the game, Gizmo first compares the game folder on the PC with the folder on the server and copies only the changed files.
 - You need to update the game only once -- in the source folder on the server; client PCs get the update the next time the game is launched.
-- If the client PC's disk does not have enough space, taking the configured reserve into account, the deployment is aborted.
+- If the game does not fit on the client PC's partition, Gizmo frees space by deleting the least used deployments (when the reserve is above 0 %); if space is still short, the deployment stops.
 
 How to add a game and create an executable is explained in [How to add a game to the client shell](./add-app-to-shell.md). How to keep guests' progress between sessions is explained in [How to keep guests' game progress between sessions](./personal-files.md).
 

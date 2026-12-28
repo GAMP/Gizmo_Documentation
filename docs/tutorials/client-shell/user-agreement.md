@@ -116,16 +116,16 @@ aliases:
 
 &nbsp;
 
-A user agreement sets out the terms on which the club provides its services: the guest sees it in Gizmo Client when signing in and, if the agreement is mandatory, does not get access to the shell until they confirm their consent. An agreement is not only for legal documents -- it is also a convenient way to show the guest the club rules.
+A user agreement sets out the terms on which the club provides its services: the guest sees it in Gizmo Client when signing in (and when registering in the client) and, if the agreement is mandatory, does not get access to the shell until they confirm their consent. An agreement is not only for legal documents -- it is also a convenient way to show the guest the club rules.
 
 Clubs usually create two or more agreements -- for example, "Club rules" and "Privacy agreement". Agreements are shared by the whole organization: all active agreements are shown in all branches.
 
 ## Step 1. Create an agreement
 
 1. Open **Settings -> Organization -> User Agreements**.
-2. Click **Create User Agreement** in the corner of the page -- the card of a new agreement opens.
+2. Click **Create user agreement** in the right corner of the page -- the card of a new agreement opens.
 
-**IMAGE: Settings -> Organization -> User Agreements page with the Create User Agreement button**
+**IMAGE: Settings -> Organization -> User Agreements page with the Create user agreement button**
 
 ## Step 2. Fill in the name and text
 
@@ -134,19 +134,19 @@ Clubs usually create two or more agreements -- for example, "Club rules" and "Pr
 
 > [!TIP]
 >
-> HTML lets you format the agreement as a full web page -- with formatting and in the club's style. You can format the text in any online HTML editor and then paste the resulting HTML code into the agreement text field.
+> HTML lets you format the agreement as a full web page -- with formatting and in the club's style. You can format the text in any online HTML editor, for example [editorhtmlonline.com](https://editorhtmlonline.com/), and then paste the resulting HTML code into the agreement text field.
 
 ## Step 3. Choose the display rule
 
 In the **Consent** item, choose how the agreement is shown to the guest in Gizmo Client:
 
-- **Required** -- the agreement is shown at sign-in, and the guest does not get access to Gizmo Client features until they confirm their consent. It is not shown again at later sign-ins.
-- **Optional** -- the agreement is shown at sign-in, but the guest can skip it and get access to Gizmo Client features right away. It is not shown again at later sign-ins.
+- **Required** -- the agreement is shown at sign-in, and the guest does not get access to Gizmo Client features until they confirm their consent. If the guest declines it, it is shown again at the next sign-in; once accepted, it is not shown again.
+- **Optional** -- the agreement is shown at sign-in, but the guest can decline it and get access to Gizmo Client features right away. Once the guest has accepted or declined it, it is not shown again.
 - **Always Show** -- the agreement is shown every time the guest signs in.
 
 ## Step 4. Turn on the agreement and save
 
-1. Check that the **Status** toggle in the card is on -- otherwise the agreement is not shown in Gizmo Client.
+1. Check that the switch in the **Enable** section of the card is on -- otherwise the agreement is not shown in Gizmo Client.
 2. Save the card.
 
 If there are several agreements, set the order in which they are shown: in the table on the **User Agreements** page, drag the row by the drag handle <icon code="grip-vertical" /> on the left. In the same table, you can quickly turn the display of an agreement on or off with the **Enable** column, and open its card by double-clicking the row.

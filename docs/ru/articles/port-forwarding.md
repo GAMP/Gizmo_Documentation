@@ -37,7 +37,7 @@ order: 5
 
 -  заказать у провайдера белый IP-адрес;
 
--  или подключаться через VPN или туннель: ZeroTier, Tailscale, Radmin VPN, ngrok и т. п. Как это сделать -- в инструкции [«Как подключиться к серверу через VPN»](./../tutorials/operations/vpn-access.md).
+-  или подключаться через VPN или туннель: ZeroTier, Tailscale, Radmin VPN и т. п. Как это сделать -- в инструкции [«Как подключиться к серверу через VPN»](./../tutorials/operations/vpn-access.md).
 
 ## Как пробросить порт
 

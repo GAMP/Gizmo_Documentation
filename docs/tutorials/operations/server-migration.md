@@ -11,8 +11,8 @@ You need to move Gizmo when you replace the server PC, reinstall the system or m
 
 ## Step 1. Save the data from the old server
 
-1. Make a database backup -- manually with the DBMS tools, as described in [Backup](./../../configure/server/backup.md), or take the latest automatic copy (the built-in backup works only if MS SQL is installed on the same PC as the server).
-2. Copy the users' personal files folder. Its location is shown in **Settings -> Client -> File System**, the **User Storage Path** field. For details, see [File System](./../../configure/client/file-system.md).
+1. Make a database backup -- manually with the DBMS tools, as described in [Backup](./../../configure/server/backup.md), or take the latest automatic copy. The automatic copy is a Gizmo archive `BACKUP_<date>.GBK.ZIP` with the database, the server configuration file and the templates. The built-in backup works if the DBMS (MS SQL or PostgreSQL) is installed on the same PC as the server, and does not work in Docker.
+2. Copy the users' personal files folder. Its location is shown in **Settings -> Client -> File System**, the **User storage path** field. If the field is empty, the default `UserData` folder in the Gizmo Server folder is used -- copy it. For details, see [File System](./../../configure/client/file-system.md).
 3. Move the database copy and the folder to the new server or to external storage.
 
 ## Step 2. Prepare the new server
@@ -23,14 +23,20 @@ You need to move Gizmo when you replace the server PC, reinstall the system or m
 
 ## Step 3. Restore the database
 
-Restore the database from the backup with the DBMS tools -- for how to do this, see the "Manual backup and restore" section in [Backup](./../../configure/server/backup.md).
+On Windows, the easiest way is ConfigurationTool:
 
-Then run the setup wizard in ConfigurationTool and, on the **Database Settings** page, enter the name of the restored database -- you do not need to create a new one. For details, see [Gizmo Server setup wizard](./../../instalation/gizmo/self-hosted/gizmo-server/windows/setup-wizard.md).
+1. Open the **Gizmo Server Configuration Wizard** shortcut on the desktop.
+2. Choose **Restore database** and select the backup file. The tool accepts a Gizmo archive (`.ZIP`), a Microsoft SQL Server backup (`.BAK`) and a PostgreSQL dump (`.DUMP`).
+3. After the restore, the tool writes the connection to the restored database to `service.json` itself.
+
+When you restore from a Gizmo archive (`.ZIP`), `service.json` is replaced with the file from the archive, including the `Service` -> `Network` section (TCP address and port). If the new PC has a different network setup, check these settings. For the full procedure, see the "Restore database" section in [Configuration Tool](./../../usage/gizmo-server/configuration-tool.md).
+
+You can also restore a `.BAK` or `.DUMP` copy with the DBMS tools -- see the "Manual backup and restore" section in [Backup](./../../configure/server/backup.md). Then run the setup wizard in ConfigurationTool and, on the **Database Settings** page, clear the **Create New Database** checkbox and select the restored database from the list. For details, see [Gizmo Server setup wizard](./../../instalation/gizmo/self-hosted/gizmo-server/windows/setup-wizard.md).
 
 ## Step 4. Bring back personal files
 
 1. Copy the personal files folder to the new server.
-2. Start Gizmo Server, open Gizmo Manager and, in **Settings -> Client -> File System**, check that the **User Storage Path** points to this folder.
+2. Start Gizmo Server, open Gizmo Manager and, in **Settings -> Client -> File System**, check that the **User storage path** points to this folder. If you copied the default `UserData` folder into the Gizmo Server folder, the field can stay empty.
 
 ## Step 5. Check the subscription
 

@@ -47,6 +47,6 @@ The card opens on the **Challenges** tab: for a new challenge, with the <cmd tex
 
       -  **Time** -- the user gets time for completing the challenge. You set the amount of time in seconds.
 
-   -  **Claim at counter** -- if checked, the reward is not granted automatically: the customer claims it at the counter. Such rewards are marked **At counter**.
+   -  **Claim at counter** -- if checked, the reward is not granted automatically: the customer claims it at the counter. Such rewards are marked **At counter**. Product rewards are always handed over at the counter.
 
 -  **Media** -- the challenge image. Shown in Gizmo Client. The formats and ways to add an image are the same as for the [achievement card](./../achievements/achivement-card.md): JPG/JPEG, PNG, GIF, WEBP, BMP, SVG, uploading a file or pasting from the clipboard.

@@ -69,20 +69,20 @@ For how host groups work, see [Host Groups](./../../usage/gizmo-manager/stations
 
 ## Step 2. Set the general line rules
 
-Open **Settings -> Policies -> Queue**. The **Global Settings** block applies to all host groups and is a table of three columns: **Feature**, **Enable** and **After Minutes**.
+Open **Settings -> Policies -> Queue**. The **Global settings** block applies to all host groups and is a table of three columns: **Function**, **Enable** and **After minutes**.
 
-- **Grace Period Before Logout** -- for how many minutes after logging out a guest can sit at a seat of the same host group again, bypassing the line. This way, a guest who restarted their PC or is changing seats does not lose their seat. A few minutes is usually enough -- for example, 5.
-- **Next in Time** -- for how many minutes a guest from the line keeps priority for a host that became free. Set the time a guest needs to walk to the PC. If they do not log in, the seat also becomes available to the next guest in line.
-- **Removal Time** -- after how many minutes a guest for whom a seat became free, but who never logged in, is automatically removed from the line.
-- **Remove User from All Queues on Login** -- turn this on so that a guest who already sat at a PC automatically disappears from all lines and does not hold a seat in other groups.
+- **Logout grace period** -- for how many minutes after logging out a guest can log in again, bypassing the line. Only the time since the last logout is checked: the guest can sit at any host, not only one of the same host group. This way, a guest who restarted their PC or is changing seats does not lose their seat. A few minutes is usually enough -- for example, 5.
+- **Next in line time** -- for how many minutes a guest from the line keeps priority for a host that became free. Set the time a guest needs to walk to the PC. If they do not log in, the seat also becomes available to the next guest in line.
+- **Remove time** -- after how many minutes a guest for whom a seat became free, but who never logged in, is automatically removed from the line.
+- **Remove user from all queues on login** -- turn this on so that a guest who already sat at a PC automatically disappears from all lines and does not hold a seat in other groups.
 
 ## Step 3. Set up the line for each host group
 
 Below, the **Queue** block lists the host groups with their **Branch**. For each group, turn on what you need:
 
-- **Remove Enabled** -- guests are automatically removed from this group's line after the **Removal Time** from step 2.
-- **Enable Next in Queue** -- the **Next in Time** mode from step 2 starts working for this group.
-- **Enable Priorities** -- the user group priority from step 4 is taken into account for this group.
+- **Remove enabled** -- guests are automatically removed from this group's line after the **Remove time** from step 2.
+- **Enable next in line** -- the **Next in line time** mode from step 2 starts working for this group.
+- **Enable priorities** -- the user group priority from step 4 is taken into account for this group.
 
 ## Step 4. Set the user group priority
 
@@ -90,7 +90,7 @@ If regular or VIP guests should get a seat before others, set up the **Priority*
 
 1. Find the user group you need in the list.
 2. Drag it by the drag handle <icon code="grip-vertical" /> to the position you need: the higher the group is in the list, the higher its priority.
-3. Check that **Enable Priorities** is turned on in the **Queue** block for the host groups where priority should work.
+3. Check that **Enable priorities** is turned on in the **Queue** block for the host groups where priority should work.
 
 Save the settings. For a description of all fields, see [Queue](./../../configure/policies/queue.md) in the "Configure" section. For how to create user groups, see [User groups](./../staff/user-groups.md).
 
@@ -99,7 +99,7 @@ Save the settings. For a description of all fields, see [Queue](./../../configur
 Only an operator with the right permission can add guests to the line.
 
 1. Open **Settings -> Operators and permissions -> Permissions** and choose the permission set assigned to front-desk operators.
-2. In the **Queue** category, turn on the **Manage Queue** permission. The "Search" field helps you find it.
+2. In the **Waiting Lines** category, turn on the **Access** permission -- without it, the **Queue** section is not shown -- and the **Manage waiting lines** permission, which depends on it. The "Search" field helps you find them.
 3. Save the permission set.
 
 For all permissions, see [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md). For how the ready-made permission sets differ, see [Choosing a permission preset](./../staff/permission-presets.md).
@@ -107,8 +107,10 @@ For all permissions, see [Permission card](./../../configure/operators-and-permi
 ## Step 6. Add a guest to the line
 
 1. Open the **Queue** section on the left panel.
-2. Click **Add to Queue** in the upper-right corner.
-3. Choose the user and the host group whose seats they are ready to take.
+2. Click **Add to queue** in the upper-right corner. The **Add to waiting line** window opens.
+3. In **Select a host group**, choose the group whose seats the guest is ready to take, or **All** if any host will do.
+4. Find the users with the search field and select them -- you can add several at once. Guest accounts and users who are already logged in are not shown in the search.
+5. Click **Continue**.
 
 > [!WARNING]
 >
@@ -119,17 +121,17 @@ For all permissions, see [Permission card](./../../configure/operators-and-permi
 Above the table of waiting guests there are tabs: **All** and one for each host group. The table shows:
 
 - **Position** -- the guest's place in the line: the smaller the number, the sooner their turn comes;
-- **Time in Queue** -- how long the guest has been waiting;
-- **Estimated Time** -- when a suitable seat is expected to be free -- you can tell the guest right away;
-- **Planned Host** -- the gaming station that will be free first.
+- **Time in waiting line** -- how long the guest has been waiting;
+- **Estimated time** -- when a suitable seat is expected to be free -- you can tell the guest right away;
+- **Estimated host** -- the gaming station that will be free first.
 
 For all table columns, see [Queues](./../../usage/gizmo-manager/ochered.md) in the "Usage" section.
 
 ### When the guest's turn comes
 
-While there are guests in the line, a seat that becomes free in a suitable host group goes only to a guest from the line -- another guest cannot bypass the line and take this seat. The exception is a guest who has just logged out: within the **Grace Period Before Logout**, they can sit at a seat of the same group again.
+While there are guests in the line, a seat that becomes free in a suitable host group goes to a guest from the line -- another guest cannot bypass the line and take this seat. There are two exceptions: if the group has more free hosts than guests waiting for it, anyone can log in; and a guest who has just logged out can log in again within the **Logout grace period**.
 
-The seat does not stay idle if the guest from the line has stepped away: in the **Next in Time** mode, after the set number of minutes the seat also becomes available to the next guest in line. And if the guest does not log in within the **Removal Time**, they are removed from the line. All parameters are set in the queue policy -- see [Queue](./../../configure/policies/queue.md).
+The seat does not stay idle if the guest from the line has stepped away: in the **Next in line time** mode, after the set number of minutes the seat also becomes available to the next guest in line. And if the guest does not log in within the **Remove time**, they are removed from the line. All parameters are set in the queue policy -- see [Queue](./../../configure/policies/queue.md).
 
 ## Result
 
@@ -139,4 +141,4 @@ The waiting line works:
 - when a suitable seat becomes free, the next guest in line gets priority for it -- if they do not log in in time, the seat becomes available to the next one;
 - a guest who restarted their PC or is changing seats does not lose their seat because of the line -- within the grace period;
 - guests from groups with a higher priority get a seat sooner -- where priorities are turned on;
-- once a guest sits at a PC, they automatically disappear from all lines if **Remove User from All Queues on Login** is turned on.
+- once a guest sits at a PC, they automatically disappear from all lines if **Remove user from all queues on login** is turned on.

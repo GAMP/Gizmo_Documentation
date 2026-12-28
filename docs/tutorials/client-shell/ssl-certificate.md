@@ -63,32 +63,35 @@ To get rid of the error, install your own trusted SSL certificate in PFX format 
 
 ## Step 1. Prepare the certificate
 
-You will need an SSL certificate file in PFX format. Where to get a certificate and how to prepare the PFX file:
+You will need an SSL certificate file in PFX (PKCS#12) format together with its private key.
 
-> [!NOTE]
->
-> This section is under development.
+- The certificate must be issued for the name from the **Host name** field (see step 2) -- the name you will use to open the server in the browser.
+- Public certificate authorities issue certificates only for domain names you own, so a trusted certificate for the default name gizmo.local cannot be obtained from them. Use your own domain name, or a certificate from your organization's certificate authority that is trusted on the PCs from which Gizmo Manager is opened.
+- If the certificate came as separate files (a certificate and a private key), combine them into a PFX file with any certificate tool, for example OpenSSL.
+- The PFX file may be password-protected -- you will enter the password when uploading it.
+- Check the validity period: if the certificate cannot be loaded or expires in less than a day, the server uses the built-in self-signed certificate instead.
 
 ## Step 2. Check the protocol and hostname
 
-1. Open **Settings -> Server -> Network**, **Network Interface Settings** block.
+1. Open **Settings -> Server -> Network**, **Network interface settings** block.
 2. Make sure the https protocol is turned on. By default, http and https are selected on ports 80 and 443 respectively.
-3. Check the **Hostname** field -- the domain name the server is available at on the network. The default value is "gizmo.local" (access only on the local network).
+3. Check the **Host name** field -- the domain name the server is available at on the network. The default value is "gizmo.local" (access only on the local network).
 
 > [!WARNING]
 >
-> If Gizmo Server runs in Docker, the server ignores the port settings, and Gizmo Manager and Gizmo Server are not available at the default domain name (gizmo.local) -- this is how Docker containers work.
+> If Gizmo Server runs in Docker, inside the container it always listens on ports 8080 (http) and 8081 (https). The ports and the host name on this page do not change the container configuration -- they only tell clients at which address and ports the server is published. The server cannot be reached at gizmo.local in Docker: the mDNS responder that answers this name does not start in a container, so set the IP address or the domain name at which the container is published.
 
 Which values work for the hostname and how to set up network access to the server is explained in [Network access to Gizmo](./network-access.md).
 
 ## Step 3. Upload the certificate
 
-1. On the same **Settings -> Server -> Network** page, find the **PFX Certificate** block.
+1. On the same **Settings -> Server -> Network** page, find the **PFX Certificate** block. The block is shown only when **Https** or **Http & Https** is selected.
 2. Click **Browse** and select the certificate file.
+3. If the PFX file is password-protected, Gizmo Manager reports a loading error and offers to set the password -- enter it in the **Set Password** dialog.
 
 > [!NOTE]
 >
-> To go back to the built-in self-signed certificate, click **Clear** in the same block.
+> To go back to the built-in self-signed certificate, click **Clear** in the same block. The button appears after a certificate is uploaded.
 
 ## Step 4. Restart Gizmo Server
 
@@ -98,7 +101,7 @@ How to restart the server in each run mode and how to prepare guest sessions for
 
 ## Step 5. Check the connection
 
-Open Gizmo Manager in the browser at an address with your hostname -- for example, `https://gizmo.local/apps/manager/signin` -- and make sure the browser no longer shows a certificate error.
+Open Gizmo Manager in the browser at an address with your host name -- `https://<host name>/apps/manager/signin` -- and make sure the browser no longer shows a certificate error.
 
 ## Result
 

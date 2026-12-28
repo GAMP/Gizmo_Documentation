@@ -63,19 +63,19 @@ An app in Gizmo is a game or program that a guest can launch from the client she
 
 ## Step 1. Create the app card
 
-Go to <cmd text="Hosts"/> -> <cmd text="Apps"/> -> <cmd text="Create App"/> and fill in:
+Go to <cmd text="Hosts"/> -> <cmd text="Apps"/> -> <cmd text="Create application"/> and fill in:
 
--  **Name** -- what the guest sees in the shell. Add a cover as well -- for icons and covers of Steam games, [steamgriddb.com](https://www.steamgriddb.com) is handy: it already has covers for almost everything on Steam.
+-  **Title** -- what the guest sees in the shell. Add a cover as well -- for icons and covers of Steam games, [steamgriddb.com](https://www.steamgriddb.com) is handy: it already has covers for almost everything on Steam.
 
--  **Default Group** and **Category** in the **App Organization** section -- they define where the app appears in the shell and how it can be filtered.
+-  **Application Group** and **Application Category** in the **Application organization** section. The category defines how the app can be filtered in the shell. App groups (you can select several) limit which apps are shown: if a host group has an app group set, the shell on its PCs shows only the apps of that group.
 
-**IMAGE: app card with the Name, cover, Default Group and Category fields**
+**IMAGE: app card with the Title, cover, Application Group and Application Category fields**
 
 Save the card and open it again -- now you can add an executable to it.
 
 > [!TIP]
 >
-> If you are adding not one or two games but the club's entire catalog (which easily reaches fifty titles), do not try to do it all in one sitting. Split the games into categories in advance -- shooters, strategy games, sports simulators -- before you start creating cards, and fill in the default group correctly right away. Re-sorting fifty already created apps into categories after the fact takes much longer than doing it as you go.
+> If you are adding not one or two games but the club's entire catalog (which easily reaches fifty titles), do not try to do it all in one sitting. Split the games into categories in advance -- shooters, strategy games, sports simulators -- before you start creating cards, and fill in the app group and category correctly right away. Re-sorting fifty already created apps into categories after the fact takes much longer than doing it as you go.
 
 ## Step 2. Add an executable
 
@@ -83,11 +83,11 @@ Click **\+ Create Executable** inside the card and fill in:
 
 -  **Caption** -- the shortcut name the guest will see, and an icon for it (you can also get it from steamgriddb.com).
 
--  **Availability** -- the branches where this shortcut should appear. If availability is not turned on for the right branch, the shortcut will not be visible anywhere, and you will spend half an hour looking for what is wrong.
+-  **Status** -- the main switch shows or hides the executable in the shell; it is on by default. In the table below it, turn on **Enable** for the branches where the executable should be available.
 
-**IMAGE: executable card with the Caption and Availability fields**
+**IMAGE: executable card with the Caption and Status fields**
 
--  **Executable Path** -- the path on the client PC (not on the server) used to launch the app. **Working Directory** -- the folder that contains this file, without the file name.
+-  **Executable path** -- the path on the client PC (not on the server) used to launch the app. **Working directory** -- the folder that contains this file, without the file name.
 
 > [!TIP]
 > 
@@ -101,27 +101,27 @@ Click **\+ Create Executable** inside the card and fill in:
 >
 > **IMAGE: File Explorer address bar with the path to the Steam folder**
 >
-> 1. In the **Executable Path** field, enter this path and add the name of the file to launch at the end: `C:\Program Files (x86)\Steam\steam.exe`. In the **Working Directory** field, enter just the folder path, without the file name: `C:\Program Files (x86)\Steam`.
+> 1. In the **Executable path** field, enter this path and add the name of the file to launch at the end: `C:\Program Files (x86)\Steam\steam.exe`. In the **Working directory** field, enter just the folder path, without the file name: `C:\Program Files (x86)\Steam`.
 >
-> **IMAGE: Executable Path and Working Directory fields filled in for Steam**
+> **IMAGE: Executable path and Working directory fields filled in for Steam**
 
 To launch a specific game from the shell, not just the launcher, enter the game's launch command in the **Arguments** field -- for example, `steam://rungameid/730` for Counter-Strike 2. Paths and arguments for Steam, Epic, Riot, Ubisoft, Battle.net, Microsoft Store apps and system programs are in the reference [Paths and launch arguments for launchers and applications](./launch-arguments.md).
 
 ## Step 3. Set up the launch options
 
-In the **Launch Options Organization** section, we recommend turning on **Auto Launch** and **Monitor Children** -- for the vast majority of games, this is enough for everything to work smoothly.
+In the **Executable organization** section, select **Auto Launch** and **Monitor Children** in the **Executable Options** field. We recommend these two options -- for the vast majority of games, this is enough for everything to work smoothly.
 
 -  **Auto Launch** -- launches the app right after the preliminary actions (deployments, tasks). If it is off, the guest has to click launch twice: the first time to run the preliminary actions, the second time to confirm the launch. This is not an autostart of the app when the PC turns on.
 
 -  **Monitor Children** -- lets Gizmo Client track child processes started by the app (for example, separate launchers or anti-cheat modules), not just the executable itself.
 
-**IMAGE: Launch Options Organization section with Auto Launch and Monitor Children turned on**
+**IMAGE: Executable organization section with Auto Launch and Monitor Children selected in Executable Options**
 
 Save the settings -- the app is ready.
 
 ## Step 4. Check that the app appears for guests
 
-The app appears in the shell on all client PCs where it is installed in the specified path. If the path does not match on at least one PC, the shortcut will not be shown there. When there are problems, first check that the game's installation path matches the path in the executable -- this is the cause of nine problems out of ten.
+The app appears in the shell on all client PCs where it is installed in the specified path. If the path does not match on at least one PC, the shortcut will not be shown there. The exception is an executable with a linked deployment profile: its shortcut is shown even before the files are on the PC, because the deployment copies them on launch (see [How to set up automatic game updates](./game-auto-update.md)). When there are problems, first check that the game's installation path matches the path in the executable -- this is the cause of nine problems out of ten.
 
 ## Result
 

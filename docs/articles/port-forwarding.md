@@ -37,7 +37,7 @@ If your address is private:
 
 -  order a public IP address from your provider;
 
--  or connect through a VPN or a tunnel: ZeroTier, Tailscale, ngrok and similar services.
+-  or connect through a VPN or a tunnel: ZeroTier, Tailscale, Radmin VPN and similar services.
 
 ## How to forward a port
 

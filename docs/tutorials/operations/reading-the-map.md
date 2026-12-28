@@ -92,13 +92,15 @@ For all card fields, see [Computer card](./../../usage/gizmo-manager/stations/co
 ## Step 3. Arrange the seats as in the room
 
 1. Open the **Map** section on the left panel and choose the layout you need in the layout switcher above the plan.
-2. Turn off **Map Lock Mode** -- it is on by default, and seats cannot be moved.
+2. Turn off **Map lock** -- it is on by default, and seats cannot be moved.
 3. Drag the tiles so that they repeat the room layout: rows, zones, separate booths.
-4. Turn **Map Lock Mode** back on so that you do not move seats by accident during work.
+4. Turn **Map lock** back on so that you do not move seats by accident during work.
 
 > [!TIP]
 >
-> If the arrangement did not work out, click **Reset** -- all gaming stations return to their initial position. The button is available only while map lock mode is off.
+> If the arrangement did not work out, click **Reset** -- all gaming stations return to their initial position. The button is available only while the map lock is off.
+
+**Reset** and **Map lock** are shown only in graphic mode and only to an operator with the **Edit** permission in the **Host layouts** category.
 
 If you do not need a graphical plan, switch the **map view mode** to list mode -- then all gaming stations are shown as a list according to the selected filter.
 
@@ -111,11 +113,12 @@ Counters are shown above the plan:
 - **Occupied** -- how many seats are currently taken by guests;
 - **Available Soon** -- how many seats will be free within 5 minutes. Handy when a guest asks how long they have to wait.
 
-The tile color shows the seat state: green -- the host is free, and you can log a guest in on it; gray -- the host is turned off, so turn it on first with **Hosts -> Turn On**. The info button on the map explains the other statuses and icons on the tiles.
+The tile color shows the seat state: green -- the host is free, and you can log a guest in on it; gray -- the host is turned off, so turn it on first with **Hosts -> Turn on**. The info button on the map explains the other statuses and icons on the tiles.
 
-> [!NOTE]
->
-> This section is under development.
+The info window has two lists:
+
+- **Host statuses** -- **Offline**, **Online**, **In use**, **In use – disconnected**, **In use – maintenance** and **Maintenance** (admin mode);
+- **Host indicators** -- icons on the tile: **Reserved**, **Reservation on going**, **Reservation active**, **Session paused**, **5 min left**, **Reserved guest**, **Security disabled**, **Out of order** and **Locked**.
 
 ## Step 5. Work with gaming stations
 
@@ -123,41 +126,41 @@ Select one gaming station on the map or several at once -- the actions become av
 
 **A guest came in and wants to play**
 
-- **Sales** (**POS** group, CTRL+S) -- opens the sale window for the selected seat. If nobody is on it, a guest is created that you can then log in. If a registered guest is already logged in on the PC, the sale goes to their account.
-- **Log In** (**Users** group, CTRL+L) -- opens the **Advanced Login** window and manually logs a guest account or a one-time account in on the seat.
+- **Sell** (**POS** group, CTRL+S) -- opens the sale window for the selected seat. If nobody is on it, a guest is created that you can then log in. If a registered guest is already logged in on the PC, the sale goes to their account.
+- **Login** (**Users** group, CTRL+L) -- opens the **Advanced Login** window and manually logs a guest account or a one-time account in on the seat.
 - **Deposit** (CTRL+D) -- tops up the deposit of the guest sitting at this PC.
 
 **A guest wants to change seats or is leaving**
 
 - **Move User** -- moves the guest to another seat: choose where to move them. The logout action set in the shell settings runs on the PC that became free.
-- **Log Out** (CTRL+ALT+L) -- ends the guest's session on the PC.
-- **Close Balance** (**Other Actions**) -- logs out of the guest's account and puts all their invoices up for payment.
+- **Logout** (CTRL+ALT+L) -- ends the guest's session on the PC.
+- **Close balance** (**Other actions**, CTRL+B) -- logs out of the guest's account and puts all their invoices up for payment.
 
 **Something is wrong with the PC**
 
-- **Restart Shell** (**Hosts** group) -- restarts Gizmo Client without restarting the computer itself. The first thing to try if the shell froze or did not pick up new settings.
-- **Restart** (CTRL+R), **Shut Down** (CTRL+ALT+T), **Turn On** (CTRL+T) -- the **Hosts** group, they control PC power. **Turn On** works through Wake On LAN and works only if it is set up on the client PC.
-- **Out of Order** (**System**) -- marks the PC as faulty: the shell interface is covered with an "out of order" message, and a guest will not sit at a broken machine. **In Order** puts the PC back into service.
+- **Restart shell** (**Shell**) -- restarts Gizmo Client without restarting the computer itself. The first thing to try if the shell froze or did not pick up new settings.
+- **Restart** (CTRL+R), **Turn off** (CTRL+ALT+O), **Turn on** (CTRL+O) -- the **Hosts** group, they control PC power. **Turn on** works through Wake On LAN and works only if it is set up on the client PC.
+- **Out of order** (**System**) -- marks the PC as faulty: the shell interface is covered with an "out of order" message, and a guest will not sit at a broken machine. **In order** puts the PC back into service.
 - **Lock** and **Unlock** (**System**) -- locks the PC with a "Locked" message over the shell and removes the lock.
 
 **You need to see what is on the screen**
 
-- **View** (**System**) -- shows the PC screen without control: you will not take over the guest's cursor and keyboard by accident.
-- **Remote Access** (**System**) -- connects to the PC with control of the cursor and keyboard. You can switch modes right in the remote access window.
+- **View** -- shows the PC screen without control: you will not take over the guest's cursor and keyboard by accident.
+- **Remote control** -- connects to the PC with control of the cursor and keyboard. You can switch modes right in the remote access window.
 
 **You need to work on the PC without restrictions**
 
-- **Enable Admin Mode** (**Shell**) -- removes all security, minimizes the shell and gives access to the operating system. **Disable Admin Mode** returns the PC to normal mode.
-- **Disable Security** and **Enable Security** (**System**) -- turn security profiles on the PC off and on.
+- **Admin mode on** (**Shell**) -- removes all security, minimizes the shell and gives access to the operating system. **Admin mode off** returns the PC to normal mode.
+- **Security disable** and **Security enable** (**System**) -- turn security profiles on the PC off and on.
 
 **Equipment and guest data**
 
-- **Issue** and **Receive** (**Assets** group) -- issue equipment to a guest and take it back.
-- **User Card** -- opens the card of the guest logged in on the PC.
+- **Check out** and **Check in** (**Assets** group) -- issue equipment to a guest and take it back.
+- **View user** -- opens the card of the guest logged in on the PC.
 
 > [!TIP]
 >
-> Some actions require permissions in the **Management** category of the operator's permission set: for example, **Power On Hosts** for the **Turn On** command, **Remote Control** and **View Remote Control** for remote access. For all permissions, see [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md).
+> Some actions require permissions in the **Management** category of the operator's permission set: for example, **Turn on endpoints** for the **Turn on** command, **Remote control** and **Remote control view** for remote access. For all permissions, see [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md).
 
 For a description of all map actions and elements, see [Map](./../../usage/gizmo-manager/map/_index.md) and [Remote access](./../../usage/gizmo-manager/map/remote-access.md).
 

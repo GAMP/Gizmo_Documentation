@@ -63,36 +63,32 @@ A regular guest is better off with their own account: money on the deposit, purc
 
 ## Step 1. Check the password policy
 
-The password policy sets the requirements for a customer's password. If a password does not meet them, it cannot be saved -- so first check which requirements are turned on.
+The password policy sets the requirements for a customer's password. It applies when the customer sets or changes a password in Gizmo Client: if a password does not meet the requirements, it cannot be saved -- so first check which requirements are turned on.
 
-1. Open **Settings -> Client -> Shell**, the **Password Policy** block.
-2. Set the **Minimum Password Length** and the **Maximum Password Length**.
-3. In the **Password Must Contain** field, mark the required character groups: **lowercase letters**, **uppercase letters**, **digits**. You can turn on several requirements at once.
-
-> [!WARNING]
->
-> Changes in the **Shell** section take effect only after Gizmo Client is restarted.
-
-> [!TIP]
->
-> If a password for a customer account is not saved, most often it does not meet the policy: for example, uppercase letters are required, but the password is typed only in lowercase. Come up with a password that meets the requirements, or relax them. Keep in mind that simpler passwords are easier to guess.
-
-## Step 2. Prepare a group for new customers
-
-New accounts go to the group marked as the **Default Group** in the list of groups. The group defines the guest's discount, the hosts available to them and what they can pay for time with.
-
-1. Open **Users -> User Groups** and check which group is marked in the **Default Group** column.
-2. Open the card of this group by double-clicking its row and check the main blocks:
-   - **Required User Information** -- the pencil icon opens a window where you mark the required fields of the customer card: **First Name**, **Last Name**, **Date of Birth**, **Email**, **Phone** and others;
-   - **Billing** -- the allowed sources of payment for time: **Time Product** and **Deposits**;
-   - **Settings** -- **Login from Manager** (the operator can sit the guest at a host from Gizmo Manager) and **Login from Host** (the guest logs in on their own on the client PC).
-3. Save the card.
-
-How to make another group the default group:
+1. Open **Settings -> Client -> Shell**, the **Password protection** block.
+2. Set the **Minimum password length** and the **Maximum password length** (4 and 24 by default).
+3. In the **Password must contain** field, mark the required character groups: **Lowercase letters**, **Uppercase letters**, **Numbers** (all off by default). You can turn on several requirements at once.
 
 > [!NOTE]
 >
-> This section is under development.
+> Gizmo Server sends the **Shell** settings to Gizmo Client when the client connects to the server and every time a user logs in. Changes take effect on the next client connection or user login.
+
+> [!TIP]
+>
+> If a customer cannot save a password in Gizmo Client, most often it does not meet the policy: for example, uppercase letters are required, but the password is typed only in lowercase. Come up with a password that meets the requirements, or relax them. Keep in mind that simpler passwords are easier to guess.
+
+## Step 2. Prepare a group for new customers
+
+New accounts go to the group marked as the **Default group** in the list of groups. The group defines the guest's discount, the hosts available to them and what they can pay for time with.
+
+1. Open **Users -> User Groups** and check which group is marked in the **Default group** column.
+2. Open the card of this group by double-clicking its row and check the main blocks:
+   - **Required user information** -- the pencil icon opens a window where you mark the required fields of the customer card: **First name**, **Last name**, **Birth date**, **Email**, **Phone** and others;
+   - **Billing** -- the allowed sources of payment for time: **Time offer** and **Deposits**;
+   - **Settings** -- **Login from manager** (the operator can sit the guest at a host from Gizmo Manager) and **Login from host** (the guest logs in on their own on the client PC).
+3. Save the card.
+
+How to make another group the default group: open its card and click <cmd text="Set as default group"/> in the top right corner. The button is not shown for the current default group and for groups with **Guests only** in the **Used for** field. It requires the **User group -> Edit** permission.
 
 How to create and set up groups is described in [User groups](./user-groups.md), and all card fields are in the [User group card](./../../usage/gizmo-manager/users/user-groups/user-group-card.md) article.
 
@@ -101,53 +97,53 @@ How to create and set up groups is described in [User groups](./user-groups.md),
 **Manually at the front desk**
 
 1. Open the **Users** section -- the **Users** tab opens first.
-2. Click **Create User** in the top right corner -- an empty user card opens.
-3. In the **User Information** block, fill in the **First Name**, **Last Name** and **Username** -- this is the login the guest uses to log in to the client shell, and the field is required. If needed, enter the **Email**, **Phone** and **Mobile Phone**, as well as the required fields marked in the group.
-4. In the **User Organization** block, check the **User Group**. For regular customers, **Members** works -- this is the group of registered customers.
+2. Click **Create user** in the top right corner -- an empty user card opens.
+3. In the **User overview** block, fill in the **First name**, **Last name** and **Username** -- this is the login the guest uses to log in to the client shell, and the field is required. If needed, enter the **Email**, **Mobile phone** and **Additional phone**, **Gender** and **Birth date**, as well as the required fields marked in the group.
+4. In the **User organization** block, check the **User group**. For regular customers, **Members** works -- this is the group of registered customers.
 5. Click **Save** in the top right corner -- the user appears in the general list.
 
-The card also has other blocks: **Status** (the **Account Disabled** and **Request User Info** checkboxes), **Notes** and **Attributes**.
+The card also has other blocks: **Address**, **Individual ID number**, **Status** (the **Account is disabled** and **Request user data** checkboxes), **Notes** and **Attributes**.
 
-How to set a password when you create an account:
-
-> [!NOTE]
->
-> This section is under development.
+The user card has no password field: the operator does not set the password. The guest sets it on their own -- after the first login without a password, Gizmo Client asks them to set one that meets the password policy (see step 1).
 
 **Self-registration by the guest**
 
-A guest can register on their own, without an operator. Open **Settings -> Client -> Shell**, the **User Registration** block:
+A guest can register on their own, without an operator. Open **Settings -> Client -> Shell**, the **User registration** block:
 
-- **Client Registration** -- a self-registration screen appears in Gizmo Client;
-- **Web Registration Portal** -- the registration screen becomes available on the web portal. You can open the portal link in **Settings -> Other -> About**, the **Modules** block -> **User Registration Portal** -- see the [About](./../../configure/others/about.md) article;
-- **Registration Confirmation** -- email or phone verification is requested at registration; the method is chosen after you turn on the option;
-- **Password Recovery** -- a password recovery screen appears in Gizmo Client; the method (email or phone) is chosen after you turn on the option.
+- **Client registration** -- a self-registration screen appears in Gizmo Client;
+- **Web portal registration** -- the registration screen becomes available on the web portal. You can open the portal link in **Settings -> Other -> About**, the **Modules** block -> **User registration portal** -- see the [About](./../../configure/others/about.md) article;
+- **Mobile app registration** -- registration in the mobile app;
+- **Registration verification** -- shown only when **Client registration** or **Web portal registration** is on. When on, the guest confirms their email or phone with a code at registration.
+
+Password recovery is turned on in the separate **Password recovery** block: **Client password recovery** adds a password recovery screen to Gizmo Client, **Mobile app password recovery** -- to the mobile app.
+
+Which channels (email, SMS, Telegram) are used for the codes and in what order is set only in **Settings -> Client -> Verification methods**.
 
 > [!WARNING]
 >
-> For registration confirmation and password recovery, set up the communication method for the selected method -- for more details, see the [Communication methods](./../../configure/server/communication-methods.md) article.
+> Set up message delivery for the channels you use: for email -- [SMTP Settings](./../../configure/server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../../configure/server/plugins/add-new-plugin.md).
 
 **Email and SMS templates with the confirmation code.** You can change the text of the message the guest gets at registration:
 
-1. On the server, open the `C:\Program Files\NETProjects\Gizmo Server\templates` folder.
-2. For the email, rename the `RegisterByCodeWithEmail.example` file to `RegisterByCodeWithEmail`; for SMS, rename `RegisterByCodeWithMobile.example` to `RegisterByCodeWithMobile`.
+1. On the server, open the `templates` folder in the Gizmo Server folder (by default `C:\Program Files\NETProjects\Gizmo Server\templates`).
+2. For the email, rename the `registerbycodewithemail.example.cshtml` file to `registerbycodewithemail.cshtml`; for SMS, rename `registerbycodewithmobile.example.txt` to `registerbycodewithmobile.txt`. Keep the file extensions.
 3. Change the text in any text editor and save the file.
 
 To make the guest accept the club rules at registration, set up the [user agreement](./../client-shell/user-agreement.md).
 
 **Many customers at once**
 
-If you already have a customer database in an Excel spreadsheet, upload it with the **Import Users** button: specify the **Phone Country Code** and drag the file into the upload area (`.xls`, `.xlsx` and other formats, up to 50 MB). The **User Audit** window finds and merges duplicate records of the same person.
+If you already have a customer database in an Excel spreadsheet, upload it with **Actions -> Import users** (while the list is empty, the page also shows an **Import users** button): specify the **Phone number country code** and drag the file into the upload area (`.xls`, `.xlsx` and other formats, up to 50 MB). The **User audit** window (**Actions -> Audit users**) finds and merges duplicate records of the same person.
 
 ## Step 4. Assign a group to the customer
 
 If the guest should go not to the default group but, for example, to "Regulars" or "VIP", change their group:
 
-1. Find the guest in the **Users** list -- for example, with **Search** or the **User Group** filter.
+1. Find the guest in the **Users** list -- for example, with **Search** or the **User group** filter.
 2. Open the guest's card by double-clicking the row.
-3. In the **User Organization** block, select the **User Group** you need and click **Save**.
+3. In the **User organization** block, select the **User group** you need and click **Save**.
 
-The guest's current group is shown in the **User Group** column of the list.
+The guest's current group is shown in the **User group** column of the list.
 
 ## Step 5. Top up the deposit
 
@@ -155,8 +151,8 @@ A customer has two different values: **Deposits** -- the amount on the deposit, 
 
 Most often, the deposit is topped up through the register:
 
-1. Open **POS -> Sales** and find the guest by login or phone number in the **Search or create user/guest** field.
-2. Click **Add Deposit** next to the **Payment** button.
+1. Open **POS -> Sales** and find the guest by login or phone number in the **Search or create a user/guest** field.
+2. Click **Add deposit** next to the **Payment** button.
 3. In the **Deposit** window, enter the amount in the **Enter amount** field and click **Apply** -- a **Deposit** line appears in the cart.
 4. Click **Payment**, choose the method -- for example, **Cash** -- and click **Pay**.
 
@@ -177,23 +173,23 @@ The history of top-ups and charges is in **POS -> Deposits** and on the **Deposi
 
 ## Step 6. Sit the guest at a host
 
-- The guest logs in to the shell on their own, with their login and password -- if **Login from Host** is turned on in their group.
-- The operator can sit the guest down themselves: select the record in the list and click **Log In** (`CTRL+L`). To end the session, click **Log Out** (`CTRL+ALT+L`).
+- The guest logs in to the shell on their own, with their login and password -- if **Login from host** is turned on in their group.
+- The operator can sit the guest down themselves: select the record in the list and click **Login** (`CTRL+L`). To end the session, click **Logout** (`CTRL+ALT+L`). This requires **Login from manager** in the guest's group and the operator's **Login users** permission (for guest accounts -- **Login guests**).
 
 ## Guests without an account
 
 A one-time visitor does not have to register: they can play as an unregistered customer from a guest group. For this:
 
-- in the group card, the **Used For** field must be set to **Guests Only** or **Registered and Guests**;
-- in the cards of the time products and products the guest will buy, the **Unregistered** option must be turned on. For more details, see the [Time product card](./../../configure/finance/time-products/time-product-card.md) and [Product card](./../../usage/gizmo-manager/magazin/products/kartochka-produkta.md) articles.
+- in the group card, the **Used for** field must be set to **Guests only** or **Members & Guests**;
+- in the cards of the time products and products the guest will buy, the **Non-customer** option must be turned on. For more details, see the [Time product card](./../../configure/finance/time-products/time-product-card.md) and [Product card](./../../usage/gizmo-manager/magazin/products/kartochka-produkta.md) articles.
 
 ## Password reset
 
 If a guest forgot their password:
 
 1. Open the guest's card by double-clicking the row in the **Users** list.
-2. Click **Actions** in the top right corner of the card and select **Reset Password**.
-3. Confirm the action with the **Reset Password** button in the dialog.
+2. Click **Actions** in the top right corner of the card and select **Reset password**.
+3. Confirm the action with the **Reset password** button in the dialog.
 
 The reset takes effect immediately: the password is cleared, the guest logs in with the login only and sets a new password after logging in.
 
@@ -204,12 +200,12 @@ The reset takes effect immediately: the password is cleared, the guest logs in w
 ## Ban and deletion
 
 - **Ban** -- blocks the guest's access to hosts. A ban can be permanent -- until **Unban** -- or for a set period. Ban reasons are set in advance as a list in **Settings -> Policies -> Ban Reasons**, so that you do not have to type free text every time. For more details, see the [Ban reasons](./../../configure/policies/ban-reasons/_index.md) article.
-- **Unban** -- removes the ban. The **Unban**, **Delete**, **Hard Delete** and **Restore** actions are in the **"..." -> Other Actions** menu.
+- **Unban** -- removes the ban. The **Ban**, **Unban**, **Delete**, **Hard delete** and **Restore** actions are in a separate group of the **"..."** menu of the record (not in **Other actions**). **Delete** moves the account to the deleted ones, from where it can be restored with **Restore**; **Hard delete** removes it for good.
 - You can find banned and deleted records with the **Banned** and **Deleted** filters above the table.
 
 > [!NOTE]
 >
-> The operator needs permissions for these actions. In the permission card, the **User** category has separate permissions: **Create**, **Reset Password**, **Change User Group**, **Ban User**, **Unban User**, **Delete**, **Permanent Delete**, and the **Sales** category has **Deposit**. For more details, see the [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md) article.
+> The operator needs permissions for these actions. In the permission card, the **User** category has separate permissions: **Create user (full)** / **Create user (basic)**, **Reset password**, **Change usergroup**, **Login users**, **Login guests**, **Ban user**, **Unban user**, **Delete**, **Hard delete**, and the **Sales** category has **Deposit** and **Withdraw**. For more details, see the [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md) article.
 
 ## Result
 

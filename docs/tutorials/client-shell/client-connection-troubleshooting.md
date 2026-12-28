@@ -72,7 +72,13 @@ You may have connected more gaming stations than the subscription allows, or the
 
 -  The client PC must be on the same local network as the server. Automatic discovery works only within one subnet: if the PC and the server are on different subnets (for example, behind different routers), the client will not find the server. How to check this and how to find the server's local IP is explained in [Network access to Gizmo](./network-access.md).
 
--  In the server settings, in <cmd text="Settings"/> -> <cmd text="Server"/> -> <cmd text="Network"/> -> <cmd text="Connection Rules"/>, **Automatic Discovery** and **Hostname Recovery** must be turned on -- without them, client PCs do not connect automatically, and this is one of the most common causes of the problem.
+-  Check the rules in <cmd text="Settings"/> -> <cmd text="Server"/> -> <cmd text="Network"/>, **Connection rules** block (all rules are off by default):
+
+   -  **Auto discovery** -- the server broadcasts its address on the club network, so client PCs find it by themselves. If it is off, the client connects only if the server address is set in the client manually. The server reads this rule at startup: after turning it on, restart Gizmo Server. The rule is not shown when the server runs in a container.
+
+   -  **Registered only** -- when it is on, the server rejects new computers. Such a PC does not appear in <cmd text="Hosts"/> -> <cmd text="Computers"/>: add it manually or turn the rule off for a while.
+
+   More in [Network](./../../configure/server/network.md).
 
 -  Check that an antivirus or firewall on the client PC or on the server is not blocking the connection -- Gizmo Client and Gizmo Server must be able to exchange data freely over the local network.
 
@@ -92,7 +98,7 @@ You may have connected more gaming stations than the subscription allows, or the
 
 -  Open <cmd text="Hosts"/> -> <cmd text="Computers"/> -- the PC should appear here at least once after it successfully connects to the server. If the PC does not appear at all, the problem is at the network or client installation level, not the assignment, and there is no point looking further in the host settings.
 
--  If the PC appears but does not work as expected, check that it has a **Branch**, a **Host Group** and a **layout** -- without them, the PC is not shown on the club map in the <cmd text="Map"/> section. Without a host group, Gizmo Client does not connect at all: an error appears on the PC screen.
+-  If the PC appears but does not work as expected, check that it has a **Host Group** and a **layout** -- without them, the PC is not shown on the club map in the <cmd text="Map"/> section. The PC's branch is defined by its host group; the **Branch** field in the computer card only narrows down the **Host Group**, **Layouts** and **Controller** lists.
 
 ## Step 5. If nothing helped, contact support
 

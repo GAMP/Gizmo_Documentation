@@ -61,14 +61,14 @@ A familiar situation: a guest leaves, the next one sits down at the PC -- and fi
 
 Setting this up once when you launch the club is much easier than explaining to an unhappy guest later why someone else's game progress turned up in their session.
 
-## Step 1. Turn on restart on sign-out
+## Step 1. Check restart on sign-out
 
 The main tool for this is already in the general shell settings.
 
-1. Open <cmd text="Settings"/> -> <cmd text="Client"/> -> <cmd text="Shell"/> -> **Logout Action**.
-2. Select **Restart**. The computer fully restarts after the guest's session ends -- this resets all running apps and local launcher sessions that do not keep the sign-in separately from the system.
+1. Open <cmd text="Settings"/> -> <cmd text="Client"/> -> <cmd text="Shell"/> -> **Logout action**.
+2. Make sure **Reboot** is selected (this is the default value). The computer fully restarts after the guest's session ends -- this resets all running apps and local launcher sessions that do not keep the sign-in separately from the system.
 
-We recommend choosing **Restart** rather than softer options such as "Close All Programs" -- the difference looks small at first glance, but it is exactly what separates a clean PC from a PC with someone else's open sessions.
+We recommend keeping **Reboot** rather than softer options such as **Close Programs** -- the difference looks small at first glance, but it is exactly what separates a clean PC from a PC with someone else's open sessions.
 
 > [!WARNING]
 >
@@ -76,7 +76,7 @@ We recommend choosing **Restart** rather than softer options such as "Close All 
 
 ## Step 2. Check related client session settings
 
--  **End Pending Sessions** and **Log Out Disconnected Clients** in <cmd text="Settings"/> -> <cmd text="Client"/> -> <cmd text="Shell"/>, **User Session** block -- they control automatically ending the session when the connection between the server and the client is lost, not cleaning up the game launchers themselves, but they also affect how quickly a "stuck" guest session closes if something goes wrong on the network.
+-  **Terminate pending sessions** and **Logout disconnected clients** in <cmd text="Settings"/> -> <cmd text="Client"/> -> <cmd text="Shell"/>, **User session** block -- they control automatically ending the session when the connection between the server and the client is lost, not cleaning up the game launchers themselves, but they also affect how quickly a "stuck" guest session closes if something goes wrong on the network. On a new database both options are on, and the session ends 180 seconds after the connection is lost (the **Timeout [Seconds]** field).
 
 ## Step 3. Add cleanup tasks on user sign-out
 
@@ -84,8 +84,8 @@ For launchers that remember the sign-in even after a restart, set up a script th
 
 1. Open <cmd text="Hosts"/> -> <cmd text="Tasks"/> and create a task of the **Script** type. More in [Tasks](./../../usage/gizmo-manager/stations/zadachi.md).
 2. Select the **Script Type**: **Batch** for commands or **Registry Script** for `.reg` scripts, and paste the script for the launcher you need from the list below.
-3. Turn on **Hidden Task Execution**.
-4. On the **Task Activations** tab, assign the task to the **User Logout** event -- see [Task Activations](./../../usage/gizmo-manager/stations/task-activations.md).
+3. Turn on **Invisible**.
+4. On the **Task Activations** tab, assign the task to the **Logout** event -- see [Task Activations](./../../usage/gizmo-manager/stations/task-activations.md).
 
 > [!WARNING]
 >
@@ -153,6 +153,7 @@ FACEIT -- **Batch**:
 
 ```
 rmdir /S /Q "%AppData%\FACEIT"
+rmdir /S /Q "%AppData%\com.faceit\FACEIT"
 ```
 
 FACEIT AC -- **Registry Script**:

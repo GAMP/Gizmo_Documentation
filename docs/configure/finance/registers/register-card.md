@@ -19,7 +19,7 @@ The register card opens when you create a new register or double-click an existi
 
 -  **Name** -- the name of the register. This field is required.
 
--  **Start Cash** -- the amount of cash a shift on this register opens with.
+-  **Start Cash** -- the amount of cash planned for the start of a shift on this register.
 
 -  **Idle Timeout** -- the idle timeout of the register in seconds. Empty by default (**Disabled**).
 

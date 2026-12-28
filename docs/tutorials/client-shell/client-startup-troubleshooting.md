@@ -11,10 +11,6 @@ Go through the steps in order and check after each one whether the shell starts.
 >
 > If the PC does not connect to the server at all (red server icon, the PC does not appear in Gizmo Manager), use another guide -- [Client PC connection issues](./client-connection-troubleshooting.md).
 
-> [!TIP]
->
-> First try the automatic client PC repair tool -- **[LINK: Gizmo Client repair tool]**. It fixes most of the problems described below; after the fix, the PC restarts. If the problem remains, go on to the steps below.
-
 ## Step 1. Repair or install WebView2
 
 Gizmo Client runs on the Microsoft Edge WebView2 component. If it is missing or damaged, the shell does not start.
@@ -48,7 +44,7 @@ The shell may fail to start if something ends or replaces the `explorer.exe` (Fi
 
 ## Step 4. Delete the cache folder
 
-On the client PC, delete the `C:\ProgramData\NETProjects` folder and restart the PC.
+On the client PC, delete the Gizmo Client cache folder `C:\ProgramData\NETProjects\Gizmo Client` and restart the PC. Do not delete the whole `NETProjects` folder: other NETProjects programs installed on the PC may keep their data there too.
 
 ## Step 5. Check services that take a long time to start
 
@@ -76,7 +72,7 @@ If nothing helped, reinstall the system. Use only official images from the [Micr
 
 If on some PCs the client occasionally does not start by itself after the PC turns on, check two causes.
 
-**The client service does not have time to start.** Open **Task Manager -> Services** and find the Gizmo Client service. If it is stopped, Windows did not wait for it to start on a slow PC. Increase the service timeout with a registry script -- **[LINK: timeout.zip]**: extract the archive and run the `.reg` file on each client PC manually or with a task. Then restart the PC.
+**The client service does not have time to start.** Open **Task Manager -> Services** and find the Gizmo Client service. If it is stopped, Windows did not wait for it to start on a slow PC. Increase the service start timeout in the registry: in the `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control` key, create a DWORD value `ServicesPipeTimeout` and set it in milliseconds, for example `60000` (60 seconds). Do this on each client PC manually or with a registry script task. Then restart the PC.
 
 **Visual C++ 2013 is damaged.** If the Gizmo Client process is running in Task Manager but the login screen does not appear, repair the Visual C++ libraries:
 

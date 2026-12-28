@@ -73,35 +73,36 @@ If you have no groups at all yet, you do not have to plan a complex hierarchy ri
 
 ## Step 2. Create a group
 
-1. In Gizmo Manager, open <cmd text="Users"/> -> <cmd text="User Groups"/> and click <cmd text="Create Group"/> in the top right corner.
+1. In Gizmo Manager, open <cmd text="Users"/> -> <cmd text="User Groups"/> and click <cmd text="Create group"/> in the top right corner.
 
 2. In the **Name** field, enter the name of the group -- the operator sees it when choosing a group for a customer, so it is better to use clear names: "Regulars", "VIP", "Staff", not "Group 1".
 
-3. In the **User Category** block, in the **Used For** field, choose who the group is for: **Registered Only**, **Registered and Guests** or **Guests Only**.
+3. In the **User category** block, in the **Used for** field, choose who the group is for: **Members only**, **Members & Guests** or **Guests only**. A new group has **Members only**.
 
-4. In the **Billing** block, turn on what group members can pay for time with: **Time Product** and/or **Deposits**.
+4. In the **Billing** block, check what group members can pay for time with: **Time offer** and/or **Deposits**. In a new group both sources are on -- turn off the one you do not need.
 
-5. In the **Access** block, turn on the host groups group members can sit at.
+5. In the **Access** block, check the host groups group members can sit at. In a new group all host groups are on -- turn off the ones that should be closed to the group.
 
 6. Set up the other blocks if needed:
-   - **Discount Group** -- in the **Discount Assignment** field, link a discount group if members are entitled to a discount;
+   - **Discount group** -- in the **Discount assignment** field, link a discount group if members are entitled to a discount;
    - **Credit** -- whether members can be sold items on credit;
    - **Loyalty** -- whether to award points: for money spent or for time at a host;
-   - **Settings** -- **Login from Manager**, **Login from Host**, **Personal Storage** and the logout button in the shell;
-   - **Required User Information** -- which fields of the customer card are required;
-   - **Overrides** -- a custom app group, security profile or age rating instead of the ones set for the host group.
+   - **Settings** -- **Login from manager**, **Login from host** (both on in a new group), **Personal storage** and the logout button in the shell;
+   - **Required user information** -- which fields of the customer card are required;
+   - **Overrides** -- a custom app group, security profile or age rating instead of the ones set for the host group;
+   - **Availability** -- which products, time offers and bundles are available to group members. Editing this block requires the **Products -> Edit** permission.
 
 > [!WARNING]
 >
 > If nothing is turned on in the **Billing** and **Access** blocks, group members have nothing to pay for time with and nowhere to sit -- the guest will not be able to play.
 
-Time products are restricted to a group not here, but in the time product card itself -- see [Time packages](./../sales/pricing/time-packages-guide.md). All group fields are described in the [User group card](./../../usage/gizmo-manager/users/user-groups/user-group-card.md) article.
+A time product can be restricted to a group both here, in the **Availability** block, and in the time product card itself -- see [Time packages](./../sales/pricing/time-packages-guide.md). All group fields are described in the [User group card](./../../usage/gizmo-manager/users/user-groups/user-group-card.md) article.
 
 ## Step 3. Assign a customer to the group
 
 1. Open the customer card in the <cmd text="Users"/> section by double-clicking the row.
 
-2. In the **User Organization** block, select the group you need in the **User Group** field and click **Save**.
+2. In the **User organization** block, select the group you need in the **User group** field and click **Save**.
 
 > [!TIP]
 >
@@ -119,10 +120,10 @@ Which games a guest sees in the shell is defined by the [app group](./../../usag
 **Hide games from a user group.** For example, do not show some games to guests without a club account:
 
 1. Create an app group without these games.
-2. In the user group card, turn on **App Group Override** and select this app group.
+2. In the user group card, turn on **App group override** and select this app group.
 3. Move the users you need into this group.
 
-**Security Profile Override** works the same way: for the duration of the session, the guest gets their group's profile instead of the host group's profile -- see step 4 of [Security profiles](./../client-shell/security-profiles.md).
+**Security profile override** works the same way: for the duration of the session, the guest gets their group's profile instead of the host group's profile -- see step 4 of [Security profiles](./../client-shell/security-profiles.md).
 
 ## Result
 

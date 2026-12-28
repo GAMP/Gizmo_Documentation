@@ -73,7 +73,7 @@ Create a regular client account for the employee and assign it the **Staff** gro
 
 Set up the perk you need in one of these ways:
 
--  **A free time product** -- create a time product priced at 0 and available only to the **Staff** group. How to restrict the availability of a time product to a specific user group is described in the [Time product card](./../../configure/finance/time-products/time-product-card.md) article.
+-  **A free time product** -- create a time product priced at 0 and available only to the **Staff** group. How to restrict the availability of a time product to a specific user group is described in the [Time product card](./../../configure/finance/time-products/time-product-card.md) article. You can also do it from the card of the **Staff** group: in the **Availability** block ("Choose the necessary products, time offers and bundles"), tick the products, time offers and bundles available to the group. Editing this block requires the **Products -> Edit** permission -- see the [User group card](./../../usage/gizmo-manager/users/user-groups/user-group-card.md) article.
 
 -  **Free play on a tariff** -- a tariff cannot be restricted to a user group, so a perk on hourly billing is given through a discount: create a 100% discount on tariffs, put it into a discount group and assign this discount group to the **Staff** group. Step by step -- in [Discounts and promotions](./../loyalty/discounts-and-promotions.md).
 

@@ -68,50 +68,46 @@ A challenge is put together from achievements you have already created. If the a
 ## Step 2. Create a challenge
 
 1. Open **Marketing -> Challenges**. The table shows the challenges you have already created: name, status, start and end dates, and availability -- how many completions are left.
-2. Click **Create Challenge** in the top right corner -- the challenge card opens.
+2. Click **Add challenge** in the top right corner -- the challenge card opens.
 3. Fill in the main fields:
    - **Enabled** -- the challenge status;
-   - **Name**;
-   - **Hide from Clients** -- turn it on if guests should not see the challenge.
-4. Choose the **Window Type** -- when the challenge applies:
-   - **Open-ended** -- no date limits;
+   - **Challenge name**;
+   - **Hide from customers** -- turn it on if guests should not see the challenge.
+4. Choose the **Window type** -- when the challenge applies:
+   - **Evergreen** -- no end date; progress is counted from the moment the challenge is created;
    - **Windowed** -- enter the **Start** and **End** of the challenge.
 
 ## Step 3. Set the requirements
 
-The **Requirements** field lists the achievements the guest must get, and how many times.
+The **Requirements** block lists the achievements the guest must get, and how many times. A challenge needs at least one requirement, otherwise it cannot be saved.
 
-1. Select an achievement from the list.
-2. Enter the quantity -- 5 in our example.
+1. Select an achievement in the **Required achievements** field.
+2. Enter the **Required count** -- 5 in our example.
 3. Click **Add**. Repeat for other achievements if the challenge consists of several.
 
 To remove an achievement added by mistake, click **X** on its badge.
 
 ## Step 4. Limit the number of completions
 
-In the **Completions and Limits** block, set:
+In the **Completions & limits** block, set:
 
-- **Max Completions per Client** -- how many times one guest can complete the challenge;
-- **Max Total Completions** -- how many times all guests together can complete the challenge. Leave the field empty if you do not need a limit. For example, for "the first 50 guests get a prize", enter 50.
+- **Max completions per customer** -- how many times one guest can complete the challenge;
+- **Maximum total completions** -- how many times all guests together can complete the challenge. Leave the field empty if you do not need a limit. For example, for "the first 50 guests get a prize", enter 50.
 
 ## Step 5. Add rewards
 
-In the **Rewards** block, specify what the guest gets for completing the challenge. You can add as many rewards as you like, including rewards of different types.
+In the **Rewards** block, specify what the guest gets for completing the challenge. You can add as many rewards as you like, including rewards of different types. A challenge needs at least one reward, otherwise it cannot be saved.
 
-1. Choose the **Reward Type**:
-   - **Points** -- enter the number of points;
-   - **Product** -- select a product and enter the quantity;
-   - **Time** -- enter the amount of time.
-2. If the operator should hand out the reward, mark that it is given manually. Otherwise, the guest gets it automatically.
+1. Choose the **Reward type**:
+   - **Points** -- enter the number of points in **Amount**;
+   - **Product** -- select a product and enter the **Quantity**;
+   - **Time** -- enter the amount of time in **Seconds** (for example, 3600 for one hour).
+2. For points and time, turn on **Claim at counter** if the operator should hand out the reward. Otherwise, the guest gets it automatically. A product reward is always handed out by the operator at the front desk.
 3. Click **Add**.
 
 To remove an extra reward, click **X** on its badge.
 
-How the operator gives a reward manually when the guest comes to the front desk:
-
-> [!NOTE]
->
-> This section is under development.
+Rewards that the operator hands out wait in <cmd text="Users" /> -> **Rewards** in the **Awaiting claim** status. When the guest comes to the front desk, find their reward in the list, click <cmd text="Claim" /> and confirm. If the reward cannot be handed out, for example the product is out of stock, click <cmd text="Decline" />. For details, see [Rewards](./../../usage/gizmo-manager/users/rewards.md).
 
 ## Step 6. Add an image and save
 
@@ -120,7 +116,7 @@ How the operator gives a reward manually when the guest comes to the front desk:
 
 ## Step 7. Manage challenges
 
-The actions for a challenge are in the **…** menu in its row: **Edit**, **Disable**, **Hide from Clients**, **Delete**. Double-clicking the row also opens the card. To delete several challenges at once, select them with checkboxes -- the checkbox in the table header selects all.
+The table also shows the **Rewards** column. The actions for a challenge are in the **…** menu in its row: **Edit**, **Enable**/**Disable**, **Hide from customers**/**Show to customers**, **Delete**. **Delete** moves the challenge to the archive; for an archived challenge, the menu has only **Undelete**. Double-clicking the row also opens the card. To delete several challenges at once, select them with checkboxes -- the checkbox in the table header selects all.
 
 > [!WARNING]
 >

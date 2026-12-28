@@ -71,9 +71,13 @@ Install a client for any cloud storage with local folder sync on the server -- G
 
 ## Step 2. Point backups to the synced folder
 
+> [!IMPORTANT]
+> 
+> The built-in backup does not work when Gizmo Server runs in Docker, and the database (MS SQL or PostgreSQL) must be installed on the same PC as Gizmo Server. Otherwise, make copies with the database tools -- see [Backup](./../../configure/server/backup.md).
+
 1. In Gizmo Manager, open <cmd text="Settings"/> -> <cmd text="Server"/> -> <cmd text="Backup"/>.
 2. Turn on backup with the toggle -- it is off by default, and the other options are unavailable until you turn it on.
-3. Check **Maximum Number of Backup Files to Keep** (10 by default) and **Repeat** -- the time when the copy is created (0:00 by default).
+3. Check **Maximum backup files to keep** (10 by default) and **Recurrence** -- the time when the copy is created (0:00 by default).
 4. In the **Storage** field, enter the full path to the cloud client's synced folder.
 5. Save the settings -- from now on, copies are created there, and the cloud client automatically moves them off the server without your involvement.
 

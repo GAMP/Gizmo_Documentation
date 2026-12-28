@@ -64,13 +64,13 @@ First, we will set whether a shift is required for each operator and prepare the
 ## Step 1. Choose the shift mode for an operator
 
 1. Open **Settings -> Operators and permissions -> Operators** and choose an operator.
-2. In the **Shift** block, choose a mode:
+2. In the **Shift (required)** block, choose a mode:
    - **Disabled** -- shifts are not used for this operator, and they work without opening a shift;
-   - **Optional** -- the operator can open and close a shift, but sales and other operations are available without it;
-   - **Required** -- the operator must open a shift before starting work and cannot sell anything until they open it.
+   - **Optional** -- the operator can open and close a shift, and sales are available without it. Pay ins and pay outs, **Open cash drawer** and X reports work only while a shift is open on the register;
+   - **Mandatory** -- the operator must open a shift before starting work and cannot sell anything until they open it.
 3. Save the operator card.
 
-If you want every cashier to work strictly within their own shift, choose **Required**.
+If you want every cashier to work strictly within their own shift, choose **Mandatory**.
 
 For all card fields, see [Operator card](./../../configure/operators-and-permissions/operators/operators-card.md).
 
@@ -79,19 +79,20 @@ For all card fields, see [Operator card](./../../configure/operators-and-permiss
 A cashier's work is tied to a register: when signing in to Gizmo Manager, the operator chooses a register, and all their sales belong to it.
 
 1. Open **Settings -> Financial -> Registers** and choose a register.
-2. In the **Starting Cash** field, enter the amount a shift on this register opens with. If the register is empty at the start of a shift, leave 0.
-3. If needed, choose the **Default Operator** for this register.
-4. Save the register card.
+2. Check that the register belongs to the right **Branch** -- an operator can choose only the registers of the branch they signed in to.
+3. Save the register card.
+
+The **Default operator** field of the register is not related to shifts: it sets who is shown as the cashier in receipts for operations without an operator, for example online payments.
 
 For all fields, see [Register card](./../../configure/finance/registers/register-card.md).
 
 ## Step 3. Check the operator's permissions
 
-If an operator lacks permissions, they cannot make an operation or close a shift. Open **Settings -> Operators and permissions -> Permissions**, choose the operator's permission set and check:
+If an operator lacks permissions, some register operations are not available to them. Open **Settings -> Operators and permissions -> Permissions**, choose the operator's permission set and check:
 
-- the **Shift** category -- the **View Expected** permission, that is, viewing the expected shift figures;
-- the **Terminal** category -- **View Transactions**, **View Previous Day Transactions**, **Pay In** and **Pay Out**;
-- the **Sales** category -- permissions for sales, for example **Open Cash Drawer**. The **Void Invoices from Closed Shift** permission allows voiding invoices created in a shift that is already closed -- give it only to senior staff.
+- the **Shift** category -- the **View expected** permission, that is, viewing the expected shift figures when closing a shift;
+- the **Register** category -- **View transactions**, **View past day transactions**, **Make pay-ins** and **Make pay-outs**;
+- the **Sales** category -- permissions for sales, for example **Open cash drawer**. The **Void closed shift invoices** permission allows voiding invoices created in a shift that is already closed -- give it only to senior staff.
 
 The "Search" field helps you find the permission you need. If a permission is grayed out, first turn on the parent permission it depends on.
 
@@ -100,21 +101,24 @@ For all permissions, see [Permission card](./../../configure/operators-and-permi
 ## Step 4. Open a shift
 
 1. The operator signs in to Gizmo Manager with their **Username** and **Password**.
-2. On the **Select Register** page, they choose a register in the **Select a register** list and click **Continue**.
-3. If the shift is set to **Required** in the operator card, the **Enter Shift Start Details** screen opens. In the **Cash Amount** field, the operator enters how much cash is in the cash drawer and clicks **Continue**.
+2. On the **Select a cash register** page, they choose a register in the **Select a cash register from your profile** list and click **Continue**.
+3. If the shift is set to **Mandatory** in the operator card, the **Enter the data at the beginning of the shift** screen opens. In the **Amount of cash** field, the operator enters how much cash is in the cash drawer and clicks **Continue**.
+   With **Optional**, the **What would you like to do?** screen opens first: **Start a shift** leads to the cash amount screen, **Skip** lets the operator work without a shift.
 4. The shift is open -- the operator lands on the club map.
+
+If the operator already has an open shift on another register, Gizmo Manager immediately opens the **Close the shift** page for it, without a choice. The same happens if the operator has an open shift but their mode is now **Disabled**.
 
 > [!IMPORTANT]
 >
-> A shift belongs to one operator: in an open shift, only the operator who opened it can make transactions. Another operator works in their own shift.
+> An operator with the **Mandatory** mode cannot make transactions on a register where another operator's shift is open. Operators with **Disabled** or **Optional** mode working on a register with an open shift have their operations recorded in that shift, even if it was opened by someone else.
 >
 > Neither an operator nor a register can have a second open shift: if the operator already has a shift open on another register, or this register has an open shift of another operator, close that shift first.
 
-You can check that the shift is open in **POS -> Actions -> Shift Management**: the **Active Shifts** page shows the shift number, branch, register, operator and start time.
+You can check that the shift is open in **POS -> Actions -> Manager Shifts**: the **Active shifts** page shows the shift number, branch, register, operator and start time.
 
 > [!TIP]
 >
-> If the operator signed out of Gizmo Manager without closing the shift, the next time they sign in they see the **What would you like to do?** screen with a choice: **Continue Open Shift** or **Close Open Shift**.
+> If the operator signed out of Gizmo Manager without closing the shift, the next time they sign in they see the **What would you like to do?** screen with a choice: **Use Active Shift** or **End Active Shift**.
 
 For how to sign in to Gizmo Manager, see [Login screen](./../../usage/gizmo-manager/login-screen.md).
 
@@ -122,9 +126,11 @@ For how to sign in to Gizmo Manager, see [Login screen](./../../usage/gizmo-mana
 
 During a shift, the following service actions are available from the sales screen in the **POS** section:
 
-- **X-Report (Register)** -- an interim cash report that does not close the shift;
-- **X-Report (Card Payments)** -- an interim report on card payments;
-- **Open Cash Drawer** -- opens the drawer without making a sale.
+- **X Report** -- an interim cash report that does not close the shift;
+- **X Report Terminal** -- an interim report on card payments;
+- **Open cash drawer** -- opens the drawer without making a sale.
+
+These buttons are active only while a shift is open.
 
 An X-report does not close the shift, and you can take it as many times as you want -- for example, to reconcile cash in the middle of the day.
 
@@ -133,40 +139,39 @@ An X-report does not close the shift, and you can take it as many times as you w
 Pay ins and pay outs record money that comes into the register or leaves it other than through sales. For example, an operator takes money from the register to buy milk for the bar -- that is a pay out; when they return the change, that is a pay in.
 
 1. Open **POS -> Sales** and click the **Actions** button.
-2. Choose **Pay In/Pay Out**, set the operation type and the amount.
+2. Choose **Pay In-Out**, set the operation type and the amount. The item is active only while a shift is open.
 
-Pay ins and pay outs are cash only. They are included in the shift totals, in **Financial Totals** of the summary report and as a separate line in the [financial report](./../../usage/gizmo-manager/otchety/finansovyy.md). The operations require the **Pay In** and **Pay Out** permissions in the operator's permission set.
+Pay ins and pay outs are cash only. They are included in the shift totals, in **Financial total** of the summary report and as a separate line in the [financial report](./../../usage/gizmo-manager/otchety/finansovyy.md). The operations require the **Make pay-ins** and **Make pay-outs** permissions in the operator's permission set.
 
 For details, see [POS](./../../usage/gizmo-manager/tochka-prodazh/_index.md).
 
 ## Step 6. Close the shift
 
-1. Count the cash in the cash drawer and check the shift's operations in **Reports -> Shift Log**: it shows the shift, the starting cash and the expected amount for each payment method. Keep in mind that a shift lasts from opening to closing and may not match the calendar day.
-2. If needed, take an **X-Report (Register)** -- it does not close the shift.
-3. Open **POS -> Actions -> Shift Management**. On the **Active Shifts** page, find your shift and click **End**.
-4. The **Close Shift** page opens. In the **Financial Summary** block, each payment method shows the **Expected Amount** -- enter what is actually in the register in the **Actual Amount** field. Check the **Total Amount** and click **Continue**.
+1. Count the cash in the cash drawer and check the shift's operations in **Reports -> All reports -> Shifts Log**: it shows the shift, the starting cash and the expected amount for each payment method. Keep in mind that a shift lasts from opening to closing and may not match the calendar day.
+2. If needed, take an **X Report** -- it does not close the shift.
+3. Open **POS -> Actions -> Close Shift**. You can also do it from **POS -> Actions -> Manager Shifts**: on the **Active shifts** page, find your shift and click **End**.
+4. The **Close the shift** page opens. In the **Financial summary** block, each payment method shows the **Expected** amount -- enter what is actually in the register in the **Actual value** field. Check the **Final Total** and click **Continue**.
 
 > [!WARNING]
 >
 > If the expected and actual amounts do not match, find the cause first. Do not enter the expected amount instead of the actual one -- otherwise the shortage or surplus will not get into the reports.
 
-You can also close a shift when signing in to Gizmo Manager: on the **What would you like to do?** screen, choose **Close Open Shift**.
+You can also close a shift when signing in to Gizmo Manager: on the **What would you like to do?** screen, choose **End Active Shift**.
 
-If the shift cannot be closed because of missing permissions, check:
+What happens after closing depends on the settings. If **Log out of the manager after closing the shift** is turned on in [Gizmo Manager settings](./../../configure/others/manager.md), the operator is signed out. Otherwise, an operator with the **Mandatory** mode sees a screen with **Log out** and **Open new shift**, and an operator with the **Optional** mode is offered to start a new shift.
 
-1. The operator's permission set -- see step 3.
-2. The operator card in **Settings -> Operators and permissions -> Operators**: in the **Permission** block, the **Permission Preset** and **Branches** fields; in the **Shift** block, the mode. With **Disabled**, shifts are not used for the operator: if they need to open and close shifts, choose **Optional** or **Required**.
+Closing a shift does not require a separate permission. Without the **View expected** permission, the operator does not see the expected amounts on the **Close the shift** page and enters the actual amounts without a hint -- give this permission to operators who should reconcile the register themselves.
 
-A staff member with permissions in the **Settings** category can fix the permissions.
+If the **Open Shift** and **Close Shift** items are missing from the **Actions** menu, check the mode in the operator card (**Settings -> Operators and permissions -> Operators**, **Shift (required)** block): with **Disabled**, shifts are not used for the operator. If they need to open and close shifts, choose **Optional** or **Mandatory**.
 
 ## Step 7. Check shift totals
 
 Shift totals are collected in the **Reports** section on the left panel:
 
-- **Overview**, the **Operators** block -- a table of shifts for the selected period: the operator's **Name**, **Shift Schedule** -- when the shift started and ended, hours, products, time products and bundles sold, **Voids**, **Pay Ins and Pay Outs** and the **Total** for the shift;
-- **Shift Log** -- opening and closing of shifts;
+- **Overview**, the **Operators** block -- one row per operator for the whole selected period: the operator's **Name**, **Shift hours** -- the total length of their shifts in the period, hours, products, time products and bundles sold, **Voids**, **Pay Ins-Outs** and the **Total**;
+- **Shifts Log** -- opening and closing of shifts;
 - **Z Log** -- Z-reports, that is, the totals of closed shifts per register;
-- **Financial Report** on the **All Reports** tab -- cash turnover with the **Operator** and **Cashier Station** filters, to analyze a specific shift or register.
+- **Financial** in the **All reports** list -- cash turnover with the **Operator** and **Register** filters, to analyze a specific shift or register.
 
 Also, in the order log -- **POS -> Orders** -- each order shows the **Shift Number** it belongs to. For details, see [Orders](./../../usage/gizmo-manager/tochka-prodazh/zakazy/_index.md).
 
@@ -174,6 +179,6 @@ For details, see [Reports](./../../usage/gizmo-manager/otchety/_index.md) and [F
 
 ## Result
 
-- For each operator, it is set whether a shift is required, and the register knows the starting cash amount of a shift.
-- Operators have the permissions they need to work with the register and close a shift.
+- For each operator, it is set whether a shift is required.
+- Operators have the permissions they need to work with the register.
 - The totals of each shift are visible in reports: who worked, how much they sold and what was voided.

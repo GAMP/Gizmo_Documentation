@@ -57,17 +57,17 @@ order: 1
 
 &nbsp;
 
-Tariffs are how the club earns money every hour: a tariff sets the hourly price for a gaming zone, and schedules let you change that price in the evenings or on weekends. Before you create a tariff, decide which gaming zones will have their own price.
+Tariffs are how the club earns money every hour: a tariff sets the hourly price for a gaming zone, and timetables let you change that price in the evenings or on weekends. Before you create a tariff, decide which gaming zones will have their own price.
 
 ## Step 1. Create a tariff for a gaming zone
 
-Go to <cmd text="Settings"/> -> <cmd text="Financial" /> -> <cmd text="Tariffs"/>. Two tariffs are already there by default -- "Prices for Hosts" and "Prices for Endpoints". You can use them or create new ones.
+Go to <cmd text="Settings"/> -> <cmd text="Financial" /> -> <cmd text="Tariffs"/>. Two tariffs are already there by default -- "Hosts prices" and "Endpoints prices". You can use them or create new ones. The default tariffs already have non-zero values: **Starting fee** 1, **Minimum fee** 2, **Hourly rate** 2, **Charge every (minutes)** 5 and **Free minutes** 1. If you use a default tariff, check these fields and set your own values. In a new tariff all amounts are 0.
 
 1. Open a tariff (or create a new one) and give it a clear name, for example Standard.
-2. Specify the branch (the main one by default) and the host group the tariff applies to. If the tariff is called Standard, link it to the Standard host group. If one price applies to several zones, select all the groups you need.
-3. Fill in the **Start fee** and the **Minimum fee**. The start fee is a fixed amount charged at every login, like a club fee, without adding any time. The minimum fee is the minimum charge for a session: the guest never pays less than this amount for a session, even after playing for a very short time. Unless your club's model requires otherwise, **we recommend leaving both fields at 0**.
+2. In the **Branches** field, select the branches where the tariff applies (you can select several). In a new tariff the branch is filled in automatically only if the club has a single branch. In the **Host groups** field, select the host groups the tariff applies to: the list shows only the groups of the selected branches. If the tariff is called Standard, link it to the Standard host group. If one price applies to several zones, select all the groups you need. A host group can have only one tariff: if you select a group that is linked to another tariff (for example, the default "Computers" group is linked to "Hosts prices"), after saving it moves to this tariff.
+3. Fill in the **Starting fee** and the **Minimum fee**. The starting fee is a fixed amount charged once per session, the first time the guest is billed at the tariff rate, like a club fee, without adding any time. If the session started with a time offer, the fee is charged when the session switches to hourly billing. The minimum fee is the minimum charge for a session: the guest never pays less than this amount for a session, even after playing for a very short time. Unless your club's model requires otherwise, **we recommend setting both fields to 0**.
 4. Enter the price of an hour in the **Hourly rate** field -- this is the amount charged to the guest for an hour of play.
-5. You need the **Charge every (minutes)** and **Free minutes** fields only if you want to give the guest a little free time at the start of a session -- for example, so that they have time to top up their balance. In that case, set **Charge every (minutes)** to 1 and **Free minutes** to the number you need (for example, 5 for five free minutes).
+5. **Charge every (minutes)** is the billing interval: time is charged in whole intervals, and an incomplete interval is not charged. Usually it is set to 1, so that the guest pays for every minute. In **Free minutes**, enter the number of minutes at the start that are not charged at the hourly rate -- for example, so that the guest has time to top up their balance (5 for five free minutes), or 0 if you don't need free time.
 
 **IMAGE: the tariff card in Settings -> Financial -> Tariffs with the branch, host group, start fee, minimum fee, hourly rate and free minutes fields filled in**
 
@@ -77,17 +77,17 @@ Go to <cmd text="Settings"/> -> <cmd text="Financial" /> -> <cmd text="Tariffs"/
 
 The full list of the tariff card fields is in the [Tariff card](./../../../configure/finance/tariffs/tariff-card.md) article.
 
-## Step 2. Add a schedule with a different price
+## Step 2. Add a timetable with a different price
 
-If the price should be different in the evenings or on weekends, use schedules -- time slots in which the tariff temporarily changes and then returns to normal.
+If the price should be different in the evenings or on weekends, use timetables -- time slots in which the tariff temporarily changes and then returns to normal.
 
 For example, you want a price of $4 instead of the usual $3 to apply from 17:00 on Friday to 8:00 on Monday.
 
-1. Click <cmd text="Create Schedule"/> and open it.
+1. Click <cmd text="Create timetable"/> and open it.
 2. Fill in the fields the same way as in the main tariff, but enter the price you need -- $4 in this example.
-3. In the chart on the right, use the mouse to mark the days and hours when this schedule applies.
+3. In the chart on the right, use the mouse to mark the days and hours when this timetable applies. The selection step is 30 minutes, and the time is the local time of the branch.
 
-**IMAGE: a tariff schedule with a different hourly rate and the Friday evening to Monday morning period marked on the weekly chart**
+**IMAGE: a tariff timetable with a different hourly rate and the Friday evening to Monday morning period marked on the weekly chart**
 
 ## Step 3. Repeat for the other zones
 
@@ -100,4 +100,4 @@ Create a tariff for each gaming zone of the club using the same steps.
 ## Result
 
 - Each gaming zone has its own tariff: the guest is charged the zone's **Hourly rate** for each hour of play.
-- On the days and hours marked in the schedule, the tariff temporarily applies a different price and then returns to the usual one.
+- On the days and hours marked in the timetable, the tariff temporarily applies a different price and then returns to the usual one.

@@ -57,9 +57,11 @@ order: 3
 
 &nbsp;
 
-Setting up a new employee and ticking checkboxes by hand in dozens of permission categories is a job for a whole evening, not for the day when the new admin is already standing at the front desk waiting for access. Fortunately, Gizmo Manager has ready-made permission sets "out of the box" -- you can assign one to an operator right away, without a single extra click.
+Setting up a new employee and ticking checkboxes by hand in dozens of permission categories is a job for a whole evening, not for the day when the new admin is already standing at the front desk waiting for access. Fortunately, Gizmo Manager has ready-made permission sets "out of the box" -- you can assign one to an operator right away, without setting up permissions by hand.
 
-The full list of individual permissions in Gizmo is long -- dozens of categories such as "Sales", "Shift", "Stock", "Management" and so on (the full breakdown is in the [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md) article). Setting this up by hand for every new employee takes a long time and is risky -- it is easy to forget an important checkbox and then wonder why the operator cannot close a shift. The ready-made sets are already put together for typical club roles and are assigned right when you create an operator, in <cmd text="Settings"/> -> <cmd text="Operators and permissions"/> -> <cmd text="Permissions"/>.
+The full list of individual permissions in Gizmo is long -- dozens of categories such as "Sales", "Shift", "Stock", "Management" and so on (the full breakdown is in the [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md) article). Setting this up by hand for every new employee takes a long time and is risky -- it is easy to forget an important checkbox and then wonder why the operator cannot close a shift. The ready-made sets are already put together for typical club roles. They are listed in <cmd text="Settings"/> -> <cmd text="Operators and permissions"/> -> <cmd text="Permissions"/>, and you assign a set to an operator in the operator card.
+
+When a new database is created, Gizmo creates five sets: **Cashier**, **Manager**, **Technician**, **Marketer** and **Owner**. The built-in operator **Admin** gets the **Owner** set. The set names are created once, in the language of the server, so in a database created in another language the names will differ. More details -- in the [Permissions](./../../configure/operators-and-permissions/permissions/_index.md#default-presets) article.
 
 ## Step 1. Choose a set for the employee's role
 
@@ -71,11 +73,17 @@ Before you assign any set other than **Cashier** to an employee, open it in <cmd
 
 ## Step 3. Create your own set if the ready-made ones do not fit
 
-If your club needs a non-standard role -- for example, a senior admin with access to reports but without the right to change server settings -- do not try to squeeze an existing set into it through pain and compromise. Create your own set based on the closest ready-made one:
+If your club needs a non-standard role -- for example, a senior admin with access to reports but without the right to change server settings -- do not try to squeeze an existing set into it through pain and compromise. Create your own set and use the closest ready-made one as a reference:
 
-1. Open the closest ready-made set.
-2. Save a copy of it under a new name.
-3. Adjust the checkboxes you need.
+1. Open the closest ready-made set and note how many permissions are turned on in each category.
+2. Go back to the list and click <cmd text="Create permission"/>.
+3. Enter a name for the new set and tick the permissions you need, comparing them with the ready-made set.
+4. Save the set.
+
+There is no copy function: if you rename a ready-made set and save it, you change that set itself, not create a new one.
+
+> [!NOTE]
+> A permission set cannot be deleted. Create only the sets you really need -- extra ones stay in the list.
 
 It takes about ten minutes, but afterwards you can reuse this role for all similar employees.
 

@@ -3,7 +3,7 @@ title: Paths and launch arguments for launchers and applications
 order: 1.1
 ---
 
-A reference for [How to add a game to the client shell](./add-app-to-shell.md): what to enter in the **Executable Path**, **Arguments** and **Working Directory** fields of an executable so that a launcher game or a system app launches from Gizmo Client.
+A reference for [How to add a game to the client shell](./add-app-to-shell.md): what to enter in the **Executable path**, **Arguments** and **Working directory** fields of an executable so that a launcher game or a system app launches from Gizmo Client.
 
 All executable fields are in [Executable card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/_index.md).
 
@@ -13,7 +13,7 @@ All executable fields are in [Executable card](./../../usage/gizmo-manager/stati
 
 ## Games from launchers
 
-For games from launchers, the **Executable Path** points to the **launcher** file, not the game itself: the launcher receives the command from the **Arguments** field and launches the right game. **Working Directory** is the launcher folder; if you leave the field empty, it is usually filled in when you save.
+For games from launchers, the **Executable path** points to the **launcher** file, not the game itself: the launcher receives the command from the **Arguments** field and launches the right game. **Working directory** is the launcher folder; if the field is empty, Gizmo Manager fills it in from the executable path as soon as you leave the **Executable path** field (or when you save).
 
 Below, `<ID>` is the game's ID in the launcher: substitute it without the angle brackets.
 
@@ -27,7 +27,7 @@ Launcher
 </td>
 <td>
 
-Executable Path
+Executable path
 
 </td>
 <td>
@@ -162,15 +162,15 @@ The ID is the game name in lowercase letters, with spaces replaced by underscore
 
 1. Open the **Start** menu, find the app and drag its icon to the desktop -- a shortcut appears.
 2. Put the shortcut in the same folder on all client PCs.
-3. In **Executable Path**, enter the path to the shortcut (the `.lnk` file) and turn on **Shell Execute**.
+3. In **Executable path**, enter the path to the shortcut (the `.lnk` file) and turn on **Shell Execute**.
 
 **Method 2 -- through File Explorer** (does not work with all apps)
 
 1. Create a shortcut for the app as in method 1, open its **Properties** and copy the **Target type** value -- for example, `Microsoft.WindowsStore_8wekyb3d8bbwe!App`.
 2. Fill in the executable fields:
-   - **Executable Path** -- `%windir%\explorer.exe`;
+   - **Executable path** -- `%windir%\explorer.exe`;
    - **Arguments** -- `shell:AppsFolder\<target type>`;
-   - **Working Directory** -- `%windir%`.
+   - **Working directory** -- `%windir%`.
 
 ## Other apps
 
@@ -184,7 +184,7 @@ App
 </td>
 <td>
 
-Executable Path
+Executable path
 
 </td>
 <td>
@@ -194,7 +194,7 @@ Arguments
 </td>
 <td>
 
-Working Directory
+Working directory
 
 </td>
 </tr>
@@ -298,9 +298,9 @@ Windows sound settings
 
 By default, Gizmo launches apps with administrator rights. To launch an app with standard rights, launch it through File Explorer:
 
-- **Executable Path** -- `C:\Windows\explorer.exe`;
+- **Executable path** -- `C:\Windows\explorer.exe`;
 - **Arguments** -- the path to the app file, for example `C:\Program Files\FACEIT AC\faceitclient.exe`;
-- **Working Directory** -- `C:\Windows\`.
+- **Working directory** -- `C:\Windows\`.
 
 **Can I launch files other than .exe?**
 

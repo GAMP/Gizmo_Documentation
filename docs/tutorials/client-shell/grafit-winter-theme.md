@@ -26,7 +26,7 @@ The theme never gets in the way of playing, and when nobody is at the device, th
 ## 💠 How to turn it on?
 
 1. In Gizmo Manager, open **Settings -> Client -> Skins** and the skin profile with Grafit.
-2. In the **Others** block, add this line to the **Custom CSS** field:
+2. In the **Other** block, add this line to the **Custom CSS** field:
 
    ```css
    :root { --giz-season: newyear; }

@@ -124,9 +124,17 @@ order: 9.5
 1. Choose the browser you will install the app from. We recommend Edge, but any browser that can install pages as web apps will do.
 2. In that browser, open the Gizmo Manager sign-in page: `https://gizmo.local/apps/manager/signin`.
 
+> [!NOTE]
+>
+> The name gizmo.local works only on the server's local network segment and does not work if Gizmo Server runs in Docker. If the page does not open, replace gizmo.local with the server's IP address or with the host name set in **Settings -> Server -> Network** -- see [Network access to Gizmo](./client-shell/network-access.md).
+
 ## Step 2. Install the page as an app
 
 Below are instructions for the most popular browsers:
+
+> [!NOTE]
+>
+> The browser offers to install the page only if it trusts the server's certificate. By default, Gizmo Server uses a self-signed certificate. If there is no install option in the menu, install your own certificate -- see [How to install an SSL certificate on the server](./client-shell/ssl-certificate.md).
 
 <tabs>
   <tab name="Edge">
@@ -170,7 +178,7 @@ Below are instructions for the most popular browsers:
 
 
 
-    - **As a shortcut** -- open the Manager page and make the browser window smaller so you can see both the desktop and the browser window. Hold down the left mouse button on the "shield" icon next to the address bar and drag it to the desktop.
+    - **As a shortcut** -- open the Manager page and make the browser window smaller so you can see both the desktop and the browser window. Hold down the left mouse button on the site information icon (padlock) on the left of the address bar and drag it to the desktop.
 
       > [!NOTE]
       >

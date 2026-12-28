@@ -69,37 +69,27 @@ On each client PC, turn on Wake On LAN in BIOS/UEFI and in the network adapter s
 
 > [!WARNING]
 >
-> If Wake On LAN is not set up on the client PC, the **Turn On** command will not work. In Windows 10, waking from a normal shutdown over the network is not supported while fast startup is on -- see the [Microsoft article](https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/wake-on-lan-feature) for details.
+> If Wake On LAN is not set up on the client PC, the **Turn on** command will not work. In Windows 10, waking from a normal shutdown over the network is not supported while fast startup is on -- see the [Microsoft article](https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/wake-on-lan-feature) for details.
 
-Where exactly the settings are in BIOS/UEFI and in the network adapter properties:
-
-> [!NOTE]
->
-> This section is under development.
+The option names depend on the motherboard and network adapter manufacturer. In BIOS/UEFI the option is usually called **Wake on LAN** or **Power On by PCI-E**. In Windows, open the network adapter properties in Device Manager: on the **Advanced** tab turn on **Wake on Magic Packet**, and on the **Power Management** tab allow the device to wake the computer.
 
 ## Step 2. Check the PC's MAC address in Gizmo
 
-The wake-up signal is sent to the MAC address of the PC's network adapter, so it must be set in the computer card.
+The wake-up signal is sent to the MAC address of the PC's network adapter. Every PC in Gizmo has a MAC address: it is entered when the PC is created, and for an existing PC it cannot be changed in the card.
 
 1. Open **Hosts -> Computers**. The **MAC Address** column in the list shows the address of each PC.
-2. If a PC has no address, double-click it -- the computer card opens.
-3. Enter the **MAC Address** and save the card.
+2. Compare it with the actual MAC address of the network adapter the PC is connected to the club network with (for example, the output of `ipconfig /all` on the client PC). Wake On LAN works only through this adapter.
 
 For the card fields, see [Computer card](./../../usage/gizmo-manager/stations/computers/computer-card.md).
 
-## Step 3. Give operators the permission they need
+## Step 3. Check operator permissions
 
-Turning PCs on remotely is available only to operators with the **Turn on endpoints** permission (**"Management"** category).
+Turning on, restarting and shutting down PCs from the map do not need separate permissions. Two related actions do:
 
-1. Open **Settings -> Operators and permissions -> Permissions**.
-2. Choose the permission set assigned to the operator.
-3. In the **"Management"** category, turn on **Turn on endpoints** and save the set.
+- **Restart shell** -- the **Restart client module** permission;
+- turning on endpoints (consoles and other seats without Gizmo Client) -- the **Turn on endpoints** permission.
 
-Which permissions control shutting down and restarting PCs:
-
-> [!NOTE]
->
-> This section is under development.
+To grant them, open **Settings -> Operators and permissions -> Permissions**, choose the permission set assigned to the operator, turn the permission on in the **"Management"** category and save the set.
 
 For all permissions, see [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md).
 
@@ -108,15 +98,17 @@ For all permissions, see [Permission card](./../../configure/operators-and-permi
 1. Open the **Map** section.
 2. Select one gaming station or several at once.
 3. In the **Hosts** group, choose an action:
-   - **Turn On** (CTRL+T) -- sends a request over the network to turn the PC on if it is off;
-   - **Restart** (CTRL+R) -- restarts the PC if it is on;
-   - **Shut Down** (CTRL+ALT+T) -- shuts the PC down if it is on.
+   - **Turn on** (Ctrl+O) -- sends a Wake On LAN request to turn the PC on. Available when a PC that is not connected to the server is selected;
+   - **Restart** (Ctrl+R) -- restarts the PC. Available when a connected PC is selected;
+   - **Turn off** (Ctrl+Alt+O) -- shuts the PC down. Available when a connected PC is selected.
 
 The same actions are in the right-click context menu and in the top toolbar of the map.
 
+If the **Execute batch files on computers** option is on in **Settings -> Client -> Shell**, Gizmo Server also runs the `PowerOn` script on the server when you turn a PC on. See [Shell](./../../configure/client/shell.md).
+
 > [!TIP]
 >
-> If only the client shell froze on the PC, you do not have to restart the whole PC. In the **Hosts** group, choose **Restart Shell** -- Gizmo Client restarts, and the PC itself keeps running.
+> If only the client shell froze on the PC, you do not have to restart the whole PC. In the **Hosts** group, choose **Restart shell** -- Gizmo Client restarts, and the PC itself keeps running. The command requires the **Restart client module** permission.
 
 For all map actions, see [Map](./../../usage/gizmo-manager/map/_index.md).
 

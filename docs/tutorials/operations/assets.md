@@ -73,8 +73,8 @@ We will register the equipment, check it out to a guest, take it back, and see h
 
 Equipment is grouped by **asset type** -- for example, "Gamepad" or "Headset". Each type holds individual units that you check out to guests.
 
-1. Open **Settings -> Hosts -> Assets** and click <cmd text="Create asset type"/>.
-2. Enter a **Name** -- guests and operators will see it in lists -- and, if needed, a **Description**.
+1. Open **Hosts -> Assets** in the left panel and click <cmd text="Create asset type"/>.
+2. Enter a **Name** -- operators will see it in lists -- and, if needed, a **Description**.
 3. Click <cmd text="Add"/> once for each physical unit. Each unit gets a row:
    - **Branch** -- the branch the unit belongs to;
    - **Number** -- the unit number, filled in automatically with the next free number;

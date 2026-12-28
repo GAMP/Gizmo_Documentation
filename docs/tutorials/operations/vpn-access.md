@@ -5,7 +5,7 @@ order: 2.5
 
 To keep an eye on the club from home, you need to open Gizmo Manager on your home PC. If you cannot forward a port on the club's router (for example, the provider gives you a private IP address) or you do not know how to do it, a VPN will do: it joins your home PC and the club server into one virtual network.
 
-Any tunneling app works -- for example, ZeroTier, Tailscale or ngrok. Below is **ZeroTier**, an option popular with Gizmo customers.
+Any tunneling app works. Below are two options popular with Gizmo customers: **Radmin VPN** and **ZeroTier**. Choose one.
 
 > [!WARNING]
 >
@@ -15,7 +15,26 @@ Any tunneling app works -- for example, ZeroTier, Tailscale or ngrok. Below is *
 >
 > The app must always be running both on the server and on the PC you connect from. Do not give outsiders access to the network you create -- it can be used to reach the club's data.
 
-## Set up ZeroTier
+<tabs>
+
+<tab name="Radmin VPN">
+
+**On the server** (or on the administrator's PC, if Gizmo Server is installed on it):
+
+1. [Download Radmin VPN](https://www.radmin-vpn.com/), install it and start it.
+2. Click **Network -> Create Network**.
+3. Enter a network name and password. Make the password strong -- anyone who joins the network gets access to the server.
+4. Click **Create** -- the network appears in the interface.
+
+**On the PC you connect from:**
+
+1. Install and start Radmin VPN.
+2. Click **Network -> Join Network -> Private network** and enter the network name and password.
+3. The server appears in the list. Right-click it and choose **Copy IP address**.
+
+</tab>
+
+<tab name="ZeroTier">
 
 **On the server** (or on the administrator's PC, if Gizmo Server is installed on it):
 
@@ -37,11 +56,20 @@ Any tunneling app works -- for example, ZeroTier, Tailscale or ngrok. Below is *
 3. After a minute, refresh the page -- the devices get internal IP addresses.
 4. Find the server: compare the **Address** field in the list with the **My Address** value in ZeroTier on the server (tray -> ZeroTier icon). Copy the server's IP address from the **Managed IPs** field.
 
+</tab>
+
+</tabs>
+
 ## Open Gizmo Manager
 
-On the PC you connect from, open `http://<server IP in the VPN>/apps/manager/signin` in a browser, for example `http://10.147.17.25/apps/manager/signin`. If a non-standard port is set in the server's network settings, add it after the IP, separated by a colon.
+On the PC you connect from, open `http://<server IP in the VPN>/apps/manager/signin` in a browser, for example `http://26.12.34.56/apps/manager/signin`. If a non-standard port is set in the server's network settings, add it after the IP, separated by a colon.
 
 If the sign-in page opens, the connection works. If not, check that the VPN app is running on both PCs and that Gizmo Server is running, and repeat the steps.
+
+> [!NOTE]
+>
+> - Over `http://`, file copying on the **Management -> Files** tab is unavailable -- for it, open Gizmo Manager over HTTPS. See [Files](./../../usage/gizmo-manager/management/files.md).
+> - Remote view and remote control of hosts work only if the PC you connect from can reach the server at the **Host name** set in **Settings -> Server -> Network**. If Gizmo Manager is opened over HTTPS, open it at this same address. See [Remote access](./../../usage/gizmo-manager/map/remote-access.md).
 
 To open Gizmo Manager like a regular program, without the address bar, see [Gizmo Manager as an App](./../gizmomanager-as-an-app.md).
 

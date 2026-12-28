@@ -63,7 +63,7 @@ One server for the whole chain means one customer database: a regular guest who 
 
 ## Step 1. Add the club as a branch
 
-1. In Gizmo Manager, open <cmd text="Settings"/> -> <cmd text="Organization"/> -> <cmd text="Branches"/> and click <cmd text="Create Branch"/>.
+1. In Gizmo Manager, open <cmd text="Settings"/> -> <cmd text="Organization"/> -> <cmd text="Branches"/> and click <cmd text="Create branch"/>.
 2. Fill in the address, name and contacts of the new club.
 3. If this club has a different legal entity or different tax settings (for example, another region with a different tax rate), override the tax settings for this branch -- by default they are inherited from the general server settings.
 
@@ -74,11 +74,12 @@ For the full list of branch fields, see [Branch card](./../../configure/organiza
 After you create the branch, set up the following separately for it:
 
 - **Gaming zones and host groups** -- each club has its own rooms and equipment, so you cannot copy them one to one, and there is no reason to.
+- **Map layouts** -- in **Hosts -> Layouts**, create a layout for the new branch and place its hosts on it. Layouts are tied to a branch, so without its own layout the map of the new club is empty. See [Layouts](./../../usage/gizmo-manager/stations/sloi-karty/_index.md).
 - **Tariffs and time products** -- prices often differ between clubs of a chain, even if the design and logic are the same.
 - **Registers** -- every point of sale in every club is a separate register with its own Companion.
-- **Operator access** -- in the card of every operator who will work in the new club (**Settings -> Operators and permissions -> Operators**), add the new branch to the **Branches** field. The map shows an operator only the gaming stations of their branches.
+- **Operator access** -- in the card of every operator who will work in the new club (**Settings -> Operators and permissions -> Operators**), add the new branch to the **Branches** field. An operator with several branches selects one of them on the **Select a branch** screen when signing in, and the map shows the hosts of that branch only.
 
-Client shell settings, permission sets and most other server options stay shared across the whole chain automatically -- you do not need to change them again.
+Client shell settings, permission sets and most other server options stay shared across the whole chain automatically -- you do not need to change them again. Skin profiles are assigned to host groups, so each club can have its own look if needed.
 
 > [!NOTE]
 > 

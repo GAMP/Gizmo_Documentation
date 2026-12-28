@@ -135,6 +135,6 @@ At the bottom of the card, the <cmd text="Delete" /> button moves the promotion 
 
 -  In Gizmo Client, the guest enters the code in the **Discount code** field in the cart and clicks **Apply**. If the order meets the discount conditions, the client shows "Discount code applied". If the code is accepted but the order does not meet the conditions, the client shows "Discount conditions not met". If the code cannot be used, the client shows "Discount code cannot be used".
 
--  At the front desk, the operator enters the code in the **Enter Promo Code** field under the cart in [POS -> Sales](./../tochka-prodazh/prodazhi.md) and clicks <cmd text="Apply Promo Code"/>.
+-  At the front desk, the operator enters the code in the **Enter a promocode** field under the cart in [POS -> Sales](./../tochka-prodazh/prodazhi.md) and clicks <cmd text="Apply promocode"/>.
 
 The code is accepted if the promotion is active, enabled in the branch, falls within the activation range and has not reached its limits. Then the discount applies under its own rules -- target groups and reward from the [discount card](./discounts/discount-card.md).

@@ -59,7 +59,7 @@ order: 2
 
 Besides gaming PCs, clubs often have seats where you cannot install Gizmo Client: a PlayStation zone, a racing simulator, a pool table. So that such seats do not drop out of the POS and reports, you add them to Gizmo as **endpoints**. Gizmo does not control an endpoint directly, but it tracks its time and sales.
 
-A gaming PC appears in the host list by itself when Gizmo Client first connects to the server. An endpoint cannot do this -- like a controller, it is created **only manually**. You need a controller if you want to turn the HDMI signal on the seat's screen on and off remotely -- this is how time on consoles is most often controlled.
+A gaming PC appears in the host list by itself when Gizmo Client first connects to the server. An endpoint cannot do this -- it is created **only manually**. A controller, on the other hand, adds itself to the list when it first connects to the server. You need a controller if you want to turn the HDMI signal on the seat's screen on and off remotely -- this is how time on consoles is most often controlled.
 
 ## Step 1. Check licenses
 
@@ -70,9 +70,9 @@ Open **Settings -> Organization -> Subscription** and check that the subscriptio
 The host group defines the price a guest pays on the seat and which time products are available to them. If consoles should cost differently than PCs, create a separate group for them.
 
 1. Open **Hosts -> Host Groups** and click **Create Host Group**.
-2. Enter a **Name** (for example, "Consoles") and a **Branch**. Fill in the other fields -- **Theme**, **App Group**, **Security Profile**, **Default Guest Group** -- if needed.
+2. Enter a **Name** (for example, "Consoles") and a **Branch**. Fill in the other fields -- **Skin**, **Skin profile**, **Application Group**, **Security Profile**, **Default Guests Group** -- if needed.
 3. Save the group.
-4. Link a tariff to the group: open **Settings -> Financial -> Tariffs**, choose a tariff and set its **Branch** and the new host group. For details, see [Tariffs](./../sales/pricing/tariffs-guide.md).
+4. Link a tariff to the group: open **Settings -> Financial -> Tariffs**, choose a tariff, and in it set the **Branches** and select the new group in the **Host groups** field. For details, see [Tariffs](./../sales/pricing/tariffs-guide.md).
 
 If a suitable group already exists, you can skip this step. For the group fields, see [Host group card](./../../usage/gizmo-manager/stations/station-groups/station-group-card.md).
 
@@ -80,10 +80,14 @@ If a suitable group already exists, you can skip this step. For the group fields
 
 Skip this step if the seat does not need remote control of the HDMI signal.
 
+You do not have to create the controller record in advance: when the controller first connects to the server, Gizmo adds it to **Hosts -> Controllers** by itself, by its serial number. All that is left is to give it a name and a branch (see the last step of linking the controller to the server below).
+
+If you prefer to create the record beforehand:
+
 1. Open **Hosts -> Controllers** and click **Create Controller**.
 2. Fill in the fields:
    - **Name** -- the controller's name in Gizmo, for example by seat number;
-   - **Serial Number** -- the number from the device case; it is used to match the record with the physical controller;
+   - **Serial** -- the number from the device case; it is used to match the record with the physical controller, so enter it exactly;
    - **Branch** -- the branch the controller belongs to.
 3. Save the card.
 
@@ -103,7 +107,7 @@ For the device's specifications and features, see [Gizmo HDMI Controller](./../.
 2. In the controller's web interface, open the **Device** tab and enter the server address in the `https://<server IP>/api/device` format, for example `https://192.168.0.46/api/device`.
 3. Click **Apply** and check that the device has connected to the server. If the address has a mistake, the controller will not connect to the server.
 4. Restart the controller: **Dashboard** tab -> **Reboot**.
-5. Check that the controller appears in **Hosts -> Controllers**, and change its **Name** if needed.
+5. Check that the controller appears in **Hosts -> Controllers**. If it was added automatically, open its card and set the **Name** and **Branch**.
 
 If the controller does not connect, [contact support](./../../about/support.md).
 
@@ -116,7 +120,7 @@ For the card fields, see [Controller card](./../../usage/gizmo-manager/stations/
    - **Name** -- the name of the seat in the host list, on the club map and in search;
    - **Number** -- the seat's sequence number in Gizmo;
    - **Slots** -- how many guests can be logged in on the seat at the same time. For example, if two people play on one console, enter 2;
-   - **Branch** -- the branch where the seat is shown;
+   - **Branch** -- narrows down the **Host Group**, **Layouts** and **Controller** lists to the items of this branch. The endpoint's branch itself is set by its host group;
    - **Host Group** -- the group from step 2;
    - **Layouts** -- the map layouts where the seat is visible;
    - **Controller** -- the controller from step 3, if you have one.
@@ -128,15 +132,16 @@ For the card fields, see [Endpoint card](./../../usage/gizmo-manager/stations/te
 
 Open the **Map** section and switch to the layout you set in the endpoint card -- the new seat appears on it. If needed, turn off map lock mode, drag the tile to its place on the room plan, and then turn the lock back on. For how to create layouts, see [Layouts](./../../usage/gizmo-manager/stations/sloi-karty/_index.md).
 
-How to run a guest session on an endpoint and how turning off the HDMI signal through the controller works:
+**How a session on an endpoint works**
 
-> [!NOTE]
->
-> This section is under development.
+There is no Gizmo Client on an endpoint, so the operator logs the guest in from Gizmo Manager: select the seat on the map and use **Login** (or **Guest login (multiple)**) in the **Users** group, and **Logout** at the end. Time is charged at the tariff of the seat's host group, as on a PC.
+
+- If a controller is linked to the endpoint, Gizmo Server sends it the remaining time of the guests logged in on the seat. The controller passes the HDMI signal while there is time, and cuts it when the time runs out. For what else the controller can do, see [Gizmo HDMI Controller](./../../articles/gizmo-hdmi-controller.md).
+- When the first guest logs in on an endpoint, Gizmo Server runs the power on script with the endpoint's number, and when the last one logs out -- the power off script. You can also turn the seat on with the **Turn on** command on the map; this requires the **Turn on endpoints** operator permission. See [How to turn consoles on and off with smart relays and sockets](./power-scripts.md).
 
 ## Step 6. Record the seat's equipment (optional)
 
-If the seat comes with gamepads, a steering wheel or a headset, you can add them to the inventory: **Hosts -> Assets -> Create Asset**, enter a **Name** and a **Quantity**. Gizmo does not control this equipment, it only stores information about it. You can issue equipment to a guest and take it back on the club map with the **Issue** and **Receive** commands in the **Assets** group. For details, see [Assets](./../../usage/gizmo-manager/stations/tipy-oborudovaniya.md).
+If the seat comes with gamepads, a steering wheel or a headset, you can add them to the inventory: open **Hosts -> Assets**, click **Create asset type**, enter a **Name**, and then add the units of this type to the table with the <cmd text="Add"/> button (branch, number, tag, serial number). Gizmo does not control this equipment, it only stores information about it. You can issue equipment to a guest and take it back on the club map with the **Check out** and **Check in** commands in the **Assets** group. For details, see [Assets](./../../usage/gizmo-manager/stations/tipy-oborudovaniya.md).
 
 ## Result
 

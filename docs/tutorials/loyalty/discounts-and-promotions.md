@@ -63,44 +63,44 @@ A discount reaches the customer through a chain of three links: the **discount**
 
 ## Step 1. Create a discount
 
-1. Open **Marketing -> Discounts** and click **Create Discount** in the top right corner -- the discount card opens.
+1. Open **Marketing -> Discounts** and click **Create discount** in the top right corner -- the discount card opens.
 2. In the general block:
-   - turn on **Enable Discount** -- only enabled discounts apply;
+   - turn on **Enable discount** -- only enabled discounts apply;
    - fill in the **Name** -- a required field, for example "Time products -- 10%";
    - add a **Description** if needed.
-3. In the **Availability** block, in the **By Branch** section, turn on the branches where the discount should apply. By default, the discount is off in all branches.
-4. If the discount should not work all the time, set up the **Custom Ranges** section:
-   - turn on **Date Range** and enter the **Start Date** and **End Date** -- for example, for a holiday week;
-   - to make the discount apply only at certain hours, turn on **Time Range**, add an interval with the **+** button and set the days of the week and the time. To delete an extra interval, click the trash icon.
+3. In the **Availability** block, in the **By branch** section, turn on the branches where the discount should apply. By default, the discount is off in all branches.
+4. If the discount should not work all the time, set up the **Custom ranges** section:
+   - turn on **Date range** and fill in the **Start of date** and **End of date** -- for example, for a holiday week;
+   - to make the discount apply only at certain hours, turn on **Time range**, add an interval with the **+** button and set its **Start day** and **Start time** and **End day** and **End time**. To delete an extra interval, click the trash icon.
 
 If no ranges are turned on, the discount is available at any time.
 
 ## Step 2. Specify what the discount applies to
 
-In the **Target Groups** block, you set which items in the order earn the customer a discount.
+In the **Target groups** block, you set which items in the order earn the customer a discount.
 
-1. Click **Create Target Group** and choose the type: **Products**, **Time Products**, **Product Groups**, **Payment Methods** or **Tariffs**. In our example, it is **Time Products**.
-2. Add the items you need with the **+** button, or mark **Include All** -- then the discount applies to all objects of this type, for example to all time products.
-3. Choose the activation condition inside the target group:
+1. Click **Create target group** and choose the type: **Products**, **Time products**, **Product groups**, **Payment methods** or **Tariffs**. In our example, it is **Time products**.
+2. Add the items you need with the **+** button, or mark **Include all** -- then the discount applies to all objects of this type, for example to all time products.
+3. Choose the **Activation condition** inside the target group:
    - **All** -- the order must contain all objects of the group;
    - **Any** -- one object from the group is enough;
-   - **Quantity** -- the order must contain at least the set **Minimum Quantity** of objects;
-   - **Amount** -- the group's objects in the order must add up to at least the **Minimum Amount**.
-4. If you added several target groups, be sure to set the **Group Activation**: **All** -- the order must contain all groups, **Any** -- at least one.
+   - **Count** -- the order must contain at least the set **Minimum quantity** of objects;
+   - **Amount** -- the group's objects in the order must add up to at least the **Minimum amount**.
+4. If you added several target groups, be sure to set the **Group activation**: **All** -- the order must contain all groups, **Any** -- at least one.
 
-For most simple discounts, **Any** works in both fields. To remove an item added by mistake, click the trash icon; to remove an extra target group, click **Delete Group**.
+For most simple discounts, **Any** works in both fields. To remove an item added by mistake, click the trash icon; to remove an extra target group, click **Delete group**.
 
 ## Step 3. Set up the reward
 
 In the **Reward** block, you set what the customer gets when the conditions are met.
 
-1. **Reward Type**:
+1. **Reward type**:
    - **Discount** -- the price goes down;
    - **Bonus** -- the customer gets points for the order, that is, cashback in points.
-2. **Apply To**:
+2. **Apply to**:
    - **Order Line** -- the discount applies only to the items from the target groups;
-   - **Entire Order** -- the discount applies to the whole order, including items that are not in the target groups.
-3. **Calculation Type**:
+   - **Order** -- the discount applies to the whole order, including items that are not in the target groups.
+3. **Calculation type**:
    - **Percentage** -- a discount percentage;
    - **Fixed** -- a fixed amount of discount or of points awarded for the order.
 4. Enter the value in the **Amount** field -- 10 in our example.
@@ -116,7 +116,7 @@ All fields are described in the [Discount card](./../../usage/gizmo-manager/mark
 
 A user group is assigned a discount group, not a single discount, so even a single discount has to be put into a group.
 
-1. Open **Marketing -> Discount Groups** and click **Create Discount Group**.
+1. Open **Marketing -> Discount groups** and click **Create discount group**.
 2. Fill in the **Name** -- a required field, for example "Regulars".
 3. In the **Discounts** block, select the discounts you need from the drop-down list. To remove an extra discount, click the **x** next to it.
 4. Save the changes.
@@ -126,8 +126,8 @@ One discount can be part of several discount groups: for example, a discount on 
 ## Step 5. Assign the discount group to a user group
 
 1. Open **Users -> User Groups** and double-click the group you need. If there is no suitable group, create one with the **Create Group** button.
-2. In the **Discount Group** block, in the **Discount Assignment** field, select the discount group you created. The cross icon next to the field removes the link.
-3. Check the list of groups: the linked discount group should appear in the **Discount Group** column.
+2. In the **Discount group** block, in the **Discount assignment** field, select the discount group you created. The cross icon next to the field removes the link.
+3. Check the list of groups: the linked discount group should appear in the **Discount group** column.
 4. Move the customers you need into this group: in the customer card, select it in the **Group** field. How to do this is described in [User groups](./../staff/user-groups.md).
 
 > [!NOTE]
@@ -140,11 +140,11 @@ All blocks of the group card are described in the [User group card](./../../usag
 
 **A 10% discount on time products or tariffs for regular customers**
 
-It is covered in the steps above: the **Time Products** or **Tariffs** target group, the **Any** activation conditions, the **Discount** reward on the **Order Line**, **Percentage** -- 10. The same example is in the [Migration to v3](./../migration-to-v3.md) guide, section 2.11.
+It is covered in the steps above: the **Time products** or **Tariffs** target group, the **Any** activation conditions, the **Discount** reward on the **Order Line**, **Percentage** -- 10. The same example is in the [Migration to v3](./../migration-to-v3.md) guide, section 2.11.
 
 **Free time for a user**
 
-- Create a discount with the **Tariffs** and/or **Time Products** target group -- with the items you need or with **Include All** marked.
+- Create a discount with the **Tariffs** and/or **Time products** target group -- with the items you need or with **Include all** marked.
 - In the reward, choose **Discount**, **Order Line**, **Percentage** -- 100.
 - Put the discount into a discount group and assign it to a separate user group, for example "Free time".
 - Move the user you need into this group.
@@ -164,7 +164,7 @@ Another way -- a separate time product priced at 0 and available to only one gro
 
 > [!TIP]
 >
-> If discounts should also apply to reservations, turn on **Apply Discounts** in **Settings -> Policies -> Reservations**. For more details, see the [Reservations](./../../configure/policies/reservations.md) article.
+> If discounts should also apply to reservations, turn on **Enable discounts** in **Settings -> Policies -> Reservations**. For more details, see the [Reservations](./../../configure/policies/reservations.md) article.
 
 ## Promotions
 

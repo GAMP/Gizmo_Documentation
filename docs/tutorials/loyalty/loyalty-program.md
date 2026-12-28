@@ -66,7 +66,7 @@ In this guide we will go through setting up a loyalty program based on points. T
 
 ## Step 1. Set up points for products and time products
 
-Points rewards are set up right in the time product or product card, in the **Award** block -- there you specify how many points the customer gets for buying this particular item. Nothing stops you from giving a different number of points for different time products -- for example, more points for more expensive and longer sessions, to encourage guests to choose them, or 10% of each product.
+Points rewards are set up right in the time product or product card, in the **Award** block -- there you specify how many points the customer gets for each unit of this particular item. The reward is a whole number of points, not a percentage of the price. Nothing stops you from giving a different number of points for different time products -- for example, more points for more expensive and longer sessions, to encourage guests to choose them. If you want cashback as a percentage of the purchase, use a discount with a bonus reward -- see [Discounts and promotions](./discounts-and-promotions.md).
 
 **IMAGE: the Reward block of a time product card with the number of points the customer gets for the purchase**
 
@@ -79,7 +79,7 @@ Points for hourly billing are set up for individual user groups.
 3. Choose the cashback type:
    - **Money** -- points are awarded for the set amount of balance spent on hourly billing. Note that this means hourly billing only, not any other products or time products.
    - **Time** -- points are awarded for the time played, proportionally, by the minute: for example, with 120 points per hour, the guest gets 2 points for each minute.
-4. For either type, enter the number of points and the amount of money or time that has to be spent to get them.
+4. For **Money**, enter **Points** and, in **For every**, the amount of money that has to be spent to get them. For **Time**, enter only **Points** -- the number of points per 1 hour; the **For every** field is fixed at 1 hour.
 
 > [!TIP]
 >
@@ -87,7 +87,7 @@ Points for hourly billing are set up for individual user groups.
 
 > [!NOTE]
 >
-> Points are awarded only when the customer leaves the session and their invoices are closed, not right after they spend money.
+> Points are awarded only when the invoice is paid in full, not right after the customer spends money. For hourly billing, the time invoice is issued when the balance is closed -- by the operator or automatically, if auto invoicing is turned on for the group.
 
 ## Step 3. Set up payment with points
 
@@ -98,7 +98,7 @@ In the **Pricing** block of the time product or product card, you can set the pr
 
 Check that the **Points** payment method is turned on for **Manager** and/or **Client** in **Settings -> Financial -> Payment methods** -- see [How to set up payment methods](./../sales/register/payment-methods.md).
 
-**How to sell a product for points at the register.** Add the product to the cart in **POS -> Sales**, and in the cart choose what it is bought for: money or points.
+**How to sell a product for points at the register.** Add the product to the cart in **POS -> Sales**, and in the cart choose what it is bought for: money or points. At the register, the choice between money and points is available for products; time products are sold at the register for money, and the customer can buy them for points in the client shell.
 
 ## Result
 

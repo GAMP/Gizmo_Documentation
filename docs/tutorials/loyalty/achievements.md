@@ -64,43 +64,47 @@ An achievement is the basic element of the loyalty program. [Privilege levels](.
 ## Step 1. Create an achievement
 
 1. Open **Marketing -> Achievements**. The achievements you have already created are shown on the left as badges -- with their name, status and signal.
-2. Click **Add Achievement** in the top right corner -- the achievement card opens.
+2. Click **Add achievement** in the top right corner -- the achievement card opens.
 
 ## Step 2. Fill in the general parameters
 
 - **Enabled** -- turn it on, otherwise the achievement is not counted.
-- **Hide from Clients** -- turn it on if guests should not see this achievement in Gizmo Client. They can still earn it.
+- **Hide from customers** -- turn it on if guests should not see this achievement in Gizmo Client. They can still earn it.
 - **Name** -- a required field, up to 45 characters. Both operators in Gizmo Manager and guests in Gizmo Client see it.
 - **Description** -- write what the achievement is for: the guest sees this text in Gizmo Client.
-- **Media** -- upload the achievement badge in JPEG, PNG or SVG format. SVG is the better choice: a vector icon looks equally sharp in all interfaces.
+- **Media** -- upload the achievement badge in JPG/JPEG, PNG, GIF, WEBP, BMP or SVG format. SVG is the better choice: a vector icon looks equally sharp in all interfaces.
 
 ## Step 3. Set the achievement condition
 
-In the **Achievement Parameters** block, specify what the guest gets the achievement for and how often.
+In the **Achievement options** block, specify what the guest gets the achievement for and how often.
 
 1. **Signal** -- the event the system tracks. Available signals:
-   - **Deposits Made**;
-   - **Time in Apps** and **Time in Games**;
+   - **Deposits made**;
+   - **Application time** and **Play time**;
    - **Logins** -- how many times the guest logged in to Gizmo Client;
-   - **Days Since Registration**;
-   - **Points Earned** and **Points Spent**;
+   - **Days since registration**;
+   - **Points earned** and **Points spent**;
    - **Visits**;
-   - **Money Spent** -- including deposits made.
-2. **Period** -- the time span the signal is counted over: **Day**, **Week (calendar)** or **Month (calendar)**.
-3. **Target Value** -- how much the guest needs to reach on the signal to get the achievement. The unit depends on the signal: for deposits it is an amount of money, for points it is a number of points.
-4. **Max Completions per Period** -- how many times the guest can get this achievement in one period.
+   - **Money spent** -- the amount of the guest's invoices; deposits are not counted.
+2. **Range** -- the calendar period the signal is counted over: **Day**, **Week** or **Month**.
+3. **Target value** -- how much the guest needs to reach on the signal to get the achievement. The unit depends on the signal: for deposits it is an amount of money, for points it is a number of points. For time signals, choose the unit next to the field: **Hours**, **Minutes** or **Seconds**.
+4. **Max completions per range** -- how many times the guest can get this achievement in one range.
+
+> [!WARNING]
+>
+> **Signal** and **Range** are set only when the achievement is created. After saving, they cannot be changed -- to count a different signal, create a new achievement.
 
 > [!IMPORTANT]
 >
 > **Example**
 >
 > Name: "Daily deposit top-up"\
-> Signal: **Deposits Made**\
-> Period: **Day**\
-> Target Value: $20\
-> Max Completions per Period: 1
+> Signal: **Deposits made**\
+> Range: **Day**\
+> Target value: $20\
+> Max completions per range: 1
 >
-> If the guest tops up their deposit by more than $20 in a day, they get the achievement. Even if the day's top-ups add up to $40, there will be only one achievement -- **Max Completions per Period** limits it.
+> If the guest tops up their deposit by more than $20 in a day, they get the achievement. Even if the day's top-ups add up to $40, there will be only one achievement -- **Max completions per range** limits it.
 
 > [!TIP]
 >
@@ -108,26 +112,26 @@ In the **Achievement Parameters** block, specify what the guest gets the achieve
 
 ## Step 4. Limit the schedule (optional)
 
-By default, the achievement counts on any day. If it should work only on certain days and hours, set up the **Completion Schedule** block.
+By default, the achievement counts on any day. If it should work only on certain days and hours, set up the **Completion schedule** block.
 
-1. Click **Add Day** and choose the day of the week. Repeat for each day you need.
-2. The whole day is added by default. To limit the time, clear the **All Day** checkbox and enter the **Start Time** and **End Time**.
+1. Click **Add day** and choose the day of the week. Repeat for each day you need.
+2. The whole day is added by default. To limit the time, clear the **All day** checkbox and enter the **Start time** and **End time**. To set several intervals for one day, click **Add interval**.
 3. To delete a day you do not need, click the trash icon in its row.
 
-For example, for an "Early bird" achievement with the **Time in Games** signal, add all weekdays and limit the time to the morning hours on each -- then the achievement counts only for morning play on weekdays.
+For example, for an "Early bird" achievement with the **Play time** signal, add all weekdays and limit the time to the morning hours on each -- then the achievement counts only for morning play on weekdays.
 
 > [!NOTE]
 >
-> For some signals, for example **Days Since Registration**, you cannot choose a schedule.
+> For some signals, for example **Days since registration**, you cannot choose a schedule.
 
 ## Step 5. Add filters (optional)
 
 Filters narrow the completion condition: for example, count time only in one branch, or deposits only made with one payment method.
 
-1. Click **Add Filter** and choose a filter. The set of filters depends on the signal:
-   - for **Deposits Made** -- **Payment Method**;
-   - for **Time in Games**, **Logins** and **Visits** -- **Host Group** and **Branch**;
-   - for **Money Spent** -- **Branch**, **Product**, **Product Group** and **Payment Method**.
+1. Click **Add filter** and choose a filter. The set of filters depends on the signal:
+   - for **Deposits made** -- **Payment method**;
+   - for **Play time**, **Logins** and **Visits** -- **Host group** and **Branch**;
+   - for **Money spent** -- **Branch**, **Product**, **Product group** and **Payment method**.
 2. To edit a filter, click the pencil icon; to delete it, click the trash icon in its row.
 
 The full table of which filters go with which signals is in the [Achievement card](./../../usage/gizmo-manager/marketing/achievements/achivement-card.md) article.
@@ -135,7 +139,7 @@ The full table of which filters go with which signals is in the [Achievement car
 ## Step 6. Save and check the achievement
 
 1. Save the card.
-2. Find the new achievement in the list -- the fastest way is through the **Signals** and **Statuses** filters or the search by name.
+2. Find the new achievement in the list -- the fastest way is through the **Signals** and **Status** filters or the search by name.
 3. Click the badge -- a preview of the card opens on the right. Here you can also **Edit**, **Delete** or **Enable**/**Disable** the achievement. Double-clicking the badge opens the full card.
 
 ## Result

@@ -65,9 +65,11 @@ The shell's appearance is set by a **skin profile** -- a set of backgrounds, a l
 
 Collect the files you will upload in advance:
 
-- **Home screen background** -- an image or video the guest sees after signing in to the shell. Format: JPG, PNG or MP4.
-- **Login screen background** -- an image or video shown before sign-in. Format: JPG, PNG or MP4.
-- **Club logo** -- PNG or SVG format.
+- **Home screen background** -- an image the guest sees after signing in to the shell. Format: JPG, PNG or WebP, 16:9 aspect ratio recommended.
+- **Login screen background** -- an image shown before sign-in. Format: JPG, PNG or WebP, 16:9 aspect ratio recommended.
+- **Club logo** -- PNG, SVG, WebP or JPG format.
+
+The maximum file size is 10 MB.
 
 > [!TIP]
 >
@@ -75,26 +77,26 @@ Collect the files you will upload in advance:
 
 ## Step 2. Create a skin profile
 
-1. Open **Settings -> Client -> Skins** and click **Create Skin Profile** in the top right corner.
+1. Open **Settings -> Client -> Skins** and click **Create skin profile** in the top right corner.
 2. Enter the profile **Name** -- a clear one, such as "VIP zone" or "Main".
-3. In the **Media** block, upload the prepared files: **Background Media**, **Login Background Media** and **Logo**. Drag the file to the right area or click **Upload File**.
+3. In the **Media** block, upload the prepared files: **Home screen background**, **Login screen background** and **Logo**. Drag the file to the right area or click **Upload file**.
 
 Set up the other blocks as you like:
 
-**Login Page**
-- **User Login** -- shows the sign-in form on the login screen.
-- **Show Host QR Code** -- shows a QR code on the login screen. You can set its link, title and description in the **QR Code URL**, **QR Code Title** and **QR Code Description** fields -- for example, a link to the club's community.
+**Login page**
+- **User login** -- shows the sign-in form on the login screen.
+- **Show host QR code** -- shows a QR code on the login screen. You can set its link, title and description in the **QR Code URL**, **QR Code Title** and **QR Code Description** fields -- for example, a link to the club's community.
 
-**Host Number**
-- **Show on Wallpaper** and **Show on Screensaver** -- display the gaming station number on the screen, so the guest and the administrator can see right away which PC it is.
+**Host number**
+- **Show On Wallpaper** and **Show On Rotator** -- display the gaming station number on the screen, so the guest and the administrator can see right away which PC it is.
 - **Prefix** -- the text before the number, for example "PC".
-- **Fixed Position** -- pins the number to one corner of the screen. If you keep the animation, the number moves around the screen at the set interval.
+- **Fixed Position** -- the corner of the screen where the number stays. The number stays in place only if **Fixed** is selected in the **Positioning On Wallpaper** / **Positioning On Rotator** field, or if both **Timeout Between Position** and **Animation Duration** are 0 (the values of a new profile). Otherwise the number moves around the screen at the set interval.
 
-**Login Rotator** -- turn it on if you want several images to rotate on the login screen, for example tournament posters. Set the rotation interval in seconds and the **Media Folder** with the files.
+**Screensavers** -- turn it on if you want several images or videos to rotate on the login screen, for example tournament posters. Set the interval in **Rotate every [Seconds]** and the **Screensaver folder on the server** with the files. The path must be absolute and the folder must exist on the PC with Gizmo Server, otherwise the profile cannot be saved. When Gizmo Server runs in Docker, the folder must be inside `/app/mount`.
 
-**Home Page, Shop Page and Apps Page** -- turn on the corresponding shell sections and set how many items to show per row and in the popular products and apps blocks.
+**Home page**, **Shop page** and **Applications page** -- set how many items to show per row and in the popular products and apps blocks. **Home page** and **Shop page** also have a switch that turns the corresponding shell section on or off.
 
-**Custom CSS** -- in the **Others** block, you can set your own CSS styles for the shell: manually or by uploading a file with the **Upload CSS File** button. This is useful if the standard settings are not enough and someone in the club knows CSS.
+**Custom CSS** -- in the **Other** block, you can set your own CSS styles for the shell: manually or by uploading a file with the **Upload CSS file** button. This is useful if the standard settings are not enough and someone in the club knows CSS.
 
 4. Save the profile.
 
@@ -105,14 +107,14 @@ All fields are described in [Skin profile card](./../../configure/client/skins/s
 A profile does not apply by itself -- you need to link it to a host group.
 
 1. Go to **Hosts -> Host Groups** and open the group you created the profile for.
-2. In the **Skin** field, select the shell skin, and in the **Skin Profile** field, select the profile you created.
+2. In the **Skin** field, select the shell skin, and in the **Skin profile** field, select the profile you created.
 3. Save the changes and repeat for the other host groups.
 
 All group fields are in [Host group card](./../../usage/gizmo-manager/stations/station-groups/station-group-card.md).
 
 > [!NOTE]
 >
-> To make a profile the club's default, open **Settings -> Client -> Skins**, click **"..."** next to the profile and select **Set as Default**. The default profile is marked "Default" in the table. More in [Skins](./../../configure/client/skins/_index.md).
+> To make a profile the club's default, open **Settings -> Client -> Skins**, click **"..."** next to the profile and select **Set default**. The default profile is marked "Default" in the table. More in [Skins](./../../configure/client/skins/_index.md).
 
 > [!TIP]
 >
@@ -120,7 +122,7 @@ All group fields are in [Host group card](./../../usage/gizmo-manager/stations/s
 
 ## Step 4. Check the result
 
-Walk up to any gaming PC from the configured group and look at the login screen and the shell's home screen. If the new look has not appeared, restart the shell on this PC: on the **Map**, select the gaming station and click **Restart Shell** -- this restarts Gizmo Client without restarting the computer itself. More in [Map](./../../usage/gizmo-manager/map/_index.md).
+Walk up to any gaming PC from the configured group and look at the login screen and the shell's home screen. If the new look has not appeared, restart the shell on this PC: on the **Map**, select the gaming station and click **Restart shell** -- this restarts Gizmo Client without restarting the computer itself. More in [Map](./../../usage/gizmo-manager/map/_index.md).
 
 ## Result
 

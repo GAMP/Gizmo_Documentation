@@ -63,14 +63,14 @@ First we will create a warehouse, link it to a register and turn on product trac
 
 ## Step 1. Create a warehouse
 
-Make sure you have at least one warehouse in <cmd text="Shop"/> -> <cmd text="Stocks"/> and that it is linked to the right branch.
+Open <cmd text="Shop"/> -> <cmd text="Stocks"/>. A new database already has two warehouses: "Selling point" (type **Selling Point**) and "Warehouse" (type **Warehouse**). Rename them, delete the one you don't need, or create your own warehouse, and make sure each warehouse is linked to the right branch.
 
 **IMAGE: the Shop -> Stocks page with a warehouse and its settings: name, type and branch**
 
 The warehouse settings are:
 
 - **Name** -- any name for the warehouse, for example "Front desk".
-- **Type** -- **Point of Sale** or **Warehouse**. These types do not differ in function and are only there for visual convenience. We recommend the Point of Sale type for the place of sale at the front desk -- for example, a fridge with drinks or a snack display. Use Warehouse for a storage room in the club or a separate storage space.
+- **Type** -- **Selling Point** or **Warehouse**. These types do not differ in function and are only there for visual convenience. We recommend the Selling Point type for the place of sale at the front desk -- for example, a fridge with drinks or a snack display. Use Warehouse for a storage room in the club or a separate storage space.
 - **Branch** -- the club this warehouse belongs to. One warehouse cannot belong to more than one branch.
 
 ## Step 2. Link the warehouse to a register
@@ -78,83 +78,86 @@ The warehouse settings are:
 The warehouse is linked to a register (a place of sale), so that products sold at this point are written off from that warehouse.
 
 1. Open <cmd text="Settings"/> -> <cmd text="Financial" /> -> <cmd text="Registers"/> and select the register of your point of sale. For more about registers, see [How to connect Companion and set up a register](./../register/companion-and-register.md).
-2. In the register card, link the warehouse you need and apply the changes.
+2. In the register card, select the warehouse you need in the **Stock** field and apply the changes.
 
-   **IMAGE: the register card with the Warehouse field filled in**
+   **IMAGE: the register card with the Stock field filled in**
 
 ## Step 3. Turn on stock tracking for products
 
 The warehouse is set up, but products will not appear in it until you explicitly turn on their tracking.
 
 1. Go to <cmd text="Shop"/> -> <cmd text="Products"/>.
-2. Open the card of each product you want to add to the warehouse one by one, scroll down and turn on stock tracking.
+2. Open the card of each product you want to add to the warehouse one by one, scroll down to the **Stock** block and turn on **Stock control**.
 3. Set up the additional options if needed:
-   - **Disallow sale when out of stock** -- does not let you sell the product if its stock in the warehouse is zero.
-   - **Stock level notification** -- warns the admin when the quantity of the product drops below a critical threshold.
+   - **Disallow sale out of stock** -- does not let you sell the product if its stock in the warehouse is zero.
+   - **Stock alert** -- warns the admin when the quantity of the product drops to the threshold.
    - **Stock options** -- what exactly is written off on a sale:
       - **Default** -- only the product itself is written off.
-      - **Target** -- along with the product, another selected product is written off in the set quantity -- for example, a cup or a straw when a drink is sold.
+      - **Target different** -- instead of this product, another product selected in **Item** is written off in the quantity set in **Value** -- for example, a "Cola (promo)" item that is written off from the stock of the regular "Cola".
 
-**IMAGE: the Stock block of the product card with Stock tracking turned on and its additional options**
+**IMAGE: the Stock block of the product card with Stock control turned on and its additional options**
 
 ## Step 4. Choose the type of stock operation
 
 Product receipts and write-offs go through <cmd text="Shop"/> -> <cmd text="Inventory"/>. Click <cmd text="Create inventory"/> in the top right corner and choose the operation type:
 
-- **Incoming** -- restocking the warehouse or accepting a transfer from another branch or warehouse (step 5).
+- **Inbound** -- restocking the warehouse or accepting a transfer from another branch or warehouse (step 5).
 - **Transfer** -- moving products from one warehouse to another. Useful for a chain of several branches, or if one club has several warehouses and you need to control the movements between them (step 6).
 - **Adjustment** -- writing off the specified quantity of products from the warehouse: a regular write-off, a sale at cost, or a sale at the price set in the product card (step 7).
 
 ## Step 5. Restock the warehouse
 
-Choose the **Incoming** operation type.
+Choose the **Inbound** operation type.
 
-This makes the receipt method available -- **Manual** (select products and their quantity for a manual receipt) or **From Transfer** (create a receipt from a transfer already created from another warehouse or branch). If you do not use transfers between warehouses and branches, choose **Manual**.
+Choose the receipt method -- **Manual** (select products and their quantity for a manual receipt) or **From transfer** (create a receipt from a transfer already created from another warehouse or branch) -- and click <cmd text="Continue"/>. If you do not use transfers between warehouses and branches, choose **Manual**.
 
 1. Select the branch and the warehouse you want to restock.
 2. In the product search, add all the products, their quantity and their cost price (from the delivery note; you can enter 0), as well as the expiration date if needed.
 3. In the additional details, attach documents if needed (for example, the delivery note) -- you will be able to view them later -- and add a note if you like.
-4. Click <cmd text="Continue"/> at the top of the screen -- the operation is completed and appears in the list of stock operations, where you can always check the warehouse's operation history and view the attached documents.
+4. Click <cmd text="Continue"/> in the bottom bar -- the operation is completed and appears in the list of stock operations, where you can always check the warehouse's operation history and view the attached documents.
 
-**IMAGE: the Incoming stock operation form with the branch, the warehouse and the list of products with quantity, cost price and expiration date**
+**IMAGE: the Inbound stock operation form with the branch, the warehouse and the list of products with quantity, cost price and expiration date**
 
-**IMAGE: the Continue button at the top of the stock operation form**
+**IMAGE: the Continue button in the bottom bar of the stock operation form**
 
-**IMAGE: the list of stock operations with the completed Incoming operation**
+**IMAGE: the list of stock operations with the completed Inbound operation**
 
 ## Step 6. Move products between warehouses
 
 Choose the **Transfer** operation type.
 
-1. In the menu that opens, specify the branch and the warehouse the products are sent from, and the branch and the warehouse they are sent to. The **Automatically Accept Products** checkbox moves the products right away, without the need to confirm them. We recommend turning it on, but you can leave it off if, for example, you transfer products between branches and the manager of the other branch needs to confirm the receipt.
+1. In the menu that opens, specify the branch and the warehouse the products are sent from, and the branch and the warehouse they are sent to. The **Automatically stock the inventory** checkbox moves the products right away, without the need to confirm them. We recommend turning it on, but you can leave it off if, for example, you transfer products between branches and the manager of the other branch needs to confirm the receipt.
 2. Select all the products to move and their quantity.
-3. Enter the reason for the transfer and additional details if needed.
+3. In **Reason for transfer**, select the reason (**In demand**, **Not in demand** or **For adjustment**) and enter additional details if needed.
+4. Click <cmd text="Continue"/>.
 
 > [!WARNING]
 >
-> Currently there is no limit on transfers, so the warehouse you transfer from can go negative.
+> A transfer does not check the stock, so the warehouse you transfer from can go negative.
 
-If for some reason you did not turn on **Automatically Accept Products** when you created the transfer, to accept it open <cmd text="Inventory"/> -> <cmd text="Inbound"/>, choose the **From Transfer** receipt method and select the transfer operation that appeared after it was created.
+If you did not turn on **Automatically stock the inventory** when you created the transfer, the transfer gets the **Pending** status. To accept it, open <cmd text="Shop"/> -> <cmd text="Inventory"/> -> <cmd text="Create inventory"/> -> <cmd text="Inbound"/>, choose the **From transfer** receipt method and select the transfer in **Select transfer**.
 
 ## Step 7. Write off products from the warehouse
 
 Choose the **Adjustment** operation type.
 
 1. In the menu that opens, specify the branch and the warehouse you will work with.
-2. Choose the reason for the adjustment -- write-off, sale at cost, or sale at the product's main price.
-3. Add all the products, the adjustment reason for each, the quantity and the write-off cost (it goes to the register; enter 0 if you need to write off a product without payment).
+2. In **Adjustment Type**, choose **Write off**, **Sale by cost** or **Sale by price** (sale at the product's price). Each type is available only if the operator has the matching permission.
+3. Add all the products and, for each of them, the **Adjustment reason** (for example, **Expired** or **Damaged packaging**), the quantity and the cost.
 4. Enter additional details if needed and click <cmd text="Continue"/>.
 
-**IMAGE: the Adjustment stock operation form with the reason, the products, the quantity and the write-off cost**
+**IMAGE: the Adjustment stock operation form with the adjustment type, the products, the adjustment reason, the quantity and the cost**
 
 ## Step 8. Run a stock count
 
 If you want to compare the quantity of a product the system expects (calculated from all sales and restocks) with what is actually in the warehouse, run a stock count.
 
-1. Open <cmd text="Shop"/> -> <cmd text="Stock Count"/> and create a new stock count.
-2. Select the branch and the warehouse where you will run the stock count.
-3. Enter the actual quantity of all products in the warehouse, and fill in comments and notes if needed.
-4. Click <cmd text="Continue"/>, check the data and confirm the stock count -- it appears in the list of the **Stock Count** section.
+1. Open <cmd text="Shop"/> -> <cmd text="Stock Count"/> and click <cmd text="Create stock count"/>.
+2. Select the branch and the warehouse where you will run the stock count. The branch can be changed only with the **Stock count global** permission, and the warehouse -- only with **Stock count branch**; otherwise the operator's current branch and warehouse are used.
+3. Enter the actual quantity of all products in the warehouse, and fill in comments and notes if needed. The expected quantity is shown only to operators with the **View expected quantity** permission.
+4. Click <cmd text="Continue"/>, check the data and click <cmd text="Confirm"/> -- the stock count appears in the list of the **Stock Count** section.
+
+A stock count only records shortages and surpluses and does not change the stock. To bring the stock in line with the actual quantity, create an **Inbound** or an **Adjustment** (steps 5 and 7). For details, see [Stock Count](./../../../usage/gizmo-manager/magazin/stock-counts.md).
 
 ## Step 9. Keep track of stock and product movements
 
