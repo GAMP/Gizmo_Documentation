@@ -5,37 +5,37 @@ order: 3
 
 **IMAGE: Settings -> Policies -> Reservations page with the general rules, purchase options, cancellation policy and notifications blocks**
 
-Here you set up the host reservation system.
+Here you set up the host reservation system. The defaults given below are the values in a new database.
 
 ## General rules
 
--  **Block User Login Before Reservation Start** -- does not let other users log in to a reserved host for the set number of minutes before the reservation starts.
+-  **Block user login before** -- does not let other users log in to a reserved host for the set number of minutes (**Before reservation start [Minutes]**) before the reservation starts. Default: on, 15 minutes.
 
--  **Block User Login After Reservation Start** -- does not let other users log in to the host for the set time after the reservation starts.
+-  **Block user login after** -- does not let other users log in to the host for the set time (**After reservation start [Minutes]**) after the reservation starts. Default: on, 15 minutes.
 
--  **Expire on No Login** -- the number of minutes a user can be late before the reservation is canceled.
+-  **Expire if no login** -- the number of minutes (**Expiration timeout [Minutes]**) a user can be late before the reservation is canceled. Default: on, 20 minutes.
 
--  **Allow Multi-Host Reservations** -- lets you include several gaming stations in one reservation.
+-  **Allow multi-host reservations** -- lets you include several gaming stations in one reservation.
 
 -  **Deficit Factor** -- a percentage that accounts for a possible shortage of resources when the system calculates which hosts are available for reservation.
 
--  **Expected Session Time** -- the standard session length in minutes, used to calculate host availability.
+-  **Expected session time** -- the expected session length in minutes. It is used only for sessions paid by the minute: when the system looks for free hosts, it uses this value to estimate when a busy host becomes free.
 
 ## Purchase options
 
-**Select Purchase Option** -- sets what can be bought with a reservation:
+**Select purchase option** -- sets what can be bought with a reservation. Default: **Time & Time product**.
 
--  **Time and Time Products** -- both time and time products can be bought.
+-  **Time & Time product** -- both time and time products can be bought.
 
--  **Time Only** -- only time can be bought.
+-  **Time only** -- only time can be bought.
 
--  **Time Products Only** -- only time products can be bought.
+-  **Time product only** -- only time products can be bought.
 
--  **Minimum Time** -- the minimum reservation length in minutes.
+-  **Min time [Minutes]** -- the minimum reservation length in minutes.
 
--  **Maximum Time** -- the maximum reservation length in minutes.
+-  **Max time [Minutes]** -- the maximum reservation length in minutes.
 
-**Select Fee Type** -- the type of fee charged for a reservation:
+**Select fee type** -- the type of fee charged for a reservation:
 
 -  **Fixed** -- a fixed fee amount.
 
@@ -43,22 +43,24 @@ Here you set up the host reservation system.
 
 -  **None** -- no fee is charged.
 
--  **Minimum Payment Percentage** -- the minimum share of the reservation cost, in percent, that the user must pay in advance.
+-  **Fee** -- the fee amount for the **Fixed** type. For the **Percentage** type the field is called **Fee [%]**. The field is hidden when **None** is selected.
 
--  **Reservation Payment Expiration** -- the time in minutes within which the user must complete the payment after the reservation is created.
+-  **Min payment percentage [%]** -- the minimum share of the reservation cost, in percent, that the user must pay in advance.
 
--  **Apply Discounts** -- when on, current discounts apply to reservations.
+-  **Reservation payment expiration time** -- the time in minutes within which the user must complete the payment after the reservation is created. Default: 15 minutes.
+
+-  **Enable discounts** -- when on, current discounts apply to reservations.
 
 ## Cancellation policy
 
--  **Cancellation Grace Period** -- the time in minutes before the reservation starts during which the user can cancel it without a penalty.
+-  **Cancellation grace period** -- how many minutes before the reservation starts the user must cancel it to get a refund. Default: 1440 minutes. A refund is possible only if the reservation is canceled no later than this number of minutes before the start and has not been activated yet. If it is canceled later, no money is returned.
 
--  **Refund on Cancellation** -- the percentage of the paid amount that is returned to the user when the reservation is canceled.
+-  **Refund on cancellation** -- the percentage of the paid amount that is returned to the user when the reservation is canceled within the grace period. Default: 100%.
 
 ## Notifications
 
--  **Client Reservation Alert Time** -- how many minutes before the reservation starts a general reservation alert appears on the screen of the reserved PC.
+-  **Client reservation alert time** -- how many minutes before the reservation starts a general reservation alert appears on the screen of the reserved PC.
 
    This is not the same as **Reservation Notification** in [Notifications](./../client/notifications.md): there you set up messages for a guest already sitting at the PC, telling them that someone else's reservation will start soon.
 
--  **Manager Reservation Alert Time** -- how many minutes before the reservation starts the operator gets a notification.
+-  **Manager reservation alert time** -- how many minutes before the reservation starts the host is marked in Gizmo Manager as having an upcoming reservation. No separate notification is sent.

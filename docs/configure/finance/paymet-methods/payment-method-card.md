@@ -3,7 +3,7 @@ title: Payment method card
 order: 1
 ---
 
-The payment method card opens when you create a new additional payment method. Its type depends on the option you choose after clicking <cmd text="Create Payment Method" />.
+The payment method card opens when you create a new additional payment method or double-click an existing one in the list. The type of a new payment method depends on the option you choose after clicking <cmd text="Create payment method" />.
 
 <tabs>
   <tab name="Offline">
@@ -29,7 +29,7 @@ Providers that are already added to the system are marked **Already added** and 
 
 ## Online provider fields
 
-Besides the general fields (**Name**, **Manager**, **Client**), an online payment method has the settings of the provider itself, such as keys, IDs and passwords. Their values come from your account dashboard of the payment service.
+Besides the general fields (**Name**, **Manager**, **Client**), an online payment method has the settings of the provider itself, such as keys, IDs and passwords. They are in the **Payment provider options** block of the card. Their values come from your account dashboard of the payment service.
 
 <table header="row">
 <colgroup><col width="90"/><col width="696"/></colgroup>

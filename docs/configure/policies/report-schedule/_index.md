@@ -3,9 +3,11 @@ title: Report schedules
 order: 4
 ---
 
-**IMAGE: Settings -> Policies -> Report Schedules page with the table of delivery rules**
+**IMAGE: Settings -> Policies -> Report schedules page (Reports schedules) with the table of delivery rules**
 
-Here you set up the rules for automatic report delivery.
+Here you set up the rules for automatic report delivery. The page is titled **Reports schedules**.
+
+Reports are sent only by email, as PDF attachments, to the operators' email addresses. For delivery to work, set up [SMTP](./../../server/communication-methods.md): if SMTP is not configured, nothing is sent.
 
 The table shows all the rules you have created:
 
@@ -15,8 +17,8 @@ The table shows all the rules you have created:
 
 -  **Frequency** -- how often reports are sent.
 
--  **Enabled** -- the rule status (active or disabled).
+-  **Enable** -- the rule status (active or disabled).
 
-To create a new rule, click <cmd text="Create Delivery Rule"/> in the right corner of the page.
+To create a new rule, click <cmd text="Create delivery rule"/> in the right corner of the page.
 
-To edit an existing rule, click its row in the table -- the [delivery rule card](./scheduler-card.md) opens.
+To edit an existing rule, double-click its row in the table -- the [delivery rule card](./scheduler-card.md) opens.

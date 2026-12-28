@@ -3,27 +3,43 @@ title: Subscription
 order: 2
 ---
 
-**IMAGE: the Settings -> Organization -> Subscription page with the Subscription Settings and Subscription Details blocks and the Pay button**
+**IMAGE: the Settings -> Organization -> Subscription page with the Subscription settings and Instance subscription details blocks and the Pay button**
 
 This section shows information about your active Gizmo subscription.
 
-To activate the subscription, enter the login and password of your account on the Gizmo website and click <cmd text="Save" />.
+The <cmd text="Pay" /> button is in the top right corner.
 
-The screen has a **Subscription Settings** block, which shows the linked account, and a
-**Subscription Details** block. The <cmd text="Pay" /> button is in the top right corner.
+## Subscription settings
 
-The **Subscription Details** block shows:
+This block shows the linked account. The badge next to the block title shows the authentication state of the account.
 
-- **Valid** -- the state of the subscription.
-- **Expiration** -- the date and time the subscription ends.
-- **Total licenses** -- the number of licenses included in the subscription.
+To activate the subscription or change the account:
+
+1. Click the pencil icon next to the account name.
+2. Enter the **Username** and **Password** of your account on the Gizmo website.
+3. Click <cmd text="Accept" />. To leave the fields without changes, click <cmd text="Cancel" />.
+
+## Portal instance
+
+This block appears only when the server is authorized with the new authorization type and the account is valid. In this case the server is licensed by the subscription of the instance on the portal it is bound to.
+
+To bind the server to an instance, click the pencil icon, select the instance in the **Portal instance** list and click <cmd text="Accept" />. The refresh button in the block title reloads the list of instances from the portal.
+
+If your portal account has no instances, the block shows a hint to create an instance on the portal first. If the list cannot be loaded, an error is shown.
+
+## Instance subscription details
+
+The badge next to the block title shows the state of the license, for example **Valid** or **Expired**. The refresh button next to it requests the subscription details again.
+
+- **Expires** -- the date and time the subscription ends.
+- **Total Licenses** -- the number of licenses included in the subscription. If the number is not limited, **Unlimited** is shown.
 - **Authorized ID** -- the ID the subscription is issued to.
-- **Authorization type** -- what the subscription is bound to, for example the hardware ID.
-- **Last check date** -- when the subscription details were last checked against the Gizmo server.
+- **Authorized Type** -- what the subscription is bound to, for example the hardware ID.
+- **Last Verification Date** -- when the subscription details were last checked against the Gizmo server.
 
 > [!NOTE]
 >
-> If the subscription information is shown incorrectly, enter the login and password from the Gizmo website again, save the changes and refresh the data with the button in the **Subscription Details** block.
+> If the subscription information is shown incorrectly, enter the login and password from the Gizmo website again, click <cmd text="Accept" /> and refresh the data with the refresh button in the **Instance subscription details** block.
 
 ## Moving and distributing licenses
 
@@ -57,7 +73,7 @@ If the subscription is not shown as valid or Gizmo Server does not see the licen
 
 1. **Internet on the server.** Gizmo Server checks the license over the internet at startup, so the server PC needs internet access, at least when it starts.
 2. **Subscription period.** Sign in to your account on the Gizmo website and check that the subscription is active.
-3. **Login and password.** If you changed or reset your password on the website, enter the new password in this section and save the changes.
+3. **Login and password.** If you changed or reset your password on the website, enter the new password in this section and click <cmd text="Accept" />.
 4. **Server date, time and time zone.** Gizmo checks licenses over a secure connection, and the check fails if the date, time or time zone on the server PC is wrong. Correct them in the operating system settings.
 5. **Server restart.** After you buy or renew the subscription, change the password or correct the time, restart Gizmo Server -- see [How to restart the Gizmo server](./../../tutorials/operations/server-restart.md).
 

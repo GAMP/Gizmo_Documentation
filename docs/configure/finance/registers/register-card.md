@@ -3,15 +3,15 @@ title: Register card
 order: 1
 ---
 
-**IMAGE: the register card with the location settings and the two default register switches**
+**IMAGE: the register card with the register settings and the two default register switches**
 
-The register card opens when you create a new register or edit an existing one.
+The register card opens when you create a new register or double-click an existing one in the list.
 
-## Location settings
+## Register settings
 
 -  **Branch** -- the branch the register belongs to. This field is required.
 
--  **Warehouse** -- the warehouse linked to this register. It is used to track stock when you sell products.
+-  **Stock** -- the stock linked to this register. It is used to track stock when you sell products.
 
 -  **Companion** -- the Gizmo Companion that works with this register.
 
@@ -19,20 +19,20 @@ The register card opens when you create a new register or edit an existing one.
 
 -  **Name** -- the name of the register. This field is required.
 
--  **Shift starting cash** -- the amount of cash a shift on this register opens with.
+-  **Start Cash** -- the amount of cash a shift on this register opens with.
 
--  **Idle timeout** -- the idle time in seconds after which the register goes into standby.
+-  **Idle Timeout** -- the idle timeout of the register in seconds. Empty by default (**Disabled**).
 
--  **Payment terminal number** -- the ID number of the payment terminal connected to this register.
+-  **Payment Terminal Number** -- the ID number of the payment terminal connected to this register.
 
--  **Receipt printer number** -- the ID number of the receipt printer connected to this register.
+-  **Receipt Printer Number** -- the ID number of the receipt printer connected to this register.
 
--  **Default operator** -- the operator assigned to this register by default. The default value is **Not set**.
+-  **Default operator** -- the operator who is shown as the cashier in receipts for operations without an operator, for example online payments or payments from Gizmo Client. The default value is **Unspecified**.
 
 ## Default register
 
 At the bottom of the card there are two switches:
 
--  **Default register for the branch** -- the register is used by default within its branch.
+-  **Default register for branch** -- the register is used by default within its branch, for example for automatic invoicing.
 
 -  **Global default register** -- the register is used by default in the whole system.

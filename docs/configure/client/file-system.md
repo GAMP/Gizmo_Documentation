@@ -7,37 +7,51 @@ order: 3
 
 In this section you set up the server-side file system, users' personal storage, and the virtual drives and file deployment options on hosts.
 
-## Server-side file system
+## File system on server side
 
--  **User Storage Path** -- the path to the directory on the server where users' personal files are stored.
+-  **User storage path** -- the path to the directory on the server where users' personal files are stored. Empty means the default path `UserData`.
 
--  **Default User Path** -- the path to the directory used as the default folder for new users the first time they log in.
+-  **User defaults path** -- the directory on the server with default copies of [personal user files](./../../tutorials/client-shell/personal-files.md): one file per personal file profile, named after the profile. Empty means the default path `DefaultUserFiles`.
 
-## Personal user storage
+Relative paths are counted from the Gizmo Server folder. An empty field shows the **System Default Path** placeholder.
 
-When this option is on, every user gets personal file storage that is available when they log in to any host.
+## User personal storage
+
+When this option is on, users get a personal storage drive on hosts. The storage is attached only if:
+
+-  **Personal storage** is on in the user's [user group](./../../usage/gizmo-manager/users/user-groups/user-group-card.md);
+
+-  the virtual file system driver is installed on the client PC.
+
+Block fields:
+
+-  **Drive letter** -- the letter of the storage drive, `U:` by default;
+
+-  **Storage size [MB]** -- the storage size;
+
+-  **Video**, **Music**, **Pictures**, **Documents**, **Desktop**, **Downloads**, **Saves** -- the user folders that are redirected to the personal storage.
 
 ## Drives
 
-Here you set up the virtual drives that are mounted on hosts.
+Here you set up the drives that are mounted on hosts. The table shows **Drive letter**, **Source path** and **Drive type**.
 
-For each drive you set:
+To add a drive, click <cmd text="Add drive"/> and choose the type. The type is chosen only when you create the drive. To edit a drive, use the pencil icon next to it; to delete it, use the trash icon.
 
--  **Drive Letter** -- the letter under which the drive appears in the system on the host.
+Drive fields depend on the type:
 
--  **Source Path** -- the path to the directory on the server that is mounted as the drive.
+-  **Network drive** -- **Source path**, **Mount point** (drive letter), **Use credentials** (when on -- **Username** and **Password**).
 
--  **Drive Type** -- how the virtual drive is mounted.
+-  **Virtual disk** -- **Source path**, **Mount point** (drive letter), **Label**, **Size [MB]**, **Read only**, **Direct access**.
 
-To add a drive, click <cmd text="Add Drive"/>. To delete a drive, use the trash icon next to it.
+-  **Virtual folder** -- **Source path**, **Mount point** (the path to the folder on the client PC, not a letter), **Read only**, **Direct access**.
 
 ### Drive types
 
--  **Virtual Drive** -- Gizmo's own mechanism: a folder is attached on the client PC as a regular Windows drive. With **Direct Access**, the client reads the files from the source itself -- the source can be its local folder or a network share, and the client must have permissions for it. Without direct access, Gizmo Server transfers the files -- the source must be reachable by the server (for example, its local folder). **Read Only** prevents changing and deleting files in the source. Credentials for the source can be set only together with direct access.
+-  **Virtual disk** -- Gizmo's own mechanism: a folder is attached on the client PC as a regular Windows drive. With **Direct access**, the client reads the files from the source itself -- the source can be its local folder or a network share, and the client must have permissions for it (the virtual disk has no credential fields). Without direct access, Gizmo Server transfers the files -- the source must be reachable by the server (for example, its local folder). **Read only** prevents changing and deleting files in the source.
 
--  **Virtual Folder** -- the same, but the source is attached as a folder on the client PC, not as a drive. The folder does not have to exist on the client; if it exists, it must be empty. The drive where the folder is created must exist.
+-  **Virtual folder** -- the same, but the source is attached as a folder on the client PC, not as a drive. The folder does not have to exist on the client; if it exists, it must be empty. The drive where the folder is created must exist.
 
--  **Network Drive** -- a standard Windows network drive mapping. Clients always access the share directly; enter credentials if needed.
+-  **Network drive** -- a standard Windows network drive mapping. Clients always access the share directly; turn on **Use credentials** if needed.
 
 **Which type to choose:**
 
@@ -63,7 +77,7 @@ Share a folder from the server with guests (for example, videos or images) as re
 </td>
 <td>
 
-**Virtual Drive** without direct access, with **Read Only**. It does not create Windows shares and does not hit the 20-connection limit
+**Virtual disk** without direct access, with **Read only**. It does not create Windows shares and does not hit the 20-connection limit
 
 </td>
 </tr>
@@ -75,7 +89,7 @@ Link a folder on the client to a shared folder on the server (for example, the d
 </td>
 <td>
 
-**Virtual Folder** without **Read Only**; the folder on the clients must be empty
+**Virtual folder** without **Read only**; the folder on the clients must be empty
 
 </td>
 </tr>
@@ -87,7 +101,7 @@ Attach an existing share on a file server or NAS
 </td>
 <td>
 
-**Virtual Drive** with direct access or **Network Drive**, with credentials if needed
+**Network drive**, with credentials if needed, or **Virtual disk** with direct access (the client must have access to the share)
 
 </td>
 </tr>
@@ -165,4 +179,10 @@ You need to create shares and set permissions
 
 ## Deployment
 
-**Always Leave % Free Disk Space When Using Deployment Profiles** -- the minimum percentage of free space on the host disk that Gizmo must leave when it deploys files. If there is not enough space, Gizmo first deletes the least used deployments from this partition (except profiles with the **Ignore Cleanup** flag), and only if space is still short does it stop the operation. For details, see [Deployment -- how it works and FAQ](./../../articles/deployment-faq.md#how-gizmo-frees-up-space-before-deployment).
+**Always keep % of target's partition disk space free when deploying profiles** -- the share of the host partition that Gizmo keeps free when it deploys files. You choose from 0, 5, 10, 15, 20, 25 or 30 %, the default is 0.
+
+-  **0 %** -- no cleanup at all. If a profile does not fit on the disk, the deployment stops with an error.
+
+-  **More than 0 %** -- if a profile does not fit, Gizmo first deletes the least used deployments from this partition (except profiles with the **Ignore Cleanup** flag); if space is still short, the operation stops. Then Gizmo tries to free the set percentage of the partition. If that fails, it only writes an error to the log and the deployment goes on.
+
+For details, see [Deployment -- how it works and FAQ](./../../articles/deployment-faq.md#how-gizmo-frees-up-space-before-deployment).

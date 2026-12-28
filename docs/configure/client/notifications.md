@@ -3,47 +3,39 @@ title: Notifications
 order: 2
 ---
 
-**IMAGE: Settings -> Client -> Notifications page with the Time Notifications and Reservation Notifications tables**
+**IMAGE: Settings -> Client -> Notifications page with the Time alert and Reservation alert blocks**
 
 In this section you set up the guest notifications in Gizmo Client:
 
--  time notifications;
+-  time alert;
 
--  reservation notifications.
+-  reservation alert.
 
-## Time notification
+## Time alert
 
-**Time Notification** -- notifications that are shown or spoken to the guest before their paid time runs out.
+**Time alert** -- notifications that are shown or spoken to the guest before their paid time runs out.
 
-For each notification you set:
+**Time alert message** -- one text for all time alerts in the list. To show the remaining time, use the `{0}` variable -- it is replaced with the number of minutes, for example: "You have {0} minutes left!". If the field is empty, the default notification is used.
 
--  **Message** -- the text of the message the guest sees. To show the remaining time, use the `{0}` variable -- it is replaced with the number of minutes, for example: "You have {0} minutes left!". If the field is empty, the default notification is used.
+For each alert in the list you set:
 
--  **Minutes Before Notification** -- how many minutes before the time runs out the notification is shown.
+-  **Minutes before alert** -- how many minutes before the time runs out the notification is shown. The minimum value is 1.
 
--  **Minimize Windows** -- when on, all open windows on the host are minimized when the notification is shown.
+-  **Minimize windows** -- when on, all open windows on the host are minimized when the notification is shown.
 
--  **Notification Type** -- how the user is notified: visual, audio, or visual and audio.
+-  **Notification type** -- how the user is notified: **Visual**, **Audible** or **Visual And Audible**.
 
-To add a new notification, click <cmd text="Create Notification"/>. To edit or delete an existing one, use the pencil and trash icons next to it.
+To add a new alert, click <cmd text="Create notification"/>. To edit or delete an existing one, use the pencil and trash icons next to it.
 
-## Reservation notification
+After installation the list has one alert: 5 minutes before the time runs out, visual.
 
-**Reservation Notification** -- notifications that Gizmo Client shows to a guest who is already sitting at the PC: a reservation by another guest who booked this host will start soon.
+## Reservation alert
 
-This setting is separate from **Client Reservation Alert Time** in the [reservation policy](./../policies/reservations.md) -- that one sets the general alert shown on the screen of the reserved PC.
+> [!WARNING]
+> 
+> In the current version of Gizmo Client the **Reservation alert** block has no effect: the client does not use this list or the **Reservation alert message**. To warn a guest about an upcoming reservation, use **Client reservation alert time** in the [reservation policy](./../policies/reservations.md).
 
-For each notification you set:
-
--  **Reservation Notification Message** -- the text of the reservation notification (you can use the time variable). If the field is empty, the default notification is used.
-
--  **Minutes Before Notification** -- how many minutes before the reservation starts the notification is shown.
-
--  **Minimize Windows** -- when on, all open windows on the host are minimized when the notification is shown.
-
--  **Notification Type** -- how the user is notified: visual, audio, or visual and audio.
-
-To add a new notification, click <cmd text="Create Notification"/>. To edit or delete an existing one, use the pencil and trash icons next to it.
+The block has the same fields as **Time alert**: **Reservation alert message** (one for the whole block) and a list of alerts with **Minutes before alert**, **Minimize windows** and **Notification type**.
 
 ## If a notification is not visible or not audible
 

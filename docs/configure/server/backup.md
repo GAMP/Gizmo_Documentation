@@ -3,7 +3,7 @@ title: Backup
 order: 6
 ---
 
-**IMAGE: the Settings -> Server -> Backup page with the backup switch and the Max Backup Files, Repeat and Storage fields**
+**IMAGE: the Settings -> Server -> Backup page with the Enable backup switch and the Maximum backup files to keep, Recurrence and Storage fields**
 
 A **backup** is a copy of your Gizmo Server database. You need it to move the database to another server or to restore it.
 
@@ -11,9 +11,9 @@ This section sets up automatic backups of the Gizmo Server database:
 
 -  turning backups on and off;
 
--  the maximum number of backup files to keep;
+-  the maximum backup files to keep;
 
--  repeat -- the schedule for creating backups;
+-  recurrence -- the time when backups are created;
 
 -  storage -- the path where backups are saved.
 
@@ -21,26 +21,26 @@ This section sets up automatic backups of the Gizmo Server database:
 >
 > The built-in backup has limitations:
 >
-> - it does not work when Gizmo Server runs in **Docker** -- use the database tools instead;
+> - it does not work when Gizmo Server runs in **Docker** -- use the database tools instead. The settings page is still shown and saved in Docker, but backups are not created;
 > - it is designed for Gizmo Server on **Windows** with the database on the **same PC**: Microsoft SQL Server writes the copy to the disk of the database server, and for PostgreSQL Gizmo calls the `pg_dump` utility, which must be in `PATH` and able to connect to the local database without asking for a password (for example, through a `pgpass` file).
 >
 > If the database is on another server or Gizmo Server runs in Docker, make backups with the database tools -- see [Manual backup and restore](#manual-backup-and-restore).
 >
 > Besides the database, the backup archive (`BACKUP_<date>.GBK.ZIP`) also contains the server configuration file and the templates.
 
-## Turning backups on
+## Enable backup
 
 Backups are off by default. To turn them on, click the switch -- more options become available. When you turn the switch off, these options become inactive.
 
-## Maximum number of backup files to keep
+## Maximum backup files to keep
 
-**Maximum number of backup files to keep** is a whole number that sets how many backups are kept at the same time. The default is 10.
+**Maximum backup files to keep** is a whole number from 1 to 100 that sets how many backups are kept at the same time. The default is 10.
 
-For example, if a backup is created every day and the limit is 10, Gizmo Server deletes the oldest backup after the eleventh one is created. This way the server always keeps only the 10 latest copies of the database.
+For example, if a backup is created every day and the limit is 10, Gizmo Server deletes the oldest backup after the eleventh one is created. This way the server always keeps only the 10 latest copies of the database. Extra copies are deleted after each successful backup. Only `*.GBK.ZIP` files with the date in the name, created by Gizmo, are counted -- other files in the folder are not touched.
 
-## Repeat
+## Recurrence
 
-**Repeat** is the backup schedule: the time when the backup is created. The default is 0:00 (midnight).
+**Recurrence** is the backup schedule: the backup is created every day at the set time. The default is 0:00 (midnight).
 
 ## Storage
 
@@ -90,7 +90,7 @@ Linux
 </td>
 <td colspan="2">
 
-`/opt/gizmo-service/backup`
+`data/Backup` in the server installation folder, for example `/opt/gizmo-service/data/Backup`
 
 </td>
 </tr>
@@ -102,7 +102,7 @@ Docker
 </td>
 <td colspan="2">
 
-`/app/mount/backup` (the built-in backup is not supported in Docker)
+`/app/mount/data/Backup` (the built-in backup is not supported in Docker)
 
 </td>
 </tr>

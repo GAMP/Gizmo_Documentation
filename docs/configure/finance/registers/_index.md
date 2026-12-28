@@ -17,6 +17,6 @@ The table has these columns:
 
 -  **Companion** -- the Gizmo Companion linked to this register.
 
-To create a new register, click <cmd text="Create Register"/> in the corner of the page.
+To create a new register, click <cmd text="Create register"/> in the corner of the page.
 
-To edit an existing register, click its row in the table. The [register card](./register-card.md) opens.
+To edit an existing register, double-click its row in the table. The [register card](./register-card.md) opens.

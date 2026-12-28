@@ -8,6 +8,7 @@ order: 5
 This section sets up the network for Gizmo Server:
 
 - network interface settings;
+- work behind a reverse proxy;
 - connection rules.
 
 ## Network interface settings
@@ -18,30 +19,41 @@ These settings are available:
 
 - access protocol and ports;
 - host name;
-- PFX certificate;
-- behind a reverse proxy (flag).
+- PFX certificate.
+
+The **Behind reverse proxy** switch is in a separate block below.
+
+> [!NOTE]
+>
+> If Gizmo Server runs in a managed container, the **Network interface settings** block is hidden.
 
 ### Access protocol and ports
 
-Gizmo Server and Gizmo Manager can be reached over http, https or both, with a separate port for each protocol.
+Gizmo Server and Gizmo Manager can be reached over http, https or both. The protocol is chosen with radio buttons -- **Http**, **Https** or **Http & Https**. Only the port fields for the selected protocol are shown: **Http port** and/or **Https port**.
 
-By default, both http and https are selected, on ports 80 and 443.
+By default, **Http & Https** is selected and the port fields are empty -- the server uses ports 80 and 443.
 
-Client PCs (Gizmo Client) connect to the server over standard TCP, and also over ws and wss.
+Client PCs (Gizmo Client) connect to the server over TCP port 44966 (it is not set in the interface), and also over ws and wss.
 
 > [!WARNING]
 >
-> If Gizmo Server runs in Docker, the server ignores the port settings -- this is how Docker containers work.
+> The server reads the protocol and ports only at startup. Restart Gizmo Server after changing them.
+
+If the selected port is already taken by another program, the server still starts: it writes an error to the log and listens on a random port. If Gizmo Manager cannot be opened at the usual address after a restart, check the server log and free the port.
+
+> [!WARNING]
+>
+> If Gizmo Server runs in Docker, inside the container it always listens on ports 8080 (http) and 8081 (https). The ports and the host name on this page do not change the container configuration -- they only tell clients at which address and ports the server is published. Leave a port empty if the container port is published unchanged (the fields show 8080 and 8081 as hints). With **Http & Https** selected, clients connect over https, so the https port must be published; if only the http port is published, select **Http**.
 
 ### Host name
 
 **Host name** is the domain name at which your server can be reached on the network.
 
-The default value is "gizmo.local" (access only on the local network).
+The field is required. In a new database it is set to "gizmo.local". This name is answered by an mDNS responder built into Gizmo Server (UDP port 5353), so it works only on the local network segment and without a DNS server. The responder answers only to the name gizmo.local: if you set another name, add it to your DNS (see below).
 
 > [!WARNING]
 >
-> If Gizmo Server runs in Docker, Gizmo Manager and Gizmo Server cannot be reached at the default domain name (gizmo.local). Gizmo Server keeps using the ports set when the container was created -- this is how Docker containers work.
+> If Gizmo Server runs in Docker, the mDNS responder does not start, so the server cannot be reached at gizmo.local. Set the IP address or the domain name at which the container is published.
 
 > [!WARNING]
 >
@@ -58,7 +70,7 @@ Allowed values:
 
 **Local IP address of the server** is the address of the computer where Gizmo Server is installed.
 
-The local address must belong to one of these networks:
+Local addresses usually belong to one of these networks (the field does not check this):
 
 - 10\.0.0.0/8
 - 192\.168.0.0/16
@@ -76,10 +88,14 @@ With the local address, you can reach the server only inside your local network.
 
 > [!WARNING]
 >
-> A common mistake: the computer with Gizmo Client uses an external DNS (for example, 8.8.8.8), the connection to the Gizmo server has not been changed, and Gizmo Client tries to connect by the default name (gizmo.local), which the external DNS (8.8.8.8) knows nothing about. There are two options:
+> A common problem: Gizmo Client or the browser cannot reach the server by the default name gizmo.local. This name is resolved over mDNS, not through a DNS server, so it fails when mDNS requests do not reach the server:
 >
-> - set up the connection by IP;
-> - switch the DNS on the computer with Gizmo Client from the external one to the internal one.
+> - the PC is in another subnet or VLAN, or connected via VPN;
+> - a firewall blocks UDP port 5353;
+> - mDNS is turned off on the PC;
+> - Gizmo Server runs in Docker.
+>
+> In this case, set up the connection by IP address or by a domain name added to your DNS.
 
 #### Public IP address of the server
 
@@ -93,32 +109,36 @@ If Gizmo Server is installed on an external VPS or a cloud provider's server, it
 
 **Public domain name of the server** is a domain name bought in advance and mapped to the public IP address of the server in your domain registrar's control panel.
 
-#### Behind a reverse proxy
+### PFX Certificate
 
-**Behind a reverse proxy** is a flag to turn on when network access to the Gizmo server goes through a third-party proxy, such as nginx.
-
-### PFX certificate
-
-**PFX certificate** is an SSL certificate in PFX format, needed for https. By default, a built-in self-signed certificate is used.
+**PFX Certificate** is an SSL certificate in PFX format, needed for https. The block is shown only when **Https** or **Http & Https** is selected. The badge next to the title shows the certificate type -- self-signed or your own. If no certificate is set, the server generates a self-signed one at startup.
 
 Here you can install your own SSL certificate.
 
-To choose and upload a certificate, click <cmd text="Browse" />.
+To choose and upload a certificate, click <cmd text="Browse" />. If the PFX file is password-protected, Gizmo Manager reports a loading error and offers to enter the password in the **Set Password** dialog.
 
-To go back to the self-signed certificate, click <cmd text="Clear" />.
+To go back to the self-signed certificate, click <cmd text="Clear" />. The button appears after a certificate is uploaded.
 
 > [!WARNING]
 >
 > Gizmo Server must be restarted to apply a new certificate.
 
+## Behind reverse proxy
+
+**Behind reverse proxy** is a switch in a separate block. Turn it on when network access to the Gizmo server goes through a third-party proxy, such as nginx. Off by default. When it is on, the server trusts the X-Forwarded-Proto, X-Forwarded-Host and X-Forwarded-For headers from the proxy, so that the addresses it generates (for example, for remote view) use the scheme and host the client actually used.
+
+> [!WARNING]
+>
+> Turn this switch on only if the server is always behind a trusted proxy: the server trusts these headers from any caller. The setting is applied after Gizmo Server is restarted.
+
 ## Connection rules
 
-This block is at the bottom of the page. It is a table with two columns -- **Feature** and **Enable** -- that lists features you turn on with a switch.
+This block is at the bottom of the page. It is a table with two columns -- **Feature** and **Enable** -- that lists features you turn on with a switch. All of them are off by default.
 
-- **Auto discovery** -- new client PCs on the club network connect to the server automatically. Without it, client PCs do not connect to the server on their own.
 - **Registered only** -- only hosts registered in the system can connect.
 
   > [!WARNING]
   >
-  > Important: when this option is on, the server automatically rejects the connection of a new computer with the client installed. To register the client, [add it manually](./../../usage/gizmo-manager/stations/computers/computer-card.md) or turn the option off for a while.
-- **Restore host name** -- when on, Gizmo changes the device name in Windows to the computer name set in the host settings in Gizmo Manager.
+  > Important: when this option is on, the server automatically rejects the connection of a new computer with the client installed. To register the client, [add it manually](./../../usage/gizmo-manager/stations/computers/computer-card.md) or turn the option off for a while. A computer that was deleted earlier (with the same MAC address) is still restored when it connects, and its host group is reset.
+- **Auto discovery** -- the server broadcasts its address on the club network every 3 seconds, so client PCs find it without a manually set server address. A client with the server address set manually connects without auto discovery. The server reads this setting at startup -- restart Gizmo Server after changing it. The row is shown only when the server is installed directly on the computer, not in a container.
+- **Restore host name** -- when on, Gizmo changes the device name in Windows to the value of the **Host Name** field in the computer card in Gizmo Manager. When off, the server does the opposite: on each connection, it saves the current Windows name of the PC to the **Host Name** field.

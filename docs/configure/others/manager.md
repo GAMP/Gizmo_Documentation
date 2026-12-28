@@ -1,6 +1,6 @@
 ---
 title: Manager settings
-order: 3
+order: 2
 searchPhrases:
   - User search
   - Search priority

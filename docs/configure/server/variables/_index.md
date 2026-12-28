@@ -23,8 +23,8 @@ The table of variables shows:
 
 -  **Value** -- the value of the variable.
 
--  **Scope** -- where the variable can be called (Gizmo Client, Gizmo Manager, Gizmo Server or everywhere). A client variable is substituted when Gizmo Client calls it, a server variable when Gizmo Server calls it, and so on. So the same name can have different values: for example, `%Games%` can be one folder on the client PCs and another on the server. If you are not sure which scope to choose, create a separate variable for each one.
+-  **Module scope** -- where the variable can be called: **Client**, **Manager**, **Server** or several of them at once. A client variable is substituted when Gizmo Client calls it, a server variable when Gizmo Server calls it, and so on. So the same name can have different values: for example, `%Games%` can be one folder on the client PCs and another on the server. To use one value everywhere, select all three.
 
 To edit or delete a variable, double-click it in the table. The [variable card](./variable-card.md) opens.
 
-To add a new variable, click <cmd text="Create Variable"/> in the top right corner. The fields are described in [Adding a new variable](./add-new-var.md).
+To add a new variable, click <cmd text="Create variable"/> in the top right corner. The fields are described in [Adding a new variable](./add-new-var.md).

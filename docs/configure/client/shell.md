@@ -13,17 +13,23 @@ In this section you set up the Gizmo Client shell:
 
 -  user registration;
 
--  system;
+-  password recovery;
 
--  application settings;
+-  mobile app;
 
--  top-up grace period;
+-  confirmation code length and characters;
 
--  password policy.
+-  miscellaneous;
 
-> [!WARNING]
+-  app settings;
+
+-  refill grace period;
+
+-  password protection.
+
+> [!NOTE]
 > 
-> To apply the settings in this section, restart Gizmo Client.
+> Gizmo Server sends the client settings to Gizmo Client when the client connects to the server and every time a user logs in. Changes take effect on the next client connection or user login.
 
 ## General
 
@@ -41,53 +47,55 @@ The **General** block holds the key settings of the Gizmo Client shell:
 
 ### Client language
 
-**Client Language** -- the language of the Gizmo Client shell.
+**Client language** -- the language of the Gizmo Client shell. The default is English (en-US).
 
 ### Logout action
 
-**Logout Action** -- the action performed after the user session ends.
+**Logout action** -- the action performed after the user session ends.
 
 Options:
 
--  no action;
+-  **No Action**;
 
--  restart;
+-  **Reboot** -- the default;
 
--  close all programs;
+-  **Close Programs**;
 
--  shut down;
+-  **Turn Off**;
 
--  log off;
+-  **Log Off**;
 
--  standby;
+-  **Stand By**;
 
--  switch to admin mode.
+-  **Admin Mode**.
 
 ### Client data path
 
-**Client Data Path** -- the path where Gizmo Client metadata is stored on the computer with Gizmo Client installed.
+**Client data path** -- the path where Gizmo Client metadata is stored on the computer with Gizmo Client installed.
 
 The default value is `%PROGRAMDATA%\NETProjects\Gizmo Client\`.
 
 ### Manager password
 
-**Manager Password** -- the password that you enter in a special hidden Gizmo Client window to enter maintenance mode. In this mode you can:
+**Manager password** -- the password that you enter in a special hidden Gizmo Client window to enter maintenance mode. In this mode you can:
 
 -  minimize the Gizmo Client shell;
 
 -  deactivate Gizmo Client;
 
--  uninstall Gizmo Client.
+-  uninstall Gizmo Client;
+
+-  change the server connection settings.
 
 > [!TIP]
 > 
 > For more about Gizmo Client maintenance mode, see [How to minimize, disable or remove the shell](./../../tutorials/client-shell/remove-shell.md).
 
-The default manager password is `password`.
+If the field is empty, the default manager password `password` is used (case-insensitive).
 
 ### Power saving
 
-**Power Saving** -- the option that controls what the computer with Gizmo Client does when idle.
+**Power saving** -- the option that controls what the computer with Gizmo Client does when nobody is logged in. The timer starts when the user logs out and resets when a user logs in. Off by default.
 
 When this option is on, you can set the power saving parameters:
 
@@ -95,7 +103,7 @@ When this option is on, you can set the power saving parameters:
 
 -  after [minutes].
 
-**After [Minutes]** -- the idle time in minutes after which the selected action runs. The minimum value is 1.
+**After [Minutes]** -- the time in minutes without a logged-in user after which the selected action runs. The minimum value is 1.
 
 **Option** -- the action that runs when the set time is up. Options:
 
@@ -105,127 +113,131 @@ When this option is on, you can set the power saving parameters:
 
 ## User session
 
-The **User Session** block holds the settings that control Gizmo Client behavior during an active client session.
+The **User session** block holds the settings that control Gizmo Client behavior during an active client session.
 
 Options:
 
--  auto relogin for users;
+-  automatic relogin of members;
 
--  auto relogin for guests;
+-  automatic relogin of guests;
 
 -  terminate pending sessions;
 
--  log out disconnected clients;
+-  logout disconnected clients;
 
 -  timeout.
 
-**Auto Relogin Users** -- automatically logs in clients from user groups to Gizmo Client after the computer with Gizmo Client restarts unexpectedly.
+**Automatic relogin members** -- when a computer reconnects to Gizmo Server while a member (a registered user, not a guest) still has a pending session on it, for example after an unexpected restart or a lost connection, the user is logged back in automatically and the session continues.
 
-**Auto Relogin Guests** -- automatically logs in clients from guest groups to Gizmo Client after the computer with Gizmo Client restarts unexpectedly.
+**Automatic relogin guests** -- the same for guest accounts.
 
-**Terminate Pending Sessions** -- automatically ends the client session in Gizmo Server and Gizmo Manager when the connection between Gizmo Server and Gizmo Client is lost.
+If the matching option is off, the pending session is ended when the computer reconnects.
 
-**Log Out Disconnected Clients** -- automatically ends the client session in Gizmo Client when the connection between Gizmo Server and Gizmo Client is lost.
+**Terminate pending sessions** -- automatically ends the client session in Gizmo Server and Gizmo Manager when the connection between Gizmo Server and Gizmo Client is lost.
 
-**Timeout [Seconds]** -- if the network connection between Gizmo Server and Gizmo Client is lost and one of the options above (**Log Out Disconnected Clients** or **Terminate Pending Sessions**) is on, this is how long to wait (in seconds) before the client session is ended: in Gizmo Client (when **Log Out Disconnected Clients** is on) and in Gizmo Server and Gizmo Manager (when **Terminate Pending Sessions** is on).
+**Logout disconnected clients** -- automatically ends the client session in Gizmo Client when the connection between Gizmo Server and Gizmo Client is lost.
 
-The default value is 180 seconds.
+**Timeout [Seconds]** -- shown only when at least one of the two options above is on. If the network connection between Gizmo Server and Gizmo Client is lost, this is how long to wait (in seconds) before the client session is ended: in Gizmo Client (when **Logout disconnected clients** is on) and in Gizmo Server and Gizmo Manager (when **Terminate pending sessions** is on).
 
-> [!WARNING]
-> 
-> To apply the **Timeout**, **Log Out Disconnected Clients** and **Terminate Pending Sessions** options, restart Gizmo Client.
+The default value is 180 seconds. On a new database **Terminate pending sessions** and **Logout disconnected clients** are both on.
 
 ## User registration
 
-The **User Registration** block holds the settings of the registration screen. Options:
+The **User registration** block sets where clients can sign up on their own:
 
--  registration;
+-  **Client registration** -- the registration screen in Gizmo Client;
 
--  registration verification;
+-  **Web portal registration** -- the registration screen on the web portal;
 
--  password recovery;
+-  **Mobile app registration** -- registration in the mobile app;
 
--  verification code length and character type.
+-  **Registration verification** -- shown only when **Client registration** or **Web portal registration** is on. When on, a client who signs up must confirm their email or phone with a code. When off, registration completes without verification.
 
-### Registration
-
-Options:
-
--  client registration;
-
--  web registration portal.
-
-**Client Registration** -- when on, the client can sign up on their own on a registration screen in Gizmo Client.
-
-**Web Registration Portal** -- when on, the client can sign up on their own on a registration screen on the web portal.
-
-### Registration verification
-
-You can turn on **Registration Verification**: when a client registers in Gizmo Client, they are asked to verify their email or phone.
-
-You can choose the verification method (email or phone) as soon as you turn this option on.
+Which verification channels (email, SMS, Telegram and so on) are offered and in what order is set only in [Verification methods](./verification-methods/_index.md).
 
 > [!WARNING]
 > 
-> Remember to set up message delivery for the chosen method: for email -- [Communication methods](./../server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../server/plugins/add-new-plugin.md). Which channels are offered and in what order is set in [Verification methods](./verification-methods/_index.md).
+> Remember to set up message delivery for the channels you use: for email -- [SMTP settings](./../server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../server/plugins/add-new-plugin.md).
 
-### Password recovery
+## Password recovery
 
-You can turn on **Password Recovery**: the Gizmo Client registration screen then offers a password recovery screen.
+The **Password recovery** block turns on password recovery for clients:
 
-You can choose the recovery method (email or phone) as soon as you turn this option on.
+-  **Client password recovery** -- the Gizmo Client login screen offers a password recovery screen;
 
-> [!WARNING]
-> 
-> Remember to set up message delivery for the chosen method: for email -- [Communication methods](./../server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../server/plugins/add-new-plugin.md). Which channels are offered and in what order is set in [Verification methods](./verification-methods/_index.md).
+-  **Mobile app password recovery** -- password recovery in the mobile app.
 
-### Verification code length and character type
+The recovery channels and their order are also set in [Verification methods](./verification-methods/_index.md).
 
-These options set the length and makeup of the verification codes used for client password recovery in Gizmo Client.
+## Mobile app
 
-The maximum recovery code length is 6 characters.
+The **Mobile app** block holds the **Logo** of your club for the mobile app. The logo is shown on the start, login, registration and password recovery screens of the mobile app.
 
-Recovery code makeup:
+-  <cmd text="Upload logo"/> -- uploads an image;
 
--  uppercase letters;
+-  <cmd text="Change image"/> -- replaces the current logo;
 
--  digits;
+-  <cmd text="Remove"/> -- deletes the logo.
 
--  uppercase letters and digits.
+If no logo is set, the field shows **No logo**.
 
-## System
+## Confirmation code length and characters
 
-The **System** block holds the system behavior settings of Gizmo Client:
+These options set the length and makeup of the confirmation codes that clients receive during registration, password recovery and verification.
 
--  shell auto update;
+**Length** -- from 4 to 6 characters, 6 by default.
 
--  shell auto downgrade;
+**Characters** -- the code makeup:
 
--  run batch files on hosts.
+-  numbers;
 
-**Shell Auto Update** -- if a Gizmo Server update requires a Gizmo Client update, it happens automatically when this option is on.
+-  uppercase letters -- the default;
 
-**Shell Auto Downgrade** -- if rolling Gizmo Server back to an older version requires a Gizmo Client downgrade, it happens automatically when this option is on.
+-  uppercase letters and numbers.
 
-**Run Batch Files on Hosts** -- the option that allows running .bat scripts on the computer with Gizmo Client running.
+## Miscellaneous
 
-## Application settings
+The **Miscellaneous** block holds the system behavior settings of Gizmo Client:
 
-The **Application Settings** block holds the settings for launching apps through Gizmo Client:
+-  automatic client module update;
 
--  restrict running multiple apps at the same time.
+-  automatic client module downgrade;
 
-**Restrict Multiple App Launch** -- controls whether a client can run several apps at the same time. When this option is on, two or more apps cannot run at the same time.
+-  execute batch files on computers.
 
-## Top-up grace period
+**Automatically update client module** -- if a Gizmo Server update requires a Gizmo Client update, it happens automatically when this option is on. On by default.
 
-**Top-Up Grace Period** -- when on, a client with an active session whose time has run out sees a countdown timer with a message to top up the balance or buy time. If the client tops up the balance in the given time, the session continues; if not, they are logged out.
+**Automatically downgrade client module** -- if rolling Gizmo Server back to an older version requires a Gizmo Client downgrade, it happens automatically when this option is on. Off by default.
 
-**Top-Up Grace Period** (value) -- this parameter appears when the option above is on and sets the length of the top-up grace period in minutes.
+**Execute batch files on computers** -- when on, Gizmo Server runs scripts from the `batch` folder in the Gizmo Server folder (in Docker -- in the mount folder) for computers. The scripts run **on the server**, not on the client computer:
 
-## Password policy
+-  `UserLogin` -- when a user logs in; arguments: host number, slot number, username;
 
-The **Password Policy** block sets the requirements that apply when a client creates or changes a password in Gizmo Client:
+-  `UserLogout` -- when a user logs out; same arguments;
+
+-  `PowerOn` -- when the first session on the host starts; argument: host number;
+
+-  `PowerOff` -- when the last session on the host ends or the computer is turned off; argument: host number.
+
+Scripts have the `.bat` extension on Windows and `.sh` on Linux. For endpoint hosts the scripts always run, regardless of this option.
+
+## App settings
+
+The **App settings** block holds the settings for launching apps through Gizmo Client:
+
+-  limit multiple app launches.
+
+**Limit multiple App launches** -- controls whether a client can run several apps at the same time. When this option is on, two or more apps cannot run at the same time. Off by default. Executables with the **Ignore Execution Limit** option are not limited, see [Executable card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/_index.md).
+
+## Refill grace period
+
+**Refill grace period** -- when on, a client with an active session whose time has run out sees a countdown timer with a message to top up the balance or buy time. If the client tops up the balance in the given time, the session continues; if not, they are logged out.
+
+**Time [Minutes]** -- appears when the option above is on and sets the length of the grace period in minutes. The minimum value is 1.
+
+## Password protection
+
+The **Password protection** block sets the requirements that apply when a client creates or changes a password in Gizmo Client:
 
 -  minimum password length;
 
@@ -233,16 +245,16 @@ The **Password Policy** block sets the requirements that apply when a client cre
 
 -  password must contain.
 
-**Minimum Password Length** -- the minimum number of characters in the password.
+**Minimum password length** -- the minimum number of characters in the password, 4 by default. The minimum value is 1.
 
-**Maximum Password Length** -- the maximum number of characters in the password.
+**Maximum password length** -- the maximum number of characters in the password, 24 by default. The minimum value is 1. Make sure it is not less than the minimum length: Gizmo Manager does not check this.
 
-**Password Must Contain** -- required character groups:
+**Password must contain** -- required character groups (all off by default):
 
 -  lowercase letters;
 
 -  uppercase letters;
 
--  digits.
+-  numbers.
 
 You can turn on several of these requirements at the same time.

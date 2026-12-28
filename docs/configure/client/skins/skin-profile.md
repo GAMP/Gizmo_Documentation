@@ -13,82 +13,92 @@ order: 1
 
 This subsection sets the look and behavior of the Gizmo Client login screen.
 
-- **User Login** -- when on, the login screen shows the user login form.
-- **Show Host QR Code** -- when on, the login screen shows the host QR code.
-- **Host QR Code Base64** -- when on, the host QR code is encoded in base64.
-- **QR Code Generation URL** -- when on, the QR code is generated from the URL you specify.
-- **QR Code URL** -- the URL encoded in the QR code.
+- **User login** -- when on, the login screen shows the user login form.
+- **Show host QR code** -- when on, the login screen shows the host QR code. The QR code always contains the host data: branch, host, host number, host group and integration ID.
+- **Host QR code is base64** -- when on, the host data in the QR code (JSON) is encoded in base64.
+- **Encode URL in QR code** -- when on and **QR Code URL** is filled in, the QR code also contains this URL with the host parameters added to it (`?BranchId=…&HostId=…&Number=…` and so on). The host data stays in the QR code as well.
+- **QR Code URL** -- the URL added to the QR code.
 - **QR Code Title** -- the title text shown next to the QR code.
 - **QR Code Description** -- the description text shown next to the QR code.
 
 ## Host number
 
-This subsection sets how the host number is shown in the Gizmo Client interface.
+This subsection sets how the host number is shown on the Gizmo Client login screen.
 
 - **Prefix Disabled** -- when on, no prefix is shown before the host number.
-- **Show on Wallpaper** -- when on, the host number is shown on the desktop background image (wallpaper).
-- **Show on Screensaver** -- when on, the host number is shown on the login screen screensaver.
+- **Show On Wallpaper** -- when on, the host number is shown on the login screen when **Screensavers** are off.
+- **Show On Rotator** -- when on, the host number is shown on the login screen when **Screensavers** are on.
 - **Prefix** -- the text added before the host number.
-- **Wallpaper Positioning** -- the direction in which the host number moves around the wallpaper screen (for example, clockwise).
-- **Screensaver Positioning** -- the direction in which the host number moves around the screensaver screen.
-- **Fixed Position** -- a fixed position of the host number on the screen (for example, top right). Use it if you do not need the movement animation.
-- **Wait Time Between Positions** -- the interval in seconds between position changes of the host number during the animation.
+- **Positioning On Wallpaper** -- how the host number moves around the login screen when screensavers are off.
+- **Positioning On Rotator** -- how the host number moves around the login screen when screensavers are on.
+- **Fixed Position** -- the position of the host number (for example, Top Right) used when **Fixed** is selected in the positioning field.
+- **Timeout Between Position** -- the interval in seconds between position changes of the host number.
 - **Animation Duration** -- the length of the transition animation between positions, in seconds.
+
+Positioning options: Clockwise, Counterclockwise, Horizontal Top, Horizontal Center, Horizontal Bottom, Vertical Left, Vertical Center, Vertical Right, Wall Bounce, Fixed.
+
+> [!NOTE]
+> Choosing a fixed position does not turn off the movement by itself: the number stays in place only if **Fixed** is selected in the positioning field. The number also stays in the fixed position if both **Timeout Between Position** and **Animation Duration** are 0 -- these are the values of a new profile. The number moves only while the login screen is idle.
 
 ## Media
 
-In this subsection you upload media files used in the Gizmo Client interface.
+In this subsection you upload images used in the Gizmo Client interface. The maximum file size is 10 MB.
 
-- **Background Media** -- a background image or video shown in the client interface. Recommended formats: JPG, PNG or MP4.
-- **Login Background Media** -- a background image or video for the login screen. Recommended formats: JPG, PNG or MP4.
-- **Logo** -- the logo shown in the client interface. Recommended formats: PNG or SVG.
+- **Home screen background** -- the background image of the client interface. Formats: JPG, PNG or WebP, 16:9 aspect ratio recommended.
+- **Login screen background** -- the background image of the login screen. Formats: JPG, PNG or WebP, 16:9 aspect ratio recommended.
+- **Logo** -- the logo shown in the client interface. Formats: PNG, SVG, WebP or JPG.
 
-To upload a file, drag it to the matching area or click <cmd text="Upload File" />.
+To upload a file, drag it to the matching area or click <cmd text="Upload file" />.
 
-## Login rotator
+## Screensavers
 
-When this option is on, the login screen shows media files from the folder you specify, switching them at the set interval.
+When this option is on, the login screen shows images and videos from the folder you specify, switching them at the set interval.
 
-- **Rotate Every \[seconds\]** -- the interval in seconds between media file changes.
-- **Media Folder** -- the path to the folder with media files for the rotator.
+- **Rotate every \[Seconds\]** -- the interval in seconds between media file changes. If you leave 0, the client uses 5 seconds.
+- **Screensaver folder on the server** -- the absolute path to an existing folder with images and videos on the PC with Gizmo Server. If the folder does not exist or the path is not absolute, the profile cannot be saved. When Gizmo Server runs in Docker, the folder must be inside `/app/mount`.
+- **Media transition animation** -- how one file replaces another: Left to right (default), Top to bottom, Right to left, Bottom to top, In sequence.
 
 How to add your own images and videos:
 
-1. Turn on **Login Rotator**.
-2. Copy the images and videos to the `rotator` folder on the PC with Gizmo Server: `C:\Program Files\NETProjects\Gizmo Server\skins\{Skin_name}\static\rotator`. If the folder does not exist, create it and name it `rotator`.
-3. Save the profile and restart Gizmo Client on the PC to apply the changes.
+1. Put the images and videos into a folder on the PC with Gizmo Server.
+2. Turn on **Screensavers** and enter the full path to this folder in **Screensaver folder on the server**.
+3. Save the profile. When Gizmo Client starts, the server copies the files to the client PC automatically.
 
 ## Home page
 
 When this option is on, Gizmo Client shows the home page.
 
-- **Quick Launch Icon Count** -- the number of apps shown in the quick launch block on the home page.
-- **Maximum Items per Row** -- the maximum number of items in one row on the home page.
+- **Quick launch max items** -- the number of apps in the quick launch panel on the home page and on the apps page. If you leave 0, the client shows 16. This field does not depend on the **Home page** switch.
+- **Max items per row** -- the maximum number of items in one row on the home page. If you leave 0, the client uses 8.
 
 ## Shop page
 
 When this option is on, Gizmo Client shows the shop page.
 
-- **Product Details** -- when on, the product card shows detailed information about the product.
-- **Maximum Items per Row** -- the maximum number of products in one row on the shop page.
-- **Max Popular Products** -- the maximum number of products shown in the popular products block.
+- **Product details** -- when on, the product card shows detailed information about the product.
+- **Hide purchase history** -- when on, the purchase history tab is hidden in the user profile in the client.
+- **Max items per row** -- the maximum number of products in one row on the shop page. If you leave 0, the client uses 6.
+- **Max popular products** -- the maximum number of products in the popular products block on the **home page**. 0 hides the block.
 
-## Apps page
+> [!NOTE]
+> In the Grafit skin, **Max items per row** on the home page is not used. On the shop page Grafit uses only values from 2 to 10 and never shows more products in a row than fit on the screen.
 
-- **App Details** -- when on, the app card shows detailed information about the app.
-- **Maximum Items per Row** -- the maximum number of apps in one row on the apps page.
-- **Maximum Popular Apps** -- the maximum number of apps shown in the popular block.
-- **Sort Option** -- the sort order of apps on the page (for example, by popularity).
+## Applications page
+
+- **Application details** -- when on, the app card shows detailed information about the app.
+- **Max items per row** -- the maximum number of apps in one row on the apps page. If you leave 0, the client uses 8.
+- **Max popular applications** -- the maximum number of apps in the popular apps block on the **home page**. 0 hides the block.
+- **Sorting option** -- the default sort order of apps: Popularity, Date Added, Name or Release Date.
 
 ## Feeds
 
 When this option is on, Gizmo Client shows the feeds section.
 
-- **Rotate Feeds Every** -- the interval in seconds between automatic feed changes.
+- **Feeds rotate every** -- the interval in seconds between automatic feed changes. If you leave 0, the client uses 5 seconds.
 
-## Others
+## Other
 
-- **Integration ID** -- an identifier for integration with external services.
-- **Custom CSS** -- a field for custom CSS styles that let you customize the look of the Gizmo Client interface. You can type the styles by hand or load them from a file by clicking <cmd text="Upload CSS File" />.
+- **Integration ID** -- an identifier added to the host QR code data (the `IntegrationId` field).
+- **Custom CSS** -- a field for custom CSS styles that let you customize the look of the Gizmo Client interface. You can type the styles by hand or load them from a file by clicking <cmd text="Upload CSS file" />. Variables of the Grafit skin are described in [Grafit skin](./skin_profile_grafit.md).
 
 **To delete the skin profile, click** <cmd text="Delete" /> **in the lower right corner of the page.**

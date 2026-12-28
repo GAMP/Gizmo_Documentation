@@ -31,7 +31,7 @@ If you try to leave the tab with unsaved changes, Gizmo Manager asks you to conf
 
 When a user's session is billed, Gizmo picks the time product to use in this order:
 
-1. Time products linked to a reservation come before all others.
+1. Time products linked to a reservation come before all others. For them the host group, date range and time range restrictions are not checked.
 2. Among the rest -- the time product higher in the **Priority** list.
 3. If the priority is the same -- the one bought earlier.
 
@@ -41,5 +41,5 @@ The new order applies to all time products, including those users have already b
 
 ## See also
 
--  [Time Products](./_index.md)
+-  [Time offers](./_index.md)
 -  [Time product card](./time-product-card.md)

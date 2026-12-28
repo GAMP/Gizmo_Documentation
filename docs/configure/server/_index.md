@@ -9,16 +9,16 @@ Here you find the options that define how your Gizmo Server works: from user att
 
 The section contains these subsections:
 
--  [Attributes](./attributes/_index.md) -- additional fields for Gizmo objects.
+-  [Attributes](./attributes/_index.md) -- additional fields for user profiles.
 
--  [Companion](./companions/_index.md) -- connecting Gizmo Companion to the server.
+-  [Companions](./companions/_index.md) -- connecting Gizmo Companion to the server.
 
 -  [Variables](./variables/_index.md) -- environment variables for Gizmo apps.
 
--  [Plugins](./plugins/_index.md) -- third-party plugins and integrations.
+-  [Plugins and Integrations](./plugins/_index.md) -- third-party plugins and integrations.
 
 -  [Network](./network.md) -- network settings and access to the server.
 
 -  [Backup](./backup.md) -- automatic database backups.
 
--  [Communication methods](./communication-methods.md) -- the mail server Gizmo uses to send email.
+-  [SMTP Settings](./communication-methods.md) -- the mail server Gizmo uses to send email.

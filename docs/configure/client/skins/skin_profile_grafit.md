@@ -1,5 +1,5 @@
 ---
-title: Skin profile Grafit
+title: Grafit skin
 order: 2
 aliases:
   - { path: configure/client/skins/tema-oformleniya-grafit, moved: "2026-11-05T08:36:04Z" }
@@ -80,13 +80,13 @@ The look of the shell is set up in Gizmo Manager, in a skin profile.
 
 A profile is a set of appearance settings for a host group. You can make different profiles for different groups — for example, one colour for the VIP room and another for the main hall.
 
-1. Open **Settings → Client → Skins → Default Skin** and choose Grafit.
+1. Open **Settings → Client → Skins → Default skin** and choose Grafit.
 2. Create a skin profile — or open an existing one.
 3. Set what you need (see section 2.2) and save the profile.
-4. Open **Hosts → Host Groups**, choose a group and set this profile in the **Theme Profile** field. Also make sure **Theme** is set to Grafit.
+4. Open **Hosts → Host Groups**, choose a group and set this profile in the **Skin profile** field. Also make sure **Skin** is set to Grafit.
 5. Save the changes and restart Gizmo Client on the PCs.
 
-Every field of the profile is described in the article "Skin profile card".
+Every field of the profile is described in the article [Skin profile card](./skin-profile.md).
 
 ### 2.2 Colour
 
@@ -221,5 +221,34 @@ Want the exact colour of your club's logo? Enter its code — the shell will wor
 ```
 
 Save the profile and restart Gizmo Client on the PCs.
+
+### 2.3 Other settings
+
+The **Custom CSS** field accepts other Grafit variables too. You can put several of them in one line:
+
+```css
+:root { --giz-palette: #e11d48; --giz-motion: on; }
+```
+
+- `--giz-motion` -- `off` (default) or `on`. A slow moving gradient behind the sign-in screen and the shell. It is shown only if the profile has no background of its own.
+- `--giz-login-wallpaper` -- `idle` (default) or `always`. With `idle`, the sign-in screen background is shown while the PC is free; with `always`, it also stays behind the sign-in form, under a light shade.
+- `--giz-login-surface` -- `glass` (default) or `solid`. With `solid`, the fields and buttons of the sign-in screen are opaque, so text or a logo on your background does not show through them.
+- `--giz-season: newyear` -- the New Year mode (snow, frost, a garland). See [Grafit Winter Theme](../../../tutorials/client-shell/grafit-winter-theme.md).
+- `--giz-points-display: none` -- hides points from the whole interface, for clubs that do not use them.
+- `--giz-host-number-top`, `--giz-host-number-right`, `--giz-host-number-bottom`, `--giz-host-number-left` -- the position of the host number on the sign-in screen (a length or `auto`). Defaults: top `2.4rem`, right `3.2rem`.
+- `--giz-host-number-transform` -- a CSS transform for the host number, for example `translateX(-50%)` together with `--giz-host-number-left: 50%` to centre it.
+- `--giz-host-number-align` -- text alignment of the host number: `left`, `center` or `right`.
+- `--giz-host-number-shift` -- extra space to the right of the number when it is anchored on the right.
+
+Example: the host number at the top centre of the sign-in screen.
+
+```css
+:root {
+    --giz-host-number-left: 50%;
+    --giz-host-number-right: auto;
+    --giz-host-number-transform: translateX(-50%);
+    --giz-host-number-align: center;
+}
+```
 
 Done — the shell now fits the style of your arena even better!

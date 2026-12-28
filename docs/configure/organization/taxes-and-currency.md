@@ -3,21 +3,21 @@ title: Taxes & Currency
 order: 3
 ---
 
-**IMAGE: the Settings -> Organization -> Taxes & Currency page with the currency settings, time sale tax and the list of tax rates**
+**IMAGE: the Settings -> Organization -> Taxes & Currency page with the default currency, time sale tax and the list of tax rates**
 
 This section sets the organization's currency and taxes.
 
-## Currency settings
+## Default currency
 
-Here you set the currency and how it is displayed. The selected currency is used to display transactions in both Gizmo Manager and Gizmo Client.
+Here you set the currency (the **Currency** field) and how it is displayed. The selected currency is used to display transactions in both Gizmo Manager and Gizmo Client.
 
 Two options set how the currency is displayed:
 
--  the number of digits after the decimal separator;
+-  **Currency Decimal Digits** -- the number of digits after the decimal separator;
 
--  the display format.
+-  **Price Display Format**.
 
-The available display formats are:
+The available display formats are (if the number of decimal digits is 0, format No. 6 is not shown):
 
 <table header="row">
 <colgroup><col width="48"/><col width="260"/><col width="478"/></colgroup>
@@ -170,7 +170,7 @@ Here you set the tax percentage applied when per-minute time is sold. The settin
 
 Here you create tax rates for products (for example, VAT). A rate is applied on a sale if the product card is linked to it.
 
-To add a rate, click <cmd text="Create Tax"/> in the corner of the subsection and fill in the **Name** and **Value** columns in the new row. Values are percentages, in the format `5.20`.
+To add a rate, click <cmd text="Create tax"/> in the corner of the subsection and fill in the **Name** and **Value** columns in the new row. Values are percentages, in the format `5.20`.
 
 To delete a rate, click the trash icon next to it.
 

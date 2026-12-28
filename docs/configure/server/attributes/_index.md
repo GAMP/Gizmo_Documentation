@@ -3,7 +3,7 @@ title: Attributes
 order: 1
 ---
 
-**IMAGE: the Settings -> Server -> Attributes page with the table of attributes and the Create Attribute button**
+**IMAGE: the Settings -> Server -> Attributes page with the table of attributes and the Create attribute button**
 
 **Attributes** are additional fields that you can add to objects in Gizmo.
 
@@ -19,6 +19,6 @@ The table in this section has two columns:
 
 This section shows a table of your attributes.
 
-To add an attribute, click <cmd text="Create Attribute"/> in the top right corner.
+To add an attribute, click <cmd text="Create attribute"/> in the top right corner.
 
 To edit or delete an attribute, double-click it in the table. The [attribute card](./attribute-card.md) opens.

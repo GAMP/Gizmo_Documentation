@@ -13,7 +13,7 @@ Clubs usually create two or more agreements for guests -- for example, "Club rul
 > 
 > User agreements are shown when a guest signs in to Gizmo Client. The display rules are set in the [user agreement card](./user-agreement-card.md).
 
-To create an agreement, click <cmd text="Create User Agreement"/> in the corner of the page.
+To create an agreement, click <cmd text="Create user agreement"/> in the corner of the page.
 
 The section shows a table of the agreements you have created:
 
@@ -51,7 +51,7 @@ Consent
 </td>
 <td>
 
-whether the guest must accept this document
+the display rule of the agreement: **Required**, **Optional** or **Always Show**
 
 </td>
 </tr>
