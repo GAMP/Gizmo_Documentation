@@ -3,7 +3,7 @@ title: Invoices
 order: 5
 ---
 
-**IMAGE: the Settings -> Finances -> Invoices page with its options and the automatic invoicing table**
+**IMAGE: the Settings -> Financial -> Invoices page with its options and the automatic invoicing table**
 
 This section sets how invoices are issued and paid in Gizmo.
 

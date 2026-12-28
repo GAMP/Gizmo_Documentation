@@ -61,9 +61,7 @@ A permanent discount suits those who already come to you regularly. But if you w
 
 In Gizmo, promo codes are created as part of promotions -- promotional campaigns on the **Marketing -> Promotions** tab. A promo code activates a discount or a whole discount group for the user once. The customer can activate a promo code with the admin or on their own -- through the client shell.
 
-> [!NOTE]
->
-> This section is under development.
+All fields of the promotion card are described in [Promotions](./../../usage/gizmo-manager/marketing/promotions.md).
 
 ## Step 1. Prepare a discount or a discount group
 
@@ -71,9 +69,22 @@ A promo code does not set the size of the discount by itself -- it activates an 
 
 ## Step 2. Create a promotion with a promo code
 
+1. Open <cmd text="Marketing" /> -> **Promotions** and click <cmd text="Create promotion" />.
+2. In the **General** block, enter the **Name** and, in the **Discount** field, choose **Specific discount** or **Specific discount group** and select what you prepared in step 1.
+3. In the **Promocode** block, choose the **Code type**:
+   - **Public** -- one code for everyone (for example, `OPENING`): enter it in the **Promocode** field;
+   - **Restricted** -- a batch of unique codes, for example for flyers: set the **Quantity**, **Prefix**, **Length** and **Characters**.
+4. In **Availability by branch**, turn on the branches where the code works.
+5. If needed, set **Limits** (**Total**, **Per User**, **Daily**, **Weekly**) and the **Activation range** -- dates, days of the week and hours.
+6. Save the promotion. For a restricted promotion, download the generated codes with <cmd text="Export promocodes" />.
+
+> [!WARNING]
+>
+> In a new promotion, all branches are off. Until you turn on at least one branch, the promo code is not accepted.
+
 > [!NOTE]
 >
-> This section is under development.
+> After saving, the name, discount and code settings can't be changed -- only the branches, limits and activation range.
 
 ## Step 3. Apply the promo code at the sale
 

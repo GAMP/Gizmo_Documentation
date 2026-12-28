@@ -61,7 +61,7 @@ The bar above the list. On the left is the counter of checked hosts, and to its 
 
 -  **Restart** -- restarts the host.
 
--  **Remote Access** -- opens the host's remote desktop.
+-  **Remote control** -- opens the host's remote desktop.
 
 -  **View** -- shows the host's screen.
 
@@ -71,7 +71,7 @@ The <cmd text="..."/> icon opens the same actions grouped by purpose and adds tw
 
 -  **Shell** -- **Restart Shell**.
 
--  **System** -- **Remote Access**, **User Card**.
+-  **System** -- **Remote control**, **User Card**.
 
 Working with the remote desktop is described in detail in [Remote access](./../map/remote-access.md).
 

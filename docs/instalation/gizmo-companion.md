@@ -15,7 +15,7 @@ order: 2
 
 ## Where to download
 
-You download the installer in Gizmo Manager: **Settings -> Others -> About**, the **Downloads** block -> **Gizmo Companion**. See the [About](./../configure/others/about.md) article.
+You download the installer in Gizmo Manager: **Settings -> Other -> About**, the **Downloads** block -> **Gizmo Companion**. See the [About](./../configure/others/about.md) article.
 
 Use only the installer from Gizmo Manager or one you got from support -- do not download Companion from third-party sources.
 
@@ -25,7 +25,7 @@ Use only the installer from Gizmo Manager or one you got from support -- do not 
 2. Follow the steps of the setup wizard.
 3. Restart the PC after installation.
 
-After installation, the Companion interface opens from the desktop shortcut or at [localhost:8000](http://localhost:8000) in a browser on the same PC. It has these sections:
+After installation, the Companion interface opens from the desktop shortcut or at [https://localhost:8000](https://localhost:8000) in a browser on the same PC. It has these sections:
 
 -  **Settings** -- the connection to the Gizmo server;
 
@@ -37,7 +37,7 @@ The Companion version is shown at the bottom of the interface page. Companion lo
 
 ## Updating
 
-Companion does not update together with Gizmo Server. After you update the server, download a new installer in **Settings -> Others -> About** and reinstall Companion on every point of sale. See the [How to update Gizmo](./../tutorials/operations/update-gizmo.md) guide.
+Companion does not update together with Gizmo Server. After you update the server, download a new installer in **Settings -> Other -> About** and reinstall Companion on every point of sale. See the [How to update Gizmo](./../tutorials/operations/update-gizmo.md) guide.
 
 ## What's next
 

@@ -78,7 +78,7 @@ You may have connected more gaming stations than the subscription allows, or the
 
 ## Step 3. Check the client itself
 
--  Make sure the installed Gizmo Client version is compatible with the current Gizmo Server version -- we recommend downloading the installer from <cmd text="Settings"/> -> <cmd text="Others"/> -> <cmd text="About"/>, **Downloads** block, in Gizmo Manager itself, rather than using an old installer from another PC.
+-  Make sure the installed Gizmo Client version is compatible with the current Gizmo Server version -- we recommend downloading the installer from <cmd text="Settings"/> -> <cmd text="Other" /> -> <cmd text="About"/>, **Downloads** block, in Gizmo Manager itself, rather than using an old installer from another PC.
 
 -  Restart Gizmo Client and the PC itself -- some connection problems are solved by a simple restart, however trivial it sounds.
 

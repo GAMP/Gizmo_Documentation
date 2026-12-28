@@ -9,7 +9,7 @@ The attribute card has these fields:
 
 -  **Key** -- the unique ID of the attribute (its name in the database).
 
--  **Name** -- the name of the attribute shown in Gizmo Client and Gizmo Manager.
+-  **Name** -- the name of the attribute shown in Gizmo Manager.
 
 To delete the attribute, click <cmd text="Delete"/> in the bottom right corner of the card.
 

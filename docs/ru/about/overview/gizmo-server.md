@@ -3,7 +3,7 @@ title: Gizmo Server
 order: 1
 ---
 
-**Gizmo Server** -- главный компонент **Gizmo**, ядро всей системы: обрабатывает операции, хранит данные о клиентах и управляет остальными компонентами. К нему подключаются Gizmo Manager, все игровые пк с Gizmo Client и Gizmo Companion.
+**Gizmo Server** -- главный компонент **Gizmo**, ядро всей системы: обрабатывает операции, хранит данные о клиентах и управляет остальными компонентами. К нему подключаются Gizmo Manager, все игровые ПК с Gizmo Client и Gizmo Companion.
 
 ## <icon code="info" /> Кратко
 
@@ -150,5 +150,5 @@ Self-hosted версия работает с одной из двух баз д�
 ## <icon code="book-open" /> Подробнее
 
 - [«Быстрый старт»](./../../instalation/quick-install.md) -- установка и первая настройка Gizmo по шагам.
-- [«Резервная копия»](./../../configure/server/backup.md) -- автоматические копии базы данных.
+- [«Резервная копия»](./../../configure/server/backup.md) -- автоматические копии базы данных и их ограничения.
 - [«Как перезапустить сервер Gizmo»](./../../tutorials/operations/server-restart.md)

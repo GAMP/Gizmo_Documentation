@@ -148,7 +148,7 @@ The guide has three parts -- go through them in order:
 
 You can start the server in two ways -- both are described in detail in [Run Modes](./../usage/gizmo-server/run-modes.md).
 
-- **As a service (recommended)** -- the server runs in the background and starts with the system. Open the **ConfigurationTool** app at `C:\Program Files\NETProjects\Gizmo Server\tools\configuration`, go to the **Gizmo Service Management** section, install the service and start it.
+- **As a service (recommended)** -- the server runs in the background and starts with the system. Open the **ConfigurationTool** app at `C:\Program Files\NETProjects\Gizmo Server\tools\configuration`, go to the **Manage Gizmo Service** section, install the service and start it.
 - **As a console application** -- from the desktop shortcut. The server does not start automatically with the system, so this mode is suitable for one-off runs and for collecting errors.
 
 > [!WARNING]
@@ -238,8 +238,8 @@ You can now work with several **registers** and **endpoints** in one club. For t
 
 1. In Gizmo Manager, go to **Settings -> Server -> Companions** and click **Create Companion**. Enter a name, for example the location of the point of sale.
 2. Open the companion you created and copy its **token**.
-3. In **Settings -> Others -> About**, in the **Downloads** block, download the Gizmo Companion installer -- see [About](./../configure/others/about.md).
-4. Install it on the PC you will make sales from and open the Companion interface -- with the desktop shortcut or at [localhost:8000](http://localhost:8000) in the browser on the same PC.
+3. In **Settings -> Other -> About**, in the **Downloads** block, download the Gizmo Companion installer -- see [About](./../configure/others/about.md).
+4. Install it on the PC you will make sales from and open the Companion interface -- with the desktop shortcut or at [https://localhost:8000](https://localhost:8000) in the browser on the same PC.
 5. In the **Protocol**, **Hostname** and **Port** fields, enter the server connection details: the hostname is the server's IP, and the default port is 80.
 6. Paste the copied token and save the changes.
 7. Go back to **Settings -> Server -> Companions** and check that the status has changed to **Connected**.
@@ -248,7 +248,7 @@ You can now work with several **registers** and **endpoints** in one club. For t
 
 **Link Companion to a register**
 
-1. Go to **Settings -> Finances -> Registers**. You will see many previously created registers here -- these are the names of all PCs that have ever connected to the server.
+1. Go to **Settings -> Financial -> Registers**. You will see many previously created registers here -- these are the names of all PCs that have ever connected to the server.
 
 > [!TIP]
 >
@@ -271,7 +271,7 @@ If you use a card terminal or other POS hardware, it is connected through Gizmo 
 
 Previously, a tariff (formerly a price profile) was created separately and could be tied to a user group or overridden for host groups. Now a tariff must be tied directly to a **branch** and a [**host group**](./../usage/gizmo-manager/stations/station-groups/_index.md) (Standard, VIP and so on):
 
-1. Go to **Settings -> Finances -> Tariffs**.
+1. Go to **Settings -> Financial -> Tariffs**.
 2. Double-click the tariff that will be used for the host group (or groups).
 3. Select the **Branch** and the **host groups** where this tariff will apply.
 4. Save the changes and repeat for the other tariffs.
@@ -291,7 +291,7 @@ With support for several branches, you can now split the warehouse between them:
 1. Go to **Shop -> Warehouses** and open the **Default** warehouse created by default.
 2. Rename it and select the **Branch** it will be tied to.
 3. Save the changes.
-4. Open **Settings -> Finances -> Registers**, select a register and link this warehouse to it -- so sales from this register are deducted from this warehouse.
+4. Open **Settings -> Financial -> Registers**, select a register and link this warehouse to it -- so sales from this register are deducted from this warehouse.
 
 **IMAGE: warehouse card with the name and Branch fields**
 

@@ -66,7 +66,7 @@ In this guide we will go through setting up a loyalty program based on points. T
 
 ## Step 1. Set up points for products and time products
 
-Points rewards are set up right in the time product or product card, in the **Reward** block -- there you specify how many points the customer gets for buying this particular item. Nothing stops you from giving a different number of points for different time products -- for example, more points for more expensive and longer sessions, to encourage guests to choose them, or 10% of each product.
+Points rewards are set up right in the time product or product card, in the **Award** block -- there you specify how many points the customer gets for buying this particular item. Nothing stops you from giving a different number of points for different time products -- for example, more points for more expensive and longer sessions, to encourage guests to choose them, or 10% of each product.
 
 **IMAGE: the Reward block of a time product card with the number of points the customer gets for the purchase**
 
@@ -96,7 +96,7 @@ In the **Pricing** block of the time product or product card, you can set the pr
 - **Price in money "And" price in points** -- payment is always made with both money and points at the same time. That is, if you set the price to $5 And 50 points, the customer needs to have both $5 and 50 points to buy the product.
 - **Price in money "Or" price in points** -- the customer chooses how to pay: with regular money or with collected points. We recommend this option.
 
-Check that the **Points** payment method is turned on for **Manager** and/or **Client** in **Settings -> Finances -> Payment methods** -- see [How to set up payment methods](./../sales/register/payment-methods.md).
+Check that the **Points** payment method is turned on for **Manager** and/or **Client** in **Settings -> Financial -> Payment methods** -- see [How to set up payment methods](./../sales/register/payment-methods.md).
 
 **How to sell a product for points at the register.** Add the product to the cart in **POS -> Sales**, and in the cart choose what it is bought for: money or points.
 

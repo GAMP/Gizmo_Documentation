@@ -102,7 +102,7 @@ The club's gaming PCs
 </td>
 <td>
 
-The bridge to POS hardware: card terminals, scanners, receipt printers, and also a link to Gizmo Client for sending commands over the local network
+The bridge to POS hardware: card terminals, scanners, receipt printers. It also gives Gizmo Manager access to the files of the PC it is installed on and sends Wake-on-LAN commands over the local network
 
 </td>
 <td>

@@ -170,9 +170,7 @@ Another way -- a separate time product priced at 0 and available to only one gro
 
 Promotions are offers limited in time. They are set up on the **Marketing -> Promotions** tab, and promo codes are created through them -- for more details, see [Promo codes](./promo-codes.md).
 
-> [!NOTE]
->
-> This section is under development.
+All fields of the promotion card are described in [Promotions](./../../usage/gizmo-manager/marketing/promotions.md).
 
 ## Result
 

@@ -63,9 +63,9 @@ First we will create a warehouse, link it to a register and turn on product trac
 
 ## Step 1. Create a warehouse
 
-Make sure you have at least one warehouse in <cmd text="Shop"/> -> <cmd text="Warehouses"/> and that it is linked to the right branch.
+Make sure you have at least one warehouse in <cmd text="Shop"/> -> <cmd text="Stocks"/> and that it is linked to the right branch.
 
-**IMAGE: the Shop -> Warehouses page with a warehouse and its settings: name, type and branch**
+**IMAGE: the Shop -> Stocks page with a warehouse and its settings: name, type and branch**
 
 The warehouse settings are:
 
@@ -77,7 +77,7 @@ The warehouse settings are:
 
 The warehouse is linked to a register (a place of sale), so that products sold at this point are written off from that warehouse.
 
-1. Open <cmd text="Settings"/> -> <cmd text="Finances"/> -> <cmd text="Registers"/> and select the register of your point of sale. For more about registers, see [How to connect Companion and set up a register](./../register/companion-and-register.md).
+1. Open <cmd text="Settings"/> -> <cmd text="Financial" /> -> <cmd text="Registers"/> and select the register of your point of sale. For more about registers, see [How to connect Companion and set up a register](./../register/companion-and-register.md).
 2. In the register card, link the warehouse you need and apply the changes.
 
    **IMAGE: the register card with the Warehouse field filled in**
@@ -99,7 +99,7 @@ The warehouse is set up, but products will not appear in it until you explicitly
 
 ## Step 4. Choose the type of stock operation
 
-Product receipts and write-offs go through <cmd text="Shop"/> -> <cmd text="Stock Operations"/>. Click <cmd text="Stock Operation"/> in the top right corner and choose the operation type:
+Product receipts and write-offs go through <cmd text="Shop"/> -> <cmd text="Inventory"/>. Click <cmd text="Create inventory"/> in the top right corner and choose the operation type:
 
 - **Incoming** -- restocking the warehouse or accepting a transfer from another branch or warehouse (step 5).
 - **Transfer** -- moving products from one warehouse to another. Useful for a chain of several branches, or if one club has several warehouses and you need to control the movements between them (step 6).
@@ -134,7 +134,7 @@ Choose the **Transfer** operation type.
 >
 > Currently there is no limit on transfers, so the warehouse you transfer from can go negative.
 
-If for some reason you did not turn on **Automatically Accept Products** when you created the transfer, to accept it open <cmd text="Stock Operations"/> -> <cmd text="Incoming"/>, choose the **From Transfer** receipt method and select the transfer operation that appeared after it was created.
+If for some reason you did not turn on **Automatically Accept Products** when you created the transfer, to accept it open <cmd text="Inventory"/> -> <cmd text="Inbound"/>, choose the **From Transfer** receipt method and select the transfer operation that appeared after it was created.
 
 ## Step 7. Write off products from the warehouse
 
@@ -160,8 +160,8 @@ If you want to compare the quantity of a product the system expects (calculated 
 
 Two more tabs are useful when you work with the warehouse:
 
-- <cmd text="Shop"/> -> <cmd text="Product Stock"/> -- the current stock of products in all warehouses and branches available to you.
-- <cmd text="Shop"/> -> <cmd text="Product Movements"/> -- all operations with products: restocks, write-offs, sales, transfers and any other actions.
+- <cmd text="Shop"/> -> <cmd text="Stock Items"/> -- the current stock of products in all warehouses and branches available to you.
+- <cmd text="Shop"/> -> <cmd text="Stock Transactions"/> -- all operations with products: restocks, write-offs, sales, transfers and any other actions.
 
 ## Result
 

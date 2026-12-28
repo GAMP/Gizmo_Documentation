@@ -59,7 +59,7 @@ order: 2
 
 One guest pays in cash at the front desk, another by card, a third spends points on a time product right from their PC. Payment methods define which of these options are available in the club and where: to the admin in Gizmo Manager, to the guest in Gizmo Client, or in both.
 
-Gizmo has four built-in payment methods. You can add your own to them -- for example, payment through an online payment provider. All settings are on one page: **Settings -> Finances -> Payment methods**.
+Gizmo has four built-in payment methods. You can add your own to them -- for example, payment through an online payment provider. All settings are on one page: **Settings -> Financial -> Payment methods**.
 
 ## Step 1. Set up the standard payment methods
 
@@ -112,7 +112,7 @@ A method for accepting payments without integration with an external payment sys
 A method for online payment through a payment provider. The guest uses it to top up the deposit from Gizmo Client, and the operator can use it to pay for a sale or a reservation in Gizmo Manager.
 
 1. The **Payment Providers** page opens with the list of available integrations -- online payment providers are connected here as payment-method integrations (for example, Stripe, Kaspi, Click.uz, OPay, Bakai and BPay QR MIA).
-2. Click the card of the provider you need and follow the instructions to set up the integration. Providers marked "Already added" cannot be selected again.
+2. Click the card of the provider you need and follow the instructions to set up the integration. Providers marked "Already added" cannot be selected again. Step-by-step setup for each provider -- in [How to connect online payments](./online-payments.md).
 
 **What you need for online payments**
 

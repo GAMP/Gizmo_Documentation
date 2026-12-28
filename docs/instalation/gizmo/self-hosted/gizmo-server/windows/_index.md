@@ -24,7 +24,7 @@ Run the installer and go through all the steps by clicking <cmd text="Next" />. 
 ## Step 3. Run the setup wizard
 
 1. Open the **ConfigurationTool** app from the desktop shortcut or at `C:\Program Files\NETProjects\Gizmo Server\tools\configuration`.
-2. Go to <cmd text="Setup Wizard" /> -> <cmd text="Next" />.
+2. Go to <cmd text="Configuration wizard" /> -> <cmd text="Next" />.
 3. Check the database settings. If you installed the database by following the instructions, you don't need to change the defaults.
 4. Enter the login and password of your account on the Gizmo website.
 
@@ -36,7 +36,7 @@ Each wizard step is described in detail in [Gizmo Server setup wizard](./setup-w
 
 ## Step 4. Install the service
 
-In ConfigurationTool, in the **Gizmo Service Management** section, install the service and start it. This way the server runs in the background and starts together with Windows. Server run modes are described in [Run Modes](./../../../../../usage/gizmo-server/run-modes.md).
+In ConfigurationTool, in the **Manage Gizmo Service** section, install the service and start it. This way the server runs in the background and starts together with Windows. Server run modes are described in [Run Modes](./../../../../../usage/gizmo-server/run-modes.md).
 
 ## What's next
 

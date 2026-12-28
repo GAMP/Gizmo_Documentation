@@ -62,7 +62,7 @@ The shell's behavior is set in Gizmo Manager, in the [Client](./../../configure/
 
 ## <icon code="download" /> Installation
 
-You download the Gizmo Client installer in Gizmo Manager: <cmd text="Settings" /> -> <cmd text="Others" /> -> <cmd text="About" />, the **Downloads** block. How to install it on the gaming PCs -- see the [Quick install](./../../instalation/quick-install.md) guide, step 4.
+You download the Gizmo Client installer in Gizmo Manager: <cmd text="Settings" /> -> <cmd text="Other" /> -> <cmd text="About" />, the **Downloads** block. How to install it on the gaming PCs -- see the [Quick install](./../../instalation/quick-install.md) guide, step 4.
 
 ## <icon code="book-open" /> Learn more
 

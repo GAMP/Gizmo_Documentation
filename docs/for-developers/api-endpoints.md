@@ -7,7 +7,7 @@ Gizmo Server provides a Web API for integration with third-party systems: for ex
 
 ## Where to find the API description
 
-- **On your server.** Every Gizmo Server publishes an interactive API description (Scalar) at `/doc`, for example `https://<server address>/doc`. You can also send test requests there. The description matches your server version. You can open it from Gizmo Manager as well: **Settings -> Others -> About**, **Modules** block -> **API Module**. For details, see [About](./../configure/others/about.md).
+- **On your server.** Every Gizmo Server publishes an interactive API description (Scalar) at `/doc`, for example `https://<server address>/doc`. You can also send test requests there. The description matches your server version. You can open it from Gizmo Manager as well: **Settings -> Other -> About**, **Modules** block -> **API Module**. For details, see [About](./../configure/others/about.md).
 - **In this documentation.** The reference for all v3 and v2 endpoints is in [API Reference](./api-reference/_index.md).
 
 ## API versions

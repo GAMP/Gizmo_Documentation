@@ -83,7 +83,7 @@ In the **Availability** block:
 2. In the **Sales schedule** block, restrict sales if needed:
    - **Date range** -- specific dates when the product can be bought. Turn it on only if you need to limit sales to certain dates.
    - **Time range** -- the days of the week and hours when the product can be sold. If it is off, there are no restrictions.
-3. In the **Reward** block, enter the **Points** -- how many points the customer gets for buying this product.
+3. In the **Award** block, enter the **Points** -- how many points the customer gets for buying this product.
 
 ## Step 4. Set up stock tracking for the product
 

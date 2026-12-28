@@ -72,7 +72,7 @@ The host group defines the price a guest pays on the seat and which time product
 1. Open **Hosts -> Host Groups** and click **Create Host Group**.
 2. Enter a **Name** (for example, "Consoles") and a **Branch**. Fill in the other fields -- **Theme**, **App Group**, **Security Profile**, **Default Guest Group** -- if needed.
 3. Save the group.
-4. Link a tariff to the group: open **Settings -> Finances -> Tariffs**, choose a tariff and set its **Branch** and the new host group. For details, see [Tariffs](./../sales/pricing/tariffs-guide.md).
+4. Link a tariff to the group: open **Settings -> Financial -> Tariffs**, choose a tariff and set its **Branch** and the new host group. For details, see [Tariffs](./../sales/pricing/tariffs-guide.md).
 
 If a suitable group already exists, you can skip this step. For the group fields, see [Host group card](./../../usage/gizmo-manager/stations/station-groups/station-group-card.md).
 

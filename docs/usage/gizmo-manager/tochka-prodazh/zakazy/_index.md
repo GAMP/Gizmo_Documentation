@@ -36,7 +36,7 @@ The tab holds the club's order log. Unlike the **Orders** section in the left me
 
 -  **Total** -- the full order amount.
 
-Double-click a row to open the [Order card](./kartochka-zakaza.md).
+Double-click a row to open the [Order card](./kartochka-zakaza.md). From the card you mark items as delivered -- see [Delivering order items](./delivery.md), and make a refund -- see [Void payment](./../void-payment.md).
 
 ## Related sections
 

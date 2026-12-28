@@ -26,7 +26,7 @@ Also check that:
 
 ## Where to download
 
-You download the installer in Gizmo Manager: **Settings -> Others -> About**, the **Downloads** block -> **Gizmo Client**. See the [About](./../configure/others/about.md) article.
+You download the installer in Gizmo Manager: **Settings -> Other -> About**, the **Downloads** block -> **Gizmo Client**. See the [About](./../configure/others/about.md) article.
 
 Always take the installer from Gizmo Manager: this way the client version is compatible with your server.
 
@@ -52,7 +52,7 @@ Usually Gizmo Client updates itself: if **Automatic Shell Update** is turned on 
 1. In **Settings -> Client -> Shell -> System**, turn off **Automatic Shell Update** and save.
 2. Restart the client PC -- the client should not try to update.
 3. Remove Gizmo Client through maintenance mode -- see the [How to minimize, disable or remove the shell](./../tutorials/client-shell/remove-shell.md) guide.
-4. Download a fresh installer in **Settings -> Others -> About** and install the client again.
+4. Download a fresh installer in **Settings -> Other -> About** and install the client again.
 5. Turn **Automatic Shell Update** back on.
 
 The client version on each PC is shown in **Hosts -> Computers**, in the **Version** column. How to update the whole Gizmo system -- see the [How to update Gizmo](./../tutorials/operations/update-gizmo.md) guide.

@@ -25,7 +25,7 @@ These fields are used for an **Offline** payment method, which accepts payments 
 
 To create an online payment method (**Online**), choose that option when you create it. The **Payment Providers** page opens with a list of the available integrations.
 
-Providers that are already added to the system are marked **Already added** and cannot be chosen again. To connect a new provider, click its card and follow the integration setup steps.
+Providers that are already added to the system are marked **Already added** and cannot be chosen again. To connect a new provider, click its card and follow the integration setup steps. Step-by-step setup for each provider is described in [How to connect online payments](./../../../tutorials/sales/register/online-payments.md).
 
 ## Online provider fields
 
@@ -77,7 +77,7 @@ Kaspi
 </td>
 <td>
 
-**Service ID**, **Refer host**
+**Service ID**, **Referer Host**
 
 </td>
 </tr>

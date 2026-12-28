@@ -124,9 +124,9 @@ order: 1
 
 This mode is the better choice if you do not need to watch server errors and logs. We recommend it.
 
-You can install the service at any time in the configuration tool. To do this, run ConfigurationTool (on the server PC, at C:\\Program Files\\NETProjects\\Gizmo Server\\tools\\configuration) and go to **Gizmo Service Management**.
+You can install the service at any time in the configuration tool. To do this, run ConfigurationTool (on the server PC, at C:\\Program Files\\NETProjects\\Gizmo Server\\tools\\configuration) and go to **Manage Gizmo Service**.
 
-**IMAGE: the Gizmo Service Management section of ConfigurationTool: install the service with the button, then start it**
+**IMAGE: the Manage Gizmo Service section of ConfigurationTool: install the service with the button, then start it**
 
 > [!TIP]
 > 

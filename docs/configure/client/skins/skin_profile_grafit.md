@@ -94,7 +94,7 @@ Every field of the profile is described in the article "Skin profile card".
 
 Grafit comes with 8 ready-made colours; blue is the default. Changing the colour repaints the whole shell at once, including buttons, accents and the background — so everything stays in harmony.
 
-In the profile card, find the **Others** block and paste this line into the **Custom CSS** field:
+In the profile card, find the **Other** block and paste this line into the **Custom CSS** field:
 
 ```css
 :root { --giz-palette: purple; }

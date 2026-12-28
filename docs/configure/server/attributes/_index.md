@@ -15,7 +15,7 @@ The table in this section has two columns:
 
 -  **Key** -- the unique ID of the attribute (its name in the database).
 
--  **Name** -- the name of the attribute shown in Gizmo Client and Gizmo Manager.
+-  **Name** -- the name of the attribute shown in Gizmo Manager.
 
 This section shows a table of your attributes.
 

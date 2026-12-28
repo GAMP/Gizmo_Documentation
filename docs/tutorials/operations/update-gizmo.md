@@ -79,7 +79,7 @@ Compare the installed version with the latest one in the [Change log](./../../ch
 
 Where to see the current versions:
 
-- **Gizmo Server** -- **Settings -> Others -> About**, **Version** block. For details, see [About](./../../configure/others/about.md).
+- **Gizmo Server** -- **Settings -> Other -> About**, **Version** block. For details, see [About](./../../configure/others/about.md).
 - **Gizmo Client** -- **Hosts -> Computers**, the **Version** column for each PC. For details, see [Computers](./../../usage/gizmo-manager/stations/computers/_index.md).
 - **Gizmo Companion** -- at the bottom of the Companion interface page on the point-of-sale PC.
 
@@ -93,7 +93,7 @@ If something goes wrong, the database copy returns the club to its original stat
 
 ## Step 3. Stop Gizmo Server
 
-- **If the server runs as a service** -- open ConfigurationTool (`C:\Program Files\NETProjects\Gizmo Server\tools\configuration`), go to the **"Gizmo Service Management"** section and stop the service.
+- **If the server runs as a service** -- open ConfigurationTool (`C:\Program Files\NETProjects\Gizmo Server\tools\configuration`), go to the **"Manage Gizmo Service"** section and stop the service.
 - **If the server runs as a console application** -- close the console window.
 
 If you do not know how your server runs, see [Run Modes](./../../usage/gizmo-server/run-modes.md).
@@ -109,10 +109,10 @@ If you do not know how your server runs, see [Run Modes](./../../usage/gizmo-ser
 
 ## Step 5. Start Gizmo Server
 
-- **Service** -- in ConfigurationTool, in the **"Gizmo Service Management"** section, start the service.
+- **Service** -- in ConfigurationTool, in the **"Manage Gizmo Service"** section, start the service.
 - **Console application** -- start the server with the desktop shortcut or from the `C:\Program Files\NETProjects\Gizmo Server` folder.
 
-Open Gizmo Manager in a browser and check the version in **Settings -> Others -> About**. If the browser still shows the old page, reload it (Ctrl + F5).
+Open Gizmo Manager in a browser and check the version in **Settings -> Other -> About**. If the browser still shows the old page, reload it (Ctrl + F5).
 
 ## Step 6. Update the client PCs
 
@@ -120,13 +120,13 @@ Open Gizmo Manager in a browser and check the version in **Settings -> Others ->
 2. Turn on or restart the client PCs.
 3. In **Hosts -> Computers**, make sure the **Version** column shows the new client version for all PCs.
 
-If a PC did not update, reinstall Gizmo Client on it manually: download the installer in **Settings -> Others -> About**, **Downloads** block -> **Gizmo Client**. For details, see [Gizmo Client](./../../instalation/gizmo-client.md).
+If a PC did not update, reinstall Gizmo Client on it manually: download the installer in **Settings -> Other -> About**, **Downloads** block -> **Gizmo Client**. For details, see [Gizmo Client](./../../instalation/gizmo-client.md).
 
 ## Step 7. Update Gizmo Companion
 
 Companion is not updated together with the server -- you need to reinstall it manually at each point of sale:
 
-1. Download the new installer in **Settings -> Others -> About**, **Downloads** block -> **Gizmo Companion**.
+1. Download the new installer in **Settings -> Other -> About**, **Downloads** block -> **Gizmo Companion**.
 2. Install it on the point-of-sale PC -- see [Gizmo Companion](./../../instalation/gizmo-companion.md).
 3. Check that the version at the bottom of the Companion interface page has changed, and that the companion has the **Connected** status in **Settings -> Server -> Companions**.
 

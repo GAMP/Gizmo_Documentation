@@ -3,9 +3,9 @@ title: About
 order: 1
 ---
 
-**IMAGE: Settings -> Others -> About page with the Modules, Downloads, Resources and Version blocks**
+**IMAGE: Settings -> Other -> About page with the Modules, Downloads, Resources and Version blocks**
 
-This page shows general information about Gizmo and links to related resources. Open it in **Settings -> Others -> About**.
+This page shows general information about Gizmo and links to related resources. Open it in **Settings -> Other -> About**.
 
 ## Modules
 

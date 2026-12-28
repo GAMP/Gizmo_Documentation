@@ -116,7 +116,7 @@ The operator cannot give credit to a specific guest separately: the guest plays 
 
 ## Step 5. Set up invoicing
 
-Open **Settings -> Finances -> Invoices**.
+Open **Settings -> Financial -> Invoices**.
 
 - **Hold deposits for unpaid session time** -- when on, the part of the deposit that equals the cost of the unpaid time of the current session is blocked: it cannot be spent at the register or withdrawn from the deposit. This way the money to pay for the time is sure to stay on the guest's deposit. This option is on by default.
 - In the **Automatic invoicing** table, set up the following for the postpay group:
@@ -137,7 +137,7 @@ How the guest pays the issued invoices: the guest comes to the operator, and the
 
 - Members of a group with credit can play and buy on credit -- without a limit or up to a set amount.
 - The debt is shown as a negative **Balance** of the customer.
-- When the balance is closed, the guest's invoices are issued for payment, and with the options turned on in **Settings -> Finances -> Invoices**, unpaid time can be taken from the deposit automatically.
+- When the balance is closed, the guest's invoices are issued for payment, and with the options turned on in **Settings -> Financial -> Invoices**, unpaid time can be taken from the deposit automatically.
 
 If a customer's session ends unexpectedly with a debt, check the same settings: the credit in the group, the options in the **Invoices** section and the time payment sources in the **Billing** block. An overview of loyalty tools, including the credit line, is in the [Loyalty program](./../loyalty/_index.md) section.
 

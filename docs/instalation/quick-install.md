@@ -173,8 +173,8 @@ Hardware requirements depend on what you chose to install on -- here they are fo
 - [Download the installer](https://gizmopowered.net/downloads/v3/latest/GizmoServiceSetup.exe).
 - Run it and go through all the steps by clicking <cmd text="Next" />. We recommend **not changing** the default installation path.
 - Open the **ConfigurationTool** app from the desktop shortcut or at `C:\Program Files\NETProjects\Gizmo Server\tools\configuration`.
-- Go to <cmd text="Setup Wizard" /> -> <cmd text="Next" /> -- the **Database Settings** page opens. If you are not sure what to change there, leave it as is -- everything is already set up correctly by default. Click <cmd text="Next" /> again, enter the details you used when registering on the website, and click <cmd text="Next" /> once more.
-- In ConfigurationTool, in the **Gizmo Service Management** section, install the service and start it -- this keeps the server always running in the background and starting together with the system. [More about server run modes](./../usage/gizmo-server/run-modes.md).
+- Go to <cmd text="Configuration wizard" /> -> <cmd text="Next" /> -- the **Database Settings** page opens. If you are not sure what to change there, leave it as is -- everything is already set up correctly by default. Click <cmd text="Next" /> again, enter the details you used when registering on the website, and click <cmd text="Next" /> once more.
+- In ConfigurationTool, in the **Manage Gizmo Service** section, install the service and start it -- this keeps the server always running in the background and starting together with the system. [More about server run modes](./../usage/gizmo-server/run-modes.md).
 
 For a walkthrough of all setup wizard settings, see [Gizmo Server setup wizard](./gizmo/self-hosted/gizmo-server/windows/setup-wizard.md).
 
@@ -182,7 +182,7 @@ For a walkthrough of all setup wizard settings, see [Gizmo Server setup wizard](
 >
 > You can also link the server to your Gizmo account in Gizmo Manager: **Settings -> Organization -> Subscription**. See [Subscription](./../configure/organization/subscription.md).
 
-**IMAGE: ConfigurationTool window with the setup wizard and the Gizmo Service Management section**
+**IMAGE: ConfigurationTool window with the setup wizard and the Manage Gizmo Service section**
 
 **Now you can move on to the main club settings!**
 
@@ -261,7 +261,7 @@ Create a group for each gaming zone in the club -- for example, the Standard, VI
 
 The club needs to earn money, and for that you need hourly pricing.
 
-Go to <cmd text="Settings" /> -> <cmd text="Finances" /> -> <cmd text="Tariffs" />. There are already two tariffs by default -- "Prices for hosts" and "Prices for endpoints". You can use them or create new ones.
+Go to <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Tariffs" />. There are already two tariffs by default -- "Prices for hosts" and "Prices for endpoints". You can use them or create new ones.
 
 - Open a tariff (or create a new one) and give it a clear name, for example Standard.
 - Set the branch (the main one by default) and the host group the tariff applies to. If the tariff is called Standard, link it to the Standard host group. If one price applies to several zones at once, select all the groups you need.
@@ -289,7 +289,7 @@ For more on tariffs and schedules, see [Tariffs](./../tutorials/sales/pricing/ta
 
 Hourly pricing is set up, but it has a neighbor that pays off better for the club -- time products. They keep guests longer than plain hourly pricing: a guest planned to play for 4 hours, saw a good deal on 5 and bought that instead.
 
-Go to <cmd text="Settings" /> -> <cmd text="Finances" /> -> <cmd text="Time Products" /> -> <cmd text="Create Time Product" />. There are a lot of fields here, but below is only what you really need to get started.
+Go to <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Time offers" /> -> <cmd text="Create Time Product" />. There are a lot of fields here, but below is only what you really need to get started.
 
 **Time product details**
 
@@ -352,9 +352,9 @@ Enter the time product's price in money and, if needed, in points. If guests can
 
 **IMAGE: pricing block of a time product with the price in money and in points and the AND/OR switch**
 
-**Reward**
+**Award**
 
-If the club has a loyalty program, set in the **Reward** block how many points a guest earns for buying the time product. Do this for every new time product, otherwise some time products will earn points and others will not.
+If the club has a loyalty program, set in the **Award** block how many points a guest earns for buying the time product. Do this for every new time product, otherwise some time products will earn points and others will not.
 
 That completes the time product setup. It was not the easiest section, but you do not need to remember everything at once -- if something goes wrong, support is always there.
 
@@ -371,9 +371,9 @@ If you have several branches that belong to different legal entities, each needs
 Companion is another Gizmo component. It turns a regular PC into a point of sale and connects it to POS hardware. Sales will not work without it.
 
 - Go to <cmd text="Settings" /> -> <cmd text="Server" /> -> <cmd text="Companions" /> -> <cmd text="Create Companion" />. One companion per point of sale (PC). Give it a clear name, open it and copy the token -- you will need it next.
-- Open <cmd text="Settings" /> -> <cmd text="Others" /> -> <cmd text="About" /> and download the Companion installer in the **Downloads** block.
+- Open <cmd text="Settings" /> -> <cmd text="Other" /> -> <cmd text="About" /> and download the Companion installer in the **Downloads** block.
 - Run the installer **on the PC you will sell from** (usually the operator's PC) and go through all the steps.
-- On the same PC, open [localhost:8000](http://localhost:8000) in a browser -- the Companion interface opens.
+- On the same PC, open [https://localhost:8000](https://localhost:8000) in a browser -- the Companion interface opens.
 - In the connection settings, enter the **Protocol**, the **Hostname** (the server's IP) and the **Port** (80 by default). How to find the server's local IP is covered in [Network access to Gizmo](./../tutorials/client-shell/network-access.md).
 - Paste the copied token, make sure it has changed, and save.
 - Go back to <cmd text="Settings" /> -> <cmd text="Server" /> -> <cmd text="Companions" /> and check that the status has changed to **Connected**. If not, go through the steps again.
@@ -391,7 +391,7 @@ Companion is another Gizmo component. It turns a regular PC into a point of sale
 
 **Link Companion to a point of sale**
 
-- Go to <cmd text="Settings" /> -> <cmd text="Finances" /> -> <cmd text="Registers" /> and choose or create a register.
+- Go to <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Registers" /> and choose or create a register.
 - Fill in the register fields: **Branch**, **Companion** (the one you just created), **Number** (the register's sequence number among all points of sale) and **Name** (anything convenient).
 - **Cash at Shift Start** -- leave 0, or enter an amount if you want the register to assume at the start of a shift that it already holds some cash.
 - Turn on **Default Register for Branch** if you have one point of sale in the club.
@@ -422,7 +422,7 @@ You have created products -- but they have to be stored somewhere and their stoc
 
 Go to <cmd text="Shop" /> -> <cmd text="Warehouses" />. There are two warehouses by default -- **Point of Sale** and **Warehouse**. There is no technical difference between them, it is just a convenient split: the first is for the counter and everything customers see, the second is for the back room or the chain's separate storage. If you do not want to track stock in two warehouses at once, delete one of them.
 
-Then link the warehouse to the register: <cmd text="Settings" /> -> <cmd text="Finances" /> -> <cmd text="Registers" /> -> choose the register of the operator's PC and set the warehouse you need -- all sales from that register will then be deducted from it. If you keep both warehouses, you will have to move products between them by hand -- this gives full control, but it is easy to get confused. If you do not need that, keeping one warehouse is simpler.
+Then link the warehouse to the register: <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Registers" /> -> choose the register of the operator's PC and set the warehouse you need -- all sales from that register will then be deducted from it. If you keep both warehouses, you will have to move products between them by hand -- this gives full control, but it is easy to get confused. If you do not need that, keeping one warehouse is simpler.
 
 For a detailed walkthrough of restocking, write-offs, transfers between warehouses and stocktaking, see [Warehouse](./../tutorials/sales/shop/warehouse.md).
 
@@ -574,9 +574,9 @@ For backups to the cloud, see [Cloud backup](./../tutorials/operations/cloud-bac
 
 **Invoices**
 
-- Open <cmd text="Settings" /> -> <cmd text="Finances" /> -> <cmd text="Invoices" /> and turn on all the options in the **Options** section, as well as all the switches in the **Automatic Invoicing** section.
+- Open <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Invoices" /> and turn on all the options in the **Options** section, as well as all the switches in the **Automatic Invoicing** section.
 
-**IMAGE: Settings -> Finances -> Invoices with all options and Automatic Invoicing switches turned on**
+**IMAGE: Settings -> Financial -> Invoices with all options and Automatic Invoicing switches turned on**
 
 **Clearing sessions at logout**
 
@@ -588,7 +588,7 @@ The main club setup is now done -- on to the hosts!
 
 The licenses are bought (or the trial period is activated -- you can check this as described in [Subscription](./../configure/organization/subscription.md)), the club is set up, and the client PCs already have Windows installed and are waiting -- let's get started!
 
-In Gizmo Manager, open <cmd text="Settings" /> -> <cmd text="Others" /> -> <cmd text="About" /> and download Gizmo Client in the **Downloads** block.
+In Gizmo Manager, open <cmd text="Settings" /> -> <cmd text="Other" /> -> <cmd text="About" /> and download Gizmo Client in the **Downloads** block.
 
 Before the next steps, make sure that auto discovery and hostname recovery are turned on in <cmd text="Settings" /> -> <cmd text="Server" /> -> <cmd text="Network" /> -> <cmd text="Connection Rules" /> (we turned them on in "Finishing touches" above) -- otherwise the client PCs will not connect automatically.
 

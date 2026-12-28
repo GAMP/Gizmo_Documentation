@@ -74,14 +74,14 @@ For more details, see [Companion](./../../../configure/server/companions/_index.
 
 ## Step 2. Install Companion on the point-of-sale PC
 
-1. Open **Settings -> Others -> About** and download the **Gizmo Companion** installer in the **Downloads** block.
+1. Open **Settings -> Other -> About** and download the **Gizmo Companion** installer in the **Downloads** block.
 2. Run the installer **on the PC you will sell from** (usually the admin PC) and go through all the steps.
 
 For more details, see [About](./../../../configure/others/about.md).
 
 ## Step 3. Connect Companion to the server
 
-1. On the point-of-sale PC, open the Companion interface -- with the desktop shortcut or at [localhost:8000](http://localhost:8000) in a browser on the same PC.
+1. On the point-of-sale PC, open the Companion interface -- with the desktop shortcut or at [https://localhost:8000](https://localhost:8000) in a browser on the same PC.
 2. In the connection settings, specify:
    - **Protocol**;
    - **Host name** -- the local IP of the Gizmo server;
@@ -120,7 +120,7 @@ By default, most scanners work in keyboard emulation mode. To work with Companio
 
 ## Step 5. Link Companion to a register
 
-1. Open **Settings -> Finances -> Registers**. There may already be registers here -- these are the names of all PCs that have ever connected to the server.
+1. Open **Settings -> Financial -> Registers**. There may already be registers here -- these are the names of all PCs that have ever connected to the server.
 2. Open the register of the point-of-sale PC. If it is not there, click **Create Register**.
 3. Fill in the fields:
    - **Branch** -- a required field;
@@ -144,7 +144,7 @@ All register fields are described in the [Register card](./../../../configure/fi
 
 The technical connection of the card terminal and the receipt printer is a separate process, and support helps with it remotely. On the Gizmo Manager side, do the following:
 
-1. In **Settings -> Finances -> Registers**, open the register of the point of sale and enter the **Payment terminal number** and/or the **Receipt printer number**.
+1. In **Settings -> Financial -> Registers**, open the register of the point of sale and enter the **Payment terminal number** and/or the **Receipt printer number**.
 2. In **Settings -> Organization -> Taxes & Currency**, set the currency and fill in the tax settings -- these parameters are used when receipts are printed. If the branches belong to different legal entities, their taxes are reassigned in the **Branches** section. For more details, see [Taxes & Currency](./../../../configure/organization/taxes-and-currency.md).
 3. Save the changes.
 

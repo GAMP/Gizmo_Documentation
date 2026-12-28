@@ -61,7 +61,7 @@ Time products bring the club more than ordinary hourly billing -- the guest sees
 
 ## Step 1. Fill in the time product details
 
-1. Go to <cmd text="Settings"/> -> <cmd text="Finances"/> -> <cmd text="Time Products"/> -> <cmd text="Create Time Product"/>.
+1. Go to <cmd text="Settings"/> -> <cmd text="Financial" /> -> <cmd text="Time offers"/> -> <cmd text="Create Time Product"/>.
 2. In the **Details** block, specify:
 
    - **Name** -- choose one format for all time products, for example "\[zone\] + duration": Standard 3 hours, VIP 5 hours.
@@ -121,7 +121,7 @@ In the **Pricing** block, enter the price of the time product in money and, if n
 
 ## Step 7. Set up loyalty points rewards
 
-If you already have a loyalty program, remember to set up the points reward in the **Reward** block for every new time product -- otherwise some time products will earn points and others will not, and guests will quickly notice. For more details, see [Loyalty points for customers](./../../loyalty/loyalty-program.md).
+If you already have a loyalty program, remember to set up the points reward in the **Award** block for every new time product -- otherwise some time products will earn points and others will not, and guests will quickly notice. For more details, see [Loyalty points for customers](./../../loyalty/loyalty-program.md).
 
 ## Result
 

@@ -78,7 +78,7 @@ For all card fields, see [Operator card](./../../configure/operators-and-permiss
 
 A cashier's work is tied to a register: when signing in to Gizmo Manager, the operator chooses a register, and all their sales belong to it.
 
-1. Open **Settings -> Finances -> Registers** and choose a register.
+1. Open **Settings -> Financial -> Registers** and choose a register.
 2. In the **Starting Cash** field, enter the amount a shift on this register opens with. If the register is empty at the start of a shift, leave 0.
 3. If needed, choose the **Default Operator** for this register.
 4. Save the register card.

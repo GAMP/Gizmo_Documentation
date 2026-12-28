@@ -19,4 +19,9 @@ The section opens from <cmd text="Monitoring"/> in the left menu. Access to it i
 
 -  **Display** -- you can hide PCs that are not connected right now, move the watched PCs to the top of the list and hide the numbers on the screenshot windows.
 
+## Buttons on a PC tile
+
+-  **Screenshot** -- downloads the latest screenshot of the PC as a `Screenshot.jpg` file. Requires the **View Remote Control** permission.
+-  **Remote Control** -- opens [remote access](./map/remote-access.md) to the PC in view mode. Requires the **Remote Control** permission.
+
 If you need not only to look at a PC's screen but also to do something on it, connect to it with remote access -- see [Remote access](./map/remote-access.md).

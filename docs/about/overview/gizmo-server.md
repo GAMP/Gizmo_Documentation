@@ -150,5 +150,5 @@ The self-hosted version works with one of two databases:
 ## <icon code="book-open" /> Learn more
 
 - [Quick install](./../../instalation/quick-install.md) -- installing and setting up Gizmo for the first time, step by step.
-- [Backup](./../../configure/server/backup.md) -- automatic database copies.
+- [Backup](./../../configure/server/backup.md) -- automatic database copies and their limitations.
 - [How to restart the Gizmo server](./../../tutorials/operations/server-restart.md)

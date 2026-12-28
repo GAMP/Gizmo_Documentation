@@ -3,7 +3,7 @@ title: Payment methods
 order: 0.9
 ---
 
-**IMAGE: the Settings -> Finances -> Payment methods page with the standard and additional payment methods**
+**IMAGE: the Settings -> Financial -> Payment methods page with the standard and additional payment methods**
 
 This section sets the payment methods available in Gizmo Manager and Gizmo Client.
 

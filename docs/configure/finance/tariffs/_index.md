@@ -3,7 +3,7 @@ title: Tariffs
 order: 0.8
 ---
 
-**IMAGE: the Settings -> Finances -> Tariffs page with the tariff cards**
+**IMAGE: the Settings -> Financial -> Tariffs page with the tariff cards**
 
 This section sets the billing profiles -- the rules for charging users for the time they spend on a host.
 

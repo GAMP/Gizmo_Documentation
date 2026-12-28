@@ -19,7 +19,14 @@ This section sets up automatic backups of the Gizmo Server database:
 
 > [!IMPORTANT]
 >
-> The built-in backup works only with a Microsoft SQL Server database installed on the same PC as Gizmo Server. If you use PostgreSQL or the database is on another server, make backups with the database tools -- see [Manual backup and restore](#manual-backup-and-restore).
+> The built-in backup has limitations:
+>
+> - it does not work when Gizmo Server runs in **Docker** -- use the database tools instead;
+> - it is designed for Gizmo Server on **Windows** with the database on the **same PC**: Microsoft SQL Server writes the copy to the disk of the database server, and for PostgreSQL Gizmo calls the `pg_dump` utility, which must be in `PATH` and able to connect to the local database without asking for a password (for example, through a `pgpass` file).
+>
+> If the database is on another server or Gizmo Server runs in Docker, make backups with the database tools -- see [Manual backup and restore](#manual-backup-and-restore).
+>
+> Besides the database, the backup archive (`BACKUP_<date>.GBK.ZIP`) also contains the server configuration file and the templates.
 
 ## Turning backups on
 
@@ -95,7 +102,7 @@ Docker
 </td>
 <td colspan="2">
 
-`/app/mount/backup`
+`/app/mount/backup` (the built-in backup is not supported in Docker)
 
 </td>
 </tr>
@@ -116,7 +123,7 @@ Besides automatic backups, you can back up and restore the database manually, wi
 **With ConfigurationTool** -- if Microsoft SQL Server is installed on the same PC as Gizmo Server:
 
 1. Open **ConfigurationTool** -- with the desktop shortcut or from the `C:\Program Files\NETProjects\Gizmo Server\tools\configuration` folder.
-2. Click **Backup Database** to create a backup, or **Restore Database** to restore the database from a backup.
+2. Click **Backup database** to create a backup, or **Restore database** to restore the database from a backup.
 
 **With SQL Server Management Studio** -- if the database is on another server or you need more control.
 

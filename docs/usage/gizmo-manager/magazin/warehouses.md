@@ -13,7 +13,7 @@ It opens in <cmd text="Shop"/> -> <cmd text="Warehouses"/>.
 
 By default the club already has two warehouses:
 
--  **Point of Sale** -- for the counter and everything customers see and buy directly.
+-  **Selling Point** -- for the counter and everything customers see and buy directly.
 
 -  **Warehouse** -- for the back room, reserves or separate storage for several points of sale in a chain.
 
@@ -27,7 +27,7 @@ There is **no** technical difference between them -- it is just a convenient way
 
 To deduct sales at a specific register from the right warehouse, link them to each other:
 
--  Go to <cmd text="Settings"/> -> <cmd text="Finances"/> -> <cmd text="Registers"/>.
+-  Go to <cmd text="Settings"/> -> <cmd text="Financial" /> -> <cmd text="Registers"/>.
 
 -  Select the register of the PC you need and set the warehouse in the matching field.
 

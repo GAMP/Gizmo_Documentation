@@ -102,12 +102,12 @@ For details, see [Shell](./../../configure/client/shell.md).
 **If the server runs as a service**
 
 1. On the server PC, start the ConfigurationTool configurator. It is in the `C:\Program Files\NETProjects\Gizmo Server\tools\configuration` folder.
-2. Go to the **"Gizmo Service Management"** section.
+2. Go to the **"Manage Gizmo Service"** section.
 3. Stop the service and start it again.
 
 > [!TIP]
 >
-> If Windows asks for credentials to manage the service, turn on **Advanced Mode** and enter the login and password you use to sign in to your Windows account when the PC starts. If there is no sign-in password, create one.
+> If Windows asks for credentials to manage the service, turn on **Advanced mode** and enter the login and password you use to sign in to your Windows account when the PC starts. If there is no sign-in password, create one.
 
 **If the server runs as a console application**
 

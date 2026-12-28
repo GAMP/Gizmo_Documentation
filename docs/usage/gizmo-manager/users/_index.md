@@ -15,6 +15,8 @@ This page brings together the club's customer accounts and the groups they are s
 - [User card](./users/user-card.md) -- everything about one guest: details, money, time, points, purchase and session history.
 - [User Groups](./user-groups/_index.md) -- the list of groups the accounts are sorted into.
 - [User group card](./user-groups/user-group-card.md) -- the group rules: how time is paid for, which hosts are accessible, which discount applies.
+- [Verification codes](./verification-codes.md) -- the latest codes sent to guests at registration, contact confirmation and password recovery.
+- [Rewards](./rewards.md) -- challenge rewards: handing over, declining and re-offering.
 
 ## What the section is for
 
@@ -33,6 +35,6 @@ From here the club manages its customer database. On this page you can:
 
 ## What the page consists of
 
-The section has two tabs, and **Users** opens first.
+The section has four tabs: **Users**, **User Groups**, **Verification codes** and **Rewards**. **Users** opens first. An operator sees only the tabs their permissions allow.
 
 <view defs="hierarchy=none" display="List" />

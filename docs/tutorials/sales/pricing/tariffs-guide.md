@@ -61,7 +61,7 @@ Tariffs are how the club earns money every hour: a tariff sets the hourly price 
 
 ## Step 1. Create a tariff for a gaming zone
 
-Go to <cmd text="Settings"/> -> <cmd text="Finances"/> -> <cmd text="Tariffs"/>. Two tariffs are already there by default -- "Prices for Hosts" and "Prices for Endpoints". You can use them or create new ones.
+Go to <cmd text="Settings"/> -> <cmd text="Financial" /> -> <cmd text="Tariffs"/>. Two tariffs are already there by default -- "Prices for Hosts" and "Prices for Endpoints". You can use them or create new ones.
 
 1. Open a tariff (or create a new one) and give it a clear name, for example Standard.
 2. Specify the branch (the main one by default) and the host group the tariff applies to. If the tariff is called Standard, link it to the Standard host group. If one price applies to several zones, select all the groups you need.
@@ -69,7 +69,7 @@ Go to <cmd text="Settings"/> -> <cmd text="Finances"/> -> <cmd text="Tariffs"/>.
 4. Enter the price of an hour in the **Hourly rate** field -- this is the amount charged to the guest for an hour of play.
 5. You need the **Charge every (minutes)** and **Free minutes** fields only if you want to give the guest a little free time at the start of a session -- for example, so that they have time to top up their balance. In that case, set **Charge every (minutes)** to 1 and **Free minutes** to the number you need (for example, 5 for five free minutes).
 
-**IMAGE: the tariff card in Settings -> Finances -> Tariffs with the branch, host group, start fee, minimum fee, hourly rate and free minutes fields filled in**
+**IMAGE: the tariff card in Settings -> Financial -> Tariffs with the branch, host group, start fee, minimum fee, hourly rate and free minutes fields filled in**
 
 > [!TIP]
 >

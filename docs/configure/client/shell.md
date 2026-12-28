@@ -167,7 +167,7 @@ You can choose the verification method (email or phone) as soon as you turn this
 
 > [!WARNING]
 > 
-> Remember to set up message delivery for the chosen method: for email -- [Communication methods](./../server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../server/plugins/add-new-plugin.md).
+> Remember to set up message delivery for the chosen method: for email -- [Communication methods](./../server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../server/plugins/add-new-plugin.md). Which channels are offered and in what order is set in [Verification methods](./verification-methods/_index.md).
 
 ### Password recovery
 
@@ -177,7 +177,7 @@ You can choose the recovery method (email or phone) as soon as you turn this opt
 
 > [!WARNING]
 > 
-> Remember to set up message delivery for the chosen method: for email -- [Communication methods](./../server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../server/plugins/add-new-plugin.md).
+> Remember to set up message delivery for the chosen method: for email -- [Communication methods](./../server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../server/plugins/add-new-plugin.md). Which channels are offered and in what order is set in [Verification methods](./verification-methods/_index.md).
 
 ### Verification code length and character type
 

@@ -3,7 +3,7 @@ title: Registers
 order: 0.3
 ---
 
-**IMAGE: the Settings -> Finances -> Registers page with the table of registers and the Branch filter**
+**IMAGE: the Settings -> Financial -> Registers page with the table of registers and the Branch filter**
 
 Here you set up the registers used in Gizmo Manager for financial operations.
 

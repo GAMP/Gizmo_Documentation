@@ -3,7 +3,7 @@ title: Action center
 order: 2
 ---
 
-Open this page in **Settings -> Others -> Action Center**. Here you set up Gizmo Manager sound notifications -- for example, for new guest orders or for guests logging out.
+Open this page in **Settings -> Other -> Action Center**. Here you set up Gizmo Manager sound notifications -- for example, for new guest orders or for guests logging out.
 
 For each sound you can:
 

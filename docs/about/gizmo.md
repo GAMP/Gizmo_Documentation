@@ -46,5 +46,5 @@ Gizmo covers the club's core tasks: from seating a guest at a PC to closing the 
 ## <icon code="server" /> Server and club chains
 
 - **Several clubs** -- branches of a chain on one server. More -- [Branches](./../configure/organization/branches/_index.md) and the guide [Multiple clubs on one server](./../tutorials/operations/multiple-clubs-setup.md).
-- **Backup** -- automatic database copies on a schedule. More -- [Backup](./../configure/server/backup.md).
+- **Backup** -- automatic database copies on a schedule (for Gizmo Server on Windows with the database on the same PC; not available in Docker). More -- [Backup](./../configure/server/backup.md).
 - **Plugins and integrations** -- add-ons from third-party developers and connections to external services. More -- [Plugins](./../plugins/_index.md) and [For Developers](./../for-developers/_index.md).

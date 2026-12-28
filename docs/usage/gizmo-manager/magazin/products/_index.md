@@ -13,7 +13,7 @@ The tab lists the items available for sale. A product created here appears on th
 
 -  **Status** -- whether the item is available for sale.
 
--  **Reward** -- the points the user earns for buying it.
+-  **Award** -- the points the user earns for buying it.
 
 -  **Cost** -- the purchase cost of the item.
 

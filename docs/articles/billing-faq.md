@@ -81,7 +81,7 @@ You cancel a sale by voiding the invoice. Only the whole invoice can be voided: 
 
 **Can the balance be closed automatically?**
 
-Yes. In **Settings -> Finances -> Invoices**, you can turn on for a user group **Auto Invoice** -- the invoice for time is issued by itself after the session ends, and **Auto Pay from Deposits** -- the issued invoice is paid from the deposit right away. For details, see [Invoices](./../configure/finance/invoices.md).
+Yes. In **Settings -> Financial -> Invoices**, you can turn on for a user group **Auto Invoice** -- the invoice for time is issued by itself after the session ends, and **Auto Pay from Deposits** -- the issued invoice is paid from the deposit right away. For details, see [Invoices](./../configure/finance/invoices.md).
 
 ## Loyalty points
 

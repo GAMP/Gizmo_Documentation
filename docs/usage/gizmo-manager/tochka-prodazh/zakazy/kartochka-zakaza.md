@@ -12,7 +12,7 @@ The card opens when you double-click a row in the [order log](./_index.md). It h
 
 The top part shows the order number, the date it was placed and two status labels -- payment and fulfillment. Next to them is the <cmd text="Actions"/> button.
 
-The number of delivered items is shown separately, along with the **All Delivered** checkbox, which closes the delivery of the whole order.
+The number of delivered items is shown separately, along with the **All Delivered** checkbox, which closes the delivery of the whole order. Items are handed out item by item on the [Delivering order items](./delivery.md) screen; refunds for the order go through [Void payment](./../void-payment.md) (<cmd text="Actions"/>).
 
 ## Delivered items
 

@@ -38,7 +38,7 @@ When you select one or several gaming stations, the following actions are availa
 - **Turn On** -- sends a network request to turn the PC on if it is off.
 - **Restart** -- restarts the PC if it is on.
 - **Restart Shell** -- restarts the Gizmo Client shell without restarting the client PC itself.
-- **Remote Access** -- opens the remote access page for this PC in control mode. Its interface is described in [Remote access](./remote-access.md).
+- **Remote control** -- opens the remote access page for this PC in control mode. Its interface is described in [Remote access](./remote-access.md).
 - **View** -- opens the remote access page in view mode. You can switch between control and view modes with a button in the remote access interface. View mode prevents you from accidentally taking over the cursor or keyboard input, so you do not get in the user's way.
 
 > [!NOTE]
@@ -61,8 +61,8 @@ When you select one or several gaming stations, the following actions are availa
 
 ### Assets
 
-- **Collect** -- takes back the assets issued to the user at the selected gaming station.
-- **Issue** -- issues assets to the user at the selected gaming station.
+- **Check in** -- takes back the assets issued to the user at the selected gaming station.
+- **Check out** -- issues assets to the user at the selected gaming station.
 
 The last menu item, **User Card**, opens the card of the customer logged in on the PC. It is available if someone is logged in on the PC.
 

@@ -119,7 +119,7 @@ How to set a password when you create an account:
 A guest can register on their own, without an operator. Open **Settings -> Client -> Shell**, the **User Registration** block:
 
 - **Client Registration** -- a self-registration screen appears in Gizmo Client;
-- **Web Registration Portal** -- the registration screen becomes available on the web portal. You can open the portal link in **Settings -> Others -> About**, the **Modules** block -> **User Registration Portal** -- see the [About](./../../configure/others/about.md) article;
+- **Web Registration Portal** -- the registration screen becomes available on the web portal. You can open the portal link in **Settings -> Other -> About**, the **Modules** block -> **User Registration Portal** -- see the [About](./../../configure/others/about.md) article;
 - **Registration Confirmation** -- email or phone verification is requested at registration; the method is chosen after you turn on the option;
 - **Password Recovery** -- a password recovery screen appears in Gizmo Client; the method (email or phone) is chosen after you turn on the option.
 

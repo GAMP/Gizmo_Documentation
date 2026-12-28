@@ -126,7 +126,7 @@ Kaspi
 </td>
 <td>
 
-**Service ID**, **Refer host**
+**Service ID**, **Referer Host**
 
 </td>
 </tr>

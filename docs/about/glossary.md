@@ -29,7 +29,7 @@ What it is
 </td>
 <td>
 
-The main component: tracks time and money, monitors gaming stations and guests, stores the settings. It must run all the time -- as a Windows service or a console application. See [Gizmo Server](./overview/gizmo-server.md)
+The main component: tracks time and money, monitors gaming stations and guests, stores the settings. It must run all the time -- on Windows as a service or a console application, on Linux as a process, or as a Docker container. See [Gizmo Server](./overview/gizmo-server.md)
 
 </td>
 </tr>
@@ -119,7 +119,7 @@ A regular guest with an account. Holds purchased time products, deposit, loyalty
 </td>
 <td>
 
-A one-time guest without registration. The account is created automatically and goes to the default guest group of the host group. Unused time products and deposit of a guest account are lost when the balance is closed
+A one-time guest without registration. The account is created automatically and goes to the default guest group of the host group (if the host group has none, to the first user group allowed for guests). Unused time products and deposit of a guest account are lost when the balance is closed. A guest account is not released while it has a debt, issued assets or a place in the waiting line
 
 </td>
 </tr>
@@ -221,7 +221,7 @@ A set of rules for guests: how they pay for time, which hosts they can access, c
 </td>
 <td>
 
-Combines the gaming stations of one zone: sets their app group, security profile and skin. A host belongs to only one group and must belong to one: without a group, Gizmo Client will not connect to the server
+Combines the gaming stations of one zone: sets their app group, security profile and skin. A host belongs to only one group and must belong to one: a PC without a group connects to the server, but guests can't log in on it, and sessions on hosts without a group or branch are ended
 
 </td>
 </tr>
@@ -233,7 +233,7 @@ Combines the gaming stations of one zone: sets their app group, security profile
 </td>
 <td>
 
-A set of apps available to the guest. It is assigned to a host group or a user group
+A set of apps available to the guest. It is assigned to a host group, a user group or a time product
 
 </td>
 </tr>
@@ -306,7 +306,7 @@ The time from the guest's login to logout. Moving to another seat does not inter
 <tr>
 <td>
 
-**Suspended session**
+**Paused session**
 
 </td>
 <td>
@@ -323,7 +323,7 @@ A session whose login command has already been sent to the host, but the host ha
 </td>
 <td>
 
-A session on a host that lost its connection to the server unexpectedly. If the connection comes back, the session continues; otherwise it is closed when the timeout runs out -- see [Shell](./../configure/client/shell.md)
+A session on a host that lost its connection to the server unexpectedly. If the connection comes back, the session continues; otherwise, if **Terminate Pending Sessions** is on, it is closed when the timeout runs out -- see [Shell](./../configure/client/shell.md)
 
 </td>
 </tr>
@@ -365,7 +365,7 @@ What it is
 </td>
 <td>
 
-A list of purchased items. It can be unpaid, partially paid or fully paid. Products and time products go into the invoice at the moment of sale, and per-minute time -- when the balance is closed
+A list of purchased items. It can be unpaid, partially paid or fully paid. Products and time products go into the invoice at the moment of sale, and per-minute time -- when the balance is closed or automatically some time after the guest logs out (see **Billing period**)
 
 </td>
 </tr>
@@ -461,7 +461,7 @@ How a purchase is paid: cash, card, deposit, points, online payment. See [How to
 </td>
 <td>
 
-Permission for a user group to buy or play on credit. See [How to enable postpay](./../tutorials/staff/postpay.md)
+Permission to buy or play on credit: set for a user group separately for purchases and for time (limited or unlimited); a user can also have a personal credit limit. See [How to enable postpay](./../tutorials/staff/postpay.md)
 
 </td>
 </tr>
@@ -473,7 +473,7 @@ Permission for a user group to buy or play on credit. See [How to enable postpay
 </td>
 <td>
 
-Settling up with the guest: an invoice for the time is issued, the guest pays all unpaid invoices by any methods, and their session is closed
+Settling up with the guest: an invoice for the time is issued, the guest is logged out, issued assets are returned, and the guest pays all unpaid invoices. Points can't be used here; several payment methods can be combined only when there is a single invoice
 
 </td>
 </tr>
@@ -539,7 +539,7 @@ The launch shortcut of an app in the shell: path, arguments, deployments, PUF, l
 </td>
 <td>
 
-Folders from the guest's PC (for example, game saves) that Gizmo stores on the server and returns to the guest on any PC. See [How to keep guests' game progress between sessions](./../tutorials/client-shell/personal-files.md)
+Folders or registry keys from the guest's PC (for example, game saves) that Gizmo stores on the server and returns to the guest on any PC. See [How to keep guests' game progress between sessions](./../tutorials/client-shell/personal-files.md)
 
 </td>
 </tr>
@@ -563,7 +563,7 @@ The guest's virtual drive whose files are stored on the server
 </td>
 <td>
 
-Copying game files from the server to the client PC before launch. See [Deployment -- how it works and FAQ](./../articles/deployment-faq.md)
+Copying game files from a source (usually a network folder) to the client PC before launch, with a choice of comparison and mirroring modes. See [Deployment -- how it works and FAQ](./../articles/deployment-faq.md)
 
 </td>
 </tr>

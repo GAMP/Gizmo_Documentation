@@ -3,7 +3,7 @@ title: Time Products
 order: 0.5
 ---
 
-**IMAGE: the Settings -> Finances -> Time Products page with the Time Products and Priority tabs**
+**IMAGE: the Settings -> Financial -> Time offers page with the Time Products and Priority tabs**
 
 This section sets the time products -- prepaid time offers that users can buy in Gizmo Client or through Gizmo Manager.
 
@@ -30,3 +30,5 @@ To create a new time product, click <cmd text="Create Time Product"/> in the cor
 ## Priority tab
 
 It shows all time products as a table with their duration. Here you set the order of the time products: drag an item by the drag handle <icon code="grip-vertical" /> to the position you need. The order sets both how time products are displayed and in which order a guest's time products are used up: if a guest has several available time products, the one higher in the list is used first. Priority does not override the time product restrictions (host groups, dates, time).
+
+For details, see [Priority](./priorities.md).

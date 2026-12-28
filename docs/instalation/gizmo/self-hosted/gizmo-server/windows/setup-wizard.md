@@ -11,9 +11,9 @@ Before you run the wizard, install the database system -- see [Databases](./../.
 ## How to run the wizard
 
 1. Open the **ConfigurationTool** app -- from the desktop shortcut or from the `C:\Program Files\NETProjects\Gizmo Server\tools\configuration` folder.
-2. Click <cmd text="Setup Wizard" /> -> <cmd text="Next" />.
+2. Click <cmd text="Configuration wizard" /> -> <cmd text="Next" />.
 
-**IMAGE: ConfigurationTool main menu with the Setup Wizard button**
+**IMAGE: ConfigurationTool main menu with the Configuration wizard button**
 
 ## Step 1. Database settings
 
@@ -31,13 +31,13 @@ You can change the login and password later in Gizmo Manager -- see the [Subscri
 
 ## Step 3. Install the service
 
-After the wizard, install Gizmo Server as a Windows service: in ConfigurationTool, go to **Gizmo Service Management**, install the service and start it. The server will then run in the background and start together with Windows.
+After the wizard, install Gizmo Server as a Windows service: in ConfigurationTool, go to **Manage Gizmo Service**, install the service and start it. The server will then run in the background and start together with Windows.
 
-**IMAGE: ConfigurationTool, Gizmo Service Management page with the buttons to install and start the service**
+**IMAGE: ConfigurationTool, Manage Gizmo Service page with the buttons to install and start the service**
 
 > [!TIP]
 >
-> If Windows asks for credentials to manage the service, turn on **Advanced Mode** and enter the login and password you use to sign in to Windows. If your Windows account has no password, create one.
+> If Windows asks for credentials to manage the service, turn on **Advanced mode** and enter the login and password you use to sign in to Windows. If your Windows account has no password, create one.
 
 How the service differs from console mode -- see the [Run Modes](./../../../../../usage/gizmo-server/run-modes.md) article.
 
@@ -45,15 +45,15 @@ How the service differs from console mode -- see the [Run Modes](./../../../../.
 
 Besides the setup wizard and service management, the ConfigurationTool main menu has tools for maintenance and emergencies:
 
-- **Database Cleanup** -- deletes data from the Gizmo database, for example to start working with a clean database after testing (see below).
+- **Database cleaner** -- deletes data from the Gizmo database, for example to start working with a clean database after testing (see below).
 - **Reset Operator Password** -- if the only administrator forgot the Gizmo Manager password and no one else can log in. After the reset, the password is `admin`; change it in Gizmo Manager right away.
 - **Reset Operator Permissions** -- restores the operator's permissions to the defaults if the administrator lost access to the settings.
-- **Back Up Database** and **Restore Database** -- a manual copy of the database and restoring from it. They work only if Microsoft SQL Server is installed on the same PC as Gizmo Server; see the [Backup](./../../../../../configure/server/backup.md) article.
-- **User Cleanup** -- deletes users from the database.
+- **Backup database** and **Restore database** -- a manual copy of the database and restoring from it. They work only if Microsoft SQL Server is installed on the same PC as Gizmo Server; see the [Backup](./../../../../../configure/server/backup.md) article.
+- **User cleaner** -- permanently erases users that were already deleted in Gizmo Manager.
 
 **Database cleanup**
 
-**IMAGE: ConfigurationTool, Database Cleanup page with the Target Database field and the cleanup options**
+**IMAGE: ConfigurationTool, Database cleaner page with the Target Database field and the cleanup options**
 
 1. In the **Target Database** field, check the name of the database you want to clean up.
 2. Select what to delete:

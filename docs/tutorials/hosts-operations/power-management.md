@@ -89,11 +89,11 @@ For the card fields, see [Computer card](./../../usage/gizmo-manager/stations/co
 
 ## Step 3. Give operators the permission they need
 
-Turning PCs on remotely is available only to operators with the **Power On Hosts** permission (**"Management"** category).
+Turning PCs on remotely is available only to operators with the **Turn on endpoints** permission (**"Management"** category).
 
 1. Open **Settings -> Operators and permissions -> Permissions**.
 2. Choose the permission set assigned to the operator.
-3. In the **"Management"** category, turn on **Power On Hosts** and save the set.
+3. In the **"Management"** category, turn on **Turn on endpoints** and save the set.
 
 Which permissions control shutting down and restarting PCs:
 

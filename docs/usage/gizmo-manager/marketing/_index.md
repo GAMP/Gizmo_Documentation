@@ -17,7 +17,7 @@ The section opens from <cmd text="Marketing" /> in the left menu.
 
 ## Tabs
 
--  **News** -- announcements shown in the client shell. Each news item shows its title, whether it is published, the start and end dates of display and a link to the details. Created with the <cmd text="Create News" /> button.
+-  [**News**](./news.md) -- announcements shown in the client shell. Each news item shows its title, whether it is published, the start and end dates of display and a link to the details. Created with the <cmd text="Create News" /> button.
 
 -  **Feeds** -- RSS feeds whose entries are shown on the Gizmo Client home page. See [Feeds](./feeds.md).
 
@@ -31,6 +31,6 @@ The section opens from <cmd text="Marketing" /> in the left menu.
 
 -  **Discount Groups** -- sets of discounts assigned to whole user groups.
 
--  **Promotions** -- offers limited in time.
+-  [**Promotions**](./promotions.md) -- promo code campaigns based on existing discounts.
 
 A discount is applied during a sale in the [POS](./../tochka-prodazh/_index.md) section.
