@@ -20,7 +20,7 @@ If Gizmo Server runs on another PC, on Linux or in Docker, SQL Server Express mu
 
 1. Open **SQL Server Configuration Manager** -> **SQL Server Network Configuration** -> **Protocols for SQLEXPRESS** and enable **TCP/IP**.
 2. In the **TCP/IP** properties, on the **IP Addresses** tab, in the **IPAll** section, clear the **TCP Dynamic Ports** field and set **TCP Port** to `1433`.
-3. Enable SQL Server authentication and create a login for Gizmo -- for example, in SQL Server Management Studio: **Server Properties** -> **Security** -> **SQL Server and Windows Authentication mode**.
+3. Enable SQL Server authentication and create a login for Gizmo -- for example, in SQL Server Management Studio: **Server Properties** -> **Security** -> **SQL Server and Windows Authentication mode**. Give the login the **dbcreator** server role (in the login properties, on the **Server Roles** page): Gizmo creates its database itself on the first start.
 4. Restart the **SQL Server (SQLEXPRESS)** service.
 5. Open port `1433` for the Gizmo Server address, see [Ports](./../_index.md#ports).
 

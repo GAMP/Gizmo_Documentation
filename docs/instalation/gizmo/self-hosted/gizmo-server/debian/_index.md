@@ -36,7 +36,7 @@ Install .NET. Run these commands **without** `sudo`, as the user Gizmo will run 
 ```bash
 wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh
 chmod +x ./dotnet-install.sh
-./dotnet-install.sh --version latest
+./dotnet-install.sh --channel 10.0 --runtime aspnetcore
 ```
 
 ## Step 2. Install Gizmo
@@ -111,11 +111,14 @@ After=network.target
 ExecStart=/home/USERNAME/.dotnet/dotnet GizmoService.dll
 Restart=always
 User=USERNAME
+AmbientCapabilities=CAP_NET_BIND_SERVICE
 WorkingDirectory=/opt/gizmo-service/
 
 [Install]
 WantedBy=multi-user.target
 ```
+
+The `AmbientCapabilities=CAP_NET_BIND_SERVICE` line lets the server open ports 80 and 443 without `root` rights. Without it, the server cannot open these ports, and the service keeps restarting in a loop.
 
 Save the file and enable the service:
 
@@ -136,5 +139,7 @@ Which ports the server needs and how to open them -- see [Ports](./../../databas
 ## Step 4. Link the server to your account
 
 Open Gizmo Manager in a browser by the server's IP address: `https://<server IP>/apps/manager/signin`. See [Gizmo Manager](./../../../../gizmo-manager.md).
+
+By default, the server uses a self-signed certificate for HTTPS, so the browser shows a security warning. How to install your own certificate -- see the [How to install an SSL certificate on the server](./../../../../../tutorials/client-shell/ssl-certificate.md) guide.
 
 The server is linked to your Gizmo account in Gizmo Manager: **Settings -> Organization -> Subscription**. See [Subscription](./../../../../../configure/organization/subscription.md).

@@ -30,8 +30,7 @@ order: 0.8
   "Service": {
     "Network": {
       "BindIpAddress": "0.0.0.0",
-      "BindPort": 44966,
-      "BackLog": 10
+      "BindPort": 44966
     },
     "Database": {
       "DbType": 5,
@@ -60,9 +59,9 @@ order: 0.8
 
 > [!IMPORTANT]
 >
-> Параметр `DbType` должен соответствовать типу базы: `5` -- PostgreSQL, `2` -- MS SQL Server Express. С неверным значением сервер не подключится к базе.
+> Параметр `DbType` должен соответствовать типу базы: `5` -- PostgreSQL, `2` -- Microsoft SQL Server. Мастер настройки может записать для Microsoft SQL Server значение `1` -- это тоже допустимое значение для MS SQL. С неверным значением сервер не подключится к базе.
 
-Для создания новой базы укажите имя базы, которой ещё нет на сервере. Gizmo создаст её сам, создавать базу вручную не нужно.
+Для создания новой базы укажите имя базы, которой ещё нет на сервере. Gizmo создаст её сам при первом запуске, создавать базу вручную не нужно. Для этого у логина базы данных должно быть право создавать базы: в Microsoft SQL Server -- роль **dbcreator** или **sysadmin**, в PostgreSQL -- `CREATEDB` (у суперпользователя `postgres` оно уже есть).
 
 ## Порты
 
@@ -74,6 +73,7 @@ order: 0.8
 | Microsoft SQL Server | 1433 | На сервере базы данных, для адреса Gizmo Server |
 | Gizmo Server -- веб | 80 (HTTP), 443 (HTTPS) | На компьютере с Gizmo Server: Gizmo Manager и подключение клиентов по HTTP/HTTPS (WS/WSS) |
 | Gizmo Server -- клиенты | 44966 (`BindPort`) | На компьютере с Gizmo Server. Необязательный: клиенту достаточно одного способа подключения |
+| Gizmo Server -- mDNS | UDP 5353 | На ПК с Gizmo Server: клиенты находят сервер по имени `gizmo.local` |
 | Gizmo Server в Docker | 8080 (HTTP), 8081 (HTTPS), 44966 | На хосте Docker, см. [«Docker»](./../gizmo-server/docker.md) |
 
 Если база данных и Gizmo Server установлены на одном компьютере, порт базы открывать не нужно.

@@ -72,3 +72,9 @@ By default, PostgreSQL accepts only local connections. If Gizmo Server runs on a
    ```
 
 4. Open port `5432` for the Gizmo Server address, see [Ports](./../_index.md#ports).
+
+## Connecting Gizmo Server to PostgreSQL
+
+- **Gizmo Server on Windows** -- in the [setup wizard](./../../gizmo-server/windows/setup-wizard.md), on the **Database Settings** page, select the **POSTGRE** database type and enter the database server address, port `5432`, the `postgres` user and the password you set in step 3.
+- **Gizmo Server on Debian** -- the setup wizard is not used. In the `service.json` file in the Gizmo Server folder, set `"DbType": 5` and the connection string `Host=<server address>;Port=5432;Database=<database name>;Username=postgres;Password=<password>`. A full example is in [Connecting Gizmo Server to a database](./../_index.md). If PostgreSQL is on the same server, use `localhost` as the address.
+- **Gizmo Server in Docker** -- set the same values with environment variables, see [Docker](./../../gizmo-server/docker.md).

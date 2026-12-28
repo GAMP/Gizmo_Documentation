@@ -36,7 +36,7 @@ sudo apt install -y zip unzip nano
 ```bash
 wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh
 chmod +x ./dotnet-install.sh
-./dotnet-install.sh --version latest
+./dotnet-install.sh --channel 10.0 --runtime aspnetcore
 ```
 
 ## Шаг 2. Установите Gizmo
@@ -111,11 +111,14 @@ After=network.target
 ExecStart=/home/USERNAME/.dotnet/dotnet GizmoService.dll
 Restart=always
 User=USERNAME
+AmbientCapabilities=CAP_NET_BIND_SERVICE
 WorkingDirectory=/opt/gizmo-service/
 
 [Install]
 WantedBy=multi-user.target
 ```
+
+Строка `AmbientCapabilities=CAP_NET_BIND_SERVICE` позволяет серверу открыть порты 80 и 443 без прав `root`. Без неё сервер не сможет открыть эти порты, и служба будет перезапускаться по кругу.
 
 Сохраните файл и активируйте службу:
 
@@ -136,5 +139,7 @@ sudo systemctl status gizmo.service
 ## Шаг 4. Привяжите сервер к аккаунту
 
 Откройте Gizmo Manager в браузере по IP-адресу сервера: `https://<IP сервера>/apps/manager/signin`. Подробнее -- в статье [«Gizmo Manager»](./../../../../gizmo-manager.md).
+
+По умолчанию сервер использует для HTTPS самоподписанный сертификат, поэтому браузер покажет предупреждение о безопасности. Как установить свой сертификат -- в инструкции [«Как установить SSL-сертификат на сервер»](./../../../../../tutorials/client-shell/ssl-certificate.md).
 
 Привязка к аккаунту Gizmo выполняется в Gizmo Manager: **Настройки -> Организация -> Подписка**. Подробнее -- в статье [«Подписка»](./../../../../../configure/organization/subscription.md).

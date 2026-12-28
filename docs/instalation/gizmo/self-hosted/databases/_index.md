@@ -30,8 +30,7 @@ An example `service.json` for PostgreSQL; replace the values in angle brackets w
   "Service": {
     "Network": {
       "BindIpAddress": "0.0.0.0",
-      "BindPort": 44966,
-      "BackLog": 10
+      "BindPort": 44966
     },
     "Database": {
       "DbType": 5,
@@ -60,9 +59,9 @@ In `service.json`, the backslash must be doubled: `localhost\\SQLEXPRESS`.
 
 > [!IMPORTANT]
 >
-> The `DbType` parameter must match the database type: `5` -- PostgreSQL, `2` -- MS SQL Server Express. With a wrong value, the server can't connect to the database.
+> The `DbType` parameter must match the database type: `5` -- PostgreSQL, `2` -- Microsoft SQL Server. The setup wizard may write `1` for Microsoft SQL Server -- this is also a valid value for MS SQL. With a wrong value, the server can't connect to the database.
 
-To create a new database, specify a name that doesn't exist on the server yet. Gizmo creates the database itself; you don't need to create it manually.
+To create a new database, specify a name that doesn't exist on the server yet. Gizmo creates the database itself on the first start; you don't need to create it manually. For this, the database login needs the right to create databases: in Microsoft SQL Server -- the **dbcreator** or **sysadmin** role, in PostgreSQL -- `CREATEDB` (the `postgres` superuser already has it).
 
 ## Ports
 
@@ -74,6 +73,7 @@ Default ports are listed below.
 | Microsoft SQL Server | 1433 | On the database server, for the Gizmo Server address |
 | Gizmo Server -- web | 80 (HTTP), 443 (HTTPS) | On the Gizmo Server PC: Gizmo Manager and client connections over HTTP/HTTPS (WS/WSS) |
 | Gizmo Server -- clients | 44966 (`BindPort`) | On the Gizmo Server PC. Optional: one connection method is enough for the client |
+| Gizmo Server -- mDNS | UDP 5353 | On the Gizmo Server PC: clients find the server by the name `gizmo.local` |
 | Gizmo Server in Docker | 8080 (HTTP), 8081 (HTTPS), 44966 | On the Docker host, see [Docker](./../gizmo-server/docker.md) |
 
 If the database and Gizmo Server are installed on the same PC, you don't need to open the database port.

@@ -72,3 +72,9 @@ sudo systemctl status postgresql
    ```
 
 4. Откройте порт `5432` для адреса Gizmo Server, см. раздел [«Порты»](./../_index.md#порты).
+
+## Подключение Gizmo Server к PostgreSQL
+
+- **Gizmo Server на Windows** -- в [мастере настройки](./../../gizmo-server/windows/setup-wizard.md) на странице **Параметры базы данных** выберите тип базы **POSTGRE** и укажите адрес сервера базы данных, порт `5432`, пользователя `postgres` и пароль, заданный на шаге 3.
+- **Gizmo Server на Debian** -- мастер настройки не используется. В файле `service.json` в папке Gizmo Server укажите `"DbType": 5` и строку подключения `Host=<адрес сервера>;Port=5432;Database=<имя базы>;Username=postgres;Password=<пароль>`. Полный пример -- в разделе [«Подключение Gizmo Server к базе данных»](./../_index.md). Если PostgreSQL на этом же сервере, укажите адрес `localhost`.
+- **Gizmo Server в Docker** -- те же значения задаются переменными окружения, см. [«Docker»](./../../gizmo-server/docker.md).

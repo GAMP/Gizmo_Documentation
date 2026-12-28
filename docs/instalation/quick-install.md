@@ -172,9 +172,12 @@ Hardware requirements depend on what you chose to install on -- here they are fo
 - In the menu that opens, choose **Basic**, then **Install**. When the installation is finished, close the app. Now you can move on to Gizmo Server.
 - [Download the installer](https://gizmopowered.net/downloads/v3/latest/GizmoServiceSetup.exe).
 - Run it and go through all the steps by clicking <cmd text="Next" />. We recommend **not changing** the default installation path.
-- Open the **ConfigurationTool** app from the desktop shortcut or at `C:\Program Files\NETProjects\Gizmo Server\tools\configuration`.
-- Go to <cmd text="Configuration wizard" /> -> <cmd text="Next" /> -- the **Database Settings** page opens. If you are not sure what to change there, leave it as is -- everything is already set up correctly by default. Click <cmd text="Next" /> again, enter the details you used when registering on the website, and click <cmd text="Next" /> once more.
-- In ConfigurationTool, in the **Manage Gizmo Service** section, install the service and start it -- this keeps the server always running in the background and starting together with the system. [More about server run modes](./../usage/gizmo-server/run-modes.md).
+- Open the **ConfigurationTool** app with the **Gizmo Server Configuration Wizard** desktop shortcut. Launch it only with this shortcut -- do not run it directly from the program folder.
+- Go to <cmd text="Configuration wizard" />. The wizard has several pages: the welcome page, **Database Settings**, **Subscription Settings**, the confirmation page and the service page. On the welcome page, click <cmd text="Next" />.
+- On the **Database Settings** page, the wizard suggests Microsoft SQL Server Express on this PC with Windows authentication by default. If you installed SQL Server Express as described above, leave everything as is. If you use PostgreSQL, in the **Database Type** field choose **POSTGRE**, then fill in **Database Hostname** (the PostgreSQL server address), **Database Port** -- 5432, **Database Username** -- postgres, and **Database Password**. Click <cmd text="Next" />.
+- On the **Subscription Settings** page, enter the login and password you used when registering on the website and click <cmd text="Next" />. This step is required -- the wizard will not let you continue without an account. The PC needs internet access, and the login and password must be no longer than 25 characters.
+- On the confirmation page, click <cmd text="Next" /> -- the service page opens. Click <cmd text="Install" />, then <cmd text="START" />, and finish the wizard with <cmd text="Finish" />. The service keeps the server always running in the background and starting together with the system. [More about server run modes](./../usage/gizmo-server/run-modes.md).
+- The **Manage Gizmo Service** section in ConfigurationTool is needed only if you have to reinstall, start or stop the service later.
 
 For a walkthrough of all setup wizard settings, see [Gizmo Server setup wizard](./gizmo/self-hosted/gizmo-server/windows/setup-wizard.md).
 
@@ -197,9 +200,9 @@ It has a lot of settings, and it is easy to get lost in them at first -- so let'
 How to do that and how to find the server's local IP is covered in [Network access to Gizmo](./../tutorials/client-shell/network-access.md).
 
 - The sign-in window opens -- use the default credentials: **Login** -- admin, **Password** -- admin.
-- Change the interface language to the one you prefer. Go to <cmd text="Settings" /> -> <cmd text="General" />, choose the language in the **Language** field, click <cmd text="Save" /> at the top of the screen and refresh the page.
+- Change the interface language to the one you prefer. Go to <cmd text="Settings" /> -> <cmd text="Organization" /> -> <cmd text="General" />, in the **Regional settings** block choose the language in the **Language** field, click <cmd text="Save" /> at the top of the screen and refresh the page.
 
-**IMAGE: Gizmo Manager, Settings -> General with the Language field**
+**IMAGE: Gizmo Manager, Settings -> Organization -> General with the Language field in the Regional settings block**
 
 Let's take a quick look at the interface -- the left panel shows the app's tabs.
 
@@ -225,7 +228,7 @@ Next, let's tailor the app to your club -- we will split this into several clear
 To use all features without problems, especially those related to receipts, fill in the club's information.
 
 - Go to <cmd text="Settings" /> -> <cmd text="Organization" /> -> <cmd text="General" /> and enter the company name with its legal form (for example, My Company LLC), the email address and the club's website or social media page -- these details are printed on receipts.
-- In the regional settings, set the time zone and the country where the club operates.
+- In the **Regional settings** block, set the time zone and the country where the club operates.
 - Set the start and end of the working week and the club's working hours. If the club is open 24/7, leave the full-day mode on.
 - Remember to save the settings with the button at the top of the screen.
 
@@ -240,7 +243,7 @@ For more on running a chain of several clubs on one server, see [Multiple clubs 
 
 The next item is needed only if you will connect a receipt printer or a card payment terminal to Gizmo. This is convenient: the operator does not have to repeat the operation on the printer or terminal by hand, the app does it automatically, and it also closes a loophole for cash fraud that bypasses the system.
 
-- In <cmd text="Organization" /> -> <cmd text="Taxes & Currency" />, open the **Tax Settings** block and fill in all the fields. Be careful -- these settings are used when printing receipts.
+- In <cmd text="Organization" /> -> <cmd text="Taxes & Currency" />, open the **Company tax settings** block and fill in all the fields. Be careful -- these settings are used when printing receipts.
 
 ### Gaming zones
 
@@ -248,7 +251,7 @@ Gaming zones are your club's rooms that differ in prices, look and other setting
 
 Before setting up prices and time products, decide on your zones.
 
-- Go to <cmd text="Hosts" /> -> <cmd text="Host Groups" />. There are already several groups by default -- you can rename them, delete them or create your own.
+- Go to <cmd text="Hosts" /> -> <cmd text="Host Groups" />. There are already two groups by default -- **Computers** and **Endpoints**. They are already linked to the default tariffs and the default guest group. You can rename them, delete them or create your own.
 - In a group, set the branch, skin profile, app group and default guest group. We have not covered these settings yet -- leave the default values for now, we will come back to them later.
 
 **IMAGE: a host group card with the branch, skin profile, app group and default guest group fields**
@@ -261,13 +264,13 @@ Create a group for each gaming zone in the club -- for example, the Standard, VI
 
 The club needs to earn money, and for that you need hourly pricing.
 
-Go to <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Tariffs" />. There are already two tariffs by default -- "Prices for hosts" and "Prices for endpoints". You can use them or create new ones.
+Go to <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Tariffs" />. There are already two tariffs by default -- "Hosts prices" and "Endpoints prices". You can use them or create new ones.
 
 - Open a tariff (or create a new one) and give it a clear name, for example Standard.
 - Set the branch (the main one by default) and the host group the tariff applies to. If the tariff is called Standard, link it to the Standard host group. If one price applies to several zones at once, select all the groups you need.
-- Fill in the **start fee** and the **minimum fee**. The start fee is a fixed amount charged at every sign-in, like a club fee, without adding any time. The minimum fee is the minimum balance top-up amount on this tariff. Unless your club's model requires otherwise, **we recommend leaving both fields at 0**.
-- Enter the price per hour in the **Hourly Rate** field -- this is the amount a guest is charged for an hour of play.
-- The **Charge Every (minutes)** and **Free Minutes** fields are needed only if you want to give a guest a little free time at the start of a session -- for example, so they have time to top up their balance. In that case, set **Charge Every (minutes)** to 1 and **Free Minutes** to the amount you want (for example, 5 for five free minutes).
+- Fill in the **Starting fee** and the **Minimum fee**. The starting fee is a fixed amount charged at every sign-in, like a club fee, without adding any time. The minimum fee is the minimum amount charged for a session: if the guest was charged less for the session, the minimum fee is charged instead. By default, a tariff has a starting fee of 1 and a minimum fee of 2. Unless your club's model requires otherwise, **we recommend setting both fields to 0**.
+- Enter the price per hour in the **Hourly rate** field -- this is the amount a guest is charged for an hour of play.
+- **Charge every (minutes)** is the billing step: the guest's time is charged in steps of this many minutes (5 by default). **Free minutes** are free minutes at the start of each session (1 by default). Both fields affect any tariff, not only free time, so check them. If you want to give a guest a little free time at the start of a session -- for example, so they have time to top up their balance -- set **Free minutes** to the amount you want (for example, 5 for five free minutes); if not, set 0. To charge for time as precisely as possible, set **Charge every (minutes)** to 1.
 
 **IMAGE: tariff card with the branch, host group, start fee, minimum fee, hourly rate and free minutes fields**
 
@@ -275,7 +278,7 @@ A tariff with a single price is only the beginning. If the price should be diffe
 
 For example, you want a price of $4 instead of the usual $3 from 17:00 on Friday to 8:00 on Monday.
 
-- Click <cmd text="Create Schedule" /> and open it.
+- Click <cmd text="Create timetable" /> and open it.
 - Fill in the fields the same way as in the main tariff, but enter the price you need -- in this example, $4.
 - In the table on the right, select with the mouse the days and hours when this schedule applies.
 
@@ -289,62 +292,62 @@ For more on tariffs and schedules, see [Tariffs](./../tutorials/sales/pricing/ta
 
 Hourly pricing is set up, but it has a neighbor that pays off better for the club -- time products. They keep guests longer than plain hourly pricing: a guest planned to play for 4 hours, saw a good deal on 5 and bought that instead.
 
-Go to <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Time offers" /> -> <cmd text="Create Time Product" />. There are a lot of fields here, but below is only what you really need to get started.
+Go to <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Time offers" /> -> <cmd text="Create time offer" />. There are a lot of fields here, but below is only what you really need to get started.
 
-**Time product details**
+**Time offer details**
 
 - **Name** -- pick one format for all time products, for example "Zone + duration": Standard 3 hours, VIP 5 hours.
 - **Product Group** -- the category the time product belongs to (set up in <cmd text="Shop" /> -> <cmd text="Product Groups" />).
-- **Minutes** the time product gives, and a description if needed.
+- **Quantity** and **Format** -- how much time the time product gives (for example, 3 and Hours), and a description if needed.
 
 **Availability**
 
 - **Available for Reservations** -- whether a PC reservation can be paid for with this time product.
 - **Show in Client Shell** -- whether the time product appears in the shop on client PCs.
 - In the table below, add only the branches and host groups where the time product should actually be sold -- for example, do not link the Standard 3 hours product to the VIP zone, or guests will buy it cheaper and use it in the more expensive zone. To let guests buy the time product right in the client shell, turn on the **Order** switch next to each added group.
-- **Unregistered** -- turn this on if one-time (guest) accounts can also use the time product.
+- **Non-customer** -- turn this on if one-time (guest) accounts can also use the time product.
 - In the **User Group** table, select who the time product is available to. Usually it is easiest to give access to all groups unless you have a reason to limit it.
 
 A user group is a category of customers with its own prices, discounts and access. For example, you can create "Registered" for regular customers, "Guests" for one-time accounts, "VIP" for premium customers with a 10% discount and "Staff" for employees with a 100% discount and no system restrictions. For more on user groups, see [User groups](./../tutorials/staff/user-groups.md).
 
-**IMAGE: Availability block of a time product with the branch and host group table, the Order switches, Unregistered and the User Group table**
+**IMAGE: Availability block of a time product with the branch and host group table, the Order switches, Non-customer and the User Group table**
 
 **Branch availability**
 
 A similar setting, but at the level of a whole branch -- it defines in which clubs of the chain the time product can be used at all. It is off by default -- turn it on for the branches you need.
 
-**Usage range and sales schedule**
+**Use range and purchase range**
 
 These are two separate blocks with the same fields:
 
-- **Usage Range** -- when a purchased time product can be **used**;
-- **Sales Schedule** -- when the time product can be **bought**.
+- **Use range** -- when a purchased time product can be **used**;
+- **Purchase range** -- when the time product can be **bought**.
 
 In each block:
 
 - **Date Range** -- specific dates when the time product can be bought or used. Useful for promotional time products with a limited run.
 - **Time Range** -- time periods when the time product is available for purchase or use. Add periods with the <cmd text="+" /> button. If it is off, there are no restrictions.
 
-Say the "Night" time product in your club should be sold only from 22:00 to 3:00 and be valid from 23:00 to 8:00 in the morning. Then in the **Sales Schedule** block turn on **Time Range** and add the period 22:00–3:00, and in the **Usage Range** block turn on **Time Range** and add the period 23:00–8:00.
+Say the "Night" time product in your club should be sold only from 22:00 to 3:00 and be valid from 23:00 to 8:00 in the morning. Then in the **Purchase range** block turn on **Time Range** and add the period 22:00–3:00, and in the **Use range** block turn on **Time Range** and add the period 23:00–8:00.
 
-**Time product lifetime**
+**Package lifetime**
 
 The lifetime is the set of conditions under which the time product expires. It encourages the guest to use up the time product instead of saving it for later.
 
 There are two starting points for the countdown:
 
-- **From Purchase** -- the countdown starts right after payment.
-- **From Use** -- the countdown starts when the guest starts using the time product.
+- **From purchase** -- the countdown starts right after payment.
+- **From use** -- the countdown starts when the guest starts using the time product.
 
 And three types of expiration:
 
-- **Expires After** -- the time product expires after a set period.
-- **Expires At** -- the time product expires the next time the specified time of day comes.
-- **Expires at Logout** -- the time product expires right after the guest's session ends. Be careful: an accidental logout also removes the time product.
+- **Expire after** -- the time product expires after a set period.
+- **Expire at day time** -- the time product expires the next time the specified time of day comes.
+- **Expire at logout** -- the time product expires right after the guest's session ends. Be careful: an accidental logout also removes the time product.
 
-The most common option is for the time product to expire after its own number of hours from the start of use. For example, for a 5-hour time product: **Expires After** -- 5, format -- hours, countdown -- **From Use**.
+The most common option is for the time product to expire after its own number of hours from the start of use. For example, for a 5-hour time product: **Expire after** -- 5, **Format** -- Hours, countdown -- **From use**.
 
-**IMAGE: lifetime block of a time product with Expires After set to 5 hours from use**
+**IMAGE: Package lifetime block of a time product with Expire after set to 5 hours from use**
 
 **Pricing**
 
@@ -375,7 +378,7 @@ Companion is another Gizmo component. It turns a regular PC into a point of sale
 - Run the installer **on the PC you will sell from** (usually the operator's PC) and go through all the steps.
 - On the same PC, open [https://localhost:8000](https://localhost:8000) in a browser -- the Companion interface opens.
 - In the connection settings, enter the **Protocol**, the **Hostname** (the server's IP) and the **Port** (80 by default). How to find the server's local IP is covered in [Network access to Gizmo](./../tutorials/client-shell/network-access.md).
-- Paste the copied token, make sure it has changed, and save.
+- Paste the copied token into the **ID** field of the **Companion** block and click <cmd text="Save" />. The Companion service restarts on its own -- you do not need to restart the PC.
 - Go back to <cmd text="Settings" /> -> <cmd text="Server" /> -> <cmd text="Companions" /> and check that the status has changed to **Connected**. If not, go through the steps again.
 
 <tabs>
@@ -391,10 +394,10 @@ Companion is another Gizmo component. It turns a regular PC into a point of sale
 
 **Link Companion to a point of sale**
 
-- Go to <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Registers" /> and choose or create a register.
+- Go to <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Registers" />. The **Primary** register is already created by default (without a warehouse) -- choose it, or create a new one.
 - Fill in the register fields: **Branch**, **Companion** (the one you just created), **Number** (the register's sequence number among all points of sale) and **Name** (anything convenient).
-- **Cash at Shift Start** -- leave 0, or enter an amount if you want the register to assume at the start of a shift that it already holds some cash.
-- Turn on **Default Register for Branch** if you have one point of sale in the club.
+- **Start Cash** -- leave 0, or enter an amount if you want the register to assume at the start of a shift that it already holds some cash.
+- Turn on **Default register for branch** if you have one point of sale in the club.
 - Leave the terminal and printer number fields alone for now -- they are needed only to connect a receipt printer and a card terminal. We will set the register's warehouse below, in the "Warehouse" section.
 
 Save the settings -- the register is ready.
@@ -409,10 +412,10 @@ This is how drinks, snacks and any other items or services are sold. Go to <cmd 
 
 - Name the product, choose a product group and, optionally, an image for its card.
 - If the product is a service, mark this in the corresponding field. Do not turn on product type settings at random -- this can cause real problems with sales.
-- In the **Availability** section, set whether to show the product in the client shell, in which branches it is sold and which user groups can buy it (turn on **Unregistered** so guests without an account can buy it, and give access to all groups where possible).
+- In the **Availability** section, set whether to show the product in the client shell, in which branches it is sold and which user groups can buy it (turn on **Non-customer** so guests without an account can buy it, and give access to all groups where possible).
 - In **Pricing**, enter the price in money and, if needed, in points.
-- **Sales Schedule** works the same way as in time products (see above) -- if you do not turn it on, the product can be bought at any time.
-- In the **Stock** section, turn on stock tracking if the product should be deducted from the warehouse, and **Prevent Selling Out-of-Stock** if the product cannot be sold when the stock is zero.
+- **Purchase range** works the same way as in time products (see above) -- if you do not turn it on, the product can be bought at any time.
+- In the **Stock** section, turn on **Stock control** if the product should be deducted from the warehouse, and **Disallow sale out of stock** if the product cannot be sold when the stock is zero.
 
 For a full walkthrough of all product card fields, and of bundles (combos of several products), see [Products and bundles](./../tutorials/sales/shop/running-the-shop.md).
 
@@ -420,7 +423,7 @@ For a full walkthrough of all product card fields, and of bundles (combos of sev
 
 You have created products -- but they have to be stored somewhere and their stock counted. Stock tracking helps you see in time what is running low and spot shortages caused by theft or operator mistakes.
 
-Go to <cmd text="Shop" /> -> <cmd text="Warehouses" />. There are two warehouses by default -- **Point of Sale** and **Warehouse**. There is no technical difference between them, it is just a convenient split: the first is for the counter and everything customers see, the second is for the back room or the chain's separate storage. If you do not want to track stock in two warehouses at once, delete one of them.
+Go to <cmd text="Shop" /> -> <cmd text="Stocks" />. There are two warehouses by default -- **Selling point** and **Warehouse**. There is no technical difference between them, it is just a convenient split: the first is for the counter and everything customers see, the second is for the back room or the chain's separate storage. If you do not want to track stock in two warehouses at once, delete one of them.
 
 Then link the warehouse to the register: <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Registers" /> -> choose the register of the operator's PC and set the warehouse you need -- all sales from that register will then be deducted from it. If you keep both warehouses, you will have to move products between them by hand -- this gives full control, but it is easy to get confused. If you do not need that, keeping one warehouse is simpler.
 
@@ -443,7 +446,7 @@ The permissions are ready -- now create the people to assign them to. Open <cmd 
 - Choose the shift mode:
   - **Disabled** -- shifts are not used for this operator, they work without opening a shift.
   - **Optional** -- they can open and close a shift, but sales and other operations are available without one.
-  - **Required** -- they cannot sell anything until they open a shift.
+  - **Mandatory** -- they cannot sell anything until they open a shift.
 - Fill in the other contact details if you want.
 
 Now the employee can sign in to Gizmo Manager and use what you have allowed. Keep in mind: this account does not let them sign in to the client shell -- if you want to give staff free or discounted time on the PCs, that is a separate setting covered in [Staff perks](./../tutorials/staff/staff-perks.md). A short cheat sheet for operators working at the counter is in [Operator quick guide](./../tutorials/operations/operator-guide.md).
@@ -459,13 +462,13 @@ Open <cmd text="Settings" /> -> <cmd text="Client" /> -> <cmd text="Shell" />.
 - Set the default client language.
 - Choose what the PC does when a user logs out -- we recommend leaving **Restart**.
 - Change the manager password (`password` by default) and keep it in a safe place -- this password can close the shell completely, so it is better that outsiders do not learn it.
-- At the very bottom, turn on the **Top-Up Grace Period** -- the time a guest gets to top up their balance after their paid time runs out, before they are logged out of the system. This keeps an active game from being cut off abruptly.
+- Closer to the bottom of the page, just above the **Password protection** section, turn on **Refill grace period** -- the time a guest gets to top up their balance after their paid time runs out, before they are logged out of the system. This keeps an active game from being cut off abruptly.
 
 You can change the other settings in this section as you like, but first find out what each one does -- the key scenarios for working with the shell are collected in the [Client shell](./../tutorials/client-shell/_index.md) topic.
 
 **Notifications**
 
-A guest should know in advance that their time is running out, rather than find out when they are suddenly dropped from the game. Open <cmd text="Settings" /> -> <cmd text="Client" /> -> <cmd text="Notifications" /> and set up two kinds: **Time Notification** (when the session is about to end) and **Reservation Notification** (when a reservation is about to start). Both work the same way:
+A guest should know in advance that their time is running out, rather than find out when they are suddenly dropped from the game. Open <cmd text="Settings" /> -> <cmd text="Client" /> -> <cmd text="Notifications" /> and check the two kinds: **Time alert** (when the session is about to end) and **Reservation alert** (when a reservation is about to start). Both are already created by default -- a time alert 5 minutes before the end of the session and a reservation alert 15 minutes before the reservation starts; adjust them if needed. Both work the same way:
 
 - Enter the message text -- your own, or keep the default one. To insert the remaining time in minutes, use `{0}` in the text, for example "You have \{0} minutes left".
 - Set how many minutes before the event to show the notification -- you can add as many rules as you like.
@@ -477,7 +480,7 @@ A guest should know in advance that their time is running out, rather than find 
 By default, Gizmo uses a neutral skin designed for everyone. Let's add some personality.
 
 - Open <cmd text="Settings" /> -> <cmd text="Client" /> -> <cmd text="Skins" /> and open the skin profile marked **Default**.
-- In the **Media** block, add your own images: **Background Media** (the home screen background, visible after signing in to the shell) and **Login Background Media** (the sign-in screen background, visible before signing in).
+- In the **Media** block, add your own images: **Home screen background** (visible after signing in to the shell) and **Login screen background** (visible before signing in).
 - Save the settings.
 
 For more, including different looks for different zones, see [How to set up a shell skin](./../tutorials/client-shell/skin-setup.md).
@@ -488,14 +491,14 @@ The shell has its own look now -- but there is nothing to launch in it yet. For 
 
 Each app has two parts: the **card** (what the guest sees -- icon, name, category) and the **executable** inside it (what actually runs). You create the card once, and an executable separately for each launch path option.
 
-Go to <cmd text="Hosts" /> -> <cmd text="Apps" /> -> <cmd text="Create App" />.
+Go to <cmd text="Hosts" /> -> <cmd text="Apps" /> -> <cmd text="Create application" />.
 
 **App card**
 
 - Enter the name the guest will see and add a cover -- [steamgriddb.com](https://www.steamgriddb.com) is a handy source of icons and covers for Steam games.
-- In the **App Organization** section, set the **App Group** (without it the app will not show up on hosts) and the **App Category**.
+- In the **Application organization** section, set the **Application Group** (without it the app will not show up on hosts) and the **Application Category**.
 
-**IMAGE: App Organization section of an app card with the App Group and App Category fields**
+**IMAGE: Application organization section of an app card with the Application Group and Application Category fields**
 
 - Save the card and open it again -- now you can add an executable to it.
 
@@ -504,11 +507,11 @@ Go to <cmd text="Hosts" /> -> <cmd text="Apps" /> -> <cmd text="Create App" />.
 Click **\+ Create Executable** inside the card and fill in:
 
 - **Caption** -- the shortcut name the guest will see, and its icon (you can also take it from steamgriddb.com).
-- **Availability** -- be sure to turn it on for the branch you need, otherwise the shortcut will not appear anywhere.
+- **Status** -- be sure to turn it on for the branch you need, otherwise the shortcut will not appear anywhere.
 
-**IMAGE: Availability section of an executable turned on for a branch**
+**IMAGE: Status section of an executable turned on for a branch**
 
-- **Executable Path** -- the path where the game is installed on the client PCs (not on the server).
+- **Executable path** -- the path where the game is installed on the client PCs (not on the server).
 
 How to find the path to a game, using Steam as an example:
 
@@ -520,17 +523,17 @@ How to find the path to a game, using Steam as an example:
 
 **IMAGE: File Explorer address bar showing the Steam folder path**
 
-3. In the **Executable Path** field, enter this path and add the name of the file to run at the end: `C:\Program Files (x86)\Steam\steam.exe`. In the **Working Directory** field, enter the folder path itself, without the file name: `C:\Program Files (x86)\Steam`.
+3. In the **Executable path** field, enter this path and add the name of the file to run at the end: `C:\Program Files (x86)\Steam\steam.exe`. In the **Working directory** field, enter the folder path itself, without the file name: `C:\Program Files (x86)\Steam`.
 
-**IMAGE: executable with the Executable Path and Working Directory fields filled in for Steam**
+**IMAGE: executable with the Executable path and Working directory fields filled in for Steam**
 
-- In the **Launch Options** section, we recommend turning on **Auto Launch** and **Monitor Children**. Note: Auto Launch does not start the app when the PC turns on. It starts the game right after the preliminary actions (deployments, tasks), so the guest does not have to click launch twice. **Monitor Children** lets Gizmo Client track the app's child processes -- for example, separate launchers or anti-cheat modules.
+- In the **Executable organization** section, in the **Executable Options** field, we recommend selecting **Auto Launch** and **Monitor Children**. Note: Auto Launch does not start the app when the PC turns on. It starts the game right after the preliminary actions (deployments, tasks), so the guest does not have to click launch twice. **Monitor Children** lets Gizmo Client track the app's child processes -- for example, separate launchers or anti-cheat modules.
 
-**IMAGE: Launch Options section with Auto Launch and Monitor Children turned on**
+**IMAGE: Executable organization section with Auto Launch and Monitor Children selected in Executable Options**
 
 - Save the settings.
 
-Done -- the app appears in the shell on all client PCs where it is installed at the specified path. If the path does not match on a PC, the shortcut will not show up there.
+Done -- the app appears in the shell on all client PCs where it is installed at the specified path. If the path does not match on a PC, the shortcut will not show up there -- unless the executable has deployments: then the shortcut is always shown.
 
 #### Security
 
@@ -539,8 +542,8 @@ Without a security profile, a guest can do anything on a gaming PC, up to turnin
 Open <cmd text="Hosts" /> -> <cmd text="Security Profiles" /> and create a profile. You can turn settings on as you see fit, but here is what we recommend for most clubs:
 
 - Name the profile.
-- Turn on **Hide Start Menu**, **Prevent Shell Minimizing** and **Restrict Desktop Switching**.
-- In the **File System** section, select all drive letters -- the drives will then be hidden and locked for the guest.
+- Turn on **Hide start menu**, **Sticky shell** (prevents minimizing the shell) and **Restrict desktop switching**.
+- In the **File system (Hidden drives)** section, select all drive letters -- the drives will then be hidden and locked for the guest.
 - In the **Policies** section, turn on all security settings with one button.
 
 This is the maximum lockdown level -- it closes almost everything outside the shell to the guest. Security profiles can also block specific apps, processes and even websites in the browser. For a full walkthrough of all settings, see [Security profiles](./../tutorials/client-shell/security-profiles.md).
@@ -558,8 +561,8 @@ The main settings are done -- what is left are details worth adjusting that do n
 **Network**
 
 - Open <cmd text="Settings" /> -> <cmd text="Server" /> -> <cmd text="Network" />.
-- In the **Hostname** field, enter `gizmo.local` or the server's local IP. Why this matters and how to find the local IP is covered in [Network access to Gizmo](./../tutorials/client-shell/network-access.md).
-- In the connection rules, turn on **Auto Discovery** and **Hostname Recovery**.
+- The **Host name** field already contains `gizmo.local` by default -- keep it or enter the server's local IP. Why this matters and how to find the local IP is covered in [Network access to Gizmo](./../tutorials/client-shell/network-access.md).
+- In the **Connection rules** section, turn on **Auto discovery** and **Restore host name**.
 
 **Backup**
 
@@ -567,16 +570,16 @@ It would be a shame to lose everything you have set up -- be sure to turn on bac
 
 - Open <cmd text="Settings" /> -> <cmd text="Server" /> -> <cmd text="Backup" /> and turn on backups with the switch.
 - Set the maximum number of backups -- when a new one is created, the oldest is deleted.
-- In the **Repeat** field, set the time of the daily backup.
+- In the **Recurrence** field, set the time of the daily backup.
 - In the **Storage** field, set the path where backups are stored (`C:\Program Files\NETProjects\Gizmo Server\data\Backup` by default). We recommend a path that is not on the system drive -- then the backups survive even if the system drive itself fails. This is a really important setting -- do not skip it.
 
 For backups to the cloud, see [Cloud backup](./../tutorials/operations/cloud-backup.md).
 
 **Invoices**
 
-- Open <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Invoices" /> and turn on all the options in the **Options** section, as well as all the switches in the **Automatic Invoicing** section.
+- Open <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Invoices" /> and check that all the options in the **Settings** section and all the switches in the **Auto Invoicing** section are turned on. On a new database they are already on by default.
 
-**IMAGE: Settings -> Financial -> Invoices with all options and Automatic Invoicing switches turned on**
+**IMAGE: Settings -> Financial -> Invoices with all options in Settings and Auto Invoicing switches turned on**
 
 **Clearing sessions at logout**
 
@@ -590,7 +593,7 @@ The licenses are bought (or the trial period is activated -- you can check this 
 
 In Gizmo Manager, open <cmd text="Settings" /> -> <cmd text="Other" /> -> <cmd text="About" /> and download Gizmo Client in the **Downloads** block.
 
-Before the next steps, make sure that auto discovery and hostname recovery are turned on in <cmd text="Settings" /> -> <cmd text="Server" /> -> <cmd text="Network" /> -> <cmd text="Connection Rules" /> (we turned them on in "Finishing touches" above) -- otherwise the client PCs will not connect automatically.
+Before the next steps, make sure that **Auto discovery** and **Restore host name** are turned on in <cmd text="Settings" /> -> <cmd text="Server" /> -> <cmd text="Network" /> -> <cmd text="Connection rules" /> (we turned them on in "Finishing touches" above) -- otherwise the client PCs will not connect automatically.
 
 - Copy the downloaded installer to all client PCs.
 - Run the installer and go through all the steps -- we recommend not changing anything. When the installation is finished, the shell starts on its own.

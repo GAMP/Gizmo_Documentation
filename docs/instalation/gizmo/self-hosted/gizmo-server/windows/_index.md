@@ -23,20 +23,34 @@ Run the installer and go through all the steps by clicking <cmd text="Next" />. 
 
 ## Step 3. Run the setup wizard
 
-1. Open the **ConfigurationTool** app from the desktop shortcut or at `C:\Program Files\NETProjects\Gizmo Server\tools\configuration`.
-2. Go to <cmd text="Configuration wizard" /> -> <cmd text="Next" />.
-3. Check the database settings. If you installed the database by following the instructions, you don't need to change the defaults.
-4. Enter the login and password of your account on the Gizmo website.
+After installation, these shortcuts appear on the desktop:
+
+- **Gizmo Server Configuration Wizard** -- the ConfigurationTool app with the setup wizard;
+- **Gizmo Server** -- starts the server in console mode. Do not run it at the same time as the Gizmo service;
+- **Web Manager** -- opens Gizmo Manager in the browser at [https://gizmo.local/apps/manager/](https://gizmo.local/apps/manager/).
+
+1. Open **ConfigurationTool** only with the **Gizmo Server Configuration Wizard** desktop shortcut -- the app depends on the working folder set in the shortcut.
+2. Go to <cmd text="Configuration wizard" /> and click <cmd text="Next" /> on the welcome page.
+3. On the **Database Settings** page, check the database connection. If you installed Microsoft SQL Server Express on this PC by following the instructions, you don't need to change the defaults. For PostgreSQL, select the **POSTGRE** type and enter the host, port `5432`, the user and the password.
+4. On the **Subscription Settings** page, enter the login and password of your account on the Gizmo website. This step is required: the wizard checks the sign-in online, so the PC needs internet access.
+5. On the next page, click <cmd text="Next" /> to apply the settings.
+6. On the last page, install the Gizmo service and start it.
 
 Each wizard step is described in detail in [Gizmo Server setup wizard](./setup-wizard.md).
 
 > [!NOTE]
 >
-> You can also link the server to your Gizmo account in Gizmo Manager: **Settings -> Organization -> Subscription**. See [Subscription](./../../../../../configure/organization/subscription.md).
+> You can change the account login and password later in Gizmo Manager: **Settings -> Organization -> Subscription**. See [Subscription](./../../../../../configure/organization/subscription.md).
 
-## Step 4. Install the service
+## Step 4. Check the service
 
-In ConfigurationTool, in the **Manage Gizmo Service** section, install the service and start it. This way the server runs in the background and starts together with Windows. Server run modes are described in [Run Modes](./../../../../../usage/gizmo-server/run-modes.md).
+On the last wizard step, Gizmo Server is installed as the **GizmoService** Windows service (display name **Gizmo Service**) with the **Automatic (Delayed Start)** startup type. This way the server runs in the background and starts together with Windows. If you need to reinstall, start or stop the service later, use the **Manage Gizmo Service** section of ConfigurationTool. Server run modes are described in [Run Modes](./../../../../../usage/gizmo-server/run-modes.md).
+
+> [!IMPORTANT]
+>
+> Gizmo Server does not start if Gizmo Client is running on the same PC.
+
+By default, the server works over HTTPS with a self-signed certificate, so the browser shows a security warning when you open Gizmo Manager. How to install your own certificate -- see the [How to install an SSL certificate on the server](./../../../../../tutorials/client-shell/ssl-certificate.md) guide.
 
 ## What's next
 

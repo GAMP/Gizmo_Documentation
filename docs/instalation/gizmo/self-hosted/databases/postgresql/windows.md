@@ -32,3 +32,14 @@ If Gizmo Server runs on another PC, allow it to connect to PostgreSQL.
 2. In `postgresql.conf` in the same folder, check that it says `listen_addresses = '*'`.
 3. Restart the **postgresql-x64-18** service in the Windows Services console.
 4. Open port `5432` for the Gizmo Server address, see [Ports](./../_index.md#ports).
+
+## Selecting PostgreSQL in the setup wizard
+
+When you run the [Gizmo Server setup wizard](./../../gizmo-server/windows/setup-wizard.md), on the **Database Settings** page select the **POSTGRE** database type and enter:
+
+- **Database Hostname** -- `localhost` if PostgreSQL is on the same PC, otherwise the address of the database server;
+- **Database Port** -- `5432`;
+- **Database Username** -- `postgres`;
+- **Database Password** -- the password you set in step 3.
+
+By default, the wizard offers Microsoft SQL Server Express with Windows sign-in, so you must change these values.

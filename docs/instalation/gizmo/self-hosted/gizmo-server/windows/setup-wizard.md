@@ -10,34 +10,48 @@ Before you run the wizard, install the database system -- see [Databases](./../.
 
 ## How to run the wizard
 
-1. Open the **ConfigurationTool** app -- from the desktop shortcut or from the `C:\Program Files\NETProjects\Gizmo Server\tools\configuration` folder.
-2. Click <cmd text="Configuration wizard" /> -> <cmd text="Next" />.
+1. Open the **ConfigurationTool** app only with the **Gizmo Server Configuration Wizard** desktop shortcut -- the app depends on the working folder set in the shortcut, so do not run it directly from the installation folder.
+2. Click <cmd text="Configuration wizard" />.
+3. On the welcome page, click <cmd text="Next" />.
+
+The wizard has these steps: welcome page -> **Database Settings** -> **Subscription Settings** -> applying the settings -> installing the service.
 
 **IMAGE: ConfigurationTool main menu with the Configuration wizard button**
 
 ## Step 1. Database settings
 
-On the **Database Settings** page, you set the connection to the database system and the name of the Gizmo database. If you are installing Gizmo for the first time and installed the database system by the instructions, you don't need to change the default settings -- click <cmd text="Next" />.
+On the **Database Settings** page, you set the connection to the database system and the name of the Gizmo database.
+
+- **Microsoft SQL Server Express on this PC** -- if you are installing Gizmo for the first time and installed SQL Server Express by the instructions, you don't need to change the default settings -- click <cmd text="Next" />.
+- **PostgreSQL** -- in **Database Type**, select **POSTGRE**, then enter the **Database Hostname**, **Database Port** `5432`, **Database Username** and **Database Password**, and click <cmd text="Next" />.
 
 > [!IMPORTANT]
 >
-> Do not create the database manually: Gizmo creates it itself. If you are moving the server from another PC and have already restored the database from a backup, enter the name of that database -- Gizmo will then keep working with the existing data. See the [How to move Gizmo to another server](./../../../../../tutorials/operations/server-migration.md) guide.
+> Do not create the database manually: Gizmo creates it itself. If you are moving the server from another PC and have already restored the database from a backup, clear the **Create New Database** checkbox and select that database from the list -- Gizmo will then keep working with the existing data. See the [How to move Gizmo to another server](./../../../../../tutorials/operations/server-migration.md) guide.
 
-## Step 2. Gizmo account
+## Step 2. Subscription settings
 
-Enter the login and password you used to sign up on the [Gizmo website](https://gizmopowered.net/) and click <cmd text="Next" />. The server activates the subscription with this account. If you don't have an account yet, sign up on the website.
+On the **Subscription Settings** page, enter the login and password you used to sign up on the [Gizmo website](https://gizmopowered.net/) and click <cmd text="Next" />. The server activates the subscription with this account. If you don't have an account yet, sign up on the website.
 
-You can change the login and password later in Gizmo Manager -- see the [Subscription](./../../../../../configure/organization/subscription.md) article.
+This step is required -- the wizard does not let you continue without an account. The wizard checks the sign-in online, so the PC needs internet access. The login and the password must be no longer than 25 characters each.
 
-## Step 3. Install the service
+Once the server is set up, you can change the login and password in Gizmo Manager -- see the [Subscription](./../../../../../configure/organization/subscription.md) article.
 
-After the wizard, install Gizmo Server as a Windows service: in ConfigurationTool, go to **Manage Gizmo Service**, install the service and start it. The server will then run in the background and start together with Windows.
+## Step 3. Apply the settings
+
+The wizard shows that all settings are ready. Click <cmd text="Next" /> to apply them and go on to installing the service.
+
+## Step 4. Install the service
+
+On the last wizard step, install Gizmo Server as a Windows service and start it: click <cmd text="Install" />, then <cmd text="START" />. The service is named **GizmoService** (display name **Gizmo Service**) and has the **Automatic (Delayed Start)** startup type. The server will then run in the background and start together with Windows.
+
+Later, to reinstall, start or stop the service, use the **Manage Gizmo Service** section of the ConfigurationTool main menu.
 
 **IMAGE: ConfigurationTool, Manage Gizmo Service page with the buttons to install and start the service**
 
 > [!TIP]
 >
-> If Windows asks for credentials to manage the service, turn on **Advanced mode** and enter the login and password you use to sign in to Windows. If your Windows account has no password, create one.
+> If **Simple mode** is selected, ConfigurationTool creates the **GizmoService** service account itself and runs the service under it. Select **Advanced mode** if you want to run the service under your own Windows account, or if the service account could not be created -- then enter the login and password of that account. If the Windows account has no password, create one.
 
 How the service differs from console mode -- see the [Run Modes](./../../../../../usage/gizmo-server/run-modes.md) article.
 

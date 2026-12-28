@@ -15,7 +15,7 @@ order: 2
 
 ## Where to download
 
-You download the installer in Gizmo Manager: **Settings -> Other -> About**, the **Downloads** block -> **Gizmo Companion**. See the [About](./../configure/others/about.md) article.
+You download the installer in Gizmo Manager: **Settings -> Other -> About**, the **Downloads** block -> **Gizmo Companion**. See the [About](./../configure/others/about.md) article. You can also download it with the **Download Companion** button in **Settings -> Server -> Companions**.
 
 Use only the installer from Gizmo Manager or one you got from support -- do not download Companion from third-party sources.
 
@@ -23,17 +23,22 @@ Use only the installer from Gizmo Manager or one you got from support -- do not 
 
 1. Run the installer on the point-of-sale PC as administrator.
 2. Follow the steps of the setup wizard.
-3. Restart the PC after installation.
 
-After installation, the Companion interface opens from the desktop shortcut or at [https://localhost:8000](https://localhost:8000) in a browser on the same PC. It has these sections:
+You don't need to restart the PC. The installer adds the **Gizmo.Companion** Windows service with automatic startup and starts it. It also adds the Companion certificate to the trusted root certificates -- if this fails, the browser shows a certificate warning when you open the interface.
+
+The Companion interface opens from the desktop shortcut or at [https://localhost:8000](https://localhost:8000) in a browser on the same PC. The shortcut starts the service if it is stopped and opens this address. The interface has these sections:
 
 -  **Settings** -- the connection to the Gizmo server;
 
 -  **POS Devices** -- barcode scanner, cash drawer, smart card reader;
 
+-  **Fiscal Printer** -- connecting a fiscal printer (the section address is [https://localhost:8000/fiscalprinter](https://localhost:8000/fiscalprinter));
+
 -  **Receipt Printers**.
 
-The Companion version is shown at the bottom of the interface page. Companion logs are in the Companion installation folder, in the `Logs` subfolder: server connection errors are visible there too.
+After you click **Save**, the service restarts on its own -- you don't need to restart it manually.
+
+The Companion version is shown at the bottom of the interface page.
 
 ## Updating
 
