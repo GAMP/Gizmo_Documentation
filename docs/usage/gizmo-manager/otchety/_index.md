@@ -7,92 +7,104 @@ searchPhrases:
   - Revenue
 ---
 
-The section holds the club's reports: a summary of revenue and utilization, and the operation logs -- for orders, shifts, products, transactions, assets and licenses. The reports are spread across tabs, and **Overview** opens first.
+The section holds the club's reports: a summary of revenue and utilization, and the operation logs -- for orders, shifts, products, transactions, assets and licenses.
 
-The section opens from <cmd text="Reports"/> in the left menu.
+The section opens from <cmd text="Reports"/> in the left menu. It is available to an operator with the **Access** permission in the **Reports** group.
 
-## Overview
+## Report menu
 
-The tab that opens first. At the top you select the period: **Last Day**, **Last Week**, **Last Month**, **Last Year**, **Custom** for any range, and **Greater Than** / **Less Than** for open-ended limits.
+On the left of the page there are two lists:
 
-Below are the summary blocks.
+-  **Favorites** -- saved report presets for quick access.
 
-### Operators
+-  **All reports** -- all available reports, sorted by name: Applications, Assets Log, [Financial](./finansovyy.md), Hosts, Invoices Log, Licenses, Orders Log, Orders Statistics, Overview, Products, Products log, Sessions, Shifts Log, Stock, Top Users, Transactions Log, User Registration, Z Log. For example:
 
-A table of shifts for the selected period:
-
--  **Name** -- the operator who worked the shift.
-
--  **Shift Schedule** -- when the shift started and ended.
-
--  **Hours Sold** -- how much gaming time was sold.
-
--  **Products Sold** -- revenue from products.
-
--  **Time Offers Sold** -- revenue from time products.
-
--  **Bundles Sold** -- revenue from bundles.
-
--  **Voids** -- voided sales.
-
--  **Pay Ins and Outs** -- cash movements in the register not related to sales.
-
--  **Total** -- the shift total.
-
-### Utilization (%)
-
--  **Usage AVG** -- the average utilization of gaming stations over the period: the total time the hosts were in use divided by the length of the period. Hours when the club is closed according to its business hours are subtracted from the period.
-
--  **Unique Member Logins** -- the number of registered users who logged in.
-
--  **Average Member Visits per Day** -- the average attendance by registered users.
-
--  **Unique Guest Logins** -- the number of guest logins.
-
--  **Average Guest Visits per Day** -- the average attendance by guests.
-
-### Users
-
--  **Total Accounts** -- the number of user accounts.
-
--  **New Accounts** -- how many accounts were created during the period.
-
--  **Banned Accounts** -- how many accounts are banned.
-
-### Revenue
-
--  **Average Revenue** -- the total revenue for the period divided by the number of unique users, separately for guests and registered users. Each user is counted once, however many times they came.
-
--  **Revenue per Group** -- the money received from customers (purchase payments and deposit top-ups) minus the money returned to them (product and deposit refunds), by user group.
-
--  **Total Revenue** -- all money received (sale payments, deposit top-ups, pay ins to the register) minus the money returned (purchase and deposit refunds) and paid out of the register.
-
--  **Financial Total** -- total revenue plus pay ins minus pay outs.
-
-## Other tabs
-
--  **Favorites** -- reports marked for quick access.
-
--  **All Reports** -- the full list of available reports: Overview, Apps, Products, User Registrations, Sessions, Order Statistics, Top Users, [Financial report](./finansovyy.md), Hosts, and **Invoice Log** -- the issued invoices. For example:
-
-   -  **Apps** -- statistics of app and executable launches: the most and least popular ones, with a name filter and the number of rows to show.
+   -  **Applications** -- statistics of app and executable launches: the most and least popular ones, with a name filter and the number of rows to show.
 
    -  **Products** -- what was sold during the period: products and time products, gaming time by tariff that was invoiced, and time products removed from guests.
 
    -  **Sessions** -- guest logins and logouts with filters by host, operator and user.
 
--  **Order Log** -- the order history.
+   -  **Invoices Log** -- the issued invoices.
 
--  **Asset Log** -- what happened to the hosts and assets.
+   -  **Orders Log** -- the order history.
 
--  **Shift Log** -- shift openings and closings.
+   -  **Assets Log** -- what happened to the hosts and assets.
 
--  **Product Log** -- product movements.
+   -  **Shifts Log** -- shift openings and closings.
 
--  **Transaction Log** -- money transactions.
+   -  **Products log** -- product movements.
 
--  **Z Log** -- Z reports, that is, the totals of closed shifts per register.
+   -  **Transactions Log** -- money transactions.
 
--  **Stock** -- warehouse stock.
+   -  **Z Log** -- Z reports, that is, the totals of closed shifts per register.
 
--  **Licenses** -- the use of app licenses.
+   -  **Stock** -- warehouse stock.
+
+   -  **Licenses** -- the use of app licenses.
+
+The **Stock** and **Products log** reports are shown only to an operator with the **Stock level** permission.
+
+## Overview
+
+If no report or preset is selected, **Overview** opens with the **Daily** period. At the top you select the period: **Daily**, **Weekly**, **Monthly**, **Yearly**, **Custom** for any range, and **Is Greater Than** / **Is Less Than** for open-ended limits.
+
+Below are the summary blocks.
+
+### Operators
+
+One row per operator for the whole selected period. An operator is listed if they have worked time, sales or revenue in the period.
+
+-  **Name** -- the operator.
+
+-  **Shift hours** -- the time worked: the total length of the operator's shifts within the period.
+
+-  **Hours sold** -- how much gaming time was sold.
+
+-  **Products sold** -- the number of products sold.
+
+-  **Time offers sold** -- the number of time products sold.
+
+-  **Bundles sold** -- the number of bundles sold.
+
+-  **Voids** -- the number of invoices voided by the operator.
+
+-  **Pay Ins-Outs** -- cash movements in the register not related to sales: pay ins minus pay outs.
+
+-  **Total** -- paid sales (new and past) plus deposits minus refunds and withdrawals, plus the operator's pay ins and minus pay outs.
+
+### Utilization (%)
+
+-  **AVG utilization** -- the average utilization of gaming stations over the period: the total time the hosts were in use divided by the available time. Extra seats of endpoints are counted as stations. If the business day start and end are set, only the business hours are counted as available time.
+
+-  **Unique members logins** -- the number of registered users who logged in.
+
+-  **AVG daily member visit** -- the average session length of registered users, in hours and minutes.
+
+-  **Unique guests logins** -- the number of guest sessions.
+
+-  **AVG daily guest visit** -- the average session length of guests, in hours and minutes.
+
+### Users
+
+-  **Total accounts** -- the number of registered user accounts (without guests) created before the end of the period.
+
+-  **New accounts** -- how many accounts were created during the period.
+
+-  **Banned accounts** -- how many of these accounts are banned now.
+
+### Average revenue
+
+The revenue for the period divided by the number of sessions (logins), in two rows:
+
+-  **Non guests** -- for registered users.
+
+-  **Guests** -- for guests.
+
+### Revenue per group
+
+The money received from customers (purchase payments and deposit top-ups) minus the money returned to them (purchase refunds and deposit withdrawals), by user group. At the bottom of the table:
+
+-  **Total revenue** -- paid sales (new and past) plus deposits minus refunds and withdrawals. Pay ins and pay outs are not included.
+
+-  **Financial total** -- total revenue plus pay ins minus pay outs.

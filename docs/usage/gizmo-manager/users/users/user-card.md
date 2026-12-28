@@ -4,85 +4,130 @@ order: 2
 properties: []
 ---
 
-The card holds everything about one guest: their details, group, money, time, points and visit history.
+The card holds everything about one guest: their details, group, money, time, points and visit history. It comes in two forms: the form for creating a new account and the profile of an existing user.
 
-The card opens when you double-click a row in the [user list](./_index.md), and the <cmd text="Create User"/> button opens an empty form. Changes are saved with the <cmd text="Save"/> button in the top right corner, and <cmd text="Cancel"/> discards them. Until the changes are saved, the top of the screen shows the "Unsaved changes" label.
+-  The <cmd text="Create User"/> button in the [user list](./_index.md) opens the form for a new account. It is filled in and saved in one go.
 
-**IMAGE: User card with the user information column, status, user group, notes and attributes**
+-  Double-clicking a row in the list opens the user's profile. The profile has no common Save button: details are changed through separate dialogs, and each dialog saves its own changes.
 
-## User information
+## Form for a new account
+
+Changes are saved with the <cmd text="Save"/> button in the top right corner, and <cmd text="Cancel"/> discards them. Until the changes are saved, the top of the screen shows the "Unsaved changes" label.
+
+**IMAGE: Form for a new user with the user information column, status, user group, notes and attributes**
+
+### User overview
 
 The left column.
 
--  <cmd text="Select Image"/> -- the user's avatar.
+-  <cmd text="Set picture"/> -- the user's avatar. A selected picture is removed with <cmd text="Remove"/>.
 
--  **First Name** and **Last Name**.
+-  **First name** and **Last name**.
 
 -  **Username** -- the login the guest uses to sign in to the client shell. Required.
 
 -  **Email**.
 
--  **Phone** and **Mobile Phone** -- the country code is selected to the left of the number.
+-  **Mobile phone** and **Additional phone** -- the country code is selected to the left of the number.
 
-Which other fields are required is set by the user's group -- the **Required User Information** block in the [User group card](./../user-groups/user-group-card.md).
+-  **Address** block -- **Country**, **Address**, **Postal code**, **City**.
 
-## Status
+-  **Individual ID number** block -- the **Identity** field: the number of the guest's ID document.
 
--  **Account Disabled** -- the user cannot log in.
+-  **Gender** -- **Unspecified**, **Male** or **Female**.
 
--  **Request User Info** -- at login, the user is asked to fill in the missing details.
+-  **Birth date**.
 
-## Organization
+Which fields are required is set by the user's group -- the **Required user information** block in the [User group card](./../user-groups/user-group-card.md).
 
-The **User Group** field -- the group whose rules apply to the user: host access, ways to pay for time, discount, credit and points. The **Members** group suits regular registered customers. See [User Groups](./../user-groups/_index.md).
+### Status
 
-## Notes and attributes
+-  **Account is disabled** -- the user cannot log in.
+
+-  **Request user data** -- at login, the user is asked to fill in the missing details.
+
+### User organization
+
+The **User group** field -- the group whose rules apply to the user: host access, ways to pay for time, discount, credit and points. The **Members** group suits regular registered customers. See [User groups](./../user-groups/_index.md).
+
+### Notes and attributes
 
 -  **Notes** -- the operator's internal notes. A new note is added with the **+** icon. The note color shows its type: red is a ban note, and the other colors are just color labels for different types of notes.
 
 -  **Attributes** -- extra fields created in [Attributes](./../../../../configure/server/attributes/_index.md).
 
-## Tabs of an existing user
+## User profile
 
-Once the user is saved, the card shows tabs with their history:
+The left column of the profile shows the account summary: the picture, name, the **Guest** or **Not Verified** label (if applicable), the linked RFID card, **Balance**, **Deposits**, **Points** and **Time**.
 
--  **Sessions** -- all the guest's sessions: host name, start and end time, duration. The host name in a row is the PC the guest sat at.
+Under the summary:
+
+-  **Ban** -- shown for a banned user: **Banned till** a date or until **further notice**.
+
+-  The user group. The pencil icon next to it opens the **Edit user group** dialog. It is available with the **User -> Change usergroup** permission.
+
+-  **Credit available** -- the credit the user can use.
+
+-  **User info** -- **Contact information**, **Address**, **Individual ID number** and birth date. The menu of the block has the items **Edit personal information**, **Edit contact information** and **Edit address**. They require the **User -> Edit** permission.
+
+-  **Attributes** -- the user's attributes. The pencil icon opens the **Edit attributes** dialog.
+
+### Profile tabs
+
+The tabs are on the right, in this order:
+
+-  **Time products** -- the purchased time products. You can remove a time product from the guest. Its invoice is not voided and the money is not refunded: if you need to return the payment, void the invoice.
 
 -  **Purchases** -- the guest's purchase history.
 
--  **Time Products** -- the purchased time products. You can remove a time product from the guest. Its invoice is not voided and the money is not refunded: if you need to return the payment, void the invoice.
+-  **Sessions** -- all the guest's sessions: host name, start and end time, duration. The host name in a row is the PC the guest sat at.
 
 -  **Deposits** -- the history of deposit operations: top-ups and withdrawals.
 
--  **Ban Log** -- the history of the user's bans.
+-  **Assets** -- the assets issued to the guest. The tab has the <cmd text="Check out asset"/> button; an asset checked in the list is taken back with the <cmd text="Check in"/> button.
 
--  **Statistics** -- a summary of the guest:
-   -  **Money Spent** -- in total and broken down into **Time Products**, **Sessions** and **Products**;
-   -  **Deposits** and **Refunded from Deposit**;
-   -  **Points Earned** and **Points Redeemed**;
-   -  **Time in System** and **Logins** -- the number of logins.
+-  **Notes** -- the operator's notes about the guest. A new note is added with the <cmd text="Add Note"/> button; a note is edited or deleted from its menu.
 
-**IMAGE: Statistics tab of the user card with money spent, deposits, points and logins**
+-  **Ban log** -- the history of the user's bans. The tab has the <cmd text="Ban"/> button, and for a banned user -- <cmd text="Renew ban"/> and <cmd text="Unban"/>.
 
-## Actions
+-  **Stats** -- a summary of the guest. The tab is visible only with the **User -> View stats** permission.
+   -  **Money spent** -- in total and broken down into **Products**, **Fixed time**, **Sessions** and **Time products**;
+   -  **Deposits** and **Withdrawals**;
+   -  **Points earned** and **Points redeemed**;
+   -  **Login time** and **Logins** -- the number of logins;
+   -  **Member for** -- how many days have passed since registration.
 
-In the top right corner of the card are the <cmd text="Sales"/> button, which opens a sale for this user, and the <cmd text="Actions"/> menu:
+-  **Rewards** -- the challenge rewards of the guest, see [Rewards](./../rewards.md).
 
--  **Request User Info** -- ask the guest to fill in the missing details.
+**IMAGE: Stats tab of the user profile with money spent, deposits, points and logins**
 
--  **Reset Password** -- clear the password after you confirm it in the dialog. The reset takes effect immediately: the guest signs in with the username only and sets a new password after signing in.
+### Actions
 
--  **Select Image** -- change the avatar.
+In the top right corner of the profile are the <cmd text="Sell"/> button, which opens a sale for this user (permission **Sales -> Access**), and the <cmd text="Actions"/> menu. The menu shows only the items that apply to the user's current state:
 
--  **Issue RFID Card** -- link an RFID card to the user.
+-  **Request user data** -- ask the guest to fill in the missing details. Permission **User -> Edit**.
 
--  **Ban User** -- block the guest's access to hosts permanently or for a set period.
+-  **Reset password** -- clear the user's password after you confirm it in the dialog. Permission **User -> Reset password**.
 
--  **Refund Deposit** -- return money from the deposit to the guest.
+-  **Set picture** -- change the avatar. Permission **User -> Edit**.
 
--  **Delete User**.
+-  **Assign RFID card** / **Unassign RFID card** -- link an RFID card to the user or unlink it. Permission **User -> Edit**.
 
-**IMAGE: The Actions menu of the user card with Request User Info, Reset Password, Issue RFID Card, Ban User, Refund Deposit and Delete User**
+-  **Ban user** -- block the guest's access to hosts permanently or for a set period; **Renew ban** -- change the ban period of a banned user. Permission **User -> Ban user**.
+
+-  **Unban user** -- lift the ban. Permission **User -> Unban user**.
+
+-  **Withdraw** -- return money from the deposit to the guest. Permission **Sales -> Withdraw**.
+
+-  **Allow time credit** / **Disallow time credit** -- let the guest play on time credit or take this away. Permission **Sales -> Allow time credit**.
+
+-  **Close balance** -- open the user's unpaid orders to pay off the debt. Permission **Sales -> Access**.
+
+-  **Delete user** -- move the account to the deleted ones; **Restore** -- return a deleted account. Permission **User -> Delete**.
+
+-  **Hard delete** -- remove the account for good. Permission **User -> Hard delete**.
+
+**IMAGE: The Actions menu of the user profile**
 
 > [!WARNING]
 >

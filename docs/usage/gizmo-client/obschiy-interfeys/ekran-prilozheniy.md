@@ -48,7 +48,7 @@ The **Back** link returns to the list.
 Click an executable -- on the quick launch bar, in a card, on the application page or in the search results. Before launching, the shell checks:
 
 -  **age rating** -- if the guest does not meet the age requirement, the "Age rating" warning appears and the launch is cancelled;
--  **limit of simultaneous applications** -- if **Restrict Multiple App Launch** is on in the shell settings and the guest already has an application running, the shell asks "You are already running an application. Do you want to terminate it and continue?".
+-  **limit of simultaneous applications** -- if **Limit multiple App launches** is on in the shell settings and the guest already has an application running, the shell asks "You are already running an application. Do you want to terminate it and continue?". The limit does not apply to executables with the **Ignore Execution Limit** option, see [Executable card](./../../gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/_index.md).
 
 While the application is being prepared for launch (deployment, tasks, licenses), the icon shows progress. If the application is already running, clicking it again switches to its window.
 
@@ -57,5 +57,5 @@ Running applications are managed through the **Active applications** icon on the
 ## Related pages
 
 -  [Skin profile card](./../../../configure/client/skins/skin-profile.md) -- the **Applications page** block.
--  [Shell](./../../../configure/client/shell.md) -- the **Application Settings** block.
+-  [Shell](./../../../configure/client/shell.md) -- the **App settings** block.
 -  [How to keep guests' game progress between sessions](./../../../tutorials/client-shell/personal-files.md).

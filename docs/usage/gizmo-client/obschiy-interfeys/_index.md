@@ -23,7 +23,9 @@ Search starts after 3 characters are typed. The drop-down list splits the result
 
 -  Clicking an executable in the results launches it right away.
 -  A product has an <cmd text="Add to cart"/> button.
--  The **See all** link opens the Apps or Shop tab with the full list of results.
+-  The **See all** link appears when a block has more than 10 results. It opens the Apps or Shop tab with the full list.
+-  If results are found in one block only, Enter opens that tab with the full list. If the only result is one product, Enter adds it to the cart.
+-  If the shop is turned off in the skin profile, products are not searched.
 
 If nothing is found, the message "We didn't find anything" appears.
 
@@ -37,7 +39,21 @@ If nothing is found, the message "We didn't find anything" appears.
 
 ## Reservation
 
-If the PC is reserved by another guest and the reservation starts soon, the shell shows the **Confirm reservation** notification. To continue the session, the reservation code must be entered. If the guest clicks <cmd text="Ignore"/>, a reservation icon appears on the top bar to reopen the window.
+When a reservation on this PC is close (its notification time has been reached), the shell shows a notification:
+
+-  **Confirm reservation** -- if the guest is not in the reservation: "This host is reserved for another user. Enter the reservation code to continue the session." The <cmd text="Confirm reservation"/> button opens a window with the **Reservation code** field. With the right code the guest is added to the reservation and the session continues.
+-  **Complete payment** -- if the guest is in the reservation, but it requires payment: "This reservation requires payment to continue. Continue the payment to unlock the session." The <cmd text="Go to payment"/> button opens the payment window.
+
+If the guest clicks <cmd text="Ignore"/>, a reservation icon appears on the top bar to reopen the window. When the reservation starts, the window opens by itself and can no longer be ignored.
+
+### Paying for a reservation
+
+The **Complete payment to continue** window shows **Total**, **Paid** and **To be paid**. The guest picks a **Payment method** and clicks <cmd text="Pay"/>:
+
+-  deposit -- the window shows **Available deposit:**. If the deposit is not enough, the message "Your deposit balance is not enough to cover this payment." appears;
+-  online payment -- the **QR code for mobile payment** appears. The guest scans it with a phone; once the payment is processed, the session continues.
+
+Below is the note "You can also complete the payment at the counter with the operator." If no payment method is available in the client, the window shows "Payments are not available." and asks the guest to pay at the counter.
 
 Reservation settings are in [Reservations](./../../../configure/policies/reservations.md).
 
@@ -66,7 +82,7 @@ The bell icon opens the **Notifications** panel. The number on the icon is the c
 
 ## Assistance request
 
-The assistance icon is shown if assistance requests are enabled in the club, see [Assistance requests types](./../../../configure/client/assistamce-request-types.md). To call the staff:
+The assistance icon is on the top bar. The request types that the guest can choose from are set in [Assistance Request Types](./../../../configure/client/assistamce-request-types.md). To call the staff:
 
 1. Click the assistance icon.
 2. In **Select the reason for contact** pick the request type.
@@ -79,9 +95,9 @@ The message "The request has been sent." appears. Until the operator replies, th
 
 On the right of the bar are the guest's avatar and the PC number. Clicking them opens the menu:
 
--  **My profile** -- opens the guest's profile;
+-  **My profile** -- opens the guest's profile. In a guest session (without an account) it opens the **Available time** section right away;
 -  **Lock PC** -- locks the screen with a PIN while the guest is away, see [Screensaver and lock screens](./../zastavka/_index.md);
--  **Logout** -- ends the session. The item is shown if **User Logout Button** is on in the user group, see [User group card](./../../gizmo-manager/users/user-groups/user-group-card.md).
+-  **Logout** -- ends the session after the guest confirms it. The item is shown if **Logout button from host** is on in the user group, see [User group card](./../../gizmo-manager/users/user-groups/user-group-card.md).
 
 If the guest has a ladder level, the level name and a progress bar are shown to the left of the avatar. Clicking them opens a short summary with the **View full Ladder** link.
 
@@ -100,7 +116,7 @@ A guest session (without an account) only has **Available time** and **Purchases
 
 ## Overlays
 
--  **Time has expired** -- if the guest's time runs out and the top-up grace period is on, the message "Your time has expired" with a countdown and a <cmd text="Logout"/> button covers the interface. If the guest tops up in time, the session continues. Setup -- the **Top-Up Grace Period** block in [Shell](./../../../configure/client/shell.md).
+-  **Time has expired** -- if the guest's time runs out and the top-up grace period is on, the message "Your time has expired" with a countdown and a <cmd text="Logout"/> button covers the interface. If the guest tops up in time, the session continues. Setup -- the **Refill grace period** block in [Shell](./../../../configure/client/shell.md).
 -  **You have been banned!** -- appears if the operator disables the guest's account during the session. After 10 seconds the session ends automatically.
 -  **Locked** and **Out of Order** -- the operator locked the PC or marked it as out of service, see [Screensaver and lock screens](./../zastavka/_index.md).
 

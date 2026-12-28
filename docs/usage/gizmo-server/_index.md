@@ -35,7 +35,7 @@ How to restart the server without interrupting guests -- see [How to restart the
 
 -  `Service` -> `Database` -- the database type (`DbType`) and the connection string (`DbConnectionString`);
 
--  `Service` -> `Network` -- the address and port (`BindPort`, 44966 by default) for Gizmo Client connections over TCP.
+-  `Service` -> `Network` -- the address (`BindIpAddress`, all addresses by default) and port (`BindPort`, 44966 by default) for Gizmo Client connections over TCP. The section also holds the connection queue size (`Backlog`) and the TCP keep-alive settings (`KeepAlive...`); usually they are not changed. In Docker the server always uses port 44966 inside the container, whatever `BindPort` says.
 
 All other settings, including the HTTP and HTTPS ports, are stored in the database and changed in Gizmo Manager -- see [Network](./../../configure/server/network.md).
 
@@ -45,7 +45,7 @@ Where the file is:
 
 -  **Linux** -- in the server folder, `/opt/gizmo-service/service.json` if you installed it by the instructions.
 
--  **Docker** -- in the external folder mounted to `/app/mount`. If there is no file, the server creates it on first start from the `DATABASE_TYPE` and `CONNECTION_STRING` variables.
+-  **Docker** -- in the external folder mounted to `/app/mount`. If there is no file and the `CONNECTION_STRING` variable is set, the server creates the file on first start from it. The `DATABASE_TYPE` variable is optional; without it the database type is PostgreSQL.
 
 The server reads `service.json` only at startup. After you edit the file, restart the server. Examples of the database settings -- see [Connecting Gizmo Server to a database](./../../instalation/gizmo/self-hosted/databases/_index.md).
 
@@ -68,6 +68,14 @@ To save the log to a file, start the server with the `--log-to-file` parameter a
 ```
 
 The log is written in JSON format. Each file grows up to 1 MB, then a new one starts; the server keeps the last 5 files. Use it when support asks you to collect a log.
+
+Other start parameters:
+
+-  `--log-level` -- the minimum level of messages in the log: `Verbose`, `Debug`, `Information` (the default), `Warning`, `Error`, `Fatal`. For a detailed log for support use `--log-level Debug`;
+
+-  `--log-to-console false` -- turns off log output to the console window.
+
+If the server stops on a fatal error in console mode, the window does not close: the error stays on the screen until you press Enter.
 
 Events of the club itself -- errors of client PCs, operator actions, script runs -- are in the [Logs](./../gizmo-manager/logs.md) section of Gizmo Manager.
 

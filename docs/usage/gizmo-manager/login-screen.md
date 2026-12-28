@@ -5,35 +5,55 @@ order: 0.1
 
 **IMAGE: Gizmo Manager login screen with the Username and Password fields**
 
-The main authorization screen. Enter the operator's **Username** and **Password** to sign in. Credentials from the client website will not work -- only the credentials issued to the operator give access.
+The main authorization screen. Enter the operator's **Username** and **Password** and click <cmd text="Sign in"/>. Credentials from the client website will not work -- only the credentials issued to the operator give access.
+
+If you cannot sign in, click the **Can't sign in?** link. It shows a hint: check that the data is entered without dashes and spaces, the input language and the Caps Lock key.
 
 > [!TIP]
 > 
 > Do not use simple or default passwords. When you create an [operator account](./../../configure/operators-and-permissions/operators/_index.md), set a strong password for yourself and your staff.
 
-Only an administrator can create an operator account: **Settings -> Operators and permissions -> Operators**, the <cmd text="Create Operator"/> button. Fill in the operator's real email and phone -- they are needed to restore access.
+Only an administrator can create an operator account: **Settings -> Operators and permissions -> Operators**, the <cmd text="Create operator"/> button.
+
+## Selecting a branch
+
+After you sign in, the **Select a branch** screen opens. Select the branch in the **Select a branch from your profile** field: its name and address appear below. Click <cmd text="Continue"/>.
+
+If the operator has access to only one branch, this step is skipped automatically.
 
 ## Selecting a register
 
-After you sign in, the **Select Register** screen opens. The top block shows the name and address of the branch, and below it is the **Select a register** field with the list of registers. Select the register you will work at and click <cmd text="Continue"/>. All the operator's sales in this session will belong to the selected register.
+Next, the **Select a cash register** screen opens. The top block shows the name and address of the branch, and below it is the **Select a cash register from your profile** field with the list of registers. Select the register you will work at and click <cmd text="Continue"/>. All the operator's sales in this session will belong to the selected register.
 
-**IMAGE: Select Register screen with the branch name and address and the register list**
+If only one register is available, this step is also skipped automatically. To go back to selecting the branch, click **Back**.
 
-## Start-of-shift data
+**IMAGE: Select a cash register screen with the branch name and address and the register list**
 
-If the shift is set to **Required** in the operator card, the **Enter Start-of-Shift Data** screen opens after you select the register. In the **Cash Amount** field, enter how much cash is in the cash drawer at the start of the shift and click <cmd text="Continue"/> -- the shift opens and you see the club map.
+## Starting a shift
 
-**IMAGE: Enter Start-of-Shift Data screen with the Cash Amount field**
+What happens after you select a register depends on the shift mode set for the operator. The administrator sets it in the [operator card](./../../configure/operators-and-permissions/operators/operators-card.md), in the **Shift (required)** block: **Disabled**, **Optional** or **Mandatory**.
 
-The administrator sets the shift mode for an operator in the [operator card](./../../configure/operators-and-permissions/operators/operators-card.md), in the **Shift** block: **Disabled**, **Optional** or **Required**.
+-  **Disabled** -- the club map opens right away.
+
+-  **Optional** -- the **What would you like to do?** screen opens with two options: **Start a shift** goes to entering the start-of-shift data, **Skip** opens Manager without a shift.
+
+-  **Mandatory** -- the **Enter the data at the beginning of the shift** screen opens right away.
+
+On the **Enter the data at the beginning of the shift** screen, enter in the **Amount of cash** field how much cash is in the cash drawer at the start of the shift, and click the button below the field -- the shift opens and you see the club map.
+
+**IMAGE: Enter the data at the beginning of the shift screen with the Amount of cash field**
+
+The shift screens have a **Back** link to return to the previous step, or a **Log out** link if there is no previous step.
 
 ## Signing in with an open shift
 
 If the operator signed out of Gizmo Manager without closing the shift, the **What would you like to do?** screen appears at the next sign-in with two options:
 
-- **Continue Open Shift** -- go back to work in the same shift;
-- **Close Open Shift** -- go to closing the shift and reconciling the amounts.
+- **Use Active Shift** -- go back to work in the same shift;
+- **End Active Shift** -- go to closing the shift and reconciling the amounts.
 
-**IMAGE: "What would you like to do?" screen with the Continue Open Shift and Close Open Shift options**
+**IMAGE: "What would you like to do?" screen with the Use Active Shift and End Active Shift options**
+
+If the open shift belongs to another register, or shifts are disabled for the operator, Manager goes straight to the **Close the shift** screen without offering a choice.
 
 How to open and close a shift is described in [How to manage shifts in the Manager](./../../tutorials/operations/shifts.md).

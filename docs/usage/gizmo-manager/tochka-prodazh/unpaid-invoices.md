@@ -62,4 +62,4 @@ This is the same window that the **Close Balance** command opens on the [Map](./
 
 ## Payment screen
 
-On the **Review and pay** screen you select the payment method and make the payment -- the same way as on the [sale payment screen](./prodazhi.md). The **Pay Later** method is not available here. After the payment, and with the Back button, you return to the Unpaid Invoices tab.
+On the **Review and pay** screen you select the payment method and make the payment -- the same way as on the [sale payment screen](./prodazhi.md). The **Pay later** method cannot be selected here. After the payment, and with the Back button, you return to the Unpaid Invoices tab.

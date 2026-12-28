@@ -5,23 +5,25 @@ order: 2
 
 The card holds all the conditions of one reservation: when and for how long the host is reserved, who owns the reservation and which hosts it includes.
 
-The card opens with the <cmd text="Create Reservation"/> button in the [calendar](./calendar.md) -- after you select **With Payment** or **Without Payment**. The screen has two columns: the reservation conditions on the left and host selection on the right.
+The card opens with the <cmd text="Create reservation"/> button in the [calendar](./calendar.md) -- after you select **With offer** or **Without offer**. The screen has two columns: the reservation conditions on the left and host selection on the right.
 
-## Reservation details
+## Booking details
 
 The first block of the left column.
 
--  **Start Date and Time** -- the moment the host becomes taken. The calendar icon is next to the field.
+-  **Date and start time** -- the moment the host becomes taken. The calendar icon is next to the field. The buttons to the right of the field move the start forward by 1 hour (single arrow) or by 1 day (double arrow).
 
--  **Duration** -- how long the host is reserved for. Selected from a list with values from `00:30` and up, in half-hour steps.
+-  **Duration** -- how long the host is reserved for. Selected from a list in half-hour steps. The shortest and longest values of the list are set by the **Min time [Minutes]** and **Max time [Minutes]** fields in the [reservation settings](./../../../configure/policies/reservations.md) (by default from `00:30` to `24:00`). The arrow button to the right of the field adds 1 hour.
 
-## Owner information
+Under the fields is the line "Book from ... to ..." with the start and end of the reservation.
+
+## Owner details
 
 The second block of the left column.
 
--  **Owner** -- who the reservation is for. To the left of the field are two switches: a reservation for a guest in the database or for a person without an account.
+-  **Owner** -- who the reservation is for: a user found by search. Operators with the **Reservations -> Create reservations for guests** permission also see two switches to the left of the field: a reservation for a registered user or a guest reservation. For a guest reservation, you select a guest user group instead of a person.
 
--  **Additional Phone** -- a backup contact number. The country code is selected to the left of the field.
+-  **Additional phone** -- a backup contact number. The country code is selected to the left of the field.
 
 ## Notes
 
@@ -29,14 +31,18 @@ The third block of the left column. While there are no notes, the block shows "N
 
 ## Available hosts
 
-The right column. It lists the hosts free at the selected time -- a reservation can include one host or several at once.
+The right column. It lists the hosts free at the selected time -- a reservation can include one host or several at once. The hosts are grouped by host group; the **Collapse all** / **Expand all** link folds and unfolds the groups.
 
-The list does not appear right away: until the date, duration and owner are filled in, a hint is shown instead: "Required reservation parameters -- Select a date, duration and owner to see available hosts".
+The list does not appear right away: until the date, duration and owner are filled in, a hint is shown instead: "Booking parameters required -- Select date, duration and owner to view available hosts here".
 
 ## Saving the reservation
 
-When the conditions are filled in and the hosts are checked, click <cmd text="Continue"/> in the top right corner. The reservation summary opens with the **Owner Details** block -- check it and click <cmd text="Save"/>. The <cmd text="Cancel"/> button closes the card without saving.
+When the conditions are filled in and the hosts are checked, click <cmd text="Continue"/> in the top right corner. The <cmd text="Cancel"/> button closes the card without saving. What happens next depends on the option selected in the calendar:
 
-**IMAGE: Reservation summary with the Owner Details block and the Save and Cancel buttons**
+-  **Without offer** -- the reservation summary opens with the **Booking details**, **Owner details** and **Hosts** blocks. Check it and click <cmd text="Save"/>: the reservation is created.
 
-A **With Payment** reservation requires payment when it is created. The new reservation appears in the [reservation log](./reservation-log.md) with the "Pending" status and in the [calendar](./calendar.md) grid.
+-  **With offer** -- the **Offers** step opens first. Select one of the offers (each shows **Total**, **Discount**, **Fee** and **Minimal payment**) and click <cmd text="Continue"/>. Then the reservation summary opens, and after it -- the payment of the reservation in the POS.
+
+**IMAGE: Reservation summary with the Owner details block and the Save and Cancel buttons**
+
+The new reservation appears in the [reservation log](./reservation-log.md) with the "Waiting" status and in the [calendar](./calendar.md) grid.

@@ -15,7 +15,7 @@ The section opens from <cmd text="POS"/> in the left menu.
 
 -  **Sales** -- the sales screen: cart, product range, checkout. Described in [Sales](./prodazhi.md).
 
--  **Payment log** -- the payments received. At the top is the **Today** summary: **Total Revenue**, **Cash**, **Card**, **Other**, **Unpaid** and **Total Refunded**. Below it is the list of operations with the **Shift Number**, **Invoice Number**, **Date**, **Operator**, **User**, **Register**, **Group**, **Type**, **Payment Method** and **Total** columns. You can narrow the list with the **Branch**, **Shift Id**, **Operator**, **User**, **Register**, **Operation Type**, **Transaction Type** and **Payment Method** filters. By default the current day is shown -- from 00:00 to 23:59.
+-  **Payment log** -- the payments received. At the top is the period selector and the summary for the selected period: **Total income**, **Cash**, **Card**, **Other**, **Pay later** and **Total outcome**. Below it is the list of operations with the **Shift number**, **Invoice number**, **Date**, **Operator**, **Customer**, **Register**, **Group**, **Type**, **Payment method** and **Total** columns. You can narrow the list with the **Branch**, **Shift Id**, **Operator**, **User**, **Register**, **Transaction group**, **Transaction type** and **Payment method** filters. By default the current business day is shown -- its start and end are taken from the business day start and end settings.
 
 -  [**Receipts**](./receipts.md) -- fiscal receipts, their print status and reprinting. Fiscal mode only.
 
@@ -41,19 +41,23 @@ These screens are not tabs -- they open from actions in this section and in othe
 
 The cashier's work is tied to a register: when signing in to Gizmo Manager, the operator selects the register they will work at, and all their sales belong to it. The register selection and shift opening screens are described in [Login screen](./../login-screen.md).
 
-From the sales screen you can also use <cmd text="Open Cash Drawer"/> -- it opens the drawer without making a sale.
+From the sales screen you can also use <cmd text="Open cash drawer"/> -- it opens the drawer without making a sale. The button is inactive while the operator has no open shift.
 
-The totals of closed shifts are available in the [Reports](./../otchety/_index.md) section, on the **Z Log** tab.
+If shifts are not disabled, the **Actions** menu on the sales screen has the **Open Shift** item, or **Close Shift** if the operator already has an open shift.
+
+The totals of closed shifts are available in the [Reports](./../otchety/_index.md) section, in the **Z Log** report.
 
 ## Shift management
 
-**Actions -> Shift Management** opens the **Active Shifts** page -- the list of open shifts with the **Shift Id**, **Branch**, **Register**, **Operator**, **First Name**, **Last Name** and **Start** columns. The <cmd text="End"/> button in a shift row goes to closing that shift.
+**Actions -> Manager Shifts** opens the **Active shifts** page -- the list of open shifts with the **Shift Id**, **Branch**, **Register**, **Operator**, **First name**, **Last name** and **Start** columns. The <cmd text="End"/> button in a shift row goes to closing that shift.
 
-**IMAGE: Active Shifts page with the list of open shifts and the End button in a shift row**
+**IMAGE: Active shifts page with the list of open shifts and the End button in a shift row**
 
-The **Close Shift** page shows the branch, register, operator and shift start time. The **Financial Summary** block shows the **Expected Amount** and the **Actual Amount** field for each payment method, and the **Total Amount**. The <cmd text="Continue"/> button closes the shift, and <cmd text="Cancel"/> returns you to the list.
+The **Close the shift** page shows the branch, register, operator and shift start time. The **Financial summary** block shows the **Expected** amount and the **Actual value** field for each payment method, and the **Final Total**. The <cmd text="Continue"/> button closes the shift, and <cmd text="Cancel"/> returns you to the list.
 
-**IMAGE: Close Shift page with the Financial Summary block: expected and actual amounts per payment method**
+The **Expected** column, the expected total and the breakdown of the cash amount into **Payments**, **Pay In** and **Pay Out** are visible only to an operator with the **View expected** permission. Without it the operator enters the actual amounts without seeing the expected ones.
+
+**IMAGE: Close the shift page with the Financial summary block: expected and actual amounts per payment method**
 
 > [!WARNING]
 >

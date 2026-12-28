@@ -9,27 +9,38 @@ This section is where you manage tasks. Tasks are scripts, notifications or othe
 
 -  **Name** -- the task name.
 
--  **Type** -- the task type: process, folder redirection, script or notification.
+-  **Type** -- the task type: process, junction, script or notification.
 
 -  **Used by Executables** -- how many executables the task is assigned to.
 
--  **Task Activations** -- whether the task is assigned to an event on a gaming station.
+-  **Task activations** -- the events on the gaming station the task is assigned to, shown as badges: **Startup**, **Shutdown**, **Login**, **Logout**.
+
+To open a task card, double-click its row. A task is deleted from its card.
 
 You assign a task to events on the [Task Activations](./task-activations.md) tab, and to an app launch in the [executable card](./prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/_index.md), on the **Tasks** tab.
 
+## Actions
+
+-  **Create task** -- opens the card of a new task.
+
+-  The search button above the list opens the search field and the **Type** filter. **Clear all** resets the filters.
+
+> [!NOTE]
+> The tab requires the **Tasks -> Access** operator permission. See [Permissions](./../../../configure/operators-and-permissions/permissions/_index.md).
+
 ## Task types
 
-When you create the card, choose the task type:
+When you create a task, first choose its type on a separate screen and click <cmd text="Continue"/>:
 
 -  **Process** -- starts a specific process on the client PC.
 
--  **Folder Redirection** -- creates a symbolic link (junction) on the client PC.
+-  **Junction** -- creates a symbolic link (junction) on the client PC.
 
 -  **Script** -- runs a script in the selected language.
 
 -  **Notification** -- shows a notification on the user's screen.
 
-The set of fields depends on the selected type.
+The selected type is then shown at the top of the card as **Task type**. Below it are the **Name** field and the **Configuration** block; the set of fields depends on the type. The **Delete** button at the bottom of the card of an existing task deletes it.
 
 ## Process
 
@@ -41,19 +52,19 @@ The set of fields depends on the selected type.
 
 -  **Working Directory** -- the process's working folder.
 
--  **Wait for Task to Complete** -- other tasks and events do not run until the process ends.
+-  **Wait for exit** -- other tasks and events do not run until the process ends.
 
--  **Run Task Hidden** -- the task runs in the background, invisible to the user. If the process opens its own windows or apps, they are still visible. We recommend turning this on.
+-  **Invisible** -- the task runs in the background, invisible to the user. If the process opens its own windows or apps, they are still visible. We recommend turning this on.
 
-## Folder Redirection
+## Junction
 
 -  **Name** -- the task name.
 
--  **Redirected Folder Path** -- the path where the junction is created.
+-  **Junction Point** -- the path where the junction is created.
 
--  **Destination Folder Path** -- the folder where the files are actually stored; the symlink created at the path from the **Redirected Folder Path** field points to it.
+-  **Destination Path** -- the folder where the files are actually stored; the junction created at the path from the **Junction Point** field points to it.
 
--  **Delete Redirected Folder** -- whether to delete a folder with the same name that already exists at the path from the **Redirected Folder Path** field.
+-  **Delete junction point** -- whether to delete a folder with the same name that already exists at the path from the **Junction Point** field.
 
 ## Script
 
@@ -65,15 +76,13 @@ The set of fields depends on the selected type.
 
    -  **VB Script** -- the Visual Basic language.
 
-   -  **AutoIt Script** -- the AutoIt language.
-
    -  **Registry Script** -- registry script syntax; lets you change registry keys.
 
 -  **Script** -- the script code itself.
 
--  **Wait for Task to Complete** -- other tasks and events do not run until the script ends.
+-  **Wait for exit** -- other tasks and events do not run until the script ends.
 
--  **Run Task Hidden** -- the task runs in the background, invisible to the user. We recommend turning this on.
+-  **Invisible** -- the task runs in the background, invisible to the user. We recommend turning this on.
 
 ## Notification
 
@@ -83,6 +92,6 @@ The set of fields depends on the selected type.
 
 -  **Message** -- the text of the notification the user sees.
 
--  **Wait for Confirmation** -- the notification stays on the screen until the user closes it.
+-  **Wait for acknowledgement** -- the notification stays on the screen until the user closes it.
 
 Ready-made scripts for common tasks -- delete a folder, close a program, block a website, hide the taskbar -- are in [Useful task scripts](./../../../articles/useful-task-scripts.md).

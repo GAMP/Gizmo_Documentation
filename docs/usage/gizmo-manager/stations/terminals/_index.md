@@ -9,10 +9,32 @@ This section lets you add and manage endpoints. Endpoints are gaming stations in
 
 Devices cannot be added here automatically -- you have to create them manually.
 
+## Endpoint list
+
+-  **Number** -- the station's number.
+
+-  **Name** -- the endpoint name in Gizmo.
+
+-  **Slots** -- how many users can be logged in on the endpoint at the same time.
+
+-  **Branch** -- the branch the endpoint belongs to. It is the branch of the endpoint's host group.
+
+-  **Host Group** -- the group the endpoint is linked to.
+
+-  **Layouts** -- the layouts the endpoint is shown on in the <cmd text="Map"/> section.
+
+-  **IP Address** and **Version** -- not filled in for endpoints, since there is no Gizmo Client on them.
+
+-  **Controller** -- the controller linked to the endpoint.
+
+Above the list are the **Branch**, **Host Group** and **Layout** filters. The **Number**, **Name** and **Slots** columns can be sorted by clicking their headers.
+
 ## Actions
 
--  **Edit** -- opens the [edit card](./terminal-card.md) of the selected endpoint.
+-  **Edit** -- opens the [edit card](./terminal-card.md) of the selected endpoint. If several endpoints are selected, it opens the **Edit hosts** dialog, where you set the **Branch**, **Host Group** and layouts for all of them at once. You can also open an endpoint's card by double-clicking it.
 
 -  **Delete** -- deletes the selected endpoints.
 
--  **Create Endpoint** -- creates a new endpoint.
+-  **Create endpoint** -- creates a new endpoint.
+
+The buttons require the **Hosts -> Edit**, **Hosts -> Delete** and **Hosts -> Create** operator permissions. Without them, the buttons are inactive. See [Permissions](./../../../../configure/operators-and-permissions/permissions/_index.md).

@@ -9,15 +9,19 @@ Use this tab to see at a glance what is already taken in the room and to make a 
 
 ## Creating a reservation
 
-The <cmd text="Create Reservation"/> button is in the top right corner and offers two options:
+The <cmd text="Create reservation"/> button is in the top right corner and offers two options:
 
--  **With Payment** -- the reservation is made together with taking the payment;
+-  **With offer** -- the reservation is made together with taking the payment;
 
--  **Without Payment** -- the reservation is made without money, and the guest pays later.
+-  **Without offer** -- the reservation is made without money.
 
-> [!IMPORTANT]
-> 
-> Both options open the same [reservation form](./reservation-card.md). They differ only in whether the payment is taken when the reservation is made.
+Both options open the same [reservation form](./reservation-card.md). After <cmd text="Continue"/> the paths differ:
+
+-  **With offer** -- the **Offers** step opens: select one of the offers calculated for the reservation (with **Total**, **Discount**, **Fee** and **Minimal payment**). Then comes the reservation summary, and after it the payment in the POS.
+
+-  **Without offer** -- the reservation summary opens right away; the reservation is created when you save it.
+
+The button is visible only with the **Reservations -> Create** permission. The choice between the two options appears only with the **Reservations -> Create reservations without payments** permission; without it, the button opens the **With offer** form directly.
 
 ## Filters
 
@@ -27,11 +31,17 @@ They are in the bar above the calendar and work together: if you set several, th
 
 -  **Branch** -- leaves the hosts of the selected branch.
 
--  **Host Group** -- leaves the hosts of the selected [host group](./../stations/station-groups/_index.md).
+-  **Host group** -- leaves the hosts of the selected [host group](./../stations/station-groups/_index.md).
 
 -  **User** -- leaves the reservations of the selected guest.
 
-All the conditions you set are cleared with the <cmd text="Clear All"/> link. The help icon is in the right corner of the bar.
+All the conditions you set are cleared with the <cmd text="Clear all"/> link.
+
+The help icon in the right corner of the bar opens the legend of the reservation colors:
+
+-  **Booking statuses** -- **Waiting**, **On going**, **Active**;
+
+-  **Payment statuses** -- **Unpaid**, **Paid**, **Without payment**.
 
 ## Calendar grid
 
@@ -42,3 +52,17 @@ The grid header has two rows: the top one shows dates, the bottom one shows half
 > [!NOTE]
 > 
 > You can scroll the grid with the mouse (hold the left button on an empty area of the grid and drag it left or right) or with the slider under the reservation grid.
+
+## Reservation menu
+
+Right-click a reservation in the grid to open its menu. Only the items that apply to the reservation's current state are available.
+
+-  **Edit** -- opens the reservation card: booking details, owner details, hosts with their status, the **Policy** block (when the reservation expires without a login, the cancellation grace period, the refund on cancellation), the PIN and the note, and **Payment details**. The <cmd text="Release all"/> button frees all the reservation's hosts.
+
+-  **Payment** -- goes to paying an unpaid or partially paid reservation in the POS.
+
+-  **Move** -- moves the reservation from the selected host to another one.
+
+-  **Cancel** -- cancels a reservation that has not started yet and is in the **Waiting** status.
+
+-  **Release** -- frees the host of a reservation that has already started (**Waiting** or **Active**).

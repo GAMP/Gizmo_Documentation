@@ -27,14 +27,14 @@ If several operators open the same PC at the same time, they connect to the same
 -  **The host name is set.** Open **Settings -> Server -> Network** and fill in **Host name** -- the server's IP or DNS name. The client PC connects to the server at this name, and the remote access page in your browser connects to it too, so both must be able to reach it. If the field is empty, `gizmo.local` is used. More in [Network](./../../../configure/server/network.md).
 -  **The host name is not `localhost` or `127.0.0.1`.** A session cannot be created for a loopback address.
 -  **The operator has permissions** in the **Management** category of the permission set:
-   -  **View Remote Control** -- for the **View** command and the **Screenshot** button in [Monitoring](./../monitoring.md);
-   -  **Remote Control** -- for the **Remote control** command and the **Remote Control** button in Monitoring.
+   -  **Remote control view** -- for the **View** command and the **Screenshot** button in [Monitoring](./../monitoring.md);
+   -  **Remote control** -- for the **Remote control** command and the **Remote Control** button in Monitoring.
 
-   The buttons in the remote access window that change the PC state also depend on permissions: **Maintenance Management** -- admin mode, **Security** -- security, **Input Lock** -- mouse and keyboard, **Restart Client Module** -- restarting the client. Without a permission, its button is hidden. See [Permission card](./../../../configure/operators-and-permissions/permissions/permission-card.md).
+   The buttons in the remote access window that change the PC state also depend on permissions: **Manage maintenance** -- admin mode, **Security** -- security, **Input lock** -- mouse and keyboard, **Restart client module** -- restarting the client. Without a permission, its button is hidden. The **Turn off host** and **Restart host** buttons do not depend on permissions and are available while the PC is connected. See [Permission card](./../../../configure/operators-and-permissions/permissions/permission-card.md).
 
 ## How to open remote access
 
-Select **one** connected PC and choose a command in the **Hosts** group:
+Select **one** connected PC and choose a command in the remote control group of the menu -- it has no header and comes after the **Hosts** group:
 
 -  <cmd text="Remote control"/> -- opens remote access in control mode;
 -  <cmd text="View"/> -- opens it in view mode.
@@ -50,7 +50,7 @@ In a browser, remote access opens in a new tab. In the [Manager desktop app](./.
 Above the PC screen there is a toolbar. On the left is the PC number and name, with an indicator showing whether the PC is connected to the server.
 
 -  **Turn off host** and **Restart host** -- turn off or restart the PC. The command is sent right away, without a confirmation.
--  **Turn on admin mode** / **Turn off admin mode** -- the same as **Enable Admin Mode** / **Disable Admin Mode** on the [Map](./_index.md).
+-  **Turn on admin mode** / **Turn off admin mode** -- the same as **Admin mode on** / **Admin mode off** on the [Map](./_index.md).
 -  **Turn on security** / **Turn off security** -- turns the security profiles on the PC on or off.
 -  **Restart Client** -- restarts Gizmo Client without restarting the PC.
 -  **Turn off mouse and keyboard** / **Turn on mouse and keyboard** -- locks or unlocks the keyboard and mouse connected to the PC.
@@ -80,7 +80,8 @@ While the connection is being set up, the status is shown over the screen: authe
 ## If remote access does not work
 
 -  **The commands are not available** -- check that exactly one PC is selected and that it is connected to the server.
--  **"Remote control not supported"** -- check the **Host name** in **Settings -> Server -> Network**: it must not be `localhost` or `127.0.0.1`. The same message appears if the Gizmo Client version on the PC does not support remote access -- [update the client](./../../../tutorials/operations/update-gizmo.md).
+-  **"Remote control not supported for loopback or localhost"** -- check the **Host name** in **Settings -> Server -> Network**: it must not be `localhost` or `127.0.0.1`.
+-  **"Remote control not supported"** -- the Gizmo Client version on the PC does not support remote access -- [update the client](./../../../tutorials/operations/update-gizmo.md).
 -  **"Remote control host is not connected"** -- the PC lost the connection to the server. See [Client PC connection issues](./../../../tutorials/client-shell/client-connection-troubleshooting.md).
 -  **The session is created but the picture does not appear** -- the client PC or your browser cannot reach the server at the **Host name**. Check that the name resolves on the client PC and on the PC where the Manager is open, and that Windows Firewall or an antivirus on the client PC or on the server is not blocking the connection.
 -  **The Manager is opened over HTTPS and the connection fails** -- open the Manager at the same address that is set in **Host name**, otherwise the browser may not accept the server certificate for the connection. See [SSL certificate](./../../../tutorials/client-shell/ssl-certificate.md).

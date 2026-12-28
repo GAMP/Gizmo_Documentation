@@ -66,7 +66,7 @@ The section opens with <cmd text="Fiscal Printer"/> in the left menu of the Comp
 
 -  **Total Await (seconds)** -- how long Companion waits for KKMServer to complete an operation: a payment, a report and so on. 180 by default.
 
--  **KkmServer restart mode** -- what Companion does when KKMServer does not respond:
+-  **KkmServer restart mode** -- what Companion does when it cannot connect to KKMServer. Companion restarts KKMServer once in the selected way and repeats the request:
    -  **No actions** -- nothing, the default;
    -  **Restart process** -- restarts the `KkmServer.exe` program;
    -  **Restart service** -- restarts the `KkmServer` Windows service.
@@ -95,7 +95,7 @@ The section opens with <cmd text="Receipt Printers"/> in the left menu of the Co
 
 ### Actions
 
--  <cmd text="Add printer"/> -- adds a row. The number is set to the largest existing number plus one.
+-  <cmd text="Add printer"/> -- adds a row. The number is set to the largest existing number plus one; in an empty list it is 1.
 
 -  Printer icon -- prints a test receipt on the printer selected in the row. You can check the printer before you save.
 

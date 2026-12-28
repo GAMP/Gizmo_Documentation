@@ -124,7 +124,7 @@ order: 1
 
 This mode is the better choice if you do not need to watch server errors and logs. We recommend it.
 
-You can install the service at any time in the configuration tool. To do this, run ConfigurationTool (on the server PC, at C:\\Program Files\\NETProjects\\Gizmo Server\\tools\\configuration) and go to **Manage Gizmo Service**.
+You can install the service at any time in the configuration tool. To do this, open the **Gizmo Server Configuration Wizard** shortcut on the server PC desktop and go to **Manage Gizmo Service**. Start the tool with this shortcut, not by running the file from its folder -- see [Configuration Tool](./configuration-tool.md).
 
 **IMAGE: the Manage Gizmo Service section of ConfigurationTool: install the service with the button, then start it**
 
@@ -143,7 +143,11 @@ You can install the service at any time in the configuration tool. To do this, r
 
 You can start the server as a console with the desktop shortcut or from C:\\Program Files\\NETProjects\\Gizmo Server on the server PC.
 
-Please use this mode if our support agent asks you to run the server in console mode.
+Only one copy of the server can run on a PC. If the server is installed as a service, stop the service first, otherwise the console does not start.
+
+The server works while the console window is open. To stop it, close the window.
+
+Please use this mode if our support agent asks you to run the server in console mode. How to save the log to a file -- see [Logs](./_index.md#logs).
 
 </tab>
 

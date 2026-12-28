@@ -51,8 +51,4 @@ The search button to the right of the status tabs opens the filters:
 
 ## Actions
 
-Row menu (appears on hover):
-
--  **Copy link** -- copies the link to the payment page so you can send it to the user. Unavailable if the payment has no link.
-
--  **Cancel payment** -- always unavailable in the current version.
+The row menu (appears on hover) has the **Copy link** item -- it copies the link to the payment page so you can send it to the user. Unavailable if the payment has no link.

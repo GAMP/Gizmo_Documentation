@@ -22,13 +22,13 @@ On top of the screensaver are the club logo, the PC number (if enabled) and a re
 
 Screensavers are set up in the skin profile, the **Screensavers** block, see [Skin profile card](./../../../configure/client/skins/skin-profile.md):
 
--  **Screensaver folder on the server** -- a folder on the Gizmo Server PC with images and videos. The files are copied to the gaming PCs when Gizmo Client starts. If Gizmo Server runs in Docker, use a subfolder under `/app/mount`. The field is required when screensavers are on. Enter the full path, for example `D:\Gizmo\Screensavers`, and the folder must exist on the server -- otherwise the profile is not saved.
+-  **Screensaver folder on the server** -- a folder on the Gizmo Server PC with images and videos. The files are copied to the gaming PCs when Gizmo Client connects to the server, including after a reconnection. If Gizmo Server runs in Docker, use a subfolder under `/app/mount`. The field is required when screensavers are on. Enter the full path, for example `D:\Gizmo\Screensavers` on a Windows server, and the folder must exist on the server -- otherwise the profile is not saved.
 -  **Rotate every [Seconds]** -- how many seconds each image is shown.
 -  **Media transition animation** -- the slide change effect.
 
 How the display works:
 
--  supported formats are JPG, PNG and BMP images and MP4, M4V, WMV, AVI, WEBM and MKV videos. Files in subfolders are included too;
+-  supported files are images with the `.jpg`, `.png` and `.bmp` extensions and videos with the `.mp4`, `.m4v`, `.wmv`, `.avi`, `.webm` and `.mkv` extensions. Save JPEG images with the `.jpg` extension. Files in subfolders are included too;
 -  the files are shown one by one in name order. To set the order, start the names with numbers: `01-tournament.jpg`, `02-promo.mp4`;
 -  an image stays on screen for the set number of seconds, a video plays in full;
 -  slides change by the server clock, so all club PCs with the same screensaver show the same slide at any moment.
@@ -69,7 +69,7 @@ While the profile is locked, the full screen shows **Enter your PIN to unlock**.
 These screens are turned on by the operator from Gizmo Manager, through the PC context menu on the [Map](./../../gizmo-manager/map/_index.md), the **System** section. They cover both the login screen and the guest interface.
 
 -  **Locked** -- the **Lock** command. The guest cannot use the PC until the operator selects **Unlock**.
--  **Out of Order** -- the **Out of Service** command. Marks the PC as broken so nobody sits down at it. Removed with the **In Service** command.
+-  **Out of Order** -- the **Out of order** command. Marks the PC as broken so nobody sits down at it. Removed with the **In order** command.
 
 ## Related pages
 

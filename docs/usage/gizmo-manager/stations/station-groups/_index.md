@@ -3,13 +3,13 @@ title: Host Groups
 order: 4
 ---
 
-**IMAGE: Host Groups tab in Gizmo Manager with the group list and the Name, Branch, Theme, App Group, Security Profile and Default Guest Group columns**
+**IMAGE: Host Groups tab in Gizmo Manager with the group list and the Name, Branch, Skin, Application Group, Security Profile and Default Guests Group columns**
 
 This section is where you create and manage host groups. These are groups of gaming stations that you can link tariffs (hourly rates), time products, security profiles and other settings to.
 
 > [!IMPORTANT]
 >
-> Every host must belong to a host group. Gizmo Client on a PC without a group will not connect to the server -- an error will appear on the screen.
+> The branch of a host is the branch of its host group. A PC that was added automatically when it first connected has no host group: assign one so that the group settings apply to it.
 
 ## Group list
 
@@ -17,18 +17,22 @@ This section is where you create and manage host groups. These are groups of gam
 
 -  **Branch** -- the branch the group is linked to.
 
--  **Theme** -- the client shell theme for the hosts in the group.
+-  **Skin** -- the client shell theme for the hosts in the group.
 
--  **App Group** -- the set of apps available on the hosts in the group.
+-  **Application Group** -- the set of apps available on the hosts in the group.
 
--  **Security Profile** -- the profile applied to the hosts in the group.
+-  **Security Profile** -- the profile applied to the PCs in the group.
 
--  **Default Guest Group** -- the user group for guest accounts.
+-  **Default Guests Group** -- the user group for guest accounts.
+
+Above the list is the **Branch** filter.
 
 ## Actions
 
--  **Edit** -- opens the [edit card](./station-group-card.md) of the selected group.
+-  Double-click a group to open its [edit card](./station-group-card.md).
 
--  **Delete** -- deletes the selected host groups.
+-  **Delete** -- deletes the selected host groups. After you confirm, the **Move host group hosts** dialog opens: choose the **Branch** and **Host Group** to move the hosts of the deleted groups to, then click <cmd text="Save"/>.
 
--  **Create Host Group** -- creates a new group and opens its edit card.
+-  **Create host group** -- creates a new group and opens its edit card.
+
+The tab requires the **Host groups -> Access** operator permission; creating and deleting require **Host groups -> Create** and **Host groups -> Delete**. See [Permissions](./../../../../configure/operators-and-permissions/permissions/_index.md).

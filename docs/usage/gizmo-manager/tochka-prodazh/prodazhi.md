@@ -7,19 +7,15 @@ searchPhrases:
   - Receipt
 ---
 
-The tab is for making sales. The screen has two parts: the product range, sorted by product group, on the left, and the cart of the current sale on the right. Above them is the sale mode switch.
+The tab is for making sales. The screen has two parts: the product range, sorted by product group, on the left, and the cart of the current sale on the right.
 
-## Sale mode
+If no user is selected, the sale is a guest sale: the items go to the guest's cart, the amount goes through the register but is not linked to a user account. If users are selected, the sale is made to them: the purchase goes into their history, can be paid from the deposit and counts toward discounts.
 
--  **Guests** -- a sale without a user account. The amount goes through the register but is not linked to a user.
-
--  **Members** -- a sale to a specific user. The purchase goes into their history, can be paid from the deposit and counts toward discounts.
-
-If the user is not in the system yet, you can create them from the same screen with the <cmd text="Create User"/> button.
+If the user is not in the system yet, you can create them from the same screen with the <cmd text="Create User"/> button. The button is visible only to an operator with permission to create users.
 
 ## User
 
-The block above the cart. In the **Search or Create User/Guest** field, you search for a user by username or phone number. Selected users are shown as tags with their balance and points, and on the right is a counter such as "1 of 1 selected". The **Deselect All** link clears the selection.
+The **Customer** block above the cart. In the **Search or create a user/guest** field, you search for a user by username or phone number. Selected users are shown as tags with their balance and points, and on the right is the counter of selected users. The **Deselect all** link clears the selection; if not all users are selected, the link is called **Select all**.
 
 > [!WARNING]
 >
@@ -29,48 +25,54 @@ The block above the cart. In the **Search or Create User/Guest** field, you sear
 
 -  **Product** -- the item name.
 
--  **Price** -- the unit price. An operator with the **Custom Price** permission can edit it right in the cart -- see [Permission card](./../../../configure/operators-and-permissions/permissions/permission-card.md).
+-  **Price** -- the unit price. An operator with the **Custom price** permission can edit it right in the cart -- see [Permission card](./../../../configure/operators-and-permissions/permissions/permission-card.md).
 
 -  **Quantity** -- the number of units.
 
 -  **Total** -- the line total.
 
-The product range on the left is sorted into tabs: **All** holds the whole list, and the others match the product groups created in the [Shop](./../magazin/_index.md) section.
+The product range on the left is sorted into tabs: **All** holds the whole list, and the others match the product groups created in the [Shop](./../magazin/_index.md) section. Groups that do not fit on the row go to the **More** menu. The search button to the right of the tabs searches products in all groups. An operator with the **Stock level** permission also sees a button that hides or shows out-of-stock products.
 
 Below the cart:
 
--  The **Enter Promo Code** field and the <cmd text="Apply Promo Code"/> button.
+-  The **Enter a promocode** field and the <cmd text="Apply promocode"/> button.
 
--  Totals: **Subtotal**, **Discount**, **Reward** (how many points the purchase earns) and **Total**.
+-  Totals: **Subtotal**, **Discount**, **Award** (how many points the purchase earns) and **Total**.
 
--  <cmd text="Add Deposit"/> -- adds a deposit top-up line for the entered amount to the cart. The deposit is credited only after payment.
+-  <cmd text="Add deposit"/> -- adds a deposit top-up line for the entered amount to the cart. The deposit is credited only after payment. The button is visible only to an operator with the **Deposit** permission and is inactive if no user is selected or the sale is a guest sale.
 
--  <cmd text="Payment"/> -- goes to the payment screen.
+-  <cmd text="Payment"/> -- goes to the **Review and pay** screen.
 
 ## Payment screen
 
-**IMAGE: Payment screen with the payment type, the amount breakdown, payment methods and the Amount Received field**
+**IMAGE: Review and pay screen with the payment type, the amount breakdown, payment methods and the Received amount field**
 
--  **Payment Type** -- **One-Time Payment** or **Split** (splitting the amount into several payments).
+-  **Payment type** -- **Single** or **Split**.
 
--  **Left to Pay** and the amount breakdown: **Subtotal**, **Taxes**, **Fee**, **Discount**, **Total**.
+-  **Remaining to pay** and the amount breakdown: **Subtotal**, **Taxes**, **Fee**, **Discount**, **Total**.
 
--  Payment methods -- **Cash**, **Credit Card**, **Deposit**, **Pay Later** and any extra methods created in [Payment methods](./../../../configure/finance/paymet-methods/_index.md). After you select a method, fill in the **Amount Received** field.
+-  **Print Receipt** -- print a receipt for the payment.
 
--  <cmd text="Pay"/> -- makes the payment. After it, the "Payment completed successfully" confirmation appears.
+-  Payment methods -- **Cash**, **Credit Card**, **Deposit**, **Pay later** and any extra methods created in [Payment methods](./../../../configure/finance/paymet-methods/_index.md). After you select a method, fill in the **Received amount** field; if a minimum payment is set, it is shown next to the field label.
+
+-  Below the methods the **Received** amount is shown. For cash, the **Change due** line appears if the amount received is more than the amount to pay, and the **Due later** line shows the unpaid remainder in case of partial payment.
+
+-  <cmd text="Pay"/> -- makes the payment. After it, the "Payment was successful" confirmation appears.
+
+**Pay later** is available only to an operator with the **Pay later** permission. The method is inactive if the cart contains a deposit or a minimum payment is set. If the cart contains both products and a deposit, the screen shows the note "Partial payment is not available because the cart contains a deposit."
 
 > [!IMPORTANT]
 >
-> **Pay Later** does not take money: the amount goes to the user's deferred payments. The "Payment completed successfully" message confirms that the operation was recorded, not that money was received. Closing the payment screen with the cross cancels the checkout -- no payment is made.
+> **Pay later** does not take money: the amount goes to the user's deferred payments. The "Payment was successful" message confirms that the operation was recorded, not that money was received. Leaving the payment screen with the back button before paying cancels the checkout -- no payment is made. While a payment is being processed, the back button is hidden.
 
 ## How to make a sale
 
-1. Select the mode: **Guests** or **Members**. For **Members**, specify the user in the **Search or Create User/Guest** field.
+1. To sell to a user, specify them in the **Search or create a user/guest** field. For a guest sale, do not select a user.
 
 2. Fill the cart by selecting items on the left side of the screen.
 
 3. Check the cart contents and total.
 
-4. Click <cmd text="Payment"/>, select the payment type and method, and click <cmd text="Pay"/>.
+4. Click <cmd text="Payment"/>, select the payment method, and click <cmd text="Pay"/>.
 
-The completed sale appears on the **Payment Log** tab, and its amount goes into the shift summary in the [Reports](./../otchety/_index.md) section.
+The completed sale appears on the **Payment log** tab, and its amount goes into the shift summary in the [Reports](./../otchety/_index.md) section.

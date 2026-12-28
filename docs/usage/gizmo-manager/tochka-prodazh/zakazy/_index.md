@@ -8,9 +8,17 @@ searchPhrases:
 
 The tab holds the club's order log. Unlike the **Orders** section in the left menu, which shows orders in progress, this tab keeps the full history, including closed and voided orders.
 
+The tab opens in the **POS** section. Viewing it requires the **View all orders** permission -- see [Permission card](./../../../../configure/operators-and-permissions/permissions/permission-card.md).
+
+## Filters
+
+The search button opens the filters: **Branch**, **Date**, **Operator**, **User**, **Payment status**, **Host**, **Register**, **Shift Id**, **Order status**, **Delivery status** (**Undelivered**/**Delivered**) and **Voided** (**Yes**/**No**). <cmd text="Clear all"/> resets the filters.
+
 ## Order list
 
--  **Order Number** -- the order's sequence number.
+-  The first column is a colored marker of the order status. The legend is in the **Order statuses** hint in the column header: **New**, **Processing**, **Completed**, **Canceled**.
+
+-  **Order ID** -- the order's sequence number.
 
 -  **Date** -- the date and time the order was placed.
 
@@ -22,22 +30,24 @@ The tab holds the club's order log. Unlike the **Orders** section in the left me
 
 -  **Operator** -- the staff member who processed the order.
 
--  **Shift Number** -- the shift the order belongs to.
+-  **Shift number** -- the shift the order belongs to.
 
 -  **Register** -- the register where the payment was made.
 
--  **Payment Status** -- the payment state.
+-  **Payment status** -- the payment state.
 
--  **Delivery Status** -- the delivery state.
+-  **Delivery status** -- the delivery state.
 
 -  **Voided** -- marks a voided order.
 
--  **Left to Pay** -- the unpaid part of the amount.
+-  **Outstanding** -- the unpaid part of the amount.
 
 -  **Total** -- the full order amount.
+
+The row menu has the **Void** item -- it opens the [Void payment](./../void-payment.md) screen. The item is visible only with the **Void** permission and is unavailable for an order that is on hold, processing, canceled or already voided.
 
 Double-click a row to open the [Order card](./kartochka-zakaza.md). From the card you mark items as delivered -- see [Delivering order items](./delivery.md), and make a refund -- see [Void payment](./../void-payment.md).
 
 ## Related sections
 
-Orders are paid on the [Sales](./../prodazhi.md) tab. Summary data on orders for a period is available in the [Reports](./../../otchety/_index.md) section, on the **Order Log** and **Order Statistics** tabs.
+Orders are paid on the [Sales](./../prodazhi.md) tab. Summary data on orders for a period is available in the [Reports](./../../otchety/_index.md) section, in the **Orders Log** and **Orders Statistics** reports.

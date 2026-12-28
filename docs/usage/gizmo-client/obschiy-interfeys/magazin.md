@@ -9,7 +9,7 @@ On the Shop tab the guest orders products and time packages from their own PC: p
 
 The tab opens with the <cmd text="Shop"/> button on the top bar. It can be turned off in the skin profile, the **Shop page** block, see [Skin profile card](./../../../configure/client/skins/skin-profile.md). Then the tab disappears and the popular products block is removed from Home.
 
-The product range, prices and availability are set in Gizmo Manager, see [Products](./../../gizmo-manager/magazin/products/_index.md) and [Time Products](./../../../configure/finance/time-products/_index.md).
+The product range, prices and availability are set in Gizmo Manager, see [Products](./../../gizmo-manager/magazin/products/_index.md) and [Time offers](./../../../configure/finance/time-products/_index.md).
 
 ## Products
 
@@ -39,7 +39,7 @@ Clicking a card opens the product page with a detailed description and the **Rel
 
 On the right of the tab is the **My order** block:
 
--  the list of items with price and quantity. If a product can be paid with money **or** points, the item has a payment switch. The quantity of a time package is at most one. The trash icon removes an item, the <cmd text="Clear"/> button removes all items;
+-  the list of items with price and quantity. If a product can be paid with money **or** points, the item has a payment switch. The quantity of a time package is at most one. The trash icon removes an item, the <cmd text="Clear"/> button removes all items after the guest confirms it;
 -  **Order comments** -- wishes for the staff;
 -  the **Discount code** field and the <cmd text="Apply"/> button. The result is shown below the field: "Discount code applied", "Discount conditions not met" or "Discount code cannot be used". An applied code is removed with the trash button;
 -  **Subtotal** -- the order total in money and points;

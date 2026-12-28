@@ -12,7 +12,7 @@ The screen voids a paid order or a deposit top-up and, if needed, refunds the mo
 
 ## Where it opens
 
--  Voiding an order: the **Void** row menu item on the [Orders](./zakazy/_index.md) tab or in the user card, <cmd text="Actions"/> -> **Refund** in the [Order card](./zakazy/kartochka-zakaza.md), and canceling a paid reservation. Requires the **Void** permission. In the order card the item is unavailable if the order is on hold, processing, canceled, already voided or has several invoices.
+-  Voiding an order: the **Void** row menu item on the [Orders](./zakazy/_index.md) tab or in the user card, <cmd text="Actions"/> -> **Refund** in the [Order card](./zakazy/kartochka-zakaza.md), and canceling a paid reservation. Requires the **Void** permission. Additional permissions in the same group limit which invoices can be voided: **Void closed shift invoices**, **Void past day invoices**, **Void non owned invoices**, **Void used time invoices** and **Void non current branch invoices** -- see [Permission card](./../../../configure/operators-and-permissions/permissions/permission-card.md). In the order card the item is unavailable if the order is on hold, processing, canceled, already voided or has several invoices.
 
 -  Voiding a top-up: **Void** in the row menu on the [Deposits](./deposits.md) tab or in the user card, <cmd text="Actions"/> -> **Refund** in the deposit operation card. Requires the **Void deposit** permission. Available only for a top-up that has not been voided yet.
 

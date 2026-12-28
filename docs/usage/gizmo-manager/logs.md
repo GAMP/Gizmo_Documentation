@@ -17,7 +17,7 @@ The **Logs** section collects the logs of the Gizmo system:
 
 -  notifications about tasks run with a timer and a scenario, about script runs and more.
 
-The section opens from <cmd text="Logs"/> in the left menu.
+The section opens from <cmd text="Logs"/> in the left menu. It is visible to operators with the **Log -> Access** permission. Clearing the log requires the **Log -> Clear** permission -- see [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md).
 
 The screen has a filter bar at the top and the table of records below it.
 
@@ -25,17 +25,17 @@ The screen has a filter bar at the top and the table of records below it.
 
 Each row is one log record.
 
--  **Id** -- the record number. Records are numbered in ascending order, and the latest is shown first in the list.
+-  **Id** -- the record number. Records are sorted by Id in descending order: the newest are at the top of the list.
 
 -  **Message** -- the text of the record: what exactly happened, a short description of the error.
 
 -  **Category** -- which part of the system the record belongs to.
 
--  **Module Type** -- which program made the record: the service, the manager, the client or the web manager.
+-  **Module type** -- which program made the record: the service, the manager, the client or the web manager.
 
--  **Version** -- the version of the program that made the record.
+-  **Module version** -- the version of the program that made the record.
 
--  **Host Name** -- the host the event is linked to.
+-  **Host name** -- the host the event is linked to.
 
 -  **Time** -- when the record appeared in the log.
 
@@ -43,15 +43,29 @@ Records are shown 50 per page. Use the "\< >" arrows in the bottom right corner 
 
 While the page is open, new records do not appear live. To show new records in the log, click <cmd text="Refresh"/> in the top right corner.
 
+## Record actions
+
+Right-click a record to open its context menu:
+
+-  **Open** -- opens the record card with the full text, including the exception (**Exception**) if there is one. The card also opens when you double-click the record.
+
+-  **Reset** -- resets all filters.
+
+-  **Copy** -- copies the record (Id, message, time, category, host and module data) to the clipboard.
+
+-  **Clear All** -- deletes all records from the log. Requires the **Log -> Clear** permission.
+
+> [!WARNING]
+>
+> **Clear All** deletes the records right away, without confirmation. They cannot be restored.
+
 ## Filters
 
 The filters are in the bar above the table and work together: if you set several, only the records that match all the conditions remain.
 
 ### Module Type
 
-Leaves only the records from the selected part of the system.
-
--  **All** -- no filtering by part of the system.
+Leaves only the records from the selected parts of the system. Select the ones you need in the list -- you can select several. By default all are selected, and the filter shows **All**.
 
 -  **Service** -- Gizmo Server, that is, the server service itself.
 
@@ -63,9 +77,7 @@ Leaves only the records from the selected part of the system.
 
 ### Message Type
 
-Leaves the records of the selected severity. The available filters are:
-
--  **All**
+Leaves the records of the selected severity. You can select several types; by default all are selected:
 
 -  **Information**
 
@@ -77,9 +89,17 @@ Leaves the records of the selected severity. The available filters are:
 
 ### Message
 
-Searches the records by text. Enter a word or part of it in the field, keep the **Contains** condition and click <cmd text="Apply"/>.
+Searches the records by text. Select the condition, enter a word or part of it in the field and click <cmd text="Apply"/>. The conditions are:
 
-The search runs on the **Message** column -- the same text you see in the table.
+-  **Contains** -- the text contains the entered fragment;
+
+-  **Is Equal To** -- the text matches the entered value exactly;
+
+-  **Starts With** / **Ends With** -- the text starts or ends with the entered fragment;
+
+-  **Is Empty** / **Is Not Empty** -- the record has no text or has any text.
+
+The search runs on the **Message** column -- the same text you see in the table. Letter case does not matter.
 
 ### Date
 
@@ -87,11 +107,11 @@ Limits the records by time. The period is set on the left, and two calendars wit
 
 -  **Custom** -- any range: select the start and end dates in the calendars, and set the time if needed.
 
--  **Greater Than** -- everything after the specified moment.
+-  **Is Greater Than** -- everything after the specified moment.
 
--  **Less Than** -- everything before the specified moment.
+-  **Is Less Than** -- everything before the specified moment.
 
--  **Last Day**, **Last Week**, **Last Month**, **Last Year** -- preset periods counted back from now.
+-  **Daily**, **Weekly**, **Monthly**, **Yearly** -- the previous full period, taking into account the business day start set for the club: **Daily** -- the previous business day, **Weekly** -- the previous week from the first day of the business week, **Monthly** -- the previous calendar month, **Yearly** -- the previous calendar year.
 
 The selected period applies when you click <cmd text="Apply"/> and is discarded with <cmd text="Cancel"/>.
 

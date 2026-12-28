@@ -31,4 +31,4 @@ On the right is the item list:
 >
 > A bundle counts as delivered only if all its items are delivered in full. If at least one bundle item is not fully delivered, the bundle counts as undelivered.
 
-The delivery status is shown in the [Orders](./_index.md) log, in the **Delivery Status** column.
+The delivery status is shown in the [Orders](./_index.md) log, in the **Delivery status** column.

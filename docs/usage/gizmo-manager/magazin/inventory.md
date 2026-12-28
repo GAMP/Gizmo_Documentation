@@ -81,7 +81,7 @@ Then press <cmd text="Continue"/> and fill in the form:
 
    -  **Total** -- **Quantity** × **Cost**.
 
--  **Additional details** -- **Notes** and **Documents** (attach files, for example a delivery note; files are added one at a time).
+-  **Additional details** -- **Notes** and **Documents** (attach files, for example a delivery note; files are added one at a time, up to 10 MB each).
 
 -  The summary block shows the **Total** of the operation and the number of items.
 
@@ -151,7 +151,9 @@ Double-clicking a row opens a read-only page with the same blocks as the form:
 
 ## Permissions
 
-The tab is shown if the operator has at least one of the **Inbound**, **Transfer** or **Adjustment** permissions. See [Permissions](./../../../configure/operators-and-permissions/permissions/_index.md).
+The tab is shown if the operator has at least one of the **Inbound**, **Transfer** or **Adjustment** permissions.
+
+In the form, the **Branch** field of the **Inbound**, **Source** and **Destination** blocks can be changed only with the *... global* permission for this operation type (**Inbound global**, **Transfer global**, **Adjustment global**), and the **Stock** field -- only with the *... branch* permission (**Inbound branch**, **Transfer branch**, **Adjustment branch**); otherwise the operator's current branch and warehouse are used. See [Permissions](./../../../configure/operators-and-permissions/permissions/_index.md).
 
 ## Related pages
 

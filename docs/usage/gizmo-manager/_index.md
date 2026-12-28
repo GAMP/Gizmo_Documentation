@@ -15,7 +15,7 @@ The app opens in a browser at the server address. The interface is the same on e
 
 An operator's work in Manager comes down to a few everyday tasks:
 
-- **Run the floor** -- log guests in, watch host occupancy and time on the [Map](./map/_index.md), add guests to the waiting line in [Queues](./ochered.md) when no hosts are left, and make [reservations](./../../configure/policies/reservations.md) for customers.
+- **Run the floor** -- log guests in, watch host occupancy and time on the [Map](./map/_index.md), add guests to the [Queue](./ochered.md) when no hosts are left, and make [reservations](./reservations/_index.md) for customers.
 - **Sell products and services** -- sell time and products at the [POS](./tochka-prodazh/_index.md), take payments and manage deposits.
 - **Configure the club** -- set up computers and endpoints in [Hosts](./stations/_index.md), manage the product range in the [Shop](./magazin/_index.md), and run promotions and discounts in [Marketing](./marketing/_index.md).
 - **Build and collect reports** -- analyze data in [Reports](./otchety/_index.md), track errors in [Logs](./logs.md), and keep stock records in [Warehouses](./magazin/warehouses.md).

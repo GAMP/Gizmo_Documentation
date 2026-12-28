@@ -5,7 +5,9 @@ order: 1
 
 The card holds all the rules of one user group: what its members are allowed to do, how they can pay for time, which hosts they can access and which discount applies to them.
 
-The card opens when you double-click a row in the [group list](./_index.md), and the <cmd text="Create Group" /> button opens an empty form. The screen has two columns.
+The card opens when you double-click a row in the [group list](./_index.md), and the <cmd text="Create group" /> button opens an empty form. The screen has two columns.
+
+In the top right corner of an existing group is the <cmd text="Set as default group" /> button: new accounts will go to this group. The button is not shown for the current default group and for groups used for **Guests only**, and requires the **User group -> Edit** permission. At the bottom of the card is the <cmd text="Delete" /> button; it is not shown for the default group.
 
 ## Name
 
@@ -13,73 +15,84 @@ The first block of the left column. It has a single **Name** field -- the group 
 
 ## Overrides
 
-Three separate checkboxes in the left column. Each lets the group override a setting made at the host level.
+Three separate checkboxes in the left column. Each lets the group override a setting made at the host level. When a checkbox is on, a field for the value appears under it.
 
-- **App Group Override** -- the group members get their own [app group](./../../stations/gruppy-prilozheniy/_index.md) instead of the one set for the host group.
-- **Security Profile Override** -- the members get their own [security profile](./../../stations/profili-bezopasnosti/_index.md).
-- **Age Rating Override** -- the members get their own age restriction.
+- **App group override** -- the group members get their own [app group](./../../stations/gruppy-prilozheniy/_index.md) instead of the one set for the host group. The group is selected in the **App group** field.
+- **Security profile override** -- the members get their own [security profile](./../../stations/profili-bezopasnosti/_index.md), selected in the **Security profile** field.
+- **Age rating override** -- the members get their own age restriction, set in the **Age rating** field.
 
 ## Required user information
 
-A block of the left column. It sets which details must be filled in the card of a group member. The pencil icon opens the **Manage Required User Information** window.
+A block of the left column. It sets which details must be filled in the card of a group member. The pencil icon opens the **Manage required user information** window.
 
-The window lists ten card fields, each with its own checkbox: **First Name**, **Last Name**, **Date of Birth**, **Email**, **Address**, **Phone**, **Mobile**, **Postal Code**, **Country**, **Gender**. The checked fields become required for the group members.
+The window lists ten card fields, each with its own checkbox: **First name**, **Last name**, **Birth date**, **Email**, **Address**, **Phone**, **Mobile**, **Postal code**, **Country**, **Sex**. The checked fields become required for the group members.
 
 The **Select All** link checks all fields at once, and to its right is a counter such as "0 of 10 selected". At the bottom of the window are the <cmd text="Cancel" /> and <cmd text="Save" /> buttons.
 
 ## Settings
 
-The bottom block of the left column. A table with two columns, **Feature** and **Enable**; each row is a separate switch.
+A block of the left column. A table with two columns, **Function** and **Enable**; each row is a separate switch.
 
-- **Personal Storage** -- the group members get a personal folder on the host whose files are kept between sessions.
-- **Login from Manager** -- the operator can log the member in on a host from Gizmo Manager.
-- **Login from Host** -- the member can log in by themselves from the client machine.
-- **User Logout Button** -- the client shell shows the member a logout button.
+- **Personal storage** -- the group members get a personal folder on the host whose files are kept between sessions.
+- **Login from manager** -- the operator can log the member in on a host from Gizmo Manager.
+- **Login from host** -- the member can log in by themselves from the client machine.
+- **Logout button from host** -- the client shell shows the member a logout button.
+
+For groups used for **Guests only**, the **Personal storage** and **Login from host** rows are not shown.
+
+## Availability
+
+The bottom block of the left column: "Choose the necessary products, time offers and bundles". It lists the club's products grouped by product group, with a search field and the **Collapse all** / **Expand all** link. The checked items are available to the group members.
 
 ## User category
 
-The first block of the right column. The **Used For** field sets who the group is for and takes one of three values:
+The first block of the right column. The **Used for** field sets who the group is for and takes one of three values:
 
-- **Registered Only** -- the group is for customers with an account;
-- **Registered and Guests** -- for both;
-- **Guests Only** -- for customers without their own account.
+- **Members only** -- the group is for customers with an account;
+- **Members & Guests** -- for both;
+- **Guests only** -- for customers without their own account.
 
 ## Discount group
 
-The second block of the right column. The **Discount Assignment** field links a discount group from the [Marketing](./../../marketing/_index.md) section to the group. The cross icon next to the field removes the link.
+The second block of the right column. The **Discount assignment** field links a discount group from the [Marketing](./../../marketing/_index.md) section to the group. The cross icon next to the field removes the link.
 
 ## Billing
 
-The third block of the right column. The **Allowed Time Sources** table with the **Enable** column sets how the group members can pay for time at a host.
+The third block of the right column. The **Allowed time sources** table with the **Enable** column sets how the group members can pay for time at a host.
 
-- **Time Product** -- time can be deducted from purchased time products.
+- **Time offer** -- time can be deducted from purchased time products.
 - **Deposits** -- money can be deducted from the deposit.
 
 If both switches are off, the group members have no way to pay for time.
 
 ## Credit
 
-The fourth block of the right column. It shows the current credit rule; with no credit, it shows "No Credit". The pencil icon opens the **Credit** window.
+The fourth block of the right column. It shows the current credit rule; with no credit, it shows "No credit". The pencil icon opens the **Credit** window.
 
-The window has two independent switches, each with the same three values.
+The window has two independent groups of radio buttons, each with the same three values.
 
-- **Allow Credit on Sale** -- whether you can sell to a group member on credit.
-- **Allow Credit Use** -- whether a member can spend the credit granted.
+- **Allow sales credit** -- whether you can sell products to a group member on credit.
+- **Allow time credit** -- whether a group member can play on credit, that is use time at a host and pay for it later.
 
-Values: **No Credit** -- no credit allowed; **Unlimited** -- no limit; **Limited** -- credit up to a set amount.
+Values: **No credit** -- no credit allowed; **Unlimited** -- no limit; **Limited** -- credit up to a set amount.
+
+-  **Limited credit total** -- the credit limit. The field appears when **Limited** is selected in either group.
+-  **Time credit active by default** -- the switch appears when time credit is allowed (**Unlimited** or **Limited**): time credit is on by default for the group members.
 
 At the bottom of the window are the <cmd text="Cancel" /> and <cmd text="Save" /> buttons.
 
 ## Loyalty
 
-The fifth block of the right column. It shows the linked loyalty program; with none, it shows "No Loyalty Program". The pencil icon opens the **Loyalty** window with three options:
+The fifth block of the right column. It shows the linked loyalty program; with none, it shows "No loyalty". The pencil icon opens the **Loyalty** window with three options:
 
-- **No Loyalty Program** -- group members do not earn points;
+- **No loyalty** -- group members do not earn points;
 - **Money** -- points are earned for money spent;
 - **Time** -- points are earned for time spent at a host.
+
+For **Money** and **Time**, set **Points** -- how many points are awarded -- and **For every** -- for what amount of money. For **Time** the **For every** field is fixed at 1 hour.
 
 At the bottom of the window are the <cmd text="Cancel" /> and <cmd text="Save" /> buttons.
 
 ## Access
 
-The bottom block of the right column. The **Host Group** table with the **Enable** column lists all the club's [host groups](./../../stations/station-groups/_index.md); the switch next to each one opens or closes access to its hosts for the group members.
+The bottom block of the right column. The **Host group** table with the **Enable** column lists all the club's [host groups](./../../stations/station-groups/_index.md); the switch next to each one opens or closes access to its hosts for the group members.

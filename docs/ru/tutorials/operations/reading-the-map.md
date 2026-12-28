@@ -72,7 +72,7 @@ order: 1
 
 Если в клубе один зал, достаточно одного слоя.
 
-Подробнее -- в статьях [«Слои карты»](./../../usage/gizmo-manager/stations/sloi-karty/_index.md) и [«Карточка редактирования слоя карты»](./../../usage/gizmo-manager/stations/sloi-karty/kartochka-redaktirovaniya-sloya-karty.md).
+Подробнее -- в статьях [«Слои карты»](./../../usage/gizmo-manager/stations/sloi-karty/_index.md) и [«Окно редактирования слоя карты»](./../../usage/gizmo-manager/stations/sloi-karty/kartochka-redaktirovaniya-sloya-karty.md).
 
 ## Шаг 2. Привяжите игровые места к слоям
 

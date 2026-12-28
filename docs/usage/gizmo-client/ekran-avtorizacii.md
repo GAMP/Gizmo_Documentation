@@ -41,7 +41,12 @@ You can replace the block's title and caption with your own text -- the **QR Cod
 
 ## The PC is reserved
 
-If the PC has a reservation, the screen shows the warning "This computer is reserved starting {time}." and the login form gets a **Reservation code** field. The reservation owner enters the reservation code along with the username and password.
+When the reservation on this PC is close, the screen shows the warning "This computer is reserved starting {time}." and the login form gets a **Reservation code** field. The warning appears when the notification time set in the reservation settings is reached, and changes when the login block time is reached:
+
+-  before the block time -- "If you log in now, your session will end automatically when the reservation begins.";
+-  after the block time -- "Only the reservation owner, or guests with the reservation code, can log in now."
+
+The reservation owner and the users already added to the reservation log in without the code. Other guests enter the reservation code along with the username and password: with the right code they log in and are added to the reservation.
 
 How to create a reservation and how many minutes before it starts to block login for other guests -- see [How to create a reservation](./../../tutorials/booking/create-booking.md).
 
@@ -49,14 +54,14 @@ How to create a reservation and how many minutes before it starts to block login
 
 If **Client Registration** is on in the shell settings, the link **Not a member? Sign up now** is shown above the login form. Sign-up goes like this:
 
-1. If the club has user agreements, the **Privacy Policy and Terms of Use** window opens. The guest reads the agreements and clicks <cmd text="Accept"/>. Without accepting the required agreements, sign-up does not continue.
-2. If **Registration Verification** is on, the **Choose a registration method** screen opens with the available verification methods -- by email, by phone or through an external service. The guest picks a method, enters their email or phone number, clicks <cmd text="Send code"/> and enters the code they received. Some methods ask the guest to confirm a request on their phone, make a call or scan a QR code instead of a code. If a method fails, the guest can choose another one.
+1. If the club has user agreements, each agreement opens in a separate **Privacy Policy and Terms of Use** window with the agreement name. The guest reads it, ticks "I have read and agree to the Privacy Policy and Terms of Use." and clicks <cmd text="Continue"/>. If the guest does not accept a required agreement, the shell returns to the login form.
+2. If **Registration Verification** is on, the **Choose a registration method** screen opens with the available verification methods -- by email, by phone or through an external service. The guest picks a method, enters their email or phone number, clicks <cmd text="Send code"/> and enters the code they received. Some methods ask the guest to confirm a request on their phone, make a call or scan a QR code instead of a code. If a method fails, the guest can choose another one. If verification is on but no method is available, the **Authorization Failed** screen opens right away.
 3. On the **Sign up** screen the guest fills in **Username**, **Password** and **Confirm your password**. The hint next to the password shows the password policy requirements. The form also asks for the fields marked as required in the default user group: first name, last name, date of birth, gender, phone, email, country, address, city, postal code. Address fields are shown on a separate second step.
 4. The guest clicks <cmd text="Sign up"/>. After a successful sign-up the shell returns to the login form, where the guest logs in with the new username and password.
 
 The **Already a member? Sign In** link returns to the login form at any step.
 
-Sign-up, verification and the password policy are set in [Shell](./../../configure/client/shell.md), the **User Registration** and **Password Policy** blocks. Required fields are set in the [user group card](./../gizmo-manager/users/user-groups/user-group-card.md).
+Sign-up, verification and the password policy are set in [Shell](./../../configure/client/shell.md), the **User Registration** and **Password protection** blocks. Required fields are set in the [user group card](./../gizmo-manager/users/user-groups/user-group-card.md).
 
 ## Password recovery
 
@@ -70,17 +75,17 @@ If **Password Recovery** is on in the shell settings, the **Forgot your password
 
 > [!WARNING]
 >
-> Sign-up with verification and password recovery only work if message sending is set up in the club: for email -- [Communication methods](./../../configure/server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../../configure/server/plugins/add-new-plugin.md).
+> Sign-up with verification and password recovery only work if message sending is set up in the club: for email -- [SMTP Settings](./../../configure/server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../../configure/server/plugins/add-new-plugin.md).
 
 ## What can happen right after login
 
-After the guest clicks <cmd text="Continue"/>, the shell may show one or more windows before the main interface opens:
+After the guest clicks <cmd text="Continue"/>, the shell may show one or more windows before the main interface opens, in this order:
 
+-  **Confirm reservation** -- if a reservation on this PC is close (its notification time has been reached). See [Reservation](./obschiy-interfeys/_index.md#reservation).
 -  **User agreement** -- the guest ticks "I have read and agree to the Privacy Policy and Terms of Use." and clicks <cmd text="Continue"/>. If the guest does not accept a required agreement, the shell ends their session. An agreement with the **Always Show** rule appears at every login. Details -- [User agreement](./../../tutorials/client-shell/user-agreement.md).
 -  **Change password** -- if the account needs a new password.
 -  **Profile completion** -- if fields required for the group are empty in the account.
 -  **Change username** -- if the username is shorter than 3 characters. The window can be postponed with <cmd text="Later"/>, but it appears again at the next login.
--  **Confirm reservation** -- if the PC is reserved by another guest and the reservation starts soon. To continue the session, the reservation code must be entered.
 
 ## Interface language
 

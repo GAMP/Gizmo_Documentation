@@ -72,7 +72,7 @@ A layout is a separate plan for a part of the club: a floor, a room or a zone. T
 
 If the club has one room, one layout is enough.
 
-For details, see [Layouts](./../../usage/gizmo-manager/stations/sloi-karty/_index.md) and [Layout card](./../../usage/gizmo-manager/stations/sloi-karty/kartochka-redaktirovaniya-sloya-karty.md).
+For details, see [Layouts](./../../usage/gizmo-manager/stations/sloi-karty/_index.md) and [Layout dialog](./../../usage/gizmo-manager/stations/sloi-karty/kartochka-redaktirovaniya-sloya-karty.md).
 
 ## Step 2. Assign gaming stations to layouts
 

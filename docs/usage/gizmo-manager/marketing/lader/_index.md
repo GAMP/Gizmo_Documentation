@@ -15,9 +15,9 @@ The ladder lets you set up the mechanics and rules by which users move from one 
 
 ## Ladder counting modes
 
-The ladder level is calculated in one of two modes: by points earned for achievements or by achievements earned.
+The ladder level is calculated in one of two modes: **Points** (by points earned for achievements) or **Requirements** (by achievements earned).
 
-### By points earned for achievements
+### Points mode
 
 In this mode, each [achievement](./../achievements/_index.md) is assigned points.
 
@@ -25,9 +25,9 @@ When the user gets an achievement, they are awarded the set number of points.
 
 For each ladder level you can set how many points a user must have to reach that level.
 
-### By achievements earned
+### Requirements mode
 
-In this mode, each ladder level has a list of achievements the user must have to reach that level.
+In this mode, each ladder level has a list of achievements and, for each achievement, the **Count** -- how many times the user must complete it within the qualification period to reach that level. No points are involved.
 
 ## Ladder settings
 

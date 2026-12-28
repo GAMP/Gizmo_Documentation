@@ -12,20 +12,25 @@ This section is where you link tasks to events on a gaming station. The screen i
 
 ## Events
 
--  **Computer Startup** -- the PC has started and connected to the server.
+-  **Startup** -- the PC has started and connected to the server.
 
--  **User Login** -- a user has logged in on the gaming station.
+-  **Login** -- a user has logged in on the gaming station.
 
--  **User Logout** -- the user session has ended.
+-  **Logout** -- the user session has ended.
 
--  **Computer Shutdown** -- the PC is shutting down.
+-  **Shutdown** -- the PC is shutting down.
 
 ## Assigning a task
 
 Each block has:
 
--  **Select Task** -- assigns one of the created [tasks](./zadachi.md) to the event.
+-  **Select task** -- assigns one of the created [tasks](./zadachi.md) to the event.
 
--  **Create New Task** -- opens task creation; after you save the task, it becomes available for assignment.
+-  **Create new task** -- opens task creation; after you save the task, select it in **Select task**.
 
-You can assign several tasks to one event.
+You can assign several tasks to one event. Change their order within a block by dragging. The menu of an assigned task has the **Edit** (opens the task card) and **Unlink** (removes the task from the event) commands.
+
+Apply your changes with the **Save** button on the save bar at the bottom of the screen. If you try to leave the page with unsaved changes, Manager asks whether to stay or leave.
+
+> [!NOTE]
+> The tab requires the **Client tasks -> Access** operator permission. See [Permissions](./../../../configure/operators-and-permissions/permissions/_index.md).

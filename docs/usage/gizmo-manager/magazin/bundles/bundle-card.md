@@ -53,11 +53,11 @@ The trash icon removes a product from the bundle.
 
 > [!NOTE]
 > 
-> The bundle **Price** in the **Pricing** block is recalculated automatically as the sum of the **Total** column every time you change the contents.
+> The bundle **Price** in the **Pricing** block cannot be edited directly: it is recalculated automatically as the sum of the **Total** column every time you change the contents. To change the bundle price, change **Cost** of the included products.
 
 ## Pricing
 
--  **Price** -- the sale price of the bundle (see the note above).
+-  **Price** -- the sale price of the bundle. Read-only, see the note above.
 
 -  **Option** -- the payment condition: **Or** or **And** together with **Points**.
 

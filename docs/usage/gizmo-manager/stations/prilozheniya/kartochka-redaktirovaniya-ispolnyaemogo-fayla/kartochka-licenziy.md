@@ -9,7 +9,7 @@ The card opens when you create a new license profile or edit an existing one. It
 
 > [!WARNING]
 >
-> The card does not open if the license plugin is not enabled on the server. Open <cmd text="Settings"/> -> <cmd text="Server"/> -> <cmd text="Plugins"/> and make sure the **BaseLmPlugin** plugin is enabled. If it is disabled, enable it, and then be sure to restart the server and Gizmo Manager.
+> The card does not open if the license plugin is not enabled on the server. Open <cmd text="Settings"/> -> <cmd text="Server"/> -> <cmd text="Plugins and Integrations"/> and make sure the **BaseLmPlugin** plugin is enabled. If it is disabled, enable it, and then be sure to restart the server and Gizmo Manager.
 
 When you create the card, choose the launcher the license is for. You cannot change the launcher after the profile is created -- you will need to create a new profile.
 
@@ -37,25 +37,29 @@ When you create the card, choose the launcher the license is for. You cannot cha
 
 Choose the type based on how the app stores its key or license data.
 
+The list also shows outdated plugins -- **Battle State (Experimental)**, **EA Origin** and **Minecraft**. They are marked with the **Deprecated** badge and cannot be selected.
+
 The license profile fields depend on the launcher. Here they are for Steam.
 
 -  **Name** -- the name of the license profile.
 
--  **End session when process tree exits** -- if this is on and a process is listed in **Ignored processes in tree** (for example, `cs2.exe`), the launcher closes automatically and the license is released when that process ends.
+The **License plugin options** block:
+
+-  **End session when process tree exits** -- if this is on and a process is listed in **Ignored processes in tree** (for example, `cs2.exe`), the launcher closes automatically and the license is released when that process ends. On by default.
 
 -  **Ignored processes in tree** -- processes whose exit closes the launcher and releases the license. Enter the exact process name, which you can check in Windows Task Manager. Separate several processes with `;`.
 
--  **Grace period after tree exit** -- how many seconds Gizmo waits after the user exits the game before it closes the launcher and releases the license.
+-  **Grace period after tree exit** -- how many seconds Gizmo waits after the user exits the game before it closes the launcher and releases the license. The default is 5 seconds.
 
--  **License Keys** -- the accounts for the license. Add them with the <cmd text="+ Add License Key"/> button:
+-  **License keys** -- the block with the accounts for the license. Add them with the <cmd text="+ Add license key"/> button:
 
    -  **Username** -- the account login.
 
    -  **Password** -- the account password.
 
-   -  **Account ID** -- the Steam account ID. It is no longer used, so you can leave the field empty.
+   -  **Account id** -- the Steam account ID. It is no longer used, so you can leave the field empty.
 
--  After you add a key, a row with it appears:
+-  After you add a key, a row with it appears in the table with the **License key**, **Host** and **Enable** columns:
 
    -  **Host** -- the PC this license can be tied to; it will then open only on that PC. If no PC is selected, the license is distributed dynamically between client PCs.
 

@@ -1,5 +1,5 @@
 ---
-title: Queues
+title: Queue
 order: 3.86
 searchPhrases:
   - Queue
@@ -8,11 +8,13 @@ searchPhrases:
 
 The section keeps the list of users waiting for a gaming station to become free. Use it when there are no free hosts: the administrator adds the user to the waiting line, and Gizmo calculates the expected time when the user can sit down.
 
-The section opens from <cmd text="Queue"/> in the left menu.
+The section opens from <cmd text="Queue"/> in the left menu. It is visible to operators with the **Waiting Lines -> Access** permission. Adding, moving and removing users requires the **Manage waiting lines** permission -- see [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md).
+
+The waiting line itself is set up in **Settings -> Policies -> Queue** -- see [Queue](./../../configure/policies/queue.md).
 
 ## Tabs
 
-Above the table are the tabs: **All** and one tab for each host group. They split the waiting line by type of gaming station: waiting for a specific zone is counted separately from waiting for any free host.
+Above the table are the tabs: **All** and one tab for each host group of the current branch that has a waiting line set up. They split the waiting line by type of gaming station: waiting for a specific zone is counted separately from waiting for any free host.
 
 ## Waiting users table
 
@@ -20,19 +22,35 @@ Above the table are the tabs: **All** and one tab for each host group. They spli
 
 -  **Username** -- the user in the line.
 
--  **User Group** -- the group the user belongs to. It defines the user's permissions and prices.
+-  **User group** -- the group the user belongs to. It defines the user's permissions and prices.
 
--  **Host Group** -- the gaming stations the user is waiting for.
+-  **Host group** -- the gaming stations the user is waiting for.
 
--  **Time in Queue** -- how long the user has been waiting.
+-  **Time in waiting line** -- how long the user has been waiting.
 
--  **Estimated Time** -- the expected moment when a suitable host becomes free.
+-  **Estimated time** -- the expected moment when a suitable host becomes free.
 
--  **Planned Host** -- the gaming station that will become free first.
+-  **Estimated host** -- the gaming station that will become free first.
+
+When the estimated host is known, the row shows the <cmd text="Login"/> button: it logs the user in to that host. The button is shown to operators with the **User -> Login users** permission.
+
+## Row actions
+
+Right-click a row to open its context menu:
+
+-  **Login to host** -- log the user in to a host. Requires the **User -> Login users** permission.
+
+-  **Move to top**, **Move up**, **Move down**, **Move to bottom** -- change the user's position in the line.
+
+-  **Remove from current** -- remove the user from the current waiting line. **Remove from all** -- remove the user from all waiting lines. Both actions ask for confirmation.
 
 ## Adding to the line
 
-Click <cmd text="Add to Queue"/> in the top right corner and select the user and a suitable [host group](./stations/station-groups/_index.md).
+Click <cmd text="Add to queue"/> in the top right corner. In the **Add to waiting line** window:
+
+1. In **Select a host group**, select a suitable [host group](./stations/station-groups/_index.md), or **All** if any host will do.
+2. Find the users with the search field and select them. You can add several users at once. Guests and users who are already logged in are not shown in the search.
+3. Click <cmd text="Continue"/>.
 
 > [!WARNING]
 > 

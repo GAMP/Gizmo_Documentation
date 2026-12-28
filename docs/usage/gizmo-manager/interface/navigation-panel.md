@@ -29,4 +29,8 @@ order: 4
 
 -  **Settings** -- the largest section. It holds parameters that are usually changed rarely, so set them up carefully right away to avoid coming back to them later.
 
--  **Orders** -- the list of orders from the client shell. From here the administrator manages orders: confirms, charges and delivers them.
+-  **Orders** -- the list of orders from the client shell. From here the administrator manages orders: confirms, charges and delivers them. This item is pinned to the bottom of the panel and shows the number of active orders.
+
+> [!NOTE]
+>
+> The operator sees only the sections allowed by their permissions and by the modules turned on for the club. For example, **Reservations** needs the reservations module and the **Reservations** permission, **Monitoring**, **Logs**, **Reports** and **Settings** need the permissions of the same name, **POS** and **Orders** need the sales module. See [Permission card](./../../../configure/operators-and-permissions/permissions/permission-card.md).

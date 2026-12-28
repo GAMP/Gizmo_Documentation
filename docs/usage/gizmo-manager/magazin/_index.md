@@ -15,7 +15,7 @@ The section opens from <cmd text="Shop"/> in the left menu.
 
 Product range:
 
--  [**Products**](./products/_index.md) -- the list of items available for sale. Each shows its name, barcode, status, reward, cost, price, type and group.
+-  [**Products**](./products/_index.md) -- the list of items available for sale. Each shows its name, barcode, status, award, price, type and group.
 
 -  [**Bundles**](./bundles/_index.md) -- items that combine several products and are sold as one.
 

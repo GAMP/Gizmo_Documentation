@@ -17,7 +17,7 @@ This page lists all the club's gaming stations and has tabs with their settings.
 
 -  [Layouts](./sloi-karty/_index.md) -- where stations are placed on the [club map](./../map/_index.md).
 
--  [Apps Groups](./gruppy-prilozheniy/_index.md) -- sets of apps assigned to host groups.
+-  [App Groups](./gruppy-prilozheniy/_index.md) -- sets of apps assigned to host groups.
 
 -  [Apps](./prilozheniya/_index.md) -- games and programs, their executables, licenses and deployments.
 
@@ -49,15 +49,17 @@ This is where the club manages its gaming floor. On this page you:
 
 ## What the page consists of
 
-**Tab bar** -- at the top, under the section name. Switches between the list of hosts and eleven groups of settings.
+**Tab bar** -- at the top, under the section name. It has eleven tabs: from **Computers** to **Task Activations**. An operator only sees the tabs their [permissions](./../../../configure/operators-and-permissions/permissions/_index.md) allow.
 
-**Create button** -- in the top right corner. Its label changes with the tab: on **Computers** it is <cmd text="Create Computer"/>, on **Endpoints** it is <cmd text="Create Endpoint"/>.
+**Create button** -- in the top right corner. Its label changes with the tab: on **Computers** it is <cmd text="Create computer"/>, on **Endpoints** it is <cmd text="Create endpoint"/>. On these two tabs, the button requires the **Hosts -> Create** permission.
 
 > [!NOTE]
 > 
-> A computer is added **automatically or by you**: when Gizmo Client connects to the server for the first time, the PC appears in the list.
+> A computer is added **automatically or by you**: when Gizmo Client connects to the server for the first time, the PC appears in the list. This works only if **Registered only** is turned off in <cmd text="Settings"/> -> <cmd text="Server"/> -> <cmd text="Network"/>, in the **Connection rules** block (see [Network](./../../../configure/server/network.md)). If it is turned on, a PC that is not in the list cannot connect: create its card manually and enter its MAC address.
+>
+> A PC added automatically has no host group. Assign one so that the group settings apply to the PC.
 
-**Action bar** -- above the list on the left. Shows how many hosts are selected and has the <cmd text="Edit"/> and <cmd text="Delete"/> buttons.
+**Action bar** -- above the list on the left. Shows how many hosts are selected and has the <cmd text="Edit"/> and <cmd text="Delete"/> buttons. They require the **Hosts -> Edit** and **Hosts -> Delete** permissions. If one host is selected, <cmd text="Edit"/> opens its card. If several are selected, it opens the **Edit hosts** dialog, where you set the **Branch**, **Host Group** and layouts for all of them at once.
 
 **Filters** -- above the list on the right: **Branch**, **Host Group**, **Layout**. They narrow the list down to the part of the floor you need.
 
@@ -67,9 +69,9 @@ This is where the club manages its gaming floor. On this page you:
 
 -  **Name** -- the host's name in the system.
 
--  **Hostname** -- the PC's network name.
+-  **Host Name** -- the PC's network name.
 
--  **Branch** -- the club the station belongs to.
+-  **Branch** -- the club the station belongs to. It is the branch of the station's host group.
 
 -  **Host Group** -- the group the host gets its tariffs and permissions from.
 
@@ -93,9 +95,9 @@ This is where the club manages its gaming floor. On this page you:
 > 
 > Important: endpoints and controllers are created **only manually**.
 
-Besides the hosts themselves and the settings sections, you can filter, group and search hosts by the criteria you need. Tips for working with the host list:
+Besides the hosts themselves and the settings sections, you can sort and filter hosts by the criteria you need. Tips for working with the host list:
 
-1. Click a column ("Number", "Name" and others) to group the host list by that column.
+1. Click the **Number**, **Name** or **Host Name** column header to sort the list by that column. Click again to reverse the order.
 
 2. Select hosts by checking the boxes next to them: this way you can edit several hosts at once -- for example, move them from one host group to another or delete them. The edit and delete buttons are above the main host list.
 

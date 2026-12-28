@@ -9,21 +9,28 @@ This page describes the ladder settings on the **Ladder** tab: the general param
 
 ## General settings
 
-- **System Status** (active/inactive) -- if the system is inactive, users' ladder levels are not calculated.
-- **Counting Mode** (points/requirements) -- the counting modes are described in detail on the main [Ladder](./_index.md) page. If the selected counting mode is not the current one, the <cmd text="Activate Mode" /> button becomes available.
-- **Qualification Period** -- the period over which the user's achievements are counted. The available values:
+- **Ladder system** (**Active**/**Inactive**) -- the switch that turns the ladder on and off. If the system is inactive, users' ladder levels are not calculated: achievement progress and point balances are kept, and users keep their current levels. Turning the system on or off asks for confirmation.
+- **Scoring mode** (**Points**/**Requirements**) -- the modes are described on the main [Ladder](./_index.md) page. The current mode is marked **Active**. If you select the other mode, you configure it without affecting the current one, and a button to activate it appears: <cmd text="Activate points mode" /> or <cmd text="Activate requirements mode" />. The button is available only when the configuration of the mode has no issues; otherwise the list of issues to resolve is shown. Activation asks for confirmation, and user levels are recalculated immediately under the new rules.
+
+  Typical issues that block activation:
+  - fewer than two levels;
+  - the same target user group is used by several levels;
+  - several levels have the same points threshold (Points mode);
+  - a level other than the entry level has no achievement requirements (Requirements mode);
+  - the range of an achievement is longer than the qualification period.
+- **Qualification period** -- the period over which the user's achievements are counted. The available values:
   - **Week**.
   - **Month**.
   - **Quarter**.
   - **Year**.
-- **Promote Only at Season End** (on/off) -- off by default, and the user's ladder level goes up right away. If you turn this parameter on, promotion happens at the end of the season: the benefits in the current period depend on the achievements of the previous period.
+- **Promote on season end only** (on/off) -- off by default: the user's ladder level goes up as soon as the user qualifies, and demotion still waits for the end of the season. If you turn this parameter on, all level changes happen at the end of the season: the benefits in the current period depend on the achievements of the previous period.
 
   > [!IMPORTANT]
   >
   > **Example 1.**
   >
   > Qualification period -- year.\
-  > Promote only at season end -- **off**.
+  > Promote on season end only -- **off**.
   >
   > The user got an achievement in 2025. In 2026 this achievement is not counted in the user's ladder level calculation.
   >
@@ -31,33 +38,34 @@ This page describes the ladder settings on the **Ladder** tab: the general param
   > **Example 2.**
   >
   > Qualification period -- year.\
-  > Promote only at season end -- **on**.
+  > Promote on season end only -- **on**.
   >
   > The user got an achievement in 2025. In 2025 this achievement is not counted in the user's ladder level calculation, but it is counted in the user's ladder level for 2026.
 
 ## Levels
 
-To create a level, click <cmd text="Add Level" />. The [Level card](./level-card/_index.md) opens.
+To create a level, click <cmd text="Add level" />. The [Level card](./level-card/_index.md) opens.
 
 Created levels are shown on the page as badges. A badge shows the level number, the level name and the level's user group -- the group users move to when they reach this level. The buttons to edit and delete the level are in the **"…"** menu on the right side of the badge.
 
 The set of extra level elements depends on the selected counting mode.
 
-### Counting mode -- by points earned for achievements
+### Points mode
 
-- **Points Threshold** -- the number of points the user needs to reach this ladder level.
+- **Points threshold** -- the number of points the user needs to reach this ladder level.
 
-### Counting mode -- by achievements earned
+### Requirements mode
 
-- **Requirements** -- the list of achievements the user needs to reach this ladder level.
-- **Move level button** -- to the left of the level number.
+- **Requirements to earn this level** -- the list of achievements the user needs to reach this ladder level.
+
+In this mode you change the order of levels by dragging a level by the handle to the left of its number (**Drag to reorder**). In Points mode the order of levels is set by their thresholds.
 
 ## Achievements
 
-The block is shown only in the counting mode by points earned for achievements.
+The **Achievements in this ladder** block is shown only in Points mode.
 
 The block has:
 
-- A filter for the displayed achievements (active only).
-- A search bar to find achievements and add them to the list.
-- The list of added achievements. A list row shows the achievement name, signal, calculation period and status (hidden, inactive), and the number of points awarded for this achievement -- you can edit it. The buttons to open the achievement card and to remove the achievement from the list are in the **"…"** menu on the right side of the row.
+- The **Show active only** filter.
+- The **Add achievements** field to find achievements and add them to the list.
+- The list of added achievements. A list row shows the achievement name, signal, range and status (hidden, inactive), and the number of points awarded for each completion of this achievement -- you can edit it. The **"…"** menu on the right side of the row has the <cmd text="View achievement" /> and <cmd text="Delete from ladder" /> items.

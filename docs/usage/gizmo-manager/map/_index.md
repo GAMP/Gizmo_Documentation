@@ -9,62 +9,77 @@ The section is for managing the club's gaming stations.
 
 The screen is a layout of the gaming room: each gaming station is a tile with its number and current state. Above the layout are the toolbar, the occupancy counters and the layout switcher.
 
-When you select one or several gaming stations, the following actions are available, grouped by category:
+When you select one or several gaming stations, the following actions are available, grouped by category. Some commands have keyboard shortcuts, they are shown next to the command.
 
 ### Users
 
-- **Log In** -- manually logs in a user account or a one-time guest account.
-- **Log Out** -- logs the user out.
+- **Login** (Ctrl+L) -- manually logs in a user account or a one-time guest account.
+- **Logout** (Ctrl+Alt+L) -- logs the user out.
 - **Move User** -- moves the user to another gaming station. When you click it, you are asked to select the gaming station the customer moves to. After the move, the station the user left runs the [logout action](./../../../configure/client/shell.md) -- the one set in the client shell settings.
+- **Guest login (multiple)** (Ctrl+G) -- logs a guest in on every selected gaming station at once, one guest per station. The guest gets the default guest group of the station's host group. If a station's host group has no default guest group, the login dialog opens so you can choose the group. Requires the **Login guests** permission.
 
 ### POS
 
-- **Sales** -- opens the sales window with this gaming station selected automatically if nobody is on it (a guest is created, and you can log them in). If a registered account is logged in on the PC, the sales window opens for that account.
-- **Deposit** -- tops up the deposit of the logged-in user. Not available if no customer is logged in on the PC.
+- **Sell** (Ctrl+S) -- opens the sales window. If nobody is on the gaming station, a guest is reserved for it, and you can log them in. If a registered account is logged in on the PC, the sales window opens for that account. The command also works when several gaming stations are selected.
+- **Deposit** (Ctrl+D) -- tops up the deposit of the logged-in user. Available when one gaming station is selected and a customer is logged in on it.
 
-#### Other Actions ->
+#### Other actions ->
 
-- **Close Balance** -- the system logs the customer out and automatically closes all their invoices and issues them for payment.
-- **Refund from Deposit** -- refunds money from the deposit. Available only if a customer is logged in on the PC.
-- **Billing Options**
+- **Close balance** (Ctrl+B) -- the system logs the customer out and automatically closes all their invoices and issues them for payment. Available when one gaming station is selected and a customer is logged in on it or a guest is reserved for it.
+- **Withdraw** (Ctrl+Alt+D) -- opens the [Withdraw](./../tochka-prodazh/withdraw.md) screen to pay money out of the user's deposit. Available when one gaming station is selected and a customer is logged in on it.
+- **Billing options** -- opens the **Billing Options** dialog for the logged-in user. In it you choose what can be used to pay for the user's time: **Time offer** and **Deposits**. By default the values come from the user's user group. Available when one gaming station is selected and a customer is logged in on it. Requires the **Modify user billing options** permission.
+- **Allow time credit** / **Disallow time credit** -- allows or forbids the logged-in user to use time credit. **Toggle time credit** appears if several users are logged in on the PC and credit is allowed for some of them and forbidden for others. The commands are shown only if the user's user group has a time credit limit, and require the **Allow time credit** permission.
 
-  > [!NOTE]
-  >
-  > This section is under development.
+If several users are logged in on the PC, Gizmo asks you to pick one for these commands.
 
 ### Hosts
 
-- **Shut Down** -- shuts the PC down if it is on.
-- **Turn On** -- sends a network request to turn the PC on if it is off.
-- **Restart** -- restarts the PC if it is on.
-- **Restart Shell** -- restarts the Gizmo Client shell without restarting the client PC itself.
-- **Remote control** -- opens the remote access page for this PC in control mode. Its interface is described in [Remote access](./remote-access.md).
-- **View** -- opens the remote access page in view mode. You can switch between control and view modes with a button in the remote access interface. View mode prevents you from accidentally taking over the cursor or keyboard input, so you do not get in the user's way.
+- **Turn off** (Ctrl+Alt+O) -- turns the gaming station off. For a PC, the command is sent to the PC if it is connected to the server. For an endpoint, Gizmo Server runs the power off batch script with the endpoint's number.
+- **Turn on** (Ctrl+O) -- turns the gaming station on. For a PC that is not connected, Gizmo Server sends a Wake On LAN request, and the connected Companion devices send it too. For an endpoint, Gizmo Server runs the power on batch script with the endpoint's number. Turning on endpoints requires the **Turn on endpoints** permission.
+- **Restart** (Ctrl+R) -- restarts the PC if it is on.
+- **Shell ->** -- a submenu, see below.
+- **Restart shell** -- restarts the Gizmo Client shell without restarting the client PC itself. Requires the **Restart client module** permission.
+- **System ->** -- a submenu, see below.
+
+If a user is logged in on the PC, **Turn off**, **Restart** and **Restart shell** first ask what to do with the session: <cmd text="Cancel"/>, <cmd text="Proceed Without Logging Out"/> or <cmd text="Logout and Proceed"/>. **Turn off** also asks you to confirm that the connection to the PC will be lost.
 
 > [!NOTE]
 >
-> The **Turn On** command uses Wake On LAN and does not work if Wake On LAN is not set up on the client PC itself -- see [How to turn on, restart and shut down PCs remotely](./../../../tutorials/hosts-operations/power-management.md).
+> For a PC, the **Turn on** command uses Wake On LAN and does not work if Wake On LAN is not set up on the client PC itself -- see [How to turn on, restart and shut down PCs remotely](./../../../tutorials/hosts-operations/power-management.md).
 
 #### Shell ->
 
-- **Enable Admin Mode** -- puts the PC into full access mode, removes all security and minimizes the client shell, giving access to the operating system.
-- **Disable Admin Mode** -- takes the PC out of full access mode.
+- **Admin mode on** -- puts the PC into full access mode, removes all security and minimizes the client shell, giving access to the operating system.
+- **Admin mode off** -- takes the PC out of full access mode.
+
+Both commands require the **Manage maintenance** permission.
 
 #### System ->
 
 - **Lock** -- locks the PC. If the shell is open at that moment, its interface is covered with the "Locked" message. If admin mode is on and the shell is minimized, keyboard and mouse input on this PC is blocked.
 - **Unlock** -- removes the lock.
-- **In Service** -- takes the PC out of out-of-service mode.
-- **Out of Service** -- puts the PC into out-of-service mode. Technically nothing changes on the PC in this mode, but if the shell is open, its interface is covered and the customer sees the "Out of order" message.
-- **Enable Security** -- turns on the security profiles on the PC if they are off.
-- **Disable Security** -- turns off the security profiles on the PC if they are on.
+- **In order** -- takes the PC out of out-of-order mode.
+- **Out of order** -- puts the PC into out-of-order mode. Technically nothing changes on the PC in this mode, but if the shell is open, its interface is covered and the customer sees the "Out of order" message.
+- **Security enable** -- turns on the security profiles on the PC if they are off.
+- **Security disable** -- turns off the security profiles on the PC if they are on.
+
+**Lock** and **Unlock** require the **Input lock** permission, **Security enable** and **Security disable** -- the **Security** permission.
+
+### Remote control
+
+A separate group without a header:
+
+- **Remote control** -- opens the remote access page for this PC in control mode. Its interface is described in [Remote access](./remote-access.md). Requires the **Remote control** permission.
+- **View** -- opens the remote access page in view mode. You can switch between control and view modes with a button in the remote access interface. View mode prevents you from accidentally taking over the cursor or keyboard input, so you do not get in the user's way. Requires the **Remote control view** permission.
 
 ### Assets
+
+The **Assets ->** submenu:
 
 - **Check in** -- takes back the assets issued to the user at the selected gaming station.
 - **Check out** -- issues assets to the user at the selected gaming station.
 
-The last menu item, **User Card**, opens the card of the customer logged in on the PC. It is available if someone is logged in on the PC.
+The last menu item, **View user**, opens the card of the customer logged in on the PC. It is available if one gaming station is selected and someone is logged in on it.
 
 > [!NOTE]
 >
@@ -76,9 +91,11 @@ The last menu item, **User Card**, opens the card of the customer logged in on t
 - The status of all gaming stations:
   - **Total** -- how many gaming stations are available to the operator in total.
   - **Available** -- how many gaming stations are free for login.
-  - **In Use** -- how many gaming stations are taken by customers right now.
-  - **Free Soon** -- how many gaming stations will become free within 5 minutes.
+  - **Busy** -- how many gaming stations are taken by customers right now.
+  - **Available soon** -- how many gaming stations will become free within 5 minutes: every user on them has 5 minutes or less left.
 - An info button that explains all the statuses and icons on the club map.
 - The **Reset** button, available only when the map lock is off. When available, it returns all gaming stations to their original positions on the map.
 - **Map lock** -- on by default. If you switch it off, the map is unlocked. In this mode you can move gaming stations around the map. After moving them, switch the lock back on.
-- **Map view switcher** -- by default the map is in graphic mode, where gaming stations are placed on a free-form map and can be moved around it. You can switch to list mode -- then all gaming stations are shown as a list filtered by the selected filter.
+- **Map view switcher** -- by default the map is in graphic mode, where gaming stations are placed on a free-form map and can be moved around it. You can switch to list mode -- then all gaming stations are shown as a table filtered by the selected filter. The table columns: **Number**, **Name**, **Group**, **User**, **Session**, **Time**, **Balance**, **Usage**, **Next reservation**, **Conditions**.
+
+The **Reset** button and the map lock are shown only in graphic mode and only to operators with the **Edit** permission in the **Host layouts** category.

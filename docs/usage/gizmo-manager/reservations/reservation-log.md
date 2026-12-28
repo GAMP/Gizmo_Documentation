@@ -11,19 +11,19 @@ Use this tab to review the history: find a specific guest's reservation, see whe
 
 They are in the bar above the list and work together: if you set several, only the reservations that match all the conditions remain.
 
--  **Period** -- the time range for which reservations are shown. **Custom** is selected by default.
+-  **Period** -- the first filter in the bar, without a name: the time range for which reservations are shown. The button shows the selected type of range, for example **Custom**.
 
 -  **Branch** -- reservations of the hosts of the selected branch.
 
--  **Host Group** -- reservations of the hosts of the selected [host group](./../stations/station-groups/_index.md).
+-  **Host group** -- reservations of the hosts of the selected [host group](./../stations/station-groups/_index.md).
 
 -  **User** -- reservations of the selected guest.
 
--  **Reservation Status** -- the state of the reservation. The current value is shown next to the filter name; **All** removes the limit.
+-  **Booking status** -- the state of the reservation. Several values can be checked at once: **Waiting**, **Active**, **Canceled**, **Expired**, **Completed**, **Released**.
 
--  **Payment Status** -- the payment state. The current value is shown next to the filter name; **All** removes the limit.
+-  **Payment status** -- the payment state. Several values can be checked at once: **Without payment**, **Unpaid**, **Paid**.
 
-All the conditions you set are cleared with the <cmd text="Clear All"/> link.
+All the conditions you set are cleared with the <cmd text="Clear all"/> link.
 
 ## Reservation list
 
@@ -31,9 +31,9 @@ Each row is one reservation.
 
 -  **ID** -- the reservation number.
 
--  **Start Date** -- the date and time from which the host is reserved.
+-  **Start date** -- the date and time from which the host is reserved.
 
--  **End Date** -- the date and time until which the host is reserved.
+-  **End date** -- the date and time until which the host is reserved.
 
 -  **Hosts** -- how many hosts the reservation includes.
 
@@ -43,6 +43,6 @@ Each row is one reservation.
 
 -  **PIN** -- the reservation code, created together with the reservation. The reservation owner does not need the PIN, but a guest who sits at a host from someone else's reservation, for example the owner's friend, must enter it. See [Reserving gaming stations](./../../../articles/booking.md).
 
--  **Reservation Status** -- the state of the reservation, shown as a colored label. For example, "Expired" for a reservation whose time has passed.
+-  **Booking status** -- the state of the reservation, shown as a colored label. For example, "Expired" for a reservation whose time has passed.
 
--  **Payment Status** -- the payment state, shown as a label with an icon. For example, "Without Payment" for a reservation made without taking money.
+-  **Payment status** -- the payment state, shown as a label with an icon. For example, "Without payment" for a reservation made without taking money.

@@ -35,6 +35,6 @@ From here the club manages its customer database. On this page you can:
 
 ## What the page consists of
 
-The section has four tabs: **Users**, **User Groups**, **Verification codes** and **Rewards**. **Users** opens first. An operator sees only the tabs their permissions allow.
+The section has four tabs: **Users**, **User Groups**, **Verification codes** and **Rewards**. **Users** opens first. The **Users**, **User Groups** and **Verification codes** tabs are visible to operators with the **User -> List**, **User group -> Access** and **User -> Access verification codes tab** permissions respectively.
 
 <view defs="hierarchy=none" display="List" />

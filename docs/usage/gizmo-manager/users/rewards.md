@@ -9,7 +9,7 @@ searchPhrases:
 
 The tab collects the rewards guests have won for completing [challenges](./../marketing/challenges/_index.md). Points are usually credited automatically, while products, time and rewards marked for manual handover wait here until the operator hands them over or declines them.
 
-The tab opens from <cmd text="Users" /> in the left menu, the **Rewards** tab. The tab has no separate operator permission.
+The tab opens from <cmd text="Users" /> in the left menu, the **Rewards** tab.
 
 **IMAGE: the Users -> Rewards tab with the list of rewards and the counters**
 

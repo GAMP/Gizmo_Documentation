@@ -38,6 +38,8 @@ An ad can have a button:
 -  <cmd text="Launch"/> -- launches a program;
 -  <cmd text="View details"/> -- opens the link from the ad.
 
+If the ad has a video, there is also a button with a video icon: it opens a window with the video.
+
 If there are no active ads, the block is not shown. The same block is on the Apps and Shop tabs.
 
 ## Popular products and apps

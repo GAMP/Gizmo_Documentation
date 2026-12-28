@@ -27,7 +27,7 @@ The interface language follows the Windows regional settings. The house icon in 
 
 ## Main menu
 
--  **Configuration wizard** -- connects the server to the database and to your Gizmo account. See [Gizmo Server setup wizard](./../../instalation/gizmo/self-hosted/gizmo-server/windows/setup-wizard.md).
+-  **Configuration wizard** -- connects the server to the database and to your Gizmo account and, at the last step, installs the Windows service. See [Gizmo Server setup wizard](./../../instalation/gizmo/self-hosted/gizmo-server/windows/setup-wizard.md).
 
 -  **Manage Gizmo Service** -- installs, starts, stops and removes the Gizmo Server Windows service.
 
@@ -59,9 +59,9 @@ The page installs Gizmo Server as a Windows service. How the service differs fro
 
 -  **Description** -- the service description. Cannot be changed.
 
--  **Path to executable** -- the path to `GizmoService.exe` in the server folder.
+-  **Path to executable** -- the path the service is registered with: `GizmoService.exe` in the working folder of the tool. When the tool is opened with the shortcut, this is the server folder; if it is started another way, the path is wrong.
 
--  **Startup type** -- how Windows starts the service. **Automatic** by default: the service starts with Windows, with a delay after system startup. Can be changed only before the service is installed.
+-  **Startup type** -- how Windows starts the service. **Automatic** by default: the service starts with Windows, with a delay after system startup. Use **Automatic** or **Manual**. Can be changed only before the service is installed.
 
 -  **Service Status** -- the current state of the service, for example **Running** or **Stopped**.
 
@@ -94,7 +94,7 @@ Clears the database, for example to start working with a clean database after te
    -  **DELETE FINANCIAL DATA** -- all financial transactions: deposits, payments and so on;
    -  **DELETE USERS** -- users and guests with all related data: statistics, ratings and so on;
    -  **DELETE HOSTS** -- hosts and all related data;
-   -  **DELETE OPERATORS** -- all operators; the default administrator account is created again;
+   -  **DELETE OPERATORS** -- all operators; the default administrator account is created again: username `Admin`, password `admin`, all permissions, linked to the first branch;
    -  **DELETE PRODUCTS** -- products and all related settings;
    -  **DELETE LOG** -- all log records.
 3. Click <cmd text="START"/> and confirm.
@@ -109,15 +109,17 @@ Users, hosts, operators and products can be selected only together with **DELETE
 
 Use it when no one can sign in to Gizmo Manager, for example the only administrator forgot the password.
 
-1. Click <cmd text="Continue"/> and select the operator in **Select Operator**.
+1. Select the operator in **Select Operator**.
 2. Click <cmd text="Continue"/>. The tool shows the message **The new password for ... is: admin**.
 3. Sign in to Gizmo Manager with the `admin` password and change it right away.
 
 If the operator was blocked or deleted, the tool also unblocks and restores the account.
 
+The <cmd text="Exit"/> button closes ConfigurationTool.
+
 ## Reset operator permissions
 
-Use it when an operator lost access to settings because of a wrong permission setup. Select the operator in **Select Operator** and click <cmd text="Continue"/>. The tool removes the permission set from the operator and gives the operator all permissions directly.
+Use it when an operator lost access to settings because of a wrong permission setup. Select the operator in **Select Operator** and click <cmd text="Continue"/>. The tool removes the permission set from the operator and gives the operator all permissions directly. The <cmd text="Exit"/> button closes ConfigurationTool.
 
 ## Backup database
 
@@ -125,7 +127,7 @@ Makes a backup archive `BACKUP_<date>_MANUAL.GBK.ZIP`. Besides the database, the
 
 1. Check the file path in **Select Backup**. By default, the archive is saved to the `Data\Backup` subfolder of the server folder; you can select another folder and file name.
 2. Click <cmd text="Continue"/> and wait for the **Backup complete successfully!** message.
-3. Leave **Open backup folder** on to open the folder with the archive when you click <cmd text="Exit"/>.
+3. Leave **Open backup folder** on to open the folder with the archive when you click <cmd text="Exit"/>. The <cmd text="Exit"/> button closes ConfigurationTool.
 
 The backup has the same limitations as the built-in one: Microsoft SQL Server writes the copy to its own disk, so it must be on the same PC; for PostgreSQL, the tool calls `pg_dump`. See [Backup](./../../configure/server/backup.md).
 
@@ -135,11 +137,11 @@ Restores the database from a Gizmo archive (`.ZIP`), a Microsoft SQL Server back
 
 1. Stop the Gizmo service in **Manage Gizmo Service**.
 2. In **Select Backup**, select the backup file and click <cmd text="Continue"/>.
-3. Check the database settings: **Database Type**, **Database Hostname**, **Database Port**, **Authentication Type**, **Database Username**, **Database Password** and **Database Name**. Click <cmd text="Continue"/>.
+3. Check the database settings: **Database Type**, **Database Hostname**, **Database Port**, **Database Name**, **Authentication Type**, **Database Username** and **Database Password**. Click <cmd text="Continue"/>.
 4. If a database with this name already exists, the tool asks whether to overwrite it.
-5. Wait for the **Restore complete successfully!** message and start the service.
+5. Wait for the **Restore complete successfully!** message and click <cmd text="Exit"/> -- ConfigurationTool closes. Open the tool again and start the service in **Manage Gizmo Service**.
 
-After the restore, the tool writes the connection to the restored database to `service.json` and copies the templates from the archive to the server folder. The server will work with the restored database after it starts.
+After the restore, the tool writes the connection to the restored database to `service.json` and copies the templates from the archive to the server folder. When you restore from a Gizmo archive (`.ZIP`), `service.json` is replaced with the file from the archive, including the `Service` -> `Network` section (TCP address and port); only the database connection is taken from the settings you entered. Check these settings if you move the server to a PC with a different network setup. The options files from the archive are not restored. When you restore from `.BAK` or `.DUMP`, only the database connection in the existing `service.json` changes. The server will work with the restored database after it starts.
 
 How to move the server to another PC with a backup -- see [How to move Gizmo to another server](./../../tutorials/operations/server-migration.md).
 
