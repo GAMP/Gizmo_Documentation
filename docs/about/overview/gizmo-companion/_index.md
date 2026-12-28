@@ -56,7 +56,7 @@ Gizmo Companion handles the communication between the Gizmo server and the club'
 
 - **card terminals** -- to accept card payments through a terminal (terminals work through the third-party **KKMServer** app);
 - **POS peripherals** -- cash drawers, barcode scanners (connected to a COM port), smart card readers and receipt printers (through the Windows print spooler);
-- **file exchange** -- Companion gives Gizmo Manager access to the files of the PC it is installed on; files are delivered to and from PCs running Gizmo Client through Gizmo Server;
+- **file exchange** -- Companion gives Gizmo Manager access to the files of the PC it is installed on: the file system of the PC where Gizmo Manager is open is available only if Companion is installed on that PC; files are delivered to and from PCs running Gizmo Client through Gizmo Server;
 - **Wake-on-LAN** -- Gizmo Server sends power-on commands to the club's PCs through all connected companions as well.
 
 ![](./gizmo-companion.webp "Gizmo Companion"){width=1865px height=866px}

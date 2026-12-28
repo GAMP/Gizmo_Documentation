@@ -15,6 +15,10 @@ The work area is split into two file manager panes.
 
 -  **This Device** -- the files of the machine where Gizmo Manager is open.
 
+   > [!IMPORTANT]
+   >
+   > The files of this machine are available only if [Gizmo Companion](./../../gizmo-companion/_index.md) is installed and running on it (Gizmo Manager connects to it at `https://localhost:8000`). Without Companion, **This Device** is unavailable and you can't copy files between this PC and the hosts.
+
 -  **Host** -- the files of the selected host. Until a host is selected, the pane shows "No host selected".
 
 Between the panes are two arrows: the right one sends the checked files to the host, the left one takes them from the host.
