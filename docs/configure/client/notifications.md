@@ -31,10 +31,6 @@ After installation the list has one alert: 5 minutes before the time runs out, v
 
 ## Reservation alert
 
-> [!WARNING]
-> 
-> In the current version of Gizmo Client the **Reservation alert** block has no effect: the client does not use this list or the **Reservation alert message**. To warn a guest about an upcoming reservation, use **Client reservation alert time** in the [reservation policy](./../policies/reservations.md).
-
 The block has the same fields as **Time alert**: **Reservation alert message** (one for the whole block) and a list of alerts with **Minutes before alert**, **Minimize windows** and **Notification type**.
 
 ## If a notification is not visible or not audible

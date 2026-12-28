@@ -49,10 +49,6 @@ The user sees the enabled methods in the order of the list. To change the order,
 
 A method is not offered to users, even if it is enabled in the list, when its integration is turned off or deleted, or when the integration was added after the last server start -- see the note about the restart in [Adding an integration](./../../server/plugins/add-new-plugin.md).
 
-> [!NOTE]
-> 
-> On a database upgraded from an older Gizmo version, registration or password recovery may still be limited to one channel (email only or phone only) if that channel was chosen in the old **Shell** settings. Methods of the other channel are then not offered, and this setting can no longer be changed in Gizmo Manager.
-
 ### Mechanisms
 
 What appears in the **Type** column and which integrations provide it:

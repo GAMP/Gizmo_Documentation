@@ -41,10 +41,6 @@ To add a report, click <cmd text="Select report"/>, choose the report from the l
 
 The report period ends at the end of the working day by the schedule.
 
-> [!WARNING]
->
-> In the current version a rule with the **One Time** type is not sent.
-
 ## Recipients
 
 Here you set up the delivery recipients.

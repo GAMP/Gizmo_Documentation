@@ -49,10 +49,6 @@ The card opens with the <cmd text="Create news" /> button or by double-clicking 
 
 -  **Title** -- the news title, required, up to 255 characters. With a custom template, the title can be inserted into the template.
 
-   > [!NOTE]
-   >
-   > In the current version, the label above the title field reads **Custom template**, the same as the switch below it. The title is the first text field of the card.
-
 -  **Custom template** -- the switch. When on, the slide shows only the HTML from the **Data** block, and the background, **URL** and **Media URL** fields are unavailable: the template draws the whole slide and provides its own links.
 
 -  The background of the slide is set in one of two ways -- choose it with the toggle:

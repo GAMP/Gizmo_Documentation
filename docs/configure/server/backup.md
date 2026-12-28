@@ -21,7 +21,7 @@ This section sets up automatic backups of the Gizmo Server database:
 >
 > The built-in backup has limitations:
 >
-> - it does not work when Gizmo Server runs in **Docker** -- use the database tools instead. The settings page is still shown and saved in Docker, but backups are not created;
+> - it does not work when Gizmo Server runs in **Docker** -- use the database tools instead;
 > - it is designed for Gizmo Server on **Windows** with the database on the **same PC**: Microsoft SQL Server writes the copy to the disk of the database server, and for PostgreSQL Gizmo calls the `pg_dump` utility, which must be in `PATH` and able to connect to the local database without asking for a password (for example, through a `pgpass` file).
 >
 > If the database is on another server or Gizmo Server runs in Docker, make backups with the database tools -- see [Manual backup and restore](#manual-backup-and-restore).

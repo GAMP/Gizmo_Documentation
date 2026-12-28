@@ -60,10 +60,6 @@ Requirements:
 - all parameters are passed in the URL query string -- with POST, the request body is empty, parameters in the body are not supported;
 - the URL uses placeholders: `{FROM}` -- the sender, `{TO}` -- the recipient's number, `{MESSAGE}` -- the message text.
 
-> [!WARNING]
->
-> The values are put into the URL as is, without URL encoding. The characters `&`, `#` and `+` in the message text break the request -- avoid them in the message templates.
-
 Example URLs for popular providers (replace the capitalized values with your own):
 
 <table header="row">

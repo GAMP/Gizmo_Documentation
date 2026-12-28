@@ -19,17 +19,13 @@ The section opens in **Settings -> Server -> SMTP Settings**.
 
 -  **SMTP Port** -- the port of this server. The default is **465**, the port for a secure connection.
 
--  **SMTP Security** -- how the connection is encrypted: **None** (no encryption), **SSL** or STARTTLS (shown in the list as **STAR TTLS**). The default is **SSL**.
+-  **SMTP Security** -- how the connection is encrypted: **None** (no encryption), **SSL** or **STARTTLS**. The default is **SSL**.
 
 -  **Reply to address** -- the address all emails are sent from: Gizmo puts it in both the sender (From) and the "Reply to" fields, and uses the club name as the sender name. Guests' replies go to this address too. The field is required in practice: without it, emails are not sent. Many mail services accept an email only if the sender address matches the mail account, so usually it is the same address as in **Username**.
 
 -  **SMTP Authentication** -- turn it on if the mail server requires you to sign in before it accepts an email. Most external mail services require it. Off by default. When it is on, the **Username** and **Password** fields of the mail account appear.
 
 Click <cmd text="Save"/> to apply the changes or <cmd text="Cancel"/> to discard them. The server uses the new settings for the next email, no restart is needed.
-
-> [!WARNING]
->
-> Because of a known issue, emails for registration, password recovery and verification are not sent if the **Password** field is empty, even when **SMTP Authentication** is off. If your mail server does not need authentication, check that these emails are actually delivered.
 
 ## Example: Gmail
 

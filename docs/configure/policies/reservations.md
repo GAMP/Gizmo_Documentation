@@ -11,7 +11,7 @@ Here you set up the host reservation system. The defaults given below are the va
 
 -  **Block user login before** -- does not let other users log in to a reserved host for the set number of minutes (**Before reservation start [Minutes]**) before the reservation starts. Default: on, 15 minutes.
 
--  **Block user login after** -- does not let other users log in to the host for the set time (**After reservation start [Minutes]**) after the reservation starts. Default: on, 15 minutes.
+-  **Block user login after** -- does not let other users log in to the host for the set number of minutes (**After reservation start [Minutes]**) after the reservation ends. Default: on, 15 minutes.
 
 -  **Expire if no login** -- the number of minutes (**Expiration timeout [Minutes]**) a user can be late before the reservation is canceled. Default: on, 20 minutes.
 

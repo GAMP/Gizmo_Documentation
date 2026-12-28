@@ -247,7 +247,7 @@ The **Password protection** block sets the requirements that apply when a client
 
 **Minimum password length** -- the minimum number of characters in the password, 4 by default. The minimum value is 1.
 
-**Maximum password length** -- the maximum number of characters in the password, 24 by default. The minimum value is 1. Make sure it is not less than the minimum length: Gizmo Manager does not check this.
+**Maximum password length** -- the maximum number of characters in the password, 24 by default. The minimum value is 1.
 
 **Password must contain** -- required character groups (all off by default):
 
