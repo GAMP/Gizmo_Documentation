@@ -11,8 +11,9 @@ This article explains how a reservation works, which Gizmo objects it is linked 
 
 Each reservation is a record with a set of conditions:
 
-- **Start time and duration** -- when the station will be taken and for how long. The duration is chosen in half-hour steps.
+- **Start time and duration** -- when the station will be taken and for how long. The duration is chosen in half-hour steps; a new reservation is 1 hour long by default.
 - **Owner** -- the guest the reservation is made for. This can be a customer from the database or a person without an account.
+- **Reservation users** -- everyone in the reservation: the owner and the users added to it. The reservation card lists them and also shows who created the reservation and when.
 - **Hosts** -- one or more gaming stations included in the reservation.
 - **PIN** -- a code created together with the reservation. It is shown in the **PIN** column of the reservation log.
 - **Notes** and **additional phone** -- internal information for the operator.
@@ -28,9 +29,9 @@ A reservation does not work on its own -- it relies on hosts, users, sales and o
 
 **Reservation PIN.** If the reservation owner sits down at the reserved PC, no PIN is asked. If a friend sits down, they must enter the reservation PIN to log in -- so the owner passes the PIN to the people they reserved stations for.
 
-**Users.** The reservation owner is a customer from the database or a guest without an account. Only an operator with the **Create reservations for guests** permission can make reservations for unregistered guests.
+**Users.** The reservation owner is a customer from the database or a guest without an account. Only an operator with the **Create reservations for guests** permission can make reservations for unregistered guests. Other users join the reservation when they log in with the PIN. The operator can also add a user or guest to the reservation when logging them in from the **Advanced Login** window: the **Add to reservation** check box, see [Map](./../usage/gizmo-manager/map/_index.md).
 
-**Tariffs and time products.** A reservation is paid with time at the tariff rate, with a time product, or both -- this is set by the **Select purchase option** rule. A time product can be used for a reservation only if **Available for reservation** is on in its card -- see [Time product card](./../configure/finance/time-products/time-product-card.md).
+**Tariffs and time products.** A reservation is paid with time at the tariff rate, with a time product, or both -- this is set by the **Select purchase option** rule. A time product can be used for a reservation only if **Available for reservation** is on in its card -- see [Time product card](./../configure/finance/time-products/time-product-card.md). Gizmo picks the cheapest set of time products that covers the whole reservation -- for example, one 4-hour time product instead of sixteen 15-minute ones if it costs less. For details, see [Reservations](./../configure/policies/reservations.md).
 
 **Discounts.** If **Enable discounts** is on in the rules, the guest's current discounts apply to the reservation cost -- the same way as to regular purchases. How discounts work is described in [Discount card](./../usage/gizmo-manager/marketing/discounts/discount-card.md).
 
@@ -40,9 +41,9 @@ A reservation does not work on its own -- it relies on hosts, users, sales and o
 
 ## Reservation lifecycle
 
-1. **Creation.** The operator creates the reservation -- with or without payment. The reservation appears in the calendar and in the reservation log with the "Waiting" status.
+1. **Creation.** The operator creates the reservation -- with or without payment -- with the **Create reservation** button or by selecting free cells in the calendar grid. The reservation appears in the calendar and in the reservation log with the "Waiting" status.
 2. **Before the start.** For the time set in the **Block user login before** rule, other guests can no longer log in to the reserved station. The reserved PC shows an alert about the coming reservation, and in Gizmo Manager the host is marked as having an upcoming reservation -- the set number of minutes in advance. If another guest is already sitting at the station, they get a warning in advance, and their session ends when the login block starts.
-3. **Start.** During the whole reservation, only the owner and the reservation participants can log in to the station without a PIN; other guests have to enter the reservation PIN. If the reservation is unpaid or partly paid, the owner has to pay the rest when logging in.
+3. **Start.** During the whole reservation, only the owner and the reservation participants can log in to the station without a PIN; other guests have to enter the reservation PIN. If the reservation is unpaid or partly paid, the owner has to pay the rest when logging in. Time paid as part of the reservation counts for logging in to the reserved station once the reservation has started: the guest can log in even if their balance has no other time. Before the start, this time cannot be used yet.
 4. **No-show.** If the owner does not log in within the time set in the **Expire if no login** rule, the reservation gets the "Expired" status and the station is available to everyone again.
 5. **End.** When the reservation time has passed, it gets the "Completed" status and stays in the reservation log -- there you can check whether the reservation took place and whether it was paid.
 
@@ -55,7 +56,7 @@ A reservation can be made **with payment** -- the guest pays right away -- or **
 - **Reservation payment expiration time** -- how many minutes the guest has to complete the payment after the reservation is created.
 - **Min time [Minutes]** and **Max time [Minutes]** -- for how long a station can be reserved at all.
 
-Two rules control cancellation: **Cancellation grace period** -- how many minutes before the start the guest has to cancel the reservation to get a refund, and **Refund on cancellation** -- what percentage of the payment is returned in this case. If the reservation is canceled later or has already been activated, no money is returned.
+Two rules control cancellation: **Cancellation grace period** -- how many minutes before the start the guest has to cancel the reservation to get a refund, and **Refund on cancellation** -- what percentage of the payment is returned in this case. If the reservation is canceled later or has already been activated, no money is returned. After a reservation is canceled, the reserved PC stops asking for the reservation code, usually within a few seconds.
 
 ## How does Gizmo calculate station availability?
 

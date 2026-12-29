@@ -23,6 +23,8 @@ The menu at the end of a row has the **Edit** and **Remove** commands.
 
 To add a report, click <cmd text="Select report"/>, choose the report from the list (this field is required) and click <cmd text="Save"/>.
 
+The **Stock** and **Products log** reports are in the list only for an operator with the **Stock level** permission. Rules that already include these reports keep sending them.
+
 ## Schedule report delivery
 
 -  **Time** -- the time of day when reports are sent, in 30-minute steps.

@@ -11,7 +11,7 @@ This page brings together the hosts booked in advance. The calendar shows host o
 
 ## Sections
 
--  [Calendar](./calendar.md) -- the grid of host occupancy by date and half-hour slots.
+-  [Calendar](./calendar.md) -- the grid of host occupancy by date and half-hour slots. A reservation can be made right in the grid by selecting free cells.
 
 -  [Reservation card](./reservation-card.md) -- the conditions of one reservation: time, duration, owner, hosts.
 

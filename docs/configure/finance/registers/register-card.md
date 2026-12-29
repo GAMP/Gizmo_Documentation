@@ -29,6 +29,8 @@ The register card opens when you create a new register or double-click an existi
 
 -  **Default operator** -- the operator who is shown as the cashier in receipts for operations without an operator, for example online payments or payments from Gizmo Client. The default value is **Unspecified**.
 
+Next to the **Stock** and **Companion** fields there is a link icon: it opens the [stocks](./../../../usage/gizmo-manager/magazin/warehouses.md) or [companions](./../../server/companions/_index.md) list in a new tab (the tooltips are "Open stocks in a new tab" and "Open companions in a new tab"). Unsaved changes to the register stay in the current tab.
+
 ## Default register
 
 At the bottom of the card there are two switches:

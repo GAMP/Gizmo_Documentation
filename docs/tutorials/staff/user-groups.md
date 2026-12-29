@@ -77,7 +77,7 @@ If you have no groups at all yet, you do not have to plan a complex hierarchy ri
 
 2. In the **Name** field, enter the name of the group -- the operator sees it when choosing a group for a customer, so it is better to use clear names: "Regulars", "VIP", "Staff", not "Group 1".
 
-3. In the **User category** block, in the **Used for** field, choose who the group is for: **Members only**, **Members & Guests** or **Guests only**. A new group has **Members only**.
+3. In the **User category** block, in the **Used for** field, choose who the group is for: **Members only**, **Members & Guests** or **Guests only**. A new group has **Members only**. If you create several guest groups, choose which one new guests get on each host group: the **Default Guests Group** field of the [host group card](./../../usage/gizmo-manager/stations/station-groups/station-group-card.md). Without it, Gizmo Manager uses the guest group with the lowest ID.
 
 4. In the **Billing** block, check what group members can pay for time with: **Time offer** and/or **Deposits**. In a new group both sources are on -- turn off the one you do not need.
 

@@ -23,4 +23,4 @@ To change the name of a companion, copy its token or delete it, double-click the
 
 To connect a new companion, click <cmd text="Create Companion"/> in the top right corner. The fields are described in [Adding a new companion](./add-new-companion.md).
 
-To download the Gizmo Companion installer, click <cmd text="Download Companion"/> in the top right corner. The installer is downloaded from your Gizmo Server.
+To download the Gizmo Companion installer, click <cmd text="Download Companion"/> in the top right corner. The installer is downloaded from your Gizmo Server. If the installer file is missing on the server, the browser reports that the file is not found. For installing Companion, see [Gizmo Companion](./../../../instalation/gizmo-companion.md).

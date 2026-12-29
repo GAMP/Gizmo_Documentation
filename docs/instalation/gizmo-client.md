@@ -28,7 +28,7 @@ Also check that:
 
 You download the installer in Gizmo Manager: **Settings -> Other -> About**, the **Downloads** block -> **Gizmo Client**. See the [About](./../configure/others/about.md) article.
 
-Always take the installer from Gizmo Manager: this way the client version is compatible with your server.
+Always take the installer from Gizmo Manager: this way the client version is compatible with your server. If the installer file is missing on the server, the browser reports that the file is not found -- in this case, get the installer from support.
 
 ## Installation
 

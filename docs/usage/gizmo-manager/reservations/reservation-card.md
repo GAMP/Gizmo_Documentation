@@ -5,7 +5,7 @@ order: 2
 
 The card holds all the conditions of one reservation: when and for how long the host is reserved, who owns the reservation and which hosts it includes.
 
-The card opens with the <cmd text="Create reservation"/> button in the [calendar](./calendar.md) -- after you select **With offer** or **Without offer**. The screen has two columns: the reservation conditions on the left and host selection on the right.
+The card opens with the <cmd text="Create reservation"/> button in the [calendar](./calendar.md) -- after you select **With offer** or **Without offer**. A reservation can also be made in a short dialog by selecting free cells in the calendar grid, see [Quick reservation from the grid](./calendar.md#quick-reservation-from-the-grid). What the card of an existing reservation shows is described in the **Edit** item of the [reservation menu](./calendar.md#reservation-menu). The screen has two columns: the reservation conditions on the left and host selection on the right.
 
 ## Booking details
 
@@ -13,7 +13,7 @@ The first block of the left column.
 
 -  **Date and start time** -- the moment the host becomes taken. The calendar icon is next to the field. The buttons to the right of the field move the start forward by 1 hour (single arrow) or by 1 day (double arrow).
 
--  **Duration** -- how long the host is reserved for. Selected from a list in half-hour steps. The shortest and longest values of the list are set by the **Min time [Minutes]** and **Max time [Minutes]** fields in the [reservation settings](./../../../configure/policies/reservations.md) (by default from `00:30` to `24:00`). The arrow button to the right of the field adds 1 hour.
+-  **Duration** -- how long the host is reserved for. Selected from a list in half-hour steps. The shortest and longest values of the list are set by the **Min time [Minutes]** and **Max time [Minutes]** fields in the [reservation settings](./../../../configure/policies/reservations.md) (by default from `00:30` to `24:00`). A new reservation is 1 hour long by default; if **Min time [Minutes]** is longer or **Max time [Minutes]** is shorter, that limit is used instead. The arrow button to the right of the field adds 1 hour.
 
 Under the fields is the line "Book from ... to ..." with the start and end of the reservation.
 

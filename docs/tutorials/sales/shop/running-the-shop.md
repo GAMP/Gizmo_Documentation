@@ -78,7 +78,7 @@ In the **Availability** block:
 - **By host group** -- the host groups where the product is available. In the client shell, the product is shown only on hosts of the listed groups, and the **Order** switch lets guests order it themselves. Delete the groups where the product should not be sold.
 - **By user group** -- **Non-customer** allows selling the product to customers with a one-time (guest) account, and the table lists the customer groups the product is available to. We recommend keeping all groups, unless you have a reason to restrict it.
 
-In the **Availability by branch** block, the **Enable** switch defines in which branches the product is sold. Make sure it is on for the branches you need.
+In the **Availability by branch** block, the **Enable** switch defines in which branches the product is sold. Make sure it is on for the branches you need. To check which products are sold in a branch, use the **Branch** filter in the product list -- see [Products](./../../../usage/gizmo-manager/magazin/products/_index.md).
 
 ## Step 3. Set the price, the purchase range and the reward
 

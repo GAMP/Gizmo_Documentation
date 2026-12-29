@@ -96,7 +96,7 @@ Save the settings. Each field is described in the [Reservations](./../../configu
 
 ## Step 2. Set up reservation notifications
 
-A guest sitting at a reserved station should know in advance that the station will soon be taken. When the **Block user login before** window starts, Gizmo Server ends the session of any guest on the station who is not the reservation owner.
+A guest sitting at a reserved station should know in advance that the station will soon be taken. When the **Block user login before** window starts, Gizmo Server ends the session of any guest on the station who is not in the reservation. If the guest belongs to the reservation, log them in from the **Advanced Login** window with the **Add to reservation** check box -- see [Map](./../../usage/gizmo-manager/map/_index.md).
 
 There are two different settings here:
 
@@ -110,7 +110,7 @@ There are two different settings here:
 3. Click **Create reservation** in the top right corner and choose an option:
    - **With offer** -- the guest pays for the reservation right when it is created;
    - **Without offer** -- the reservation is created without money, and the guest pays later.
-4. In the **Booking details** block, enter the **Date and start time** and the **Duration** -- it is chosen in half-hour steps.
+4. In the **Booking details** block, enter the **Date and start time** and the **Duration** -- it is chosen in half-hour steps, 1 hour by default.
 5. In the **Owner details** block, use the switch to choose who the reservation is for: a guest from the database or a person without an account. For a guest without an account, select their group in the **Owner** field, for example **Guests**. If needed, enter an **Additional phone** for contact.
 6. If needed, add a note in the **Notes** block -- for example, "coming with a friend, needs adjacent stations".
 7. The list of **Available hosts** appears on the right -- the hosts that are free at that time. Mark one or several, if reservations for several hosts are allowed in the rules. The **Expand all** button expands all host groups.
@@ -126,9 +126,11 @@ There are two different settings here:
 
 All form fields are described in the [Reservation card](./../../usage/gizmo-manager/reservations/reservation-card.md) article.
 
+**A quicker way.** In the calendar grid, hold down the left mouse button on a free cell and drag across the time and the hosts you need. When you release the button, a short dialog opens with the start, duration and hosts already filled in. Choose the owner, add a phone and a note if needed, and click **Create**. A **Without offer** reservation is created at once, and for a **With offer** one the payment in the POS opens. Hosts that are already reserved for this time are left out. For details, see [Calendar](./../../usage/gizmo-manager/reservations/calendar.md#quick-reservation-from-the-grid).
+
 ## Step 4. Check the reservation
 
-- **In the calendar** -- the reservation appears in the grid as a rectangle where the host and the time cross. The **User** filter leaves only the selected guest's reservations in the grid.
+- **In the calendar** -- the reservation appears in the grid as a rectangle where the host and the time cross. The **User** filter leaves only the selected guest's reservations in the grid. Right-click the reservation and choose **Edit** to open its card: it shows who created the reservation and when, and the **Reservation users** block lists everyone in the reservation.
 - **In the reservation log** -- the next tab collects all the club's reservations, future and past, with two statuses: the **reservation status** and the **payment status**. A reservation you have just created gets the "Waiting" status, and a reservation that has ended gets "Completed", and one where the guest did not show up gets "Expired". The payment status is "Without payment", "Unpaid" or "Paid".
 
 > [!NOTE]
@@ -141,6 +143,6 @@ For more details, see the [Calendar](./../../usage/gizmo-manager/reservations/ca
 
 The station is assigned to the guest for the selected time. When the reservation time comes:
 
-- Other guests can no longer log in to the reserved station for the time set in the rules, and the session of a guest who is still sitting at it is ended.
+- Other guests can no longer log in to the reserved station for the time set in the rules, and the session of a guest who is still sitting at it is ended, unless the guest is in the reservation.
 - Before that, the guest sitting at this station gets a reservation notification.
 - If the reservation owner does not arrive within the **Expire if no login** time, the reservation is canceled and the station is available to everyone again.

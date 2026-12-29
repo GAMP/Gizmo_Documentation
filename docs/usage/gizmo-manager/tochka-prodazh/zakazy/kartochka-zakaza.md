@@ -38,7 +38,7 @@ Next to the group header are the <cmd text="Deliver all items"/> button, which c
 
 ## Payment breakdown
 
-Next to the payment status label is the <cmd text="Payment"/> button -- it is shown if part of the amount is still unpaid and the order is not on hold, canceled or voided, and goes to the payment screen.
+Next to the payment status label is the <cmd text="Payment"/> button -- it is shown if part of the amount is still unpaid and the order is not on hold, canceled or voided, and goes to the payment screen. On the payment screen the method that the user chose in the client is already selected. If the user chose a method that is available in the client but turned off for the Manager (for example, **Deposit**), it is still shown and selected for this order, and the payment goes through. The register cart on the [Sales](./../prodazhi.md) tab does not offer such a method.
 
 -  **Subtotal** -- the cost of the items without taxes and discounts.
 

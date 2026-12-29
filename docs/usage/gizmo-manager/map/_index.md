@@ -16,11 +16,33 @@ When you select one or several gaming stations, the following actions are availa
 - **Login** (Ctrl+L) -- manually logs in a user account or a one-time guest account.
 - **Logout** (Ctrl+Alt+L) -- logs the user out.
 - **Move User** -- moves the user to another gaming station. When you click it, you are asked to select the gaming station the customer moves to. After the move, the station the user left runs the [logout action](./../../../configure/client/shell.md) -- the one set in the client shell settings.
-- **Guest login (multiple)** (Ctrl+G) -- logs a guest in on every selected gaming station at once, one guest per station. The guest gets the default guest group of the station's host group. If a station's host group has no default guest group, the login dialog opens so you can choose the group. Requires the **Login guests** permission.
+- **Guest login (multiple)** (Ctrl+G) -- logs a guest in on every selected gaming station at once, one guest per station. The guest gets the default guest group of the station's host group. If a station's host group has no default guest group, the guest group with the lowest ID is used. If no user group can be used for guests, the **Advanced Login** window opens instead. Requires the **Login guests** permission.
+
+### Advanced Login window
+
+The **Login** command opens the **Advanced Login** window for the selected gaming stations. Each slot of a station is a separate row. Choose the user type with the toggle -- member or guest -- then find the user in the search field or, for a guest, choose a guest group, and click **Login**.
+
+-  The window opens with the user type set in **Default user type at login** in [Manager settings](./../../../configure/others/manager.md).
+
+-  For a new guest, the group is filled in from the **Default Guests Group** field of the station's [host group](./../stations/station-groups/station-group-card.md). If the field is empty, the guest group with the lowest ID is selected. With several stations, each station gets the group of its own host group. The same rule applies to **Guest login (multiple)** and to **Sell**.
+
+-  **Enter** works like the **Login** button: it logs in the selected user or the guest with the selected group. While the list of search results is open, **Enter** only selects a user. If you change the text in the search field after selecting a user, **Enter** starts a new search.
+
+-  After a successful login the window closes. If you log in several checked slots at once, it closes only when all of them have logged in. If the login fails, the window stays open and shows the error.
+
+-  If you click **Sell** for a new guest and then remove the guest from the POS cart or clear the cart without selling anything, the guest is released and the gaming station stays free. A guest who already has a balance or other records is not released.
+
+**A station with a reservation.** If the station has a current or upcoming reservation, the window shows **Reservation #N**, its start and end time, and the reservation owner or the contact phone. Each free slot of such a station has the **Add to reservation** check box:
+
+-  checked -- the user or guest is added to the reservation before login, stays logged in when the reservation starts and does not need to enter the reservation code in the client;
+
+-  cleared -- the user stays outside the reservation: they have time only until the reservation starts and are logged out then.
+
+From the moment other users are blocked from logging in to the reserved station (the **Block user login before** rule in [Reservations](./../../../configure/policies/reservations.md)) until the reservation ends, the box is checked by default; before that it is cleared. **Guest login (multiple)** uses the same default. If the user cannot be added to the reservation, the "User can’t be added to the reservation" error is shown and this user is not logged in. The reservation and the check box are shown only to operators with the **Reservations -> Access** permission.
 
 ### POS
 
-- **Sell** (Ctrl+S) -- opens the sales window. If nobody is on the gaming station, a guest is reserved for it, and you can log them in. If a registered account is logged in on the PC, the sales window opens for that account. The command also works when several gaming stations are selected.
+- **Sell** (Ctrl+S) -- opens the sales window. If nobody is on the gaming station, a guest is reserved for it in the default guest group of the station's host group, and you can log them in. If a registered account is logged in on the PC, the sales window opens for that account. The command also works when several gaming stations are selected.
 - **Deposit** (Ctrl+D) -- tops up the deposit of the logged-in user. Available when one gaming station is selected and a customer is logged in on it.
 
 #### Other actions ->

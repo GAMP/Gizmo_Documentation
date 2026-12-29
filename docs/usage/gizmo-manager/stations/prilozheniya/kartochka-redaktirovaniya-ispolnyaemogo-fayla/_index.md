@@ -13,7 +13,7 @@ The card opens when you create a new executable in an app or open an existing on
 
    -  **Caption** -- the shortcut name shown in the shell when you hover over the app card.
 
-   -  **Description** -- the shortcut description shown when the app details are opened.
+   -  **Description** -- the shortcut description shown when the app details are opened. Up to 255 characters.
 
    -  **Image** -- the executable icon shown when you hover over the app card; added with **Add icon**. Aspect ratio 1:1, 256×256 px recommended.
 

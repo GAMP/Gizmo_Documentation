@@ -56,4 +56,6 @@ If the operator signed out of Gizmo Manager without closing the shift, the **Wha
 
 If the open shift belongs to another register, or shifts are disabled for the operator, Manager goes straight to the **Close the shift** screen without offering a choice.
 
+If **Log out of the manager after closing the shift** is on in [Manager settings](./../../configure/others/manager.md), Gizmo Manager returns the operator to the sign-in screen right after the shift is closed.
+
 How to open and close a shift is described in [How to manage shifts in the Manager](./../../tutorials/operations/shifts.md).

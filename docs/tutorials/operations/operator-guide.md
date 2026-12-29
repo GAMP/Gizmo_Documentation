@@ -148,15 +148,19 @@ Guests who pay by the hour spend their deposit.
 
 1. In the **Map** section, click a host and open the right-click menu.
 2. Choose **Users -> Login** (CTRL+L).
-3. In the **Advanced Login** window, switch to guests: click the second toggle button next to the host number and choose the **Guests** group in the drop-down list.
+3. In the **Advanced Login** window, switch to guests: click the second toggle button next to the host number. The guest group is already selected in the drop-down list -- the default guest group of the host's host group. Choose another group if needed.
 
 **IMAGE: Advanced Login window with the guest toggle selected and the Guests group in the drop-down list**
 
-4. Type the guest's name in the search field, choose them and click **Login**.
+4. Click **Login** or press **Enter**. The window closes after a successful login.
+
+To log in a registered user instead, leave the first toggle button, type the login or phone number in the search field, choose the user and click **Login**.
 
 > [!NOTE]
 >
 > You can log a guest in only on a free -- green -- host. A gray host is turned off: turn it on first with **Hosts -> Turn on**.
+>
+> If the host has a reservation, the window shows it, and the free slot has the **Add to reservation** check box. Check it if the guest belongs to this reservation: then the guest is not logged out when the reservation starts. For details, see [Map](./../../usage/gizmo-manager/map/_index.md).
 
 ## Step 6. Reserve a seat
 
@@ -174,6 +178,10 @@ Guests who pay by the hour spend their deposit.
 > [!NOTE]
 >
 > A **With offer** reservation requires payment when you create it. If the time is already taken, the host is not in the list of available ones -- choose another computer or time. For details, see [How to create a reservation](./../booking/create-booking.md).
+
+> [!TIP]
+>
+> A quicker way: in the calendar, hold down the left mouse button on a free cell and drag across the time and the hosts you need. A short reservation dialog opens with the start, duration and hosts already filled in -- choose the owner and click **Create**.
 
 ## Step 7. Help a guest with their account
 

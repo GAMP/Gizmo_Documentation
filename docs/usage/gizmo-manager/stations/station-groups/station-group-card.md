@@ -33,7 +33,7 @@ For a new group, products and bundles are available by default, and time offers 
 
 -  **Security Profile** -- the profile applied to all PCs in this group. A user group can override it with **Security profile override**.
 
--  **Default Guests Group** -- the user group that one-time (guest) accounts are placed in when they log in on hosts in this group.
+-  **Default Guests Group** -- the user group that one-time (guest) accounts are placed in when they log in on hosts in this group. Gizmo Manager uses it for new guests in the **Advanced Login** window, in **Guest login (multiple)** and in **Sell** on the [map](./../../map/_index.md). If the field is empty, the guest group with the lowest ID is used.
 
 ## Actions
 

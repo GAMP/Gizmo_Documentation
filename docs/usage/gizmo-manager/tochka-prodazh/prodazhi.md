@@ -31,7 +31,7 @@ The **Customer** block above the cart. In the **Search or create a user/guest** 
 
 -  **Total** -- the line total.
 
-The product range on the left is sorted into tabs: **All** holds the whole list, and the others match the product groups created in the [Shop](./../magazin/_index.md) section. Groups that do not fit on the row go to the **More** menu. The search button to the right of the tabs searches products in all groups. An operator with the **Stock level** permission also sees a button that hides or shows out-of-stock products.
+The product range on the left is sorted into tabs: **All** holds the whole list, and the others match the product groups created in the [Shop](./../magazin/_index.md) section. Groups that do not fit on the row go to the **More** menu. The search button to the right of the tabs searches products in all groups. An operator with the **Stock level** permission also sees the amount in stock on product cards and a button that hides or shows out-of-stock products. Without this permission the amounts and the button are hidden, but all products are listed and can be sold.
 
 Below the cart:
 
@@ -53,7 +53,7 @@ Below the cart:
 
 -  **Print Receipt** -- print a receipt for the payment.
 
--  Payment methods -- **Cash**, **Credit Card**, **Deposit**, **Pay later** and any extra methods created in [Payment methods](./../../../configure/finance/paymet-methods/_index.md). After you select a method, fill in the **Received amount** field; if a minimum payment is set, it is shown next to the field label.
+-  Payment methods -- **Cash**, **Credit Card**, **Deposit**, **Pay later** and any extra methods created in [Payment methods](./../../../configure/finance/paymet-methods/_index.md). After you select a method, fill in the **Received amount** field; if a minimum payment is set, it is shown next to the field label. If a **Default payment method** is set in [Invoices](./../../../configure/finance/invoices.md#payment), it is already selected when the screen opens, and you can switch to another method. If that method cannot be used for this cart, for example the customer does not have enough deposit, nothing is selected.
 
 -  Below the methods the **Received** amount is shown. For cash, the **Change due** line appears if the amount received is more than the amount to pay, and the **Due later** line shows the unpaid remainder in case of partial payment.
 

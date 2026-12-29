@@ -117,7 +117,7 @@ Besides the summary and the financial report, the **All reports** list contains 
 - **Transactions Log** -- money operations;
 - **Orders Log** -- order history;
 - **Invoices Log** -- issued invoices;
-- **Products log** and **Stock** -- product movements and warehouse stock (visible only with the **Stock level** permission);
+- **Products log** and **Stock** -- product movements and warehouse stock (visible only with the **Stock level** permission: without it, these reports are also missing from **Favorites** and cannot be selected in a delivery rule);
 - **Assets Log** -- what happened to hosts and equipment;
 - **Licenses** -- usage of app licenses.
 

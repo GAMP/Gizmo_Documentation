@@ -31,7 +31,7 @@ On the left of the page there are two lists:
 
    -  **Assets Log** -- what happened to the hosts and assets.
 
-   -  **Shifts Log** -- shift openings and closings.
+   -  **Shifts Log** -- shift openings and closings. For an active shift, the report shows the **Expected** amount: it is calculated the same way as on the **Close the shift** page, with pay ins and pay outs included, and refunds to the deposit or to points do not reduce it. For a closed shift, the report shows the **Expected** amount saved when the shift was closed, the **Counted** amount the operator entered and the **Difference** between them (Counted minus Expected).
 
    -  **Products log** -- product movements.
 
@@ -43,7 +43,11 @@ On the left of the page there are two lists:
 
    -  **Licenses** -- the use of app licenses.
 
-The **Stock** and **Products log** reports are shown only to an operator with the **Stock level** permission.
+The **Stock** and **Products log** reports are shown only to an operator with the **Stock level** permission. Without it, these reports are also missing from **Favorites** and from the report list in a [delivery rule](./../../../configure/policies/report-schedule/scheduler-card.md), and a direct link to them opens **Overview**.
+
+## Time in report charts
+
+Report charts, for example in **Overview** and **Hosts**, show time in the time zone of the operator's branch. If the branch has no time zone of its own, the time zone from **Settings -> Organization -> General** is used. Daily and monthly charts start at the start of the working day by local time. For the time zone and working schedule, see [General](./../../../configure/organization/general.md) and [Branch card](./../../../configure/organization/branches/branch.md).
 
 ## Overview
 

@@ -35,4 +35,6 @@ The schedule is used not only in reports. The start and end of the working day a
 
 -  the "past days" boundary for permissions, for example **View orders from past days / shifts** and **Void past day invoices** (see [Permission card](../operators-and-permissions/permissions/permission-card.md));
 
--  the days on which [scheduled reports](../policies/report-schedule/_index.md) are sent.
+-  the days on which [scheduled reports](../policies/report-schedule/_index.md) are sent;
+
+-  the first day of the week in the date picker calendars of Gizmo Manager: the week starts on the day set in **Start of business week**, or on Monday if it is not set.

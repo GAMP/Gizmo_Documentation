@@ -48,6 +48,10 @@ When the reservation on this PC is close, the screen shows the warning "This com
 
 The reservation owner and the users already added to the reservation log in without the code. Other guests enter the reservation code along with the username and password: with the right code they log in and are added to the reservation.
 
+Once the reservation has started, unused time paid as part of the reservation counts for logging in to this PC, even if the guest's balance has no other time.
+
+If the reservation is canceled, the warning and the **Reservation code** field disappear, usually within a few seconds and at most in about a minute. While the PC has no connection to the server, they stay on the screen; after the connection is restored, the client checks the reservation again.
+
 How to create a reservation and how many minutes before it starts to block login for other guests -- see [How to create a reservation](./../../tutorials/booking/create-booking.md).
 
 ## Sign-up

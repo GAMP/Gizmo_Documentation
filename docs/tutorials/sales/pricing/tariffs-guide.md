@@ -84,7 +84,7 @@ If the price should be different in the evenings or on weekends, use timetables 
 For example, you want a price of $4 instead of the usual $3 to apply from 17:00 on Friday to 8:00 on Monday.
 
 1. Click <cmd text="Create timetable"/> and open it.
-2. Fill in the fields the same way as in the main tariff, but enter the price you need -- $4 in this example.
+2. Fill in the fields the same way as in the main tariff, but enter the price you need -- $4 in this example. Keep in mind that **Free minutes** start again each time a session moves into the timetable or back, and the remaining time shown to the guest includes them.
 3. In the chart on the right, use the mouse to mark the days and hours when this timetable applies. The selection step is 30 minutes, and the time is the local time of the branch.
 
 **IMAGE: a tariff timetable with a different hourly rate and the Friday evening to Monday morning period marked on the weekly chart**

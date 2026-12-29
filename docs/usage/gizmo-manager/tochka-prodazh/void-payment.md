@@ -40,6 +40,10 @@ On the left are the payment details: **Amount**, for a deposit -- **Payment meth
 
 -  For a reservation the refund amount is limited by the reservation's cancellation terms.
 
+-  **Refund period.** If **Maximum time for a refund, min** is set in [Invoices](./../../../configure/finance/invoices.md) and more time has passed since the last payment, the order or top-up can no longer be refunded or voided: all methods, including **No Refund**, are unavailable, and the screen shows "The refund period has expired. Refunding and voiding are available only to operators with the "Refund after the period has expired" permission." Online payments are not counted: for an order paid partly online, the time is counted from the last payment made another way, and the whole order is blocked. A paid reservation can still be canceled with a refund while its cancellation terms allow a refund. Operators with the **Refund after the period has expired** permission are not restricted.
+
+-  **Card refund delay.** In fiscal mode, a card payment made through the payment terminal can be refunded only after the time set in **Minimum time before a card refund, min** in [Invoices](./../../../configure/finance/invoices.md), counted from the payment, if its receipt has been printed. Until then the refund methods are unavailable, the screen shows "Card refund will be available in N min", and only **No Refund** can be selected. Operators with the **Refund card payments without delay** permission are not restricted.
+
 ## Fiscal mode
 
 If fiscal mode is enabled for the branch:

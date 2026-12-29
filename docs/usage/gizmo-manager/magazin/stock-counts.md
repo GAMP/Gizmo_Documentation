@@ -63,7 +63,7 @@ The <cmd text="Create stock count"/> button opens the **Create stock audit** for
 
 > [!NOTE]
 > 
-> The **Expected** column and **Total stock match** are shown only to operators with the **View expected quantity** permission. Without it the operator counts "blind".
+> The **Expected** column, **Total stock match** and the color marks next to the products are shown only to operators with the **View expected quantity** permission. Without it the operator counts "blind". The product table is still filled with the products of the warehouse.
 
 <cmd text="Continue"/> opens the **Review stock audit** page; <cmd text="Discard"/> asks for confirmation and closes the form. At least one product is required.
 
@@ -75,7 +75,7 @@ Double-clicking a row opens a read-only page marked **Completed**:
 
 -  the branch with its address and the warehouse with its type;
 
--  the product table: **Name**, **Barcode**, **Stock match** (the counted quantity) and **Comment**; with the **View expected quantity** permission, **Total stock match** is also shown;
+-  the product table: **Name**, **Barcode**, **Stock match** (the counted quantity) and **Comment**; with the **View expected quantity** permission, **Total stock match** and the color marks next to the products are also shown;
 
 -  the timeline with **Branch**, **Stock**, **Stock audit Id**, **Operator** and **Created**;
 

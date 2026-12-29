@@ -106,7 +106,7 @@ In the **Activation** field, select an option:
 - **Accessible** -- whether to show the PUF to the guest in the shell with the option to select it. Even if it is turned off, the PUF keeps working -- the guest just does not see it in the launch options.
 - **Cleanup** -- before restoring the files, Gizmo deletes all contents of the destination directory.
 - **Include Sub-Directories** -- save nested folders and files inside the source folder.
-- **Include files**, **Include directories**, **Exclude files**, **Exclude directories** -- which files and folders go into the copy. Wildcards are supported, and items are separated with ";".
+- **Include files**, **Include directories**, **Exclude files**, **Exclude directories** -- which files and folders go into the copy. Wildcards are supported, and items are separated with ";". **Include directories** lists folders located directly in the source folder, and with **Include Sub-Directories** on, each of them is saved with everything inside it. To leave out a folder inside it, add it to **Exclude directories**.
 
 Save the PUF card and the executable. All fields are described in [PUF card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/lichnye-fayly-polzovateley.md).
 

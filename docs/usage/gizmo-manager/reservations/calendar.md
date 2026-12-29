@@ -23,6 +23,26 @@ Both options open the same [reservation form](./reservation-card.md). After <cmd
 
 The button is visible only with the **Reservations -> Create** permission. The choice between the two options appears only with the **Reservations -> Create reservations without payments** permission; without it, the button opens the **With offer** form directly.
 
+## Quick reservation from the grid
+
+A reservation can also be made right in the grid. Hold down the left mouse button on a free cell and drag across the time and the hosts you need: one host or several. The selected columns are highlighted on the time scale. When you release the button, a short **Create reservation** dialog opens with the start, duration and hosts already filled in. You cannot select time in the past.
+
+The dialog contains:
+
+-  **With offer** / **Without offer** -- the reservation type. The switch is shown only with the **Reservations -> Create reservations without payments** permission; without it, the reservation is made **With offer**.
+
+-  **Booking details** -- the start and end of the reservation and its **Duration**. The duration is taken from the selection in half-hour steps and is kept within **Min time [Minutes]** and **Max time [Minutes]** of the [reservation settings](./../../../configure/policies/reservations.md).
+
+-  **Available hosts** -- the selected hosts. Hosts that are already reserved for this period are left out. After you choose the owner, the list keeps only the hosts available to the owner's user group. If none are left, "No hosts available for booking" is shown.
+
+-  **Owner** -- a user found by search or, with the **Reservations -> Create reservations for guests** permission, a guest user group.
+
+-  **Additional phone** and **Notes**.
+
+Click <cmd text="Create"/>. A **Without offer** reservation is created at once and appears in the grid. For a **With offer** reservation, the payment in the POS opens. If you close the dialog, the selection is cleared.
+
+Selection in the grid is available only with the **Reservations -> Create** permission.
+
 ## Filters
 
 They are in the bar above the calendar and work together: if you set several, the grid keeps only the hosts and reservations that match all the conditions.
@@ -51,13 +71,15 @@ The grid header has two rows: the top one shows dates, the bottom one shows half
 
 > [!NOTE]
 > 
-> You can scroll the grid with the mouse (hold the left button on an empty area of the grid and drag it left or right) or with the slider under the reservation grid.
+> You can scroll the grid with the mouse or with the slider under the reservation grid. To scroll with the mouse, hold the left button on a host group row, on the edge of the grid or on the past time and drag left or right: dragging across free cells selects them for a [quick reservation](#quick-reservation-from-the-grid).
 
 ## Reservation menu
 
 Right-click a reservation in the grid to open its menu. Only the items that apply to the reservation's current state are available.
 
 -  **Edit** -- opens the reservation card: booking details, owner details, hosts with their status, the **Policy** block (when the reservation expires without a login, the cancellation grace period, the refund on cancellation), the PIN and the note, and **Payment details**. The <cmd text="Release all"/> button frees all the reservation's hosts.
+
+   The **Owner details** block also shows **Created by**: the username of the operator who created the reservation, or **Client** if the customer made it, and the date and time of creation. Under the hosts table, the **Reservation users** block lists everyone in the reservation with their **User Group** and **Phone**. The owner comes first and is marked with the **Owner** badge. A guest reservation without users does not have this block.
 
 -  **Payment** -- goes to paying an unpaid or partially paid reservation in the POS.
 

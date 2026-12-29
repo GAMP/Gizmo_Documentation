@@ -133,7 +133,7 @@ Some details:
 
 -  Assistance requests are answered only in the Action Center: Gizmo Manager does not have a separate list of pending requests.
 -  An operator does not see entries about their own actions: when you log a user in or turn off security on a station yourself, the entry is shown only to your colleagues.
--  For a user who left with a debt, the session is judged after automatic invoicing: if the session is paid from the user's deposit, the entry is a plain **Session ended**.
+-  If **Auto invoice** and **Auto pay from deposits** are on for the user type in [Invoices](./../../configure/finance/invoices.md), the debt is judged at logout with the deposit taken into account: when the deposit covers the session, the entry is a plain **Session ended**, and the debt sound is not played. If the deposit is not enough, or the user has older unpaid invoices or equipment still out, the debt entry appears right away. Without automatic payment from the deposit, the deposit is not taken into account.
 -  <cmd text="Close balance"/> works the same way as on the map: if the user still holds equipment, Gizmo warns that it will be checked in. For more about equipment, see [How to check out equipment to a guest](./assets.md).
 
 > [!NOTE]

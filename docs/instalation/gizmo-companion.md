@@ -17,7 +17,7 @@ order: 2
 
 You download the installer in Gizmo Manager: **Settings -> Other -> About**, the **Downloads** block -> **Gizmo Companion**. See the [About](./../configure/others/about.md) article. You can also download it with the **Download Companion** button in **Settings -> Server -> Companions**.
 
-Use only the installer from Gizmo Manager or one you got from support -- do not download Companion from third-party sources.
+Use only the installer from Gizmo Manager or one you got from support -- do not download Companion from third-party sources. If the installer file is missing on the server, the browser reports that the file is not found -- in this case, get the installer from support.
 
 ## Installation
 

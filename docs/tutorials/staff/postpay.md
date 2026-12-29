@@ -142,6 +142,7 @@ All parameters are described in the [Invoices](./../../configure/finance/invoice
 - The list of all debtors is on the **POS -> Unpaid Invoices** tab. From there you can pay the debt of one user or several users at once.
 - When the guest leaves, select their gaming station on the **Map** and click **POS -> Other actions -> Close balance** (in the **Users** list, the same command is under **Other actions**, `CTRL+B`). If the guest is still signed in or has checked-out assets, a warning appears first: click **Yes** to sign the guest out and check the assets in.
 - The **Close balance** window issues the invoice for the current session and shows the guest's unpaid and partially paid invoices. Select the invoices to pay and click **Payment** -- the standard payment window opens, where the method is chosen: cash, card, deposit and so on. For a guest account, the window also has the **Release guest** checkbox.
+- If **Auto invoice** and **Auto pay from deposits** are on for the customer type (Step 5), the session invoice is paid from the deposit as soon as the balance is closed: in full if the deposit covers it, otherwise partially, and only the rest is left to pay. A session paid in full is listed without a checkbox, and if nothing is left to pay, **Accept** closes the window (and releases the guest, if **Release guest** is ticked).
 
 ## Result
 

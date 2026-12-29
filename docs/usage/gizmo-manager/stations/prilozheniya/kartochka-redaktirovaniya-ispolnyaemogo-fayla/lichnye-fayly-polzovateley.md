@@ -39,11 +39,11 @@ The card opens when you create a new personal user file (PUF) or edit an existin
 
 -  **Include files** -- only the files listed here are backed up. Wildcards are supported; separate files with ";".
 
--  **Include directories** -- the same as included files, but for directories.
+-  **Include directories** -- only the folders listed here are backed up; separate folders with ";". The list is matched against the folders located directly in the source folder. When **Include Sub-Directories** is on, a matching folder is saved with everything inside it, at any depth. Files located directly in the source folder are not affected by this list. Folders inside an included folder cannot be selected here: for example, with `Saves;Slot1`, everything under `Saves` is saved. To leave some of them out, use **Exclude directories**.
 
 -  **Exclude files** -- the files listed here are excluded from the backup. Wildcards are supported; separate files with ";".
 
--  **Exclude directories** -- the same as excluded files, but for directories.
+-  **Exclude directories** -- the same as excluded files, but for directories. The excluded folders are left out at any depth, including inside included folders. **Include files** and **Exclude files** also apply at every level.
 
 ## Actions
 

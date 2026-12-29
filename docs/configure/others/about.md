@@ -9,7 +9,7 @@ This page shows general information about Gizmo and links to related resources. 
 
 ## Modules
 
-The list of additional system modules. Each module has two buttons: open the page in a new tab and copy the link to it.
+The list of additional system modules. Each module has two buttons: open the page in a new tab and copy the link to it. The links and the copied address always point to your Gizmo Server, even if Gizmo Manager is opened at a different address.
 
 -  **User registration portal** -- a web portal where users sign up on their own. The address is `<server address>/memberregistration`.
 
@@ -22,6 +22,8 @@ Download links for the system components. The installers are downloaded from you
 -  **Gizmo Client** -- the client app installed on hosts (`<server address>/client`).
 
 -  **Gizmo Companion** -- the Gizmo Companion app (`<server address>/companion`).
+
+If the installer file is missing on the server, the browser reports that the file is not found. In this case, get the installer from support.
 
 ## Resources
 

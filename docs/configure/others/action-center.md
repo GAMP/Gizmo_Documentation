@@ -23,7 +23,7 @@ The **Sounds** table lists the events that have a sound:
 
 -  **Logout** -- a guest's session on a computer ended, and the guest owes nothing.
 
--  **Logout with outstanding balance** -- a guest's session ended, and the guest left with an outstanding balance or did not return issued items. This sound is used for any station, including consoles.
+-  **Logout with outstanding balance** -- a guest's session ended, and the guest left with an outstanding balance or did not return issued items. This sound is used for any station, including consoles. If automatic invoicing and automatic payment from the deposit are on in [Invoices](./../finance/invoices.md) and the deposit covers the session, the guest owes nothing, and this sound is not played.
 
 -  **Console session ended** -- a guest's session on a console ended, and the guest owes nothing.
 

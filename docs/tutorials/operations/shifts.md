@@ -169,7 +169,7 @@ If the **Open Shift** and **Close Shift** items are missing from the **Actions**
 Shift totals are collected in the **Reports** section on the left panel:
 
 - **Overview**, the **Operators** block -- one row per operator for the whole selected period: the operator's **Name**, **Shift hours** -- the total length of their shifts in the period, hours, products, time products and bundles sold, **Voids**, **Pay Ins-Outs** and the **Total**;
-- **Shifts Log** -- opening and closing of shifts;
+- **Shifts Log** -- opening and closing of shifts. For a closed shift, it shows the **Expected** amount saved at closing, the **Counted** amount the operator entered and the **Difference** between them -- this is where a shortage or surplus shows up;
 - **Z Log** -- Z-reports, that is, the totals of closed shifts per register;
 - **Financial** in the **All reports** list -- cash turnover with the **Operator** and **Register** filters, to analyze a specific shift or register.
 

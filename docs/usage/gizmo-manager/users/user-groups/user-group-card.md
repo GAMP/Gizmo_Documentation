@@ -52,6 +52,8 @@ The first block of the right column. The **Used for** field sets who the group i
 - **Members & Guests** -- for both;
 - **Guests only** -- for customers without their own account.
 
+Which guest group a new guest gets when the operator logs them in from Gizmo Manager is set by the **Default Guests Group** field of the [host group card](./../../stations/station-groups/station-group-card.md). If the host group has no default guest group, the guest group with the lowest ID is used.
+
 ## Discount group
 
 The second block of the right column. The **Discount assignment** field links a discount group from the [Marketing](./../../marketing/_index.md) section to the group. The cross icon next to the field removes the link.

@@ -23,6 +23,10 @@ You cannot delete a preset in Gizmo Manager: there is no delete button in the li
 
 ## Default presets
 
-When a new database is created, Gizmo creates five presets: **Cashier**, **Manager**, **Technician**, **Marketer** and **Owner**. The permissions of each preset are predefined; you can change them in the preset card. The **Owner** preset gets all permissions except **Create user (basic)**.
+When a new database is created, Gizmo creates five presets: **Cashier**, **Manager**, **Technician**, **Marketer** and **Owner**. The permissions of each preset are predefined; you can change them in the preset card. The **Owner** preset gets all permissions except **Create user (basic)** and **Refund card payments without delay**.
+
+> [!NOTE]
+>
+> Presets are filled only when a database is created. A permission that appears in an update is not added to existing presets: for example, after an update nobody has **Refund after the period has expired** (see [Invoices](./../../finance/invoices.md)) or the permissions of the **Orders** group (see [Permission card](./permission-card.md#orders)), not even the owner, until you turn them on in the preset.
 
 The built-in operator **Admin** is created with the **Owner** preset.

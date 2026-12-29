@@ -52,12 +52,14 @@ All available categories and their permissions are described below.
 - **Modify user billing options** -- changing payment methods and terms for a specific guest: the operator can override the time sources (time products, deposit) set for the user group.
 - **Allow time credit** -- giving a user time on credit. It works only within the credit allowed for the user group -- see [How to enable postpay](./../../../tutorials/staff/postpay.md).
 - **Disable receipt printing** -- the option not to print a receipt on a sale.
-- **View all orders** -- viewing the list of orders. Without this permission the list of orders is empty.
-- **View paid orders** -- viewing paid orders. If this permission is off, the operator sees only unpaid and partially paid orders.
+- **View all orders** -- viewing the list of orders on the **POS** tabs. Without this permission the list of orders is empty. Access to the **Orders** section in the left menu is set by the [Orders](#orders) group.
+- **View paid orders** -- viewing paid orders on the **POS** tabs. If this permission is off, the operator sees only unpaid and partially paid orders.
 - **View orders from past days / shifts** -- viewing orders outside the current shift or working day.
 - **View deposits** -- viewing deposit transactions.
 - **View deposits from past days / shifts** -- viewing deposit transactions outside the current shift or working day.
 - **Delete time purchases** -- deleting purchased time products.
+- **Refund card payments without delay** -- refunding a card payment made through the payment terminal before the **Minimum time before a card refund, min** set in [Invoices](./../../finance/invoices.md) has passed. Not included in any preset by default.
+- **Refund after the period has expired** -- refunding and voiding orders and deposit top-ups after the **Maximum time for a refund, min** set in [Invoices](./../../finance/invoices.md) has passed. In an existing installation nobody has this permission after the update, not even the owner -- turn it on in the presets of the operators who need it.
 
 ### Shift
 
@@ -73,8 +75,8 @@ All available categories and their permissions are described below.
 - **Count** -- performing stock counts.
 - **Stock count branch** -- counting stock in your own branch.
 - **Stock count global** -- counting stock in all branches.
-- **View expected quantity** -- viewing the expected stock.
-- **Stock level** -- viewing stock levels.
+- **View expected quantity** -- viewing the expected stock during a stock count. Without it, the count does not show the expected quantity, the stock match or the color marks.
+- **Stock level** -- viewing stock levels. Without it, the POS does not show the amounts in stock on product cards or the in-stock filter (all products are still listed and can be sold), and the **Stock** and **Products log** reports are hidden from the report list, **Favorites** and the report list of delivery rules.
 - **Stock level branch** -- viewing stock levels of your own branch.
 - **Stock level global** -- viewing stock levels of all branches.
 - **Inbound** -- registering incoming stock.
@@ -161,6 +163,7 @@ Permissions to access the marketing tools.
 
 ### Reservations
 
+- **Access** -- access to the **Reservations** section. It also shows the host's reservation and the **Add to reservation** check box in the **Advanced Login** window.
 - **Create** -- creating reservations.
 - **Create reservations without payments** -- creating reservations without a linked payment.
 - **Create reservations for guests** -- creating reservations for unregistered users.
@@ -230,3 +233,12 @@ Permissions to access the marketing tools.
 - **Create** -- creating product groups.
 - **Edit** -- editing product groups.
 - **Delete** -- deleting product groups.
+
+### Orders
+
+Permissions for the **Orders** section in the left menu. They are separate from the **Sales** permissions with the same names, which control the order tabs in **POS**. Without either of them, the **Orders** item is hidden from the left menu.
+
+- **View paid orders** -- access to the **Orders** section with only paid orders in it.
+- **View all orders** -- access to the **Orders** section with all orders in it, including paid ones. When you turn it on, **View paid orders** is turned on automatically.
+
+In a new database these permissions are included in the **Cashier**, **Manager** and **Owner** presets. Existing presets do not get them on an update -- turn them on in the presets of the operators who work with orders.

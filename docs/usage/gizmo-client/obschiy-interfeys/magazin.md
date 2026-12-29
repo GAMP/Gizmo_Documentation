@@ -19,7 +19,7 @@ If you get to the tab from the top bar search (the **See all** link), **Results 
 
 The shop has three kinds of cards:
 
--  **product** -- a regular product: food, drinks, services;
+-  **product** -- a regular product: food, drinks, services. Products that require a marking code are sold here too: the operator scans their marking codes in Gizmo Manager when delivering the order, see [Delivering order items](./../../gizmo-manager/tochka-prodazh/zakazy/delivery.md);
 -  **bundle** -- a set of several products. Hover over it to see what is in the bundle;
 -  **time package** -- the cover shows the amount of time in large type, and under the name are the PC groups where the package can be used. The current PC group is highlighted. Hover over the card to see the package description, its expiration and when the package can be bought and used.
 
@@ -39,7 +39,7 @@ Clicking a card opens the product page with a detailed description and the **Rel
 
 On the right of the tab is the **My order** block:
 
--  the list of items with price and quantity. If a product can be paid with money **or** points, the item has a payment switch. The quantity of a time package is at most one. The trash icon removes an item, the <cmd text="Clear"/> button removes all items after the guest confirms it;
+-  the list of items with price and quantity. If a product can be paid with money **or** points, the item has a payment switch. The quantity of a time package is at most one. A product that requires a marking code is shown as one line with its quantity. The trash icon removes an item, the <cmd text="Clear"/> button removes all items after the guest confirms it;
 -  **Order comments** -- wishes for the staff;
 -  the **Discount code** field and the <cmd text="Apply"/> button. The result is shown below the field: "Discount code applied", "Discount conditions not met" or "Discount code cannot be used". An applied code is removed with the trash button;
 -  **Subtotal** -- the order total in money and points;

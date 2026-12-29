@@ -29,7 +29,7 @@ To upload a cover, drag an image to the upload area or click <cmd text="Add cove
 
 ## Availability
 
-**Available for reservation** -- when on, the time product can be used when you create a reservation.
+**Available for reservation** -- when on, the time product can be used when you create a reservation. For a reservation, Gizmo picks the cheapest set of such time products for its whole length. Time products that require points are not offered for reservations.
 
 ### By host group
 

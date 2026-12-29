@@ -74,7 +74,7 @@ A new time product is available everywhere at once: **Available for reservation*
 
 In the **Availability** block:
 
-- **Available for reservation** -- whether a PC reservation can be paid with this time product.
+- **Available for reservation** -- whether a PC reservation can be paid with this time product. For a reservation, Gizmo picks the cheapest set of such time products for its whole length: for example, one 4-hour time product instead of sixteen 15-minute ones if it costs less. Time products that require points are not offered for reservations.
 - **Show in client Shell** -- whether the time product appears in the shop on the client PCs.
 - In the **By host group** table, keep only the branches and host groups where the time product should actually be sold and used, and delete the other rows -- for example, do not leave the Standard 3 hours time product in the VIP zone, or guests will buy it cheaper and use it in the more expensive zone. The **Order** switch next to a host group lets guests buy the time product right in the client shell of that group.
 - In the **By user group** block, **Non-customer** allows selling the time product to one-time (guest) accounts, and the table lists the user groups that can buy it. These settings restrict the purchase, not the use of a time product already bought. Usually it is easier to keep all groups, unless you have a reason to restrict sales.

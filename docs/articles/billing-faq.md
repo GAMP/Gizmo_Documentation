@@ -29,6 +29,10 @@ Gizmo Client shows how much time is left before the guest is logged out. The she
 - **Time credit is on for the guest** -- the guest plays on credit and pays at the end. If you do not need this, turn time credit off in the group card or with the **Disallow time credit** command on the **Map**. How postpay works is described in [How to enable postpay](./../tutorials/staff/postpay.md).
 - **The tariff costs 0** -- check the tariff that applies to the guest's group and host group. For details, see [Tariffs](./../tutorials/sales/pricing/tariffs-guide.md).
 
+**Can a guest log in on time paid as part of a reservation?**
+
+Yes, once the reservation has started. Unused time paid as part of the reservation counts for logging in to the reserved station -- from Gizmo Client and from Gizmo Manager alike -- even if the guest's balance has no other time. Before the reservation starts, this time cannot be used: the guest needs their own time or money on the balance. The balance and the list of time products do not show the reservation time. For how reservations work, see [Reserving gaming stations](./booking.md).
+
 **Why is a time product that was just sold not being used?**
 
 In the time product card, check:
@@ -47,6 +51,8 @@ Gizmo does not show the sum of the purchased time products, but the time the gue
 - **The guest is not in a session** -- the user list and the user card show all the available time from the current moment, without the host group restrictions of the time products.
 
 The time available from the deposit is calculated using the tariff rates for the coming hours, so it changes during the day. For example, the tariff costs $2/h during the day and $4/h from 20:00 to 23:00, and the deposit holds $20. At 10:00 a guest who is not in a session sees 10 hours: exactly $20 will be spent by 20:00. At 11:00 it is already 9.5 hours: $18 until 20:00 and another half hour at the evening rate. After 23:00 the time goes back up to 10 hours.
+
+For a guest in a session, the time from the deposit also includes the unused free minutes of the tariff. Free minutes start again when the session moves to another rate, for example to a timetable, and the remaining time takes this into account -- see [Tariff card](./../configure/finance/tariffs/tariff-card.md).
 
 So a guest does not have "one correct" amount of time: how long they can play depends on which station they sit at. The full picture -- all active time products and the remainder of each -- is on the **Time Products** tab of the user card.
 
@@ -81,7 +87,7 @@ You cancel a sale by voiding the invoice. Only the whole invoice can be voided: 
 
 **Can the balance be closed automatically?**
 
-Yes. In **Settings -> Financial -> Invoices**, separately for **Members** (registered users) and **Guests** (guest accounts), you can turn on **Auto invoice** -- the invoice for time is issued by itself after the session ends, after the number of minutes set in the **After minutes** column, and **Auto pay from deposits** -- the issued invoice is paid from the deposit right away. These settings are not tied to user groups. For details, see [Invoices](./../configure/finance/invoices.md).
+Yes. In **Settings -> Financial -> Invoices**, separately for **Members** (registered users) and **Guests** (guest accounts), you can turn on **Auto invoice** -- the invoice for time is issued by itself after the session ends, after the number of minutes set in the **After minutes** column, and **Auto pay from deposits** -- the issued invoice is paid from the deposit right away. With both options on, the session invoice created by **Close Balance** is also paid from the deposit right away. These settings are not tied to user groups. For details, see [Invoices](./../configure/finance/invoices.md).
 
 ## Loyalty points
 

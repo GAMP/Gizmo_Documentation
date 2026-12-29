@@ -139,9 +139,11 @@ Opens with **Actions** -> **Import users**. It imports many accounts at once fro
 
 -  **Upload area** -- drag the file into it or select it with the **browse** link. Supported formats are `.xls`, `.xlsx`, `.xlsm`, `.xlsb`, `.xlt`, `.xltx`, `.xltm`, and the file size limit is 50 MB.
 
--  <cmd text="Download template"/> and <cmd text="Download example"/> -- download an empty spreadsheet with the right columns and a filled-in example.
+Under the upload area is a reminder that the required user fields are checked before the import starts. Below it are two links that download `.xlsx` files:
 
-Under the upload area is a reminder that the required user fields are checked before the import starts.
+-  <cmd text="Download template"/> -- a spreadsheet with the column headers only: Username, First Name, Last Name, Reg date, Birth date, Usergroup Name, Email, Mobile, Sex, Banned, Deposit, Points. Fill it in and upload it.
+
+-  <cmd text="Download example"/> -- the same spreadsheet with three sample users that show the format of each column: dates, phone number, gender, the banned flag and the decimal separator for the deposit. The third user has only the required fields filled in. The example uses a user group that exists on your server (the default one, if it is set), so you can import it as is. The deposit separator depends on the selected country, so the link is active only after you choose **Phone number country code**.
 
 At the bottom of the window are two buttons: <cmd text="Cancel"/> closes the window, and <cmd text="Continue"/> uploads the selected file and starts the check.
 

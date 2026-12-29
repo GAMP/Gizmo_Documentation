@@ -133,7 +133,7 @@ To make the guest accept the club rules at registration, set up the [user agreem
 
 **Many customers at once**
 
-If you already have a customer database in an Excel spreadsheet, upload it with **Actions -> Import users** (while the list is empty, the page also shows an **Import users** button): specify the **Phone number country code** and drag the file into the upload area (`.xls`, `.xlsx` and other formats, up to 50 MB). The **User audit** window (**Actions -> Audit users**) finds and merges duplicate records of the same person.
+If you already have a customer database in an Excel spreadsheet, upload it with **Actions -> Import users** (while the list is empty, the page also shows an **Import users** button): specify the **Phone number country code** and drag the file into the upload area (`.xls`, `.xlsx` and other formats, up to 50 MB). To prepare the file, use the **Download template** link in the same window -- a spreadsheet with the right column headers -- and **Download example** -- three sample users that show the format of each column (the link is active after you choose the country code). The **User audit** window (**Actions -> Audit users**) finds and merges duplicate records of the same person.
 
 ## Step 4. Assign a group to the customer
 

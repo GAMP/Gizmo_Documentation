@@ -33,4 +33,4 @@ order: 4
 
 > [!NOTE]
 >
-> The operator sees only the sections allowed by their permissions and by the modules turned on for the club. For example, **Reservations** needs the reservations module and the **Reservations** permission, **Monitoring**, **Logs**, **Reports** and **Settings** need the permissions of the same name, **POS** and **Orders** need the sales module. See [Permission card](./../../../configure/operators-and-permissions/permissions/permission-card.md).
+> The operator sees only the sections allowed by their permissions and by the modules turned on for the club. For example, **Reservations** needs the reservations module and the **Reservations** permission, **Monitoring**, **Logs**, **Reports** and **Settings** need the permissions of the same name, **POS** and **Orders** need the sales module, and **Orders** also needs **View all orders** or **View paid orders** from the **Orders** permission group. See [Permission card](./../../../configure/operators-and-permissions/permissions/permission-card.md).

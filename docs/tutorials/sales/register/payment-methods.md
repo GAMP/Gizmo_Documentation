@@ -80,6 +80,10 @@ For each method, set three switches:
 
 For example, if cash is accepted only at the front desk, leave **Manager** on for **Cash** and turn **Client** off.
 
+A method with **Client** on and **Manager** off is not offered in the register cart, but an order that the guest placed from the client with this method (for example, **Deposit**) can still be paid in Gizmo Manager: on the order payment screen the guest's method is selected. See [Order card](./../../../usage/gizmo-manager/tochka-prodazh/zakazy/kartochka-zakaza.md).
+
+To have a method selected automatically when the admin opens the cart payment screen, set **Default payment method** in **Settings -> Financial -> Invoices** -- see [Invoices](./../../../configure/finance/invoices.md#payment).
+
 ## Step 2. Card payments through the terminal
 
 There is no separate switch for the payment terminal on this page. A **Credit Card** payment goes through the terminal automatically if the register it is made on has a **Payment Terminal Number**. If the field is empty, the payment is recorded without the terminal. How to connect a terminal and fill in the register is described in [How to connect Companion and set up a register](./companion-and-register.md).

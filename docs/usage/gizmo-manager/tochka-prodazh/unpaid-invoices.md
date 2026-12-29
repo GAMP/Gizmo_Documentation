@@ -60,6 +60,8 @@ This is the same window that the **Close Balance** command opens on the [Map](./
 
 -  <cmd text="Payment"/> -- goes to the payment screen for the selected invoices. If there is nothing to pay, <cmd text="Accept"/> is shown instead.
 
+When the window is opened with the **Close Balance** command on the map, the active session is invoiced. If **Auto invoice** and **Auto pay from deposits** are on for the user type (member or guest) in [Invoices](./../../../configure/finance/invoices.md#auto-invoicing), the session invoice is paid from the deposit right away. An invoice paid in full is listed without a checkbox, and if nothing is left to pay, <cmd text="Accept"/> closes the window (and releases the guest, if **Release guest** is on). If the deposit is not enough, the invoice becomes partially paid and only the rest is left to pay.
+
 ## Payment screen
 
 On the **Review and pay** screen you select the payment method and make the payment -- the same way as on the [sale payment screen](./prodazhi.md). The **Pay later** method cannot be selected here. After the payment, and with the Back button, you return to the Unpaid Invoices tab.

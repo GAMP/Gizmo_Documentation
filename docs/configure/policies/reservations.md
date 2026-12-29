@@ -35,6 +35,10 @@ Here you set up the host reservation system. The defaults given below are the va
 
 -  **Max time [Minutes]** -- the maximum reservation length in minutes.
 
+   A new reservation in Gizmo Manager is 1 hour long by default. If **Min time [Minutes]** is longer or **Max time [Minutes]** is shorter, that limit is used instead.
+
+When a reservation is paid with time products, Gizmo picks the cheapest set of time products that covers the whole reservation; at an equal price, the set with fewer time products wins. Only time products that are available at the moment they start to apply (by date and time of day) are taken into account, and time products that require points are not offered. If time products cannot cover the whole reservation and the purchase option allows time, the rest is charged as time.
+
 **Select fee type** -- the type of fee charged for a reservation:
 
 -  **Fixed** -- a fixed fee amount.

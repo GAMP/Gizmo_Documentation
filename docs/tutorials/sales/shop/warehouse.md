@@ -154,7 +154,7 @@ If you want to compare the quantity of a product the system expects (calculated 
 
 1. Open <cmd text="Shop"/> -> <cmd text="Stock Count"/> and click <cmd text="Create stock count"/>.
 2. Select the branch and the warehouse where you will run the stock count. The branch can be changed only with the **Stock count global** permission, and the warehouse -- only with **Stock count branch**; otherwise the operator's current branch and warehouse are used.
-3. Enter the actual quantity of all products in the warehouse, and fill in comments and notes if needed. The expected quantity is shown only to operators with the **View expected quantity** permission.
+3. Enter the actual quantity of all products in the warehouse, and fill in comments and notes if needed. The expected quantity, the total stock match and the color marks next to the products are shown only to operators with the **View expected quantity** permission.
 4. Click <cmd text="Continue"/>, check the data and click <cmd text="Confirm"/> -- the stock count appears in the list of the **Stock Count** section.
 
 A stock count only records shortages and surpluses and does not change the stock. To bring the stock in line with the actual quantity, create an **Inbound** or an **Adjustment** (steps 5 and 7). For details, see [Stock Count](./../../../usage/gizmo-manager/magazin/stock-counts.md).

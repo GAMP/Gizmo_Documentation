@@ -127,7 +127,7 @@ Select one gaming station on the map or several at once -- the actions become av
 **A guest came in and wants to play**
 
 - **Sell** (**POS** group, CTRL+S) -- opens the sale window for the selected seat. If nobody is on it, a guest is created that you can then log in. If a registered guest is already logged in on the PC, the sale goes to their account.
-- **Login** (**Users** group, CTRL+L) -- opens the **Advanced Login** window and manually logs a guest account or a one-time account in on the seat.
+- **Login** (**Users** group, CTRL+L) -- opens the **Advanced Login** window and manually logs a guest account or a one-time account in on the seat. A one-time account gets the default guest group of the seat's host group. If the seat has a reservation, the window shows it, and the **Add to reservation** check box adds the guest to it.
 - **Deposit** (CTRL+D) -- tops up the deposit of the guest sitting at this PC.
 
 **A guest wants to change seats or is leaving**

@@ -35,7 +35,7 @@ All columns except **Group** can be sorted by clicking the header.
 
    -  **Status** -- by default only active products are shown;
 
-   -  **Branch** -- shows only the products enabled in the selected branch.
+   -  **Branch** -- shows only the products enabled in the selected branch. Deleted and disabled branches are not listed.
 
    <cmd text="Clear all"/> resets the filters.
 
