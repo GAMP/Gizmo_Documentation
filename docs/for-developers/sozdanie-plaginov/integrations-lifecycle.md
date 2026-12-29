@@ -14,6 +14,9 @@ A plugin that works in the background -- a bot, a timer, a connection to an exte
 ## Example
 
 ```csharp
+using Gizmo.Extensibility.Abstractions;
+using Microsoft.Extensions.Logging;
+
 [ModuleMetadata("Hello module", "0b8f6d2e-5a41-4c7e-9f3a-2d6c1e8b7a90")]
 [ModuleOptions(typeof(HelloOptions))]
 public sealed class HelloModule : IModuleInitialize, IModuleStart, IModuleStop
@@ -86,7 +89,8 @@ public sealed class Registrar : IServiceRegistrar
 }
 ```
 
-- The class must have a constructor without parameters.
+- The class must be `public` and have a constructor without parameters.
+- If the plugin has several such classes and the order matters, also implement `IOrderedRegistrar` in them: classes with a lower `Order` value are called first.
 - The method is called at every server start if the plugin is turned on, even without integrations.
 - The services go into the server's shared container. Register only your own types and don't replace existing ones.
 

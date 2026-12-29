@@ -26,7 +26,7 @@ order: 7
 | `GET {id}/deleted` | Проверяет, помечена ли покупка удалённой |
 | `PUT {id}/deleted` | Помечает покупку удалённой |
 
-Адреса начинаются с `/modules/Gizmo.Samples.TimePurchases/api/timepurchases/`. Нужен оператор с правом доступа к Web API.
+Адреса начинаются с `/modules/Gizmo.Samples.TimePurchases/api/timepurchases/`. Запросы выполняются от имени оператора, по токену или Basic.
 
 > [!NOTE]
 >
@@ -53,13 +53,21 @@ order: 7
 | `IUserAuthenticationHandler` | Проверяет логин и пароль гостя во внешней системе |
 | `IUserBalanceHandler` | Рассчитывает или изменяет баланс гостя |
 | `ISessionBillingHandler` | Заменяет стандартное списание за сеанс |
+| `IUserUsageTimeLevelHandler` | Заменяет расчёт доступного гостю времени |
 
 ### Заготовка своего мессенджера
 
-Плагин отправляет код подтверждения через ваш сервис. Допишите подключение и отправку сообщения:
+Плагин отправляет код подтверждения через ваш сервис. Кроме `Gizmo.Shared`, добавьте в проект пакет `Gizmo.Server.Shared`:
+
+```xml
+<PackageReference Include="Gizmo.Server.Shared" Version="1.0.9" ExcludeAssets="runtime;native" PrivateAssets="all" />
+```
+
+Допишите подключение и отправку сообщения:
 
 ```csharp
 using System.ComponentModel.DataAnnotations;
+using Gizmo;
 using Gizmo.Extensibility.Abstractions;
 using Gizmo.Server.Extensibility;
 using Microsoft.Extensions.Logging;
@@ -77,6 +85,7 @@ public sealed class MessengerOptions
 
 [ModuleMetadata("My messenger", "6c0f4c1e-3f0b-4d57-8a43-6b8f0a9d2e11")]
 [ModuleOptions(typeof(MessengerOptions))]
+[MessengerChannel(CommunicationChannels.WhatsApp)]
 public sealed class MessengerModule : IModuleStart, IModuleStop, IVerificationCodeDispatchHandler
 {
     private readonly IOptionsMonitor<MessengerOptions> _options;
@@ -123,4 +132,6 @@ public sealed class MessengerModule : IModuleStart, IModuleStop, IVerificationCo
 }
 ```
 
-`context.ChannelValue` -- адрес получателя в вашем сервисе, например идентификатор чата или номер телефона.
+- Атрибут `[MessengerChannel]` задаёт канал, через который интеграция доставляет коды. Значение выберите из `Gizmo.CommunicationChannels`: `Sms`, `Email`, `WhatsApp`, `Viber`, `Telegram` и другие. Без этого атрибута Gizmo не предложит интеграцию как способ верификации.
+- `context.ChannelValue` -- адрес получателя в вашем сервисе, например идентификатор чата или номер телефона. Для SMS и почты это телефон или адрес почты гостя. Для мессенджеров адрес берётся из связи гостя с этим каналом. Эту связь плагин должен создать сам, иначе отправлять код некуда.
+- Чтобы Gizmo начал использовать интеграцию, добавьте её как способ верификации -- см. [«Способы верификации»](./../../configure/client/verification-methods/_index.md).

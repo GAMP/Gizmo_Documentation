@@ -15,7 +15,7 @@ Gizmo Server provides a Web API for integration with third-party systems: for ex
 | Version {width=120px} | Operator paths {width=200px} | User paths {width=200px} | Notes {width=266px} |
 |---|---|---|---|
 | v3 | `/api/v3/...` | `/api/user/v3/...` | Current version. Use it for new integrations |
-| v2 | `/api/v2/...` | `/api/user/v2/...` | Previous version. It has no API keys |
+| v2 | `/api/v2/...` | `/api/user/v2/...` | Previous version |
 
 ## Server address
 

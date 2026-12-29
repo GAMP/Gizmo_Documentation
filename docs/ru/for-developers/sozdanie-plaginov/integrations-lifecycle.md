@@ -14,6 +14,9 @@ order: 4
 ## Пример
 
 ```csharp
+using Gizmo.Extensibility.Abstractions;
+using Microsoft.Extensions.Logging;
+
 [ModuleMetadata("Hello module", "0b8f6d2e-5a41-4c7e-9f3a-2d6c1e8b7a90")]
 [ModuleOptions(typeof(HelloOptions))]
 public sealed class HelloModule : IModuleInitialize, IModuleStart, IModuleStop
@@ -86,7 +89,8 @@ public sealed class Registrar : IServiceRegistrar
 }
 ```
 
-- У класса должен быть конструктор без параметров.
+- Класс должен быть `public`, и у него должен быть конструктор без параметров.
+- Если в плагине несколько таких классов и порядок важен, реализуйте в них ещё `IOrderedRegistrar`: классы с меньшим значением `Order` вызываются раньше.
 - Метод вызывается при каждом запуске сервера, если плагин включён, даже без интеграций.
 - Сервисы попадают в общий контейнер сервера. Регистрируйте только свои типы и не заменяйте чужие.
 

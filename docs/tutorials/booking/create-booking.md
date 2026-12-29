@@ -129,7 +129,7 @@ All form fields are described in the [Reservation card](./../../usage/gizmo-mana
 ## Step 4. Check the reservation
 
 - **In the calendar** -- the reservation appears in the grid as a rectangle where the host and the time cross. The **User** filter leaves only the selected guest's reservations in the grid.
-- **In the reservation log** -- the next tab collects all the club's reservations, future and past, with two statuses: the **reservation status** and the **payment status**. A reservation you have just created gets the "Waiting" status, and a reservation whose time has passed gets "Expired". The payment status is "Without payment", "Unpaid" or "Paid".
+- **In the reservation log** -- the next tab collects all the club's reservations, future and past, with two statuses: the **reservation status** and the **payment status**. A reservation you have just created gets the "Waiting" status, and a reservation that has ended gets "Completed", and one where the guest did not show up gets "Expired". The payment status is "Without payment", "Unpaid" or "Paid".
 
 > [!NOTE]
 >

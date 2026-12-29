@@ -13,7 +13,7 @@ order: 3
 
 - [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0), [Node.js](https://nodejs.org/) и [Git](https://git-scm.com/downloads).
 - Базовые знания HTML и CSS. Чтобы менять логику страниц, нужны C# и [Blazor](https://learn.microsoft.com/aspnet/core/blazor/).
-- Тестовый сервер и ПК с Gizmo Client, чтобы проверить готовую тему.
+- Тестовый сервер и ПК с Gizmo Client, чтобы проверить готовую тему. Grafit нужен Gizmo Client новее 3.0.95: на более старых версиях сразу после входа тема покажет страницу ошибки.
 
 > [!WARNING]
 >
@@ -31,7 +31,7 @@ git -c core.longpaths=true submodule update --init
 
 Последняя команда скачивает библиотеки, от которых зависит тема. Не заменяйте её параметром `--recurse-submodules`: с ним загрузка сейчас прерывается ошибкой.
 
-Версия Gizmo, под которую рассчитан код, указана в файле `Gizmo.Client.UI/Gizmo.Client.UI.csproj`, в строке `GizmoVersion`. Она должна совпадать с версией вашего сервера.
+Версия Gizmo, под которую рассчитан код, указана в файле `Gizmo.Client.UI/Gizmo.Client.UI.csproj`, в строке `GizmoVersion`. Она должна совпадать с версией вашего сервера. Если не совпадает, дождитесь обновления ветки под вашу версию или возьмите коммит, в котором `GizmoVersion` равна версии сервера. Менять число вручную не нужно: это только подпись, совместимость определяется кодом.
 
 ## Шаг 2. Запустите тему в браузере
 
@@ -114,7 +114,7 @@ dotnet run --no-launch-profile --urls http://localhost:5000
 | Верхняя панель и меню | `Shared/` |
 | Стили | `src/scss/`. Свои стили удобно добавлять в `external.scss` |
 | Цвет по умолчанию | `src/html/index.html`, атрибут `data-accent` тега `<html>`: `blue`, `purple`, `red`, `orange`, `amber`, `green`, `teal` или `pink` |
-| Тексты | `Localization/Resources/`: `GrafitResources.ru.resx` -- русские, `GrafitResources.resx` -- английские |
+| Тексты | `Localization/Resources/`: `GrafitResources.ru.resx` -- русские, `GrafitResources.resx` -- тексты, которых нет в файле языка. Английские тексты сначала ищутся в `GrafitResources.en.resx`, потом в `GrafitResources.resx`. Часть текстов (ключи с `GIZ_`) берётся из общей библиотеки `Submodules/Gizmo.Client.UI.Resources` |
 | Свой JavaScript | `src/js/external.js` |
 
 Например, чтобы изменить заголовок на странице входа, найдите в `GrafitResources.ru.resx` строку `SHELL_LOGIN_TITLE` и замените её значение. Место под текст ограничено: длинный заголовок обрежется многоточием.
@@ -146,7 +146,7 @@ powershell -ExecutionPolicy Bypass -File .\deploy\stage.ps1 -Build
    powershell -ExecutionPolicy Bypass -File .\_install-core.ps1 -SkinName MyClub -DataRoot "$env:ProgramData\MyClub"
    ```
 
-   `MyClub` замените на имя своей темы латиницей, без пробелов. Тема появится в папке `skins\MyClub` в каталоге установки сервера. Перезапускать сервер не нужно.
+   `MyClub` замените на имя своей темы латиницей, без пробелов и точек. Если Gizmo Server установлен не в папку по умолчанию `C:\Program Files\NETProjects\Gizmo Server`, добавьте параметр `-ServerRoot "<папка сервера>"`. Тема появится в папке `skins\MyClub` в каталоге установки сервера. Перезапускать сервер не нужно.
 3. В Gizmo Manager откройте **Станции -> Группы станций**, выберите группу и укажите свою тему в поле **Тема оформления**. Начните с группы, в которой только тестовый ПК.
 4. Полностью перезапустите Gizmo Client на ПК этой группы. Клиент скачивает тему, когда подключается к серверу.
 
@@ -163,7 +163,7 @@ powershell -ExecutionPolicy Bypass -File .\deploy\stage.ps1 -Build
 1. Скопируйте в папке `skins` стандартную тему `Next` под именем своей темы.
 2. Поверх неё скопируйте содержимое `deploy/skin`.
 
-Папка `skins` лежит рядом с папкой [`plugins`](./sozdanie-plaginov/raspolozhenie-plaginov.md). В Docker действует то же правило, что и для плагинов: если во внешней папке есть `skins`, сервер берёт темы только из неё, поэтому скопируйте туда и стандартные.
+Папка `skins` лежит рядом с папкой [`plugins`](./sozdanie-plaginov/raspolozhenie-plaginov.md). В Docker действует то же правило, что и для плагинов: если во внешней папке есть `skins`, сервер берёт темы только из неё, поэтому скопируйте туда и стандартные. Если папку `skins` во внешней папке создали при работающем контейнере, перезапустите контейнер.
 
 ## Тема Next в качестве основы
 
@@ -184,6 +184,8 @@ powershell -ExecutionPolicy Bypass -File .\deploy\stage.ps1 -Build
 1. Скачайте свежий исходный код и перенесите в него свои изменения. Удобнее всего хранить их в отдельной ветке Git.
 2. Проверьте, что `GizmoVersion` совпадает с новой версией сервера.
 3. Соберите пакет и установите его той же командой.
+
+   У темы на основе Next нет `GizmoVersion` и скриптов: пересоберите тему и повторите ручную установку.
 4. Перезапустите Gizmo Client на ПК.
 
 Пока новая версия темы не готова, выберите для групп станций стандартную тему.

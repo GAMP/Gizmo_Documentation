@@ -31,13 +31,13 @@ $tokenHeaders = @{ Authorization = "Bearer $($auth.result.token)" }
 curl -X POST "https://<адрес сервера>/api/v3/apikeys" \
   -H "Authorization: Bearer <токен>" \
   -H "Content-Type: application/json" \
-  -d '{"name": "Выгрузка в Excel", "type": 0, "expireTime": null}'
+  -d '{"name": "Excel export", "type": 0, "expireTime": null}'
 ```
 
 **PowerShell** (после примера выше):
 
 ```powershell
-$body = @{ name = "Выгрузка в Excel"; type = 0; expireTime = $null } | ConvertTo-Json
+$body = @{ name = "Excel export"; type = 0; expireTime = $null } | ConvertTo-Json
 $key = Invoke-RestMethod "$server/api/v3/apikeys" -Method Post -Headers $tokenHeaders -ContentType "application/json; charset=utf-8" -Body ([Text.Encoding]::UTF8.GetBytes($body))
 $key.result.apiKey
 ```
@@ -105,7 +105,7 @@ curl -H "X-API-KEY: <ключ>" "https://<адрес сервера>/api/v3/invo
 
 ## Получить финансовый отчёт
 
-Отчёты недоступны по API-ключу, для них нужен токен оператора или Basic.
+Отчёты недоступны по API-ключу, для них нужен токен оператора или Basic. У оператора должно быть право **Доступ** в группе **Отчеты**, иначе сервер ответит `403`.
 
 **curl:**
 

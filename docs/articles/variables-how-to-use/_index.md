@@ -51,7 +51,7 @@ Gizmo sets its variables as environment variables of the Gizmo process and then 
 
 -  **Script** tasks -- the script and the processes it starts run with the variables already set, so you can use them inside the script as ordinary environment variables (`%HOST_NUMBER%` in cmd, `$env:HOST_NUMBER` in PowerShell). For examples, see [Useful task scripts](./../useful-task-scripts.md).
 
-**On the server** -- variables with the **Server** scope can be used in server paths, for example in **User Storage Path** in the [File System](./../../configure/client/file-system.md) settings.
+**On the server** -- variables with the **Server** scope can be used in server paths, for example in **User storage path** in the [File System](./../../configure/client/file-system.md) settings.
 
 > [!TIP]
 >

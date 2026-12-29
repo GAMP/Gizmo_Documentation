@@ -7,13 +7,13 @@ A skin is the interface that a guest sees on a venue PC: sign-in, home page, gam
 
 > [!TIP]
 >
-> To change the colour, background or a few styles, you don't need your own skin. You can do it in Gizmo Manager with custom CSS -- see [Skin profile Grafit](./../configure/client/skins/skin_profile_grafit.md).
+> To change the colour, background or a few styles, you don't need your own skin. You can do it in Gizmo Manager with custom CSS -- see [Grafit skin](./../configure/client/skins/skin_profile_grafit.md).
 
 ## What you need
 
 - [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0), [Node.js](https://nodejs.org/) and [Git](https://git-scm.com/downloads).
 - Basic HTML and CSS. To change how the pages work, you also need C# and [Blazor](https://learn.microsoft.com/aspnet/core/blazor/).
-- A test server and a PC with Gizmo Client to check the finished skin.
+- A test server and a PC with Gizmo Client to check the finished skin. Grafit needs Gizmo Client newer than 3.0.95: on older versions, the skin shows an error page right after sign-in.
 
 > [!WARNING]
 >
@@ -31,7 +31,7 @@ git -c core.longpaths=true submodule update --init
 
 The last command downloads the libraries that the skin depends on. Don't replace it with the `--recurse-submodules` option: at the moment, the download fails with it.
 
-The Gizmo version that the code is made for is in the `GizmoVersion` line of the `Gizmo.Client.UI/Gizmo.Client.UI.csproj` file. It must match the version of your server.
+The Gizmo version that the code is made for is in the `GizmoVersion` line of the `Gizmo.Client.UI/Gizmo.Client.UI.csproj` file. It must match the version of your server. If it doesn't, wait until the branch is updated for your version, or take the commit in which `GizmoVersion` equals your server version. Don't change the number by hand: it is only a label, and compatibility depends on the code.
 
 ## Step 2. Run the skin in a browser
 
@@ -114,10 +114,10 @@ Everything that belongs to the skin is in the `Gizmo.Client.UI` folder:
 | Top bar and menu | `Shared/` |
 | Styles | `src/scss/`. `external.scss` is a convenient place for your own styles |
 | Default colour | `src/html/index.html`, the `data-accent` attribute of the `<html>` tag: `blue`, `purple`, `red`, `orange`, `amber`, `green`, `teal` or `pink` |
-| Texts | `Localization/Resources/`: `GrafitResources.resx` for English and `GrafitResources.<language>.resx` for other languages |
+| Texts | `Localization/Resources/`: `GrafitResources.<language>.resx` for a specific language and `GrafitResources.resx` for texts that the language file doesn't have. English texts are first looked up in `GrafitResources.en.resx`. Some texts (keys starting with `GIZ_`) come from the shared `Submodules/Gizmo.Client.UI.Resources` library |
 | Your own JavaScript | `src/js/external.js` |
 
-For example, to change the title of the sign-in page, find `SHELL_LOGIN_TITLE` in `GrafitResources.resx` and replace its value. Space is limited: a long title is cut off with an ellipsis.
+For example, to change the title of the sign-in page, find `SHELL_LOGIN_TITLE` in `GrafitResources.resx` and replace its value. This key isn't in `GrafitResources.en.resx`; if a key is there, change it in `GrafitResources.en.resx` as well, otherwise the English interface won't change. Space is limited: a long title is cut off with an ellipsis.
 
 To see your changes, stop the project with <cmd text="Ctrl+C" />, run `dotnet run` with the same options again and refresh the page. Styles and scripts are built automatically.
 
@@ -146,8 +146,8 @@ Install the skin under its own name, not over the standard `Grafit`. This way a 
    powershell -ExecutionPolicy Bypass -File .\_install-core.ps1 -SkinName MyClub -DataRoot "$env:ProgramData\MyClub"
    ```
 
-   Replace `MyClub` with the name of your skin, using Latin letters and no spaces. The skin appears in the `skins\MyClub` folder of the server installation directory. You don't need to restart the server.
-3. In Gizmo Manager, open **Hosts -> Host Groups**, choose a group and select your skin in the **Theme** field. Start with a group that contains only a test PC.
+   Replace `MyClub` with the name of your skin, using Latin letters, without spaces or dots. If Gizmo Server is installed in a folder other than the default `C:\Program Files\NETProjects\Gizmo Server`, add the `-ServerRoot "<server folder>"` parameter. The skin appears in the `skins\MyClub` folder of the server installation directory. You don't need to restart the server.
+3. In Gizmo Manager, open **Hosts -> Host Groups**, choose a group and select your skin in the **Skin** field. Start with a group that contains only a test PC.
 4. Fully restart Gizmo Client on the PCs of this group. The client downloads the skin when it connects to the server.
 
 > [!NOTE]
@@ -163,7 +163,7 @@ The installer works only on Windows. On Linux, prepare the skin folder manually:
 1. In the `skins` folder, copy the standard `Next` skin and give the copy the name of your skin.
 2. Copy the contents of `deploy/skin` over it.
 
-The `skins` folder is next to the [`plugins`](./sozdanie-plaginov/raspolozhenie-plaginov.md) folder. In Docker, the same rule applies as for plugins: if the external folder contains `skins`, the server takes skins only from there, so copy the standard skins there too.
+The `skins` folder is next to the [`plugins`](./sozdanie-plaginov/raspolozhenie-plaginov.md) folder. In Docker, the same rule applies as for plugins: if the external folder contains `skins`, the server takes skins only from there, so copy the standard skins there too. If you create the `skins` folder in the external folder while the container is running, restart the container.
 
 ## Using Next as a base
 
@@ -184,6 +184,8 @@ Instead of Grafit, you can use the standard Next skin as a base. Its source code
 1. Download the latest source code and move your changes to it. It is easiest to keep them in a separate Git branch.
 2. Check that `GizmoVersion` matches the new server version.
 3. Build the package and install it with the same command.
+
+   For a skin based on Next, there is no `GizmoVersion` and no scripts: build the skin again and repeat the manual installation.
 4. Restart Gizmo Client on the PCs.
 
 Until the new version of your skin is ready, select a standard skin for the host groups.

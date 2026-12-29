@@ -57,10 +57,10 @@ public sealed class HelloModule
 ```
 
 - The class must be `public`, otherwise the server doesn't find it.
-- The first parameter of `[ModuleMetadata]` is the name of the integration type in Gizmo Manager.
+- The first parameter of `[ModuleMetadata]` is the name of the integration type in Gizmo Manager. If the class also has the `[Name("...")]` attribute, Gizmo Manager shows the name from it.
 - The second is a unique GUID. Generate your own and don't change it in new versions: the server uses it to find integrations that already exist.
 
-Turn the plugin on and restart the server. Then open **Settings -> Server -> Plugins**, click **Add** in the **Integrations** block and select the **Hello module** type. Fill in the settings, save and restart the server.
+Turn the plugin on and restart the server. Then open **Settings -> Server -> Plugins and Integrations**, click **Add** in the **Integrations** block and select the **Hello module** type. Fill in the settings, save and restart the server.
 
 ## Read the settings
 
@@ -92,7 +92,8 @@ Until an integration is created, the initial values of the class properties are 
 | `[DefaultValue(...)]` | The value the form fills in by default. Give the property the same initial value |
 | `[ModuleConfigSensitive]` | Hides the value in the form: passwords, keys, tokens |
 | `[ModuleConfigAllowedValues("de", "en")]` | List of allowed values for a regular field |
-| `[JsonIgnore]` | Don't show the property in the form |
+| `[JsonIgnore]` | Don't show the property in the form. Use the attribute from `System.Text.Json.Serialization`; the Newtonsoft.Json attribute doesn't hide the field |
+| `[JsonPropertyName("...")]` | Sets the key under which the setting is stored. Without it, the property name is used |
 
 The length attributes `[MinLength]`, `[MaxLength]` and `[StringLength]` don't affect the form in version 3.0.117. Check the length in the plugin code.
 
@@ -101,7 +102,7 @@ The length attributes `[MinLength]`, `[MaxLength]` and `[StringLength]` don't af
 | C# type {width=300px} | Form field {width=486px} |
 |---|---|
 | `string`, `Guid`, `Uri`, `DateTime` | Text |
-| `int`, `long`, `short`, `byte` | Whole number |
+| `int`, `long`, `short`, `byte`, as well as `uint`, `ulong`, `ushort`, `sbyte` | Whole number |
 | `double`, `float`, `decimal` | Decimal number |
 | `bool` | Yes or no |
 | `enum` | List. Set the labels with the `[Name]` and `[ExtendedDescription]` attributes |

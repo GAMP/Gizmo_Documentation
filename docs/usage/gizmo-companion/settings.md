@@ -40,4 +40,4 @@ Check the result in Gizmo Manager: in **Settings -> Server -> Companions**, the 
 
 > [!NOTE]
 >
-> Companion does not check the server certificate, so it connects over HTTPS even if the server uses a self-signed certificate.
+> Companion connects to the server over HTTPS also when the server uses a self-signed certificate.

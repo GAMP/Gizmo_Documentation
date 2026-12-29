@@ -7,12 +7,12 @@ How Gizmo charges a guest's time, how a deposit differs from a balance, and when
 
 ## How a guest pays for time
 
-The sources that gaming time can be charged from are allowed in the user group card, in the **Billing** block (the **Allowed Time Sources** table):
+The sources that gaming time can be charged from are allowed in the user group card, in the **Billing** block (the **Allowed time sources** table):
 
-- **Time Product** -- time is charged from purchased time products;
+- **Time offer** -- time is charged from purchased time products;
 - **Deposits** -- time is paid from the deposit at the tariff rate.
 
-Gizmo uses available time products first, and only if there is no suitable time product does it use the deposit. You cannot change this order, but you can turn off any source for a group. For details, see [User group card](./../usage/gizmo-manager/users/user-groups/user-group-card.md).
+Gizmo uses available time products first, and only if there is no suitable time product does it use the deposit. You cannot change this order, but you can turn off any source for a group. For details, see [User group card](./../usage/gizmo-manager/users/user-groups/user-group-card.md). The operator can also change the sources for a specific logged-in guest: on the **Map**, use **POS -> Other actions -> Billing options** (requires the **Modify user billing options** permission).
 
 A time product counts as available if it can be used in this user group and in the host group where the guest is sitting, and there are no date and time restrictions right now. If several time products are available, the one higher on the **Priority** tab is used first -- see [Time Products](./../configure/finance/time-products/_index.md).
 
@@ -22,11 +22,11 @@ A time product counts as available if it can be used in this user group and in t
 
 **Why does the guest have infinite time (∞) in the shell?**
 
-Gizmo Client shows how much time is left before the guest is logged out. If credit is on for the guest's group, the guest can keep playing after the paid time runs out -- so the shell shows ∞. Check the **Credit** block in the user group card.
+Gizmo Client shows how much time is left before the guest is logged out. The shell shows ∞ if the guest's group has unlimited time credit (**Allow time credit** -- **Unlimited**) and time credit is on for the guest: either **Time credit active by default** is on in the group, or the operator used the **Allow time credit** command on the **Map**. In this case the guest can keep playing after the paid time runs out. With limited time credit, the shell shows a finite time that includes the credit amount. Sales credit does not affect the time. Check the **Credit** block in the user group card.
 
 **Why does the guest keep playing although their time has run out?**
 
-- **Credit is on for the guest's group** -- the guest plays on credit and pays at the end. If you do not need this, turn credit off in the group card. How postpay works is described in [How to enable postpay](./../tutorials/staff/postpay.md).
+- **Time credit is on for the guest** -- the guest plays on credit and pays at the end. If you do not need this, turn time credit off in the group card or with the **Disallow time credit** command on the **Map**. How postpay works is described in [How to enable postpay](./../tutorials/staff/postpay.md).
 - **The tariff costs 0** -- check the tariff that applies to the guest's group and host group. For details, see [Tariffs](./../tutorials/sales/pricing/tariffs-guide.md).
 
 **Why is a time product that was just sold not being used?**
@@ -34,10 +34,10 @@ Gizmo Client shows how much time is left before the guest is logged out. If cred
 In the time product card, check:
 
 - **Availability** -- the time product is available for the host group where the guest is sitting and for their user group;
-- **Usage Range** -- the time product can be used at the current date and time;
-- **Product Lifetime** -- the time product has not expired.
+- **Use range** -- the time product can be used at the current date and time;
+- **Package lifetime** -- the time product has not expired.
 
-And in the user group card, check that **Time Product** is on in **Allowed Time Sources**. All time product fields are described in [Time product card](./../configure/finance/time-products/time-product-card.md).
+And in the user group card, check that **Time offer** is on in **Allowed time sources**. All time product fields are described in [Time product card](./../configure/finance/time-products/time-product-card.md).
 
 **Why does the guest see less time than they bought?**
 
@@ -67,9 +67,9 @@ No, the balance is always recalculated from deposits and unpaid invoices. It goe
 
 Because the guest's unpaid invoices exceed the money on the deposit: the guest owes the club more than they put in. This happens if the guest was sold items on credit or played on credit.
 
-**What does "Close Balance" do?**
+**What does "Close balance" do?**
 
-This action settles up with the guest: Gizmo ends the guest's session, issues an invoice for the unpaid gaming time and shows the list of unpaid invoices with the total. The operator chooses how the guest pays: from the deposit, in cash or by another method. On the **Map**, the action is in **POS -> More Actions -> Close Balance**.
+This action settles up with the guest: Gizmo ends the guest's session, issues an invoice for the unpaid gaming time and shows the list of unpaid invoices with the total. The operator chooses how the guest pays: from the deposit, in cash or by another method. On the **Map**, the action is in **POS -> Other actions -> Close balance**.
 
 **When does an invoice appear?**
 
@@ -77,11 +77,11 @@ An invoice for a product or a time product is created at the moment of sale -- w
 
 **How do I cancel a sale?**
 
-You cancel a sale by voiding the invoice. Only the whole invoice can be voided: to remove one item, void the invoice and sell the rest again. When you void, choose how to return the payment: by the same method, to the guest's deposit (not available for a guest account) or with no refund. Points spent on the purchase are returned to the guest, and points awarded for it are taken back. The right to void is set in the operator's permission set -- see [Permission card](./../configure/operators-and-permissions/permissions/permission-card.md).
+You cancel a sale by voiding the invoice. Only the whole invoice can be voided: to remove one item, void the invoice and sell the rest again. When you void, choose how to return the payment: by the same method, to the guest's deposit (not available for the shared guest account, for example for a sale made without selecting a customer) or with no refund. If the invoice was paid with one payment, you can refund part of the amount. If it was paid with several payments, the refund is made only in full, each payment by its own method. Points spent on the purchase are returned to the guest, and points awarded for it are taken back. The right to void is set in the operator's permission set -- see [Permission card](./../configure/operators-and-permissions/permissions/permission-card.md).
 
 **Can the balance be closed automatically?**
 
-Yes. In **Settings -> Financial -> Invoices**, you can turn on for a user group **Auto Invoice** -- the invoice for time is issued by itself after the session ends, and **Auto Pay from Deposits** -- the issued invoice is paid from the deposit right away. For details, see [Invoices](./../configure/finance/invoices.md).
+Yes. In **Settings -> Financial -> Invoices**, separately for **Members** (registered users) and **Guests** (guest accounts), you can turn on **Auto invoice** -- the invoice for time is issued by itself after the session ends, after the number of minutes set in the **After minutes** column, and **Auto pay from deposits** -- the issued invoice is paid from the deposit right away. These settings are not tied to user groups. For details, see [Invoices](./../configure/finance/invoices.md).
 
 ## Loyalty points
 

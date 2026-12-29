@@ -95,7 +95,7 @@ Blinking red
 </td>
 <td>
 
-Less than 10 minutes
+10 minutes or less
 
 </td>
 </tr>

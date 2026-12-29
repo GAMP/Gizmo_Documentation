@@ -11,7 +11,7 @@ order: 2.5
 
 ## Где лежат приложения
 
-Приложения лежат в папке `apps` рядом с папкой [`plugins`](./sozdanie-plaginov/raspolozhenie-plaginov.md). На Windows это `C:\Program Files\NETProjects\Gizmo Server\apps`. У каждого приложения своя папка, а в ней `wwwroot` с файлами:
+На Windows и Linux приложения лежат в папке `apps` рядом с папкой [`plugins`](./sozdanie-plaginov/raspolozhenie-plaginov.md). На Windows это `C:\Program Files\NETProjects\Gizmo Server\apps`. У каждого приложения своя папка, а в ней `wwwroot` с файлами:
 
 ```
 apps\
@@ -65,7 +65,7 @@ const names = data.map(item => item.Model.Name);
 
 1. Скопируйте папку приложения в `apps`, например `samples/apps/stations` в `apps\stations`.
 2. Перезапустите Gizmo Server -- см. [«Как перезапустить сервер Gizmo»](./../tutorials/operations/server-restart.md). Новые приложения сервер находит только при запуске.
-3. Откройте `http://<адрес сервера>/apps/stations`. На Windows ссылка на приложение появится и на главной странице сервера, рядом с Manager и Kiosk.
+3. Откройте `http://<адрес сервера>/apps/stations`. Ссылка на приложение появится и на главной странице сервера, рядом с Manager и Kiosk. Текст ссылки -- имя папки с заглавной первой буквы.
 
 Чтобы обновить приложение, замените файлы в его папке. Перезапускать сервер не нужно.
 
@@ -103,11 +103,13 @@ const names = data.map(item => item.Model.Name);
 
 Если в приложении несколько страниц со своими адресами, учитывайте:
 
-- на любой адрес внутри приложения, которому не соответствует файл, сервер отвечает `index.html`. Поэтому прямые ссылки вида `/apps/stations/history` работают;
+- на `GET`-запрос к адресу внутри приложения, которому не соответствует файл, сервер отвечает `index.html`. Поэтому прямые ссылки вида `/apps/stations/history` работают. Это касается только адресов без расширения файла: на `/apps/stations/report.csv` или `/apps/stations/user/john.doe` сервер ответит `404`;
 - роутеру нужно указать базовый адрес. Возьмите его из тега `<base>`: `new URL(document.baseURI).pathname`;
 - на файлы из папки `public` ссылайтесь в коде без `/` в начале.
 
-Приложению на Blazor WebAssembly дополнительная настройка не нужна: он сам берёт адрес из `<base>`.
+Приложению на Blazor WebAssembly дополнительная настройка не нужна: он сам берёт адрес из `<base>`. После `dotnet publish` скопируйте содержимое папки `publish\wwwroot` в `apps\<имя приложения>\wwwroot`.
+
+Для прогрессивного веб-приложения (PWA): если в `manifest.json` указано `"start_url": "/"` и `"scope": "/"`, сервер заменяет `/` на адрес приложения, как и в `<base>`. Файлы `manifest.json`, `service-worker.js` и `service-worker-assets.js` сервер отдаёт с отключённым кэшированием, поэтому браузеры получают новую версию приложения.
 
 ## Безопасность
 

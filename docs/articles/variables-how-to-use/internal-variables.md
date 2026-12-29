@@ -276,24 +276,12 @@ Destination directory of the app (set in the **Deployment** section)
 <tr>
 <td>
 
-%LICENSE%
-
-</td>
-<td colspan="2">
-
-License key used for the app (only for use in the **Licenses** subsection of apps)
-
-</td>
-</tr>
-<tr>
-<td>
-
 %LICENSEKEYUSER%
 
 </td>
 <td colspan="2">
 
-Name of the user who uses the license key
+Name of the user who uses the license key. Set by the Steam and Ubisoft license plugins
 
 </td>
 </tr>
@@ -305,7 +293,7 @@ Name of the user who uses the license key
 </td>
 <td colspan="2">
 
-ID of the user who uses the license key
+ID of the user who uses the license key. Set by the Steam license plugin
 
 </td>
 </tr>

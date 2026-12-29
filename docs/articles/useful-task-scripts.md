@@ -9,10 +9,10 @@ order: 9
 
 1. Open **Hosts -> Tasks** and create a task of the **Script** type.
 2. Choose the **Script Type**: **Batch** -- for the commands in this article, **Registry Script** -- for `.reg` scripts.
-3. Paste the script and turn on **Hidden Task Execution**.
+3. Paste the script and turn on **Invisible**.
 4. Assign the task:
-   - to a gaming station event (**User Login**, **User Logout**, **Computer Startup**) -- on the [Task Activations](./../usage/gizmo-manager/stations/task-activations.md) tab;
-   - to a game launch stage (**Tasks Before Deployment**, **Tasks Before Executable Launch** and others) -- on the **Tasks** tab of the executable, see [Executable card](./../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/_index.md).
+   - to a gaming station event (**Login**, **Logout**, **Startup**) -- on the [Task Activations](./../usage/gizmo-manager/stations/task-activations.md) tab;
+   - to a game launch stage (**Pre Deploy**, **Pre Launch** and others) -- on the **Tasks** tab of the executable, see [Executable card](./../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/_index.md).
 
 All task fields are described in [Tasks](./../usage/gizmo-manager/stations/zadachi.md).
 
@@ -44,7 +44,7 @@ Replace `programname.exe` with the process name -- you can see it in Task Manage
 
 ## Block a website
 
-The script redirects website addresses to the PC itself through the `hosts` file, so the browser cannot open them. Assign the task to the **User Login** or **Computer Startup** event.
+The script redirects website addresses to the PC itself through the `hosts` file, so the browser cannot open them. Assign the task to the **Login** or **Startup** event.
 
 ```
 set "HOSTS=%windir%\System32\drivers\etc\hosts"
@@ -59,7 +59,7 @@ Replace `example.com` with the sites you need -- one line per address. The `find
 In a security profile you can lock the taskbar against changes, but not hide it completely -- see the question about the Start menu in the [FAQ](./../faq.md). You can hide it with the free NirCmd utility:
 
 1. Download [NirCmd](https://www.nirsoft.net/utils/nircmd-x64.zip) (64-bit) and on every client PC run `nircmd.exe` -> **Copy To Windows Directory** -- the utility is copied to the Windows folder.
-2. Create a script task and assign it to the **User Login** event:
+2. Create a script task and assign it to the **Login** event:
 
 ```
 timeout 3
@@ -75,7 +75,7 @@ The first command hides the taskbar; the last two maximize the shell window to f
 The strictest option: without Explorer the guest has neither a desktop nor a taskbar.
 
 1. In the security profile, add a **File Name** restriction -- `explorer.exe`. For details, see [Security profiles](./../tutorials/client-shell/security-profiles.md).
-2. Create a script task and assign it to the **User Login** event:
+2. Create a script task and assign it to the **Login** event:
 
 ```
 taskkill /im "explorer.exe" /f

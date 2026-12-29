@@ -105,7 +105,7 @@ Invoice lines come in the `invoiceLines` field. To get the invoice payments as w
 
 ## Get the financial report
 
-Reports are not available with an API key; they need an operator token or Basic.
+Reports are not available with an API key; they need an operator token or Basic. The operator must have the **Access** permission in the **Reports** group, otherwise the server responds with `403`.
 
 **curl:**
 

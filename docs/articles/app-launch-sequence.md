@@ -9,20 +9,29 @@ All the tabs of an executable are described in [Executable card](./../usage/gizm
 
 ## Launch order
 
-1. **Tasks before deployment** -- the tasks assigned to this event run.
+1. **Pre Deploy** -- the tasks assigned to this event run.
 2. **Deployments** -- Gizmo checks whether there is enough disk space, frees it up if needed, and deploys the profiles in the order they are listed in the executable. How space is freed up is described in [Deployment -- how it works and FAQ](./deployment-faq.md#how-gizmo-frees-up-space-before-deployment).
 3. **Personal files** -- the guest's PUF are restored on the PC in the order set in the executable.
-4. **Tasks before license assignment** -- the tasks assigned to this event run.
-5. **Licenses** -- the guest gets club accounts from the license profiles in the set order.
-6. **Tasks before the executable launches** -- the tasks assigned to this event run.
-7. **Launch** -- if **Auto Launch** is on for the executable, it starts right away. If not, Gizmo waits for the guest to click the executable again.
+4. **License reservation** -- Gizmo reserves club accounts for the guest from the license profiles in the set order.
+5. **Pre License Management** -- the tasks assigned to this event run.
+6. **License installation** -- the reserved accounts are installed into the game launchers.
+7. **Pre Launch** -- the tasks assigned to this event run.
+8. **Launch** -- the executable starts.
 
-After the app closes, the tasks assigned to the **After Executable Exits** event run.
+After the app closes, the tasks assigned to the **Post Termination** event run.
+
+## Auto Launch
+
+If **Auto Launch** is on for the executable, all the steps run one after another and the executable starts right away.
+
+If **Auto Launch** is off, the first click runs only steps 1--5: preparation and account reservation. Steps 6--8 run after the guest clicks the executable again. On the second click the **Pre Deploy** and **Pre License Management** tasks are not run again.
+
+In Gizmo Client the guest can switch this behaviour with the **Auto-launch** checkbox on the launch button. Its initial value is taken from the **Auto Launch** option of the executable.
 
 ## What you need to know
 
-- **Clicking again stops the preparation.** If the guest clicks the executable again while any of steps 1--6 is running, the preparation stops. On the next click it starts over from step 1.
-- **An assigned account is revoked after 60 seconds.** If the executable does not start within 60 seconds after a club account is assigned (step 5), the account is revoked. Gizmo assigns another free account or tells the guest that there are no free licenses. This way a guest cannot hold on to a club account without playing.
+- **Clicking again stops the preparation.** If the guest clicks the executable while the preparation is running, Gizmo Client asks for confirmation (**Abort launch**). After the guest confirms, the preparation stops. On the next click it starts over from step 1.
+- **A reserved account is released after 60 seconds.** If the executable does not start within 60 seconds after a club account is reserved (step 4), the account is released. Gizmo assigns another free account or tells the guest that there are no free licenses. This way a guest cannot hold on to a club account without playing.
 
 ## Where to set it up
 

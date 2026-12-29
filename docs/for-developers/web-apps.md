@@ -11,7 +11,7 @@ You can use any technology that builds to static files: React, Vue, Angular, Sve
 
 ## Where apps are stored
 
-Apps are stored in the `apps` folder next to the [`plugins`](./sozdanie-plaginov/raspolozhenie-plaginov.md) folder. On Windows, it is `C:\Program Files\NETProjects\Gizmo Server\apps`. Each app has its own folder with a `wwwroot` folder inside:
+On Windows and Linux, apps are stored in the `apps` folder next to the [`plugins`](./sozdanie-plaginov/raspolozhenie-plaginov.md) folder. On Windows, it is `C:\Program Files\NETProjects\Gizmo Server\apps`. Each app has its own folder with a `wwwroot` folder inside:
 
 ```
 apps\
@@ -65,7 +65,7 @@ For tokens and how to refresh them, see [API Authentication](./api-auth.md). For
 
 1. Copy the app folder to `apps`, for example `samples/apps/stations` to `apps\stations`.
 2. Restart Gizmo Server -- see [How to restart the Gizmo server](./../tutorials/operations/server-restart.md). The server finds new apps only at startup.
-3. Open `http://<server address>/apps/stations`. On Windows, a link to the app also appears on the server's home page, next to Manager and Kiosk.
+3. Open `http://<server address>/apps/stations`. A link to the app also appears on the server's home page, next to Manager and Kiosk. The link text is the folder name with a capital first letter.
 
 To update the app, replace the files in its folder. You don't need to restart the server.
 
@@ -103,11 +103,13 @@ Most of these projects are built with [Vite](https://vite.dev/). To make the bui
 
 If the app has several pages with their own addresses:
 
-- for any address inside the app that doesn't match a file, the server returns `index.html`. This is why direct links such as `/apps/stations/history` work;
+- for a `GET` request to an address inside the app that doesn't match a file, the server returns `index.html`. This is why direct links such as `/apps/stations/history` work. This works only for addresses without a file extension: for `/apps/stations/report.csv` or `/apps/stations/user/john.doe`, the server responds with `404`;
 - the router needs the base address. Take it from the `<base>` tag: `new URL(document.baseURI).pathname`;
 - in your code, refer to files from the `public` folder without a leading `/`.
 
-A Blazor WebAssembly app needs no extra setup: it takes the address from `<base>` by itself.
+A Blazor WebAssembly app needs no extra setup: it takes the address from `<base>` by itself. After `dotnet publish`, copy the contents of the `publish\wwwroot` folder to `apps\<app name>\wwwroot`.
+
+For a progressive web app (PWA): if `manifest.json` contains `"start_url": "/"` and `"scope": "/"`, the server replaces `/` with the app's address, just like in `<base>`. The server sends `manifest.json`, `service-worker.js` and `service-worker-assets.js` with caching disabled, so browsers pick up a new version of the app.
 
 ## Security
 

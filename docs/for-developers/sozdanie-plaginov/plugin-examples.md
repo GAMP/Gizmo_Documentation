@@ -26,7 +26,7 @@ After installation, create an integration of the **Hello module** type and resta
 | `GET {id}/deleted` | Checks whether a purchase is marked as deleted |
 | `PUT {id}/deleted` | Marks a purchase as deleted |
 
-The addresses start with `/modules/Gizmo.Samples.TimePurchases/api/timepurchases/`. The operator needs the Web API permission.
+The addresses start with `/modules/Gizmo.Samples.TimePurchases/api/timepurchases/`. Requests are made on behalf of an operator, with a token or Basic.
 
 > [!NOTE]
 >
@@ -53,13 +53,21 @@ For Gizmo to use your plugin in its own scenarios, implement the right interface
 | `IUserAuthenticationHandler` | Checks the guest's username and password in an external system |
 | `IUserBalanceHandler` | Calculates or changes the guest's balance |
 | `ISessionBillingHandler` | Replaces the standard session billing |
+| `IUserUsageTimeLevelHandler` | Replaces the calculation of the guest's available time |
 
 ### Template for your own messenger
 
-This plugin sends a confirmation code through your service. Fill in the connection and the message sending:
+This plugin sends a confirmation code through your service. Besides `Gizmo.Shared`, add the `Gizmo.Server.Shared` package to the project:
+
+```xml
+<PackageReference Include="Gizmo.Server.Shared" Version="1.0.9" ExcludeAssets="runtime;native" PrivateAssets="all" />
+```
+
+Fill in the connection and the message sending:
 
 ```csharp
 using System.ComponentModel.DataAnnotations;
+using Gizmo;
 using Gizmo.Extensibility.Abstractions;
 using Gizmo.Server.Extensibility;
 using Microsoft.Extensions.Logging;
@@ -77,6 +85,7 @@ public sealed class MessengerOptions
 
 [ModuleMetadata("My messenger", "6c0f4c1e-3f0b-4d57-8a43-6b8f0a9d2e11")]
 [ModuleOptions(typeof(MessengerOptions))]
+[MessengerChannel(CommunicationChannels.WhatsApp)]
 public sealed class MessengerModule : IModuleStart, IModuleStop, IVerificationCodeDispatchHandler
 {
     private readonly IOptionsMonitor<MessengerOptions> _options;
@@ -123,4 +132,6 @@ public sealed class MessengerModule : IModuleStart, IModuleStop, IVerificationCo
 }
 ```
 
-`context.ChannelValue` is the recipient's address in your service, for example a chat ID or a phone number.
+- The `[MessengerChannel]` attribute sets the channel the integration delivers codes through. Choose a value from `Gizmo.CommunicationChannels`: `Sms`, `Email`, `WhatsApp`, `Viber`, `Telegram` and others. Without this attribute, Gizmo doesn't offer the integration as a verification method.
+- `context.ChannelValue` is the recipient's address in your service, for example a chat ID or a phone number. For SMS and email, it is the guest's phone number or email address. For messengers, it is taken from the link between the guest and this channel; the plugin must create this link itself, otherwise there is nowhere to send the code.
+- For Gizmo to start using the integration, add it as a verification method: see [Verification methods](./../../configure/client/verification-methods/_index.md).

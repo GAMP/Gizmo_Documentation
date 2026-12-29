@@ -13,7 +13,7 @@ The list of additional system modules. Each module has two buttons: open the pag
 
 -  **User registration portal** -- a web portal where users sign up on their own. The address is `<server address>/memberregistration`.
 
--  **API Module** -- the interface for integrating Gizmo with third-party systems. From here you open the API description (Swagger) at `<server address>/doc/#gizmo-api-v30`.
+-  **API Module** -- the interface for integrating Gizmo with third-party systems. From here you open the API description (Scalar) at `<server address>/doc/#gizmo-api-v30`.
 
 ## Downloads
 

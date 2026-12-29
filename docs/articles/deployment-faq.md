@@ -23,15 +23,17 @@ Deployment is good for:
 
 ## How Gizmo frees up space before deployment
 
-Before deployment, Gizmo checks whether there is enough space on the client PC partition. If there is not:
+Before deployment, Gizmo checks whether there is enough space on the client PC partition. Gizmo frees up space only if **Always keep % of target's partition disk space free when deploying profiles** in **Settings -> Client -> File System** is set to more than 0 %. With the default value of 0 %, a profile that does not fit on the disk is not deployed, and the launch stops with an error.
+
+If the option is set and there is not enough space:
 
 1. Gizmo sorts the deployment profiles by statistics: from the games played for the fewest hours to the most popular ones.
 2. It deletes the destination folder of the least popular profile from the client PC and recalculates the free space.
-3. It repeats this until there is enough space or until there are no more profiles it can delete. In the second case the guest sees a message that there is not enough disk space.
+3. It repeats this until there is enough space or until there are no more profiles it can delete. In the second case the launch stops with an error, and the log gets the message "Disk space allocation for <profile> failed."
 
-Gizmo deletes folders only on the same partition that the deployment goes to: if a game is deployed to drive D, only folders on drive D are affected. Profiles with the **Ignore Cleanup** flag are never deleted -- set it for games that must always stay on the PC.
+Gizmo deletes folders only on the same partition that the deployment goes to: if a game is deployed to drive D, only folders on drive D are affected. Gizmo never deletes profiles with the **Ignore Cleanup** flag (set it for games that must always stay on the PC), the profiles of the executable being launched, and system folders.
 
-How much space to leave free after deployment is set in **Settings -> Client -> File System**, see [File System](./../configure/client/file-system.md).
+Cleanup and the amount of space to keep free are turned on in **Settings -> Client -> File System**, see [File System](./../configure/client/file-system.md#deployment).
 
 ## FAQ
 
@@ -59,7 +61,7 @@ A game patch contains only the changes inside files -- so that the update downlo
 **Why is the game deployed again after every PC restart?**
 
 - **The game updates itself.** After launch, the game or its launcher updates the files on the client PC, and on the next launch Gizmo sees differences from the source. Keep the game in the source up to date. Note that some launchers (for example, Battle.net) download updates in the background while the guest plays.
-- **Several profiles with the same destination folder.** If two different source folders are deployed to one folder on the client and **Mirror Copy** is on, the second profile deletes the files of the first, and on the next launch the first copies them again. Be careful with profiles that share the same **Destination**.
+- **Several profiles with the same destination folder.** If two different source folders are deployed to one folder on the client and **Mirror Destination** is on, the second profile deletes the files of the first, and on the next launch the first copies them again. Be careful with profiles that share the same **Destination**.
 
 **Why does the game ask for an update although all files are deployed?**
 
@@ -69,9 +71,9 @@ Example -- Fortnite: the update status is stored in `C:\ProgramData\Epic\`, not 
 
 **Why did the game work only after I deleted it from the client PC?**
 
-- **The client has extra or old files** that get in the way of the new version. By default, Gizmo only copies files that differ and does not delete extra ones. Turn on **Mirror Copy** in the profile -- then files that are not in the source are deleted on the client.
+- **The client has extra or old files** that get in the way of the new version. By default, Gizmo only copies files that differ and does not delete extra ones. Turn on **Mirror Destination** in the profile -- then files that are not in the source are deleted on the client.
 - **The files on the client are damaged**, but their size, date and attributes are unchanged. Only the **Thorough** mode finds such files -- it checks the hash of every file. This mode is slow: turn it on only when a file problem is confirmed, and switch back to the previous mode after the files are restored.
-- **The "Fast" mode is selected** -- it checks only size and attributes. If other file properties matter to the game, use **Standard**.
+- **The "Fast" mode is selected** -- it checks only size and attributes. If other file properties matter to the game, use **Standard** or **Standard [No Attributes]**, which compares the modification date and size.
 
 **Should I turn on "Direct Access"?**
 
@@ -93,7 +95,7 @@ Without scripts -- with deployment:
 
 1. Create an empty folder on the server.
 2. Create a deployment profile: the source is the empty folder, the destination is the folder on the client that needs cleaning.
-3. Turn on **Mirror Copy** -- Gizmo deletes everything in the destination folder that is not in the empty source.
+3. Turn on **Mirror Destination** -- Gizmo deletes everything in the destination folder that is not in the empty source.
 
 Other ways are a script task (see [Useful task scripts](./useful-task-scripts.md#delete-a-folder)) or, for game saves, the **Cleanup** option in the PUF card.
 
@@ -104,7 +106,7 @@ If a file cannot be overwritten, Gizmo retries several times and moves on to the
 Common causes:
 
 - **The files are in use** -- the game itself, a launcher or a service is using them. To check, try to delete such a file on the client PC by hand: if Windows does not let you, the file is in use. Close the program that uses it. Some launchers (for example, Epic Games Launcher) add themselves to Windows startup -- turn this off.
-- **No write permission** -- usually to Windows system folders. Turn off User Account Control (UAC) on client PCs -- see [Useful task scripts](./useful-task-scripts.md#disable-user-account-control-(uac)) -- and avoid deploying files to system folders when you can.
+- **No write permission** -- usually to Windows system folders. Turn off User Account Control (UAC) on client PCs -- see the "Disable User Account Control (UAC)" section in [Useful task scripts](./useful-task-scripts.md) -- and avoid deploying files to system folders when you can.
 
 **Why does the game work on the server but not after deployment?**
 

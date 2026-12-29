@@ -80,7 +80,7 @@ The result is in the `bin\Release\net10.0` folder. The top level of this folder 
 ## Step 4. Install and turn on
 
 1. Copy the contents of `bin\Release\net10.0` to a new folder `plugins\MyCompany.Hello` in the server installation directory. On Windows, this is `C:\Program Files\NETProjects\Gizmo Server\plugins\MyCompany.Hello`.
-2. Open **Settings -> Server -> Plugins**. `MyCompany.Hello.dll` appears in the **Plugins** block. A new plugin is always turned off, so turn it on.
+2. Open **Settings -> Server -> Plugins and Integrations**. `MyCompany.Hello.dll` appears in the **Plugins** block. A new plugin is always turned off, so turn it on.
 3. [Restart the server](./../../tutorials/operations/server-restart.md).
 
 ## Step 5. Check the result

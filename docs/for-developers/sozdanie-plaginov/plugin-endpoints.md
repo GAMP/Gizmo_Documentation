@@ -39,9 +39,9 @@ Plugins use the same authorization as the Gizmo API:
 
 - `AuthenticationSchemes = "Basic,Bearer"` -- a username and password or a token. For how to get one, see [API authorization](./../api-auth.md);
 - `Roles = ClaimNames.OperatorRoleName` -- operators only. The `ClaimNames` class is in the `Gizmo.Server.Security` namespace;
-- `Policy = "access-web-api"` -- only operators with the Web API permission. Add this policy if the endpoint returns or changes venue data.
+- `Policy = nameof(GizmoPolicies.<permission>)` -- only operators who have this Gizmo permission, for example `Policy = nameof(GizmoPolicies.Reports)`. The `GizmoPolicies` enum is in the `Gizmo.Server.Security` namespace. Add a policy if the endpoint returns or changes venue data.
 
-Without authorization or with a wrong password, the server responds with `401`.
+Without authorization or with a wrong password, the server responds with `401`; if the operator doesn't have the permission, it responds with `403`.
 
 If the address is called by an external service that can't send a username or a token, leave the endpoint open, but have it check a signature or a secret key from the [plugin settings](./plugin-settings.md).
 
@@ -64,3 +64,5 @@ http://<server address>/plugins/MyCompany.Hello/index.html
 - The address starts with `/plugins/`, not `/modules/`.
 - The file name is required: the folder address without `index.html` returns `404`.
 - The files are available without authorization. Don't put anything secret in `wwwroot`, and request the data for the page through a protected endpoint.
+
+Files from the `assets` folder next to the plugin file are served at `/modules/<plugin file name without .dll>/assets/<file>`. They are also available without authorization.
