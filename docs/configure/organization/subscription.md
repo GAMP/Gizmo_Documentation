@@ -19,14 +19,6 @@ To activate the subscription or change the account:
 2. Enter the **Username** and **Password** of your account on the Gizmo website.
 3. Click <cmd text="Accept" />. To leave the fields without changes, click <cmd text="Cancel" />.
 
-## Portal instance
-
-This block appears only when the server is authorized with the new authorization type and the account is valid. In this case the server is licensed by the subscription of the instance on the portal it is bound to.
-
-To bind the server to an instance, click the pencil icon, select the instance in the **Portal instance** list and click <cmd text="Accept" />. The refresh button in the block title reloads the list of instances from the portal.
-
-If your portal account has no instances, the block shows a hint to create an instance on the portal first. If the list cannot be loaded, an error is shown.
-
 ## Instance subscription details
 
 The badge next to the block title shows the state of the license, for example **Valid** or **Expired**. The refresh button next to it requests the subscription details again.
