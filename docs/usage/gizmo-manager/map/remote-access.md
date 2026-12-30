@@ -61,7 +61,7 @@ Above the PC screen there is a toolbar. On the left is the PC number and name, w
    -  **CTRL+ALT+DEL** -- sends Ctrl+Alt+Del.
 -  **Monitor** -- appears if the PC has more than one display. Choose the display to show.
 -  **Take screenshot** -- opens the current picture as a PNG image in a new browser tab.
--  **View** / **Control** -- switches the mode.
+-  **View** / **Control** -- switches the mode. The switch is shown only with the **Remote control** permission.
 -  **Stretch** / **Original** -- stretches the picture to the window or shows it at its original size.
 -  **Full screen** -- opens the PC screen in full screen. To exit, click **Exit** or press F11 if the window shows **F11 to exit**.
 
@@ -80,9 +80,10 @@ While the connection is being set up, the status is shown over the screen: authe
 ## If remote access does not work
 
 -  **The commands are not available** -- check that exactly one PC is selected and that it is connected to the server.
--  **"Remote control not supported for loopback or localhost"** -- check the **Host name** in **Settings -> Server -> Network**: it must not be `localhost` or `127.0.0.1`.
--  **"Remote control not supported"** -- the Gizmo Client version on the PC does not support remote access -- [update the client](./../../../tutorials/operations/update-gizmo.md).
--  **"Remote control host is not connected"** -- the PC lost the connection to the server. See [Client PC connection issues](./../../../tutorials/client-shell/client-connection-troubleshooting.md).
+-  **"Failed to create remote control session."** -- check in this order:
+   -  The **Host name** in **Settings -> Server -> Network**: it must not be `localhost` or `127.0.0.1`.
+   -  The Gizmo Client version on the PC: if it does not support remote access, [update the client](./../../../tutorials/operations/update-gizmo.md).
+   -  The connection of the PC to the server: the PC may have lost it. See [Client PC connection issues](./../../../tutorials/client-shell/client-connection-troubleshooting.md).
 -  **The session is created but the picture does not appear** -- the client PC or your browser cannot reach the server at the **Host name**. Check that the name resolves on the client PC and on the PC where the Manager is open, and that Windows Firewall or an antivirus on the client PC or on the server is not blocking the connection.
 -  **The Manager is opened over HTTPS and the connection fails** -- open the Manager at the same address that is set in **Host name**, otherwise the browser may not accept the server certificate for the connection. See [SSL certificate](./../../../tutorials/client-shell/ssl-certificate.md).
 

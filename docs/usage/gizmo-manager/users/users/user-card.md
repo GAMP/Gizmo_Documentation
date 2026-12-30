@@ -52,13 +52,13 @@ The **User group** field -- the group whose rules apply to the user: host access
 
 ### Notes and attributes
 
--  **Notes** -- the operator's internal notes. A new note is added with the **+** icon. The note color shows its type: red is a ban note, and the other colors are just color labels for different types of notes.
+-  **Notes** -- the operator's internal notes. A new note is added with the **+** icon. The operator chooses the color of the note.
 
 -  **Attributes** -- extra fields created in [Attributes](./../../../../configure/server/attributes/_index.md).
 
 ## User profile
 
-The left column of the profile shows the account summary: the picture, name, the **Guest** or **Not Verified** label (if applicable), the linked RFID card, **Balance**, **Deposits**, **Points** and **Time**.
+The left column of the profile shows the account summary: the picture, name, the **Guest** or **Not Verified** label (if applicable), the linked RFID card, **Balance**, **Deposits**, **Points** and **Time**. The **Not Verified** label and the RFID icon are shown if **Registration verification** is on (see [Shell](./../../../../configure/client/shell.md)).
 
 Under the summary:
 
@@ -66,7 +66,7 @@ Under the summary:
 
 -  The user group. The pencil icon next to it opens the **Edit user group** dialog. It is available with the **User -> Change usergroup** permission.
 
--  **Credit available** -- the credit the user can use.
+-  **Credit available** -- the credit limit from the user group card.
 
 -  **User info** -- **Contact information**, **Address**, **Individual ID number** and birth date. The menu of the block has the items **Edit personal information**, **Edit contact information** and **Edit address**. They require the **User -> Edit** permission.
 
@@ -119,9 +119,9 @@ In the top right corner of the profile are the <cmd text="Sell"/> button, which 
 
 -  **Withdraw** -- return money from the deposit to the guest. Permission **Sales -> Withdraw**.
 
--  **Allow time credit** / **Disallow time credit** -- let the guest play on time credit or take this away. Permission **Sales -> Allow time credit**.
+-  **Allow time credit** / **Disallow time credit** -- let the guest play on time credit or take this away. Valid until the guest logs out, then the group setting applies again. Permission **Sales -> Allow time credit**.
 
--  **Close balance** -- open the user's unpaid orders to pay off the debt. Permission **Sales -> Access**.
+-  **Close balance** -- open the user's unpaid orders to pay off the debt. If the user is logged in or has assets checked out, Gizmo asks for confirmation, then ends the session, invoices it and marks the assets as returned. Permission **Sales -> Access**.
 
 -  **Delete user** -- move the account to the deleted ones; **Restore** -- return a deleted account. Permission **User -> Delete**.
 

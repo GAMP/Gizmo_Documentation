@@ -104,7 +104,7 @@ In the **Activation** field, select an option:
 
 - **Storeable** -- be sure to turn it on: when the guest signs out, Gizmo Client saves the PUF to the server. If the option is off, saves do not reach the server.
 - **Accessible** -- whether to show the PUF to the guest in the shell with the option to select it. Even if it is turned off, the PUF keeps working -- the guest just does not see it in the launch options.
-- **Cleanup** -- before restoring the files, Gizmo deletes all contents of the destination directory.
+- **Cleanup** -- before restoring the files, Gizmo deletes from the destination directory the files that get into the copy by the filters below (**Include files**, **Exclude files** and the others). Excluded files stay. For the registry, the whole key is deleted. Subfolders are cleaned only if **Include Sub-Directories** is on.
 - **Include Sub-Directories** -- save nested folders and files inside the source folder.
 - **Include files**, **Include directories**, **Exclude files**, **Exclude directories** -- which files and folders go into the copy. Wildcards are supported, and items are separated with ";". **Include directories** lists folders located directly in the source folder, and with **Include Sub-Directories** on, each of them is saved with everything inside it. To leave out a folder inside it, add it to **Exclude directories**.
 
@@ -113,6 +113,10 @@ Save the PUF card and the executable. All fields are described in [PUF card](./.
 ## Step 4. Check the saving
 
 When the guest signs out, Gizmo Client copies the PUF from the client PC to the server -- if the **Storeable** option is on in the PUF card. Only the PUF deployed during this session are saved. To check the setup, sign in with a test account, launch the game and save, sign out, then sign in with the same account on another PC and launch the game -- the save should be there.
+
+> [!WARNING]
+>
+> Do not use a script on the **Logout** event to delete folders that are saved as personal files: the guest's saves will be lost.
 
 ## Personal storage for a group
 
@@ -164,7 +168,7 @@ Yes. Prepare an archive with the files you need -- for example, ready-made game 
 
 **Can the folder be cleaned before PUF are restored?**
 
-Yes, turn on the **Cleanup** option in the PUF card -- then Gizmo cleans the folder before restoring the guest's files. More in [PUF card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/lichnye-fayly-polzovateley.md).
+Yes, turn on the **Cleanup** option in the PUF card -- then Gizmo cleans the folder before restoring the guest's files. Step 3 says what exactly is deleted. More in [PUF card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/lichnye-fayly-polzovateley.md).
 
 ## Result
 

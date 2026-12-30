@@ -63,7 +63,7 @@ Additional information that users see when opening the app details in the shell.
 
 -  **Duplicate Application** -- in the card header; opens a dialog where you enter the **Title** of the copy, then opens the card of the new app.
 
--  **Delete** -- at the bottom of the card; deletes the app.
+-  **Delete** -- at the bottom of the card; deletes the app. All its executables (the records in Gizmo; the game files on the PCs stay), links and launch statistics are permanently deleted together with it.
 
 > [!WARNING]
 >

@@ -75,7 +75,7 @@ The manager password opens maintenance mode on any client PC, so first of all, r
 
 > [!WARNING]
 >
-> Changes in the **Shell** section take effect only after Gizmo Client restarts.
+> The new manager password takes effect on a PC the next time it connects to the server or a guest logs in. The language, registration, password recovery and password policy from the **Shell** section take effect only after Gizmo Client restarts.
 
 ## Step 2. Minimize the shell from Gizmo Manager
 
@@ -101,7 +101,7 @@ In maintenance mode, these actions are available:
 - **minimize** the Gizmo Client shell;
 - **deactivate** Gizmo Client -- the client is turned off until the next PC restart or the next client start;
 - **uninstall** Gizmo Client -- see step 4;
-- **change the server connection settings**.
+- **view and change the server connection** -- the **Server connection** block: the host or IP address, the port and the connection type -- **Socket (TCP)**, **WebSocket** or **WebSocket (secure)**. If no port is set, the default port is used: 44966, 80 or 443. After making changes, click **Save connection** -- the client connects to the specified server right away.
 
 Two more shortcuts work only when no guest is logged in on the PC:
 

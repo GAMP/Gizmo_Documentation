@@ -41,7 +41,7 @@ When the conditions are filled in and the hosts are checked, click <cmd text="Co
 
 -  **Without offer** -- the reservation summary opens with the **Booking details**, **Owner details** and **Hosts** blocks. Check it and click <cmd text="Save"/>: the reservation is created.
 
--  **With offer** -- the **Offers** step opens first. Select one of the offers (each shows **Total**, **Discount**, **Fee** and **Minimal payment**) and click <cmd text="Continue"/>. Then the reservation summary opens, and after it -- the payment of the reservation in the POS.
+-  **With offer** -- the **Offers** step opens first. Select one of the offers (each shows the total amount; **Discount**, **Fee** and **Minimal payment** are shown below for the selected offer) and click <cmd text="Continue"/>. Then the reservation summary opens, and after it -- the payment of the reservation in the POS.
 
 **IMAGE: Reservation summary with the Owner details block and the Save and Cancel buttons**
 

@@ -90,7 +90,7 @@ A guest can have only one pending request: until the operator answers or the gue
 
 ## Step 3. Open the Action Center
 
-The Action Center opens with the icon in the top bar of Gizmo Manager, to the left of the notification bell. The bell shows things that have happened; the Action Center shows things still to do.
+The Action Center opens with the icon in the top bar of Gizmo Manager, to the left of the notification bell. Pop-up notifications only report the server connection, the license and failed actions; the Action Center shows what is happening in the club and what is waiting for the operator.
 
 -  The badge on the icon shows how many entries are waiting for an operator.
 -  The icon pulses when there are entries you have not seen yet.

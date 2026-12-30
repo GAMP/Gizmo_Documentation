@@ -95,7 +95,7 @@ The reward is what the user gets when the discount conditions are met.
 
 -  **Percentage** -- the discount percentage applied to the order line or to the whole order.
 
--  **Fixed** -- a fixed reward amount for the order (the discount amount or the amount of bonus points granted).
+-  **Fixed** -- a fixed amount of discount or bonus points. It is not multiplied by the quantity: with **Order Line**, it applies once to each product or time product from the target groups, no matter how many units are in the order; with **Order**, it applies once to the whole order. For a tariff, it is an amount for the whole session: until it is used up, time is free for the customer.
 
 **Amount** -- the size of the reward: a percentage from 0.0001 to 100 for **Percentage**, or an amount greater than 0 for **Fixed**.
 

@@ -82,7 +82,7 @@ A profile is a set of appearance settings for a host group. You can make differe
 
 1. Open **Settings → Client → Skins → Default skin** and choose Grafit.
 2. Create a skin profile — or open an existing one.
-3. Set what you need (see section 2.2) and save the profile.
+3. Set what you need (see section 2.2). In a new profile, **User login**, **Home page** and **Shop page** are off — turn them on, otherwise guests will not see the login form, the home page and the shop. Save the profile.
 4. Open **Hosts → Host Groups**, choose a group and set this profile in the **Skin profile** field. Also make sure **Skin** is set to Grafit.
 5. Save the changes and restart Gizmo Client on the PCs.
 

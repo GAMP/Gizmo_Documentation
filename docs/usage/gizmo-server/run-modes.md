@@ -122,7 +122,7 @@ order: 1
 
 **A service is a background process in Windows that starts together with the system and needs no action from you.**
 
-This mode is the better choice if you do not need to watch server errors and logs. We recommend it.
+We recommend this mode. The server writes its log to files in this mode too -- see [Logs](./_index.md#logs).
 
 You can install the service at any time in the configuration tool. To do this, open the **Gizmo Server Configuration Wizard** shortcut on the server PC desktop and go to **Manage Gizmo Service**. Start the tool with this shortcut, not by running the file from its folder -- see [Configuration Tool](./configuration-tool.md).
 
@@ -136,7 +136,7 @@ You can install the service at any time in the configuration tool. To do this, o
 
 <tab name="Console app">
 
-**Console mode means you start the server manually as a console. In this mode, the server does not start automatically with the system. This mode is good for collecting errors or for running the app once.**
+**Console mode means you start the server manually as a console. In this mode, the server does not start automatically with the system. This mode is good for running the app once.**
 
 
 **IMAGE: the Gizmo Server desktop shortcut**
@@ -147,7 +147,7 @@ Only one copy of the server can run on a PC. If the server is installed as a ser
 
 The server works while the console window is open. To stop it, close the window.
 
-Please use this mode if our support agent asks you to run the server in console mode. How to save the log to a file -- see [Logs](./_index.md#logs).
+Please use this mode if our support agent asks you to run the server in console mode. The log is written to files in this mode too -- see [Logs](./_index.md#logs).
 
 </tab>
 

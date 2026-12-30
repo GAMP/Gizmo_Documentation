@@ -26,7 +26,7 @@ All Manager pages follow the same layout, so the common elements are described s
 
 - [Navigation panel](./interface/navigation-panel.md) -- on the left, the main way to move between the sections of the app.
 - [Search](./interface/search.md) -- at the top center. Finds the information you need: users, hosts, products and time products.
-- [Notifications](./interface/notifications.md) -- at the top right, report orders, help requests and events.
+- [Notifications](./interface/notifications.md) -- at the top right, report the connection to the server, the license and failed actions. Orders and help requests arrive in the Action Center, the icon to the left of the bell.
 - [Operator menu](./interface/operator-menu.md) -- in the top right corner: change password, theme and sign out.
 
 > [!NOTE]

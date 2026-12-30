@@ -31,7 +31,7 @@ A switch above the list selects the receipt type. The first type is selected by 
 
 ## Search and filters
 
-The search button to the right of the switch opens the search box and filters. Enter the receipt **ID** in the search box -- numbers only. Filters:
+The search button to the right of the switch opens the search box and filters. In the search box, enter the **ID** from the column of the same name; numbers only. Filters:
 
 -  **Shift number** -- the shift the receipt was created in.
 
@@ -45,7 +45,7 @@ The search button to the right of the switch opens the search box and filters. E
 
 -  Status -- a colored dot. The legend opens from the button in the column header (**Receipt statuses**): **Success** -- printed, **Error** -- printing failed, **Pending** -- not printed yet.
 
--  **ID** -- the receipt number.
+-  **ID** -- the invoice number; for top-ups, the number of the deposit payment. It may differ from the operation number in the header of the operation card.
 
 -  **Date** -- date and time.
 
@@ -65,7 +65,7 @@ The search button to the right of the switch opens the search box and filters. E
 
 ## Actions
 
--  <cmd text="Print receipt"/> -- the printer button in the row of a receipt with the **Error** or **Pending** status. Available only while a shift is open. The status is updated after printing.
+-  <cmd text="Print receipt"/> -- the printer button in the row of a receipt with the **Error** or **Pending** status. Available only while the operator's own shift is open. The status is updated after printing.
 
 -  **Go to source** -- a row menu item that opens the order or the deposit operation the receipt belongs to. Double-clicking the row does the same.
 

@@ -106,7 +106,7 @@ For more about guest accounts, see [Customer accounts](./../staff/user-accounts-
 **IMAGE: POS Sales screen with a user selected, the catalog on the left and an item in the cart**
 
 4. Click **Payment**.
-5. Choose the payment type: **Single** or **Split** -- dividing the amount into several payments.
+5. Leave the **Single** payment type: it is the only one available, one payment -- one method.
 6. Choose the method: **Cash**, **Credit Card**, **Deposit** or **Pay Later**. Once you choose a method, the received amount is filled in.
 7. Check the **Total** and click **Pay**. The "Payment was successful" confirmation appears.
 
@@ -148,7 +148,7 @@ Guests who pay by the hour spend their deposit.
 
 1. In the **Map** section, click a host and open the right-click menu.
 2. Choose **Users -> Login** (CTRL+L).
-3. In the **Advanced Login** window, switch to guests: click the second toggle button next to the host number. The guest group is already selected in the drop-down list -- the default guest group of the host's host group. Choose another group if needed.
+3. In the **Advanced Login** window, switch to guests: click the second toggle button next to the host number. The guest group is already selected in the drop-down list -- the default guest group of the host's host group. Choose another group if needed. For a new guest to be able to log in, first sell them time on this host (step 3, "Selling to a specific host"). Without purchased time, the guest can log in only if the administrator has allowed time credit for the guest group.
 
 **IMAGE: Advanced Login window with the guest toggle selected and the Guests group in the drop-down list**
 
@@ -156,11 +156,13 @@ Guests who pay by the hour spend their deposit.
 
 To log in a registered user instead, leave the first toggle button, type the login or phone number in the search field, choose the user and click **Login**.
 
+Logging guests in requires the **User -> Login users** and **User -> Login guests** permissions. They are not part of the **Cashier** permission preset -- ask the administrator if the command is unavailable.
+
 > [!NOTE]
 >
 > You can log a guest in only on a free -- green -- host. A gray host is turned off: turn it on first with **Hosts -> Turn on**.
 >
-> If the host has a reservation, the window shows it, and the free slot has the **Add to reservation** check box. Check it if the guest belongs to this reservation: then the guest is not logged out when the reservation starts. For details, see [Map](./../../usage/gizmo-manager/map/_index.md).
+> If the host has a reservation, the window shows it, and the free slot has the **Add to reservation** check box. Check it if the guest belongs to this reservation: then the guest is not logged out before the reservation starts. For details, see [Map](./../../usage/gizmo-manager/map/_index.md).
 
 ## Step 6. Reserve a seat
 
@@ -222,8 +224,8 @@ For details, see [Remote management](./remote-management-guide.md).
 
 **IMAGE: Payment log with the summary at the top and the list of operations below**
 
-- **Deferred payments** -- amounts charged with **Pay Later** stay on the users' unpaid invoices. They are shown in the **Pay later** total of the payment log; all invoices are listed in **Reports -> All reports -> Invoices Log**.
-- **POS -> Deposits** -- every deposit operation: type (top-up or charge), payment method, branch, user, balance after the operation, operator, date and amount. The **Balance** column shows the balance after that specific operation, not the current one -- the current balance is shown in the **Users** list, in the **Balance** column.
+- **Deferred payments** -- amounts charged with **Pay Later** stay on the users' unpaid invoices. They are shown in the **Pay later** total of the payment log and on the **POS -> Unpaid Invoices** tab.
+- **POS -> Deposits** -- every deposit operation: type (top-up or charge), payment method, branch, user, balance after the operation, operator, date and amount. The **Balance** column shows the balance after that specific operation, not the current one -- the current balance is shown in the **Users** list, in the **Balance** column. The **Deposits** tab is shown with the **Sales -> View deposits** permission, which is not part of the **Cashier** preset.
 
 > [!NOTE]
 >

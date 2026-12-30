@@ -65,10 +65,11 @@ Each level is linked to a user group, and the group has its own privileges: a di
 
 Each level needs its own user group -- guests who reach this level are placed into it. For example: "Newcomer", "Regular", "VIP".
 
-1. Open **Users -> User Groups** and create the groups with the **Create Group** button. How to do this is described in [User groups](./../staff/user-groups.md).
+1. Open **Users -> User Groups** and create the groups with the **Create Group** button. How to do this is described in [User groups](./../staff/user-groups.md). For the entry level, use the group the guests are already in (usually the default group) or move the guests to the new one: guests from other groups do not take part in the ladder.
 2. In the card of each group, set its privileges:
    - in the **Discount Group** block -- a discount group. How to create a discount and a discount group is described in [Discounts and promotions](./discounts-and-promotions.md);
    - in the **Access** block -- the host groups members can use. This way you can, for example, open the VIP zone only to the top level;
+   - in the **Availability** block -- the products, time products and bundles that can be sold to members. In a new group nothing is selected, and a guest moved to it cannot buy anything;
    - in the **Overrides** block -- a separate app group or security profile;
    - in the **Loyalty** block -- loyalty points rewards; for more details, see [Loyalty points for customers](./loyalty-program.md).
 
@@ -99,7 +100,7 @@ Open **Marketing -> Ladder** -- this is where privilege levels are set up -- and
 >
 > **Example.** The qualification period is a year.
 >
-> - **Promote on season end only** is off: an achievement earned in 2025 is not counted when the level for 2026 is calculated.
+> - **Promote on season end only** is off: an achievement earned in 2025 raises the level right away, in 2025. The results of 2025 also determine the level the guest starts 2026 with. Promotions within 2026 are based only on the achievements of 2026.
 > - **Promote on season end only** is on: an achievement earned in 2025 does not raise the level in 2025, but it is counted when the level for 2026 is calculated.
 
 ## Step 4. Assign points to achievements (points mode)
@@ -115,7 +116,7 @@ You need this step only for the **Points** scoring mode -- the **Achievements in
 1. Click **Add level** -- the level card opens.
 2. Fill in the fields:
    - **Level badge** -- shown in Gizmo Client;
-   - **Target user group** -- the group from step 1 that guests who reach the level are moved to automatically. Each level needs its own group. The **Level name** field is read-only: the level name is taken from this group;
+   - **Target user group** -- the group from step 1 that guests who reach the level are moved to automatically. Each level needs its own group. Assign the entry level the group the guests are already in: guests from other groups do not take part in the ladder. The **Level name** field is read-only: the level name is taken from this group;
    - **Description (customer-facing)** -- the guest sees it in Gizmo Client.
 3. Set the condition for getting the level -- it depends on the scoring mode:
    - in the **Points** mode -- **Points threshold**, how many points the guest needs to collect. For the entry level, enter 0;
@@ -134,7 +135,7 @@ Set the **Ladder system** switch to **Active**. While the system is **Inactive**
 
 ## Level demotion
 
-A guest's level goes down only at the boundary of the qualification period. When a period ends, the system recalculates the level of each guest by the results of the period that has just ended: if the guest did not collect enough points or achievements in it, they are moved to the level they did qualify for and to its user group. A guest who was absent for several periods gets the level earned in the immediately previous period -- usually the entry level.
+A guest's level goes down only at the boundary of the qualification period. When a period ends, the system recalculates the level of each guest from the ladder's groups by the results of the period that has just ended: if the guest did not collect enough points or achievements in it, they are moved to the level they did qualify for and to its user group. A guest who was absent for several periods gets the level earned in the immediately previous period -- usually the entry level. Temporary guests and disabled or deleted users are not recalculated.
 
 The recalculation happens when the guest logs in, and also in the background every 5 minutes for guests whose level has not been recalculated for the new period yet. During the period itself, the level does not go down -- regardless of the **Promote on season end only** setting.
 

@@ -11,7 +11,7 @@ The card opens when you create a new deployment profile or edit an existing one.
 
 -  **Destination** -- the path to the folder on the client PC that is compared with the source and receives the files that differ.
 
--  **Comparison Mode** -- the more thorough the comparison, the lower the chance of an error, but the slower it is:
+-  **Comparison Mode** -- **Fast** by default: it does not compare dates and copies only the files that differ. The other three modes also compare the modification date, so the first deployment copies the whole game, even if it is already installed on the client PC. The more thorough the comparison, the lower the chance of an error, but the slower it is:
 
    -  **Fast | Length - Attributes** -- files and folders are compared only by length and attributes.
 
@@ -37,7 +37,7 @@ The card opens when you create a new deployment profile or edit an existing one.
 
    -  **Direct Access** -- the client PC reads the files from the source itself over the standard Windows protocol. Turn it on if the source path is accessible to the client: a network drive on the client (for example, `Z:\Games`) or a network path (`\\fileserver\Games`). If it is off, Gizmo Server transfers the files over its own protocol -- the path must be accessible to the server (for example, its local folder `D:\Games`) and you do not need to set up network folders, but deployment is about 20--30% slower.
 
-   -  **Mirror Destination** -- deletes files and folders in the destination folder that are not in the source. This makes the folder on the client an exact copy of the source.
+   -  **Mirror Destination** -- deletes files and folders in the destination folder that are not in the source. This makes the folder on the client an exact copy of the source. Turn it on only together with **Include Sub-Directories**: without it, the subfolders in the destination are deleted.
 
    -  **Include Sub-Directories** -- all subfolders of the source are included in the deployment.
 

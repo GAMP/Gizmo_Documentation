@@ -21,7 +21,7 @@ The first block is a table of the plugins found on the server. The server looks 
 
 -  **Module scope** -- where the plugin is loaded: **Client**, **Manager** and/or **Server**. Select at least one; you can select several.
 
-Click <cmd text="Save"/> to apply the changes or <cmd text="Cancel"/> to discard them.
+Click <cmd text="Save"/> to save the changes or <cmd text="Cancel"/> to discard them. After saving, restart Gizmo Server: it reads the list of enabled plugins at startup.
 
 ## Integrations
 

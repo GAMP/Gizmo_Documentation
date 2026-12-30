@@ -48,11 +48,11 @@ No. Gizmo knows nothing about the game itself: what version it is, whether files
 
 **Why does Gizmo copy the whole game although it is already installed on the client PC?**
 
-By default, a file counts as different if its size, modification date or attributes differ. To Gizmo, the same game installed on two PCs is different -- the files have different dates. So the first deployment copies the whole game.
+The profile uses a comparison mode that checks the modification date of files: **Standard**, **Standard [No Attributes]** or **Thorough**. The same game installed on two PCs has files with different dates, so the first deployment copies the whole game.
 
 After that, the files on the client are an exact copy of the source and will not be copied again. From then on, update the game **only in the source folder**: if you update it on a client PC, the files stop matching again.
 
-The **Fast** mode does not compare dates, so it copies fewer files, but it can skip files that are needed -- and the game will not work properly.
+A new profile uses the **Fast** mode: it checks only size and attributes, not dates. So it copies fewer files, but it can skip files that are needed -- and the game will not work properly.
 
 **Why is a game update 1 MB, but Gizmo copies gigabytes?**
 
@@ -71,7 +71,7 @@ Example -- Fortnite: the update status is stored in `C:\ProgramData\Epic\`, not 
 
 **Why did the game work only after I deleted it from the client PC?**
 
-- **The client has extra or old files** that get in the way of the new version. By default, Gizmo only copies files that differ and does not delete extra ones. Turn on **Mirror Destination** in the profile -- then files that are not in the source are deleted on the client.
+- **The client has extra or old files** that get in the way of the new version. By default, Gizmo only copies files that differ and does not delete extra ones. Turn on **Mirror Destination** in the profile -- then files that are not in the source are deleted on the client. Turn it on only together with **Include Sub-Directories**: without it, the subfolders on the client are deleted.
 - **The files on the client are damaged**, but their size, date and attributes are unchanged. Only the **Thorough** mode finds such files -- it checks the hash of every file. This mode is slow: turn it on only when a file problem is confirmed, and switch back to the previous mode after the files are restored.
 - **The "Fast" mode is selected** -- it checks only size and attributes. If other file properties matter to the game, use **Standard** or **Standard [No Attributes]**, which compares the modification date and size.
 

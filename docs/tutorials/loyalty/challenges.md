@@ -102,12 +102,12 @@ In the **Rewards** block, specify what the guest gets for completing the challen
    - **Points** -- enter the number of points in **Amount**;
    - **Product** -- select a product and enter the **Quantity**;
    - **Time** -- enter the amount of time in **Seconds** (for example, 3600 for one hour).
-2. For points and time, turn on **Claim at counter** if the operator should hand out the reward. Otherwise, the guest gets it automatically. A product reward is always handed out by the operator at the front desk.
+2. Only points are granted automatically. If the operator should hand out points too, turn on **Claim at counter**. Time and products are handed out by the operator in <cmd text="Users" /> -> **Rewards**.
 3. Click **Add**.
 
 To remove an extra reward, click **X** on its badge.
 
-Rewards that the operator hands out wait in <cmd text="Users" /> -> **Rewards** in the **Awaiting claim** status. When the guest comes to the front desk, find their reward in the list, click <cmd text="Claim" /> and confirm. If the reward cannot be handed out, for example the product is out of stock, click <cmd text="Decline" />. For details, see [Rewards](./../../usage/gizmo-manager/users/rewards.md).
+Rewards that the operator hands out wait in <cmd text="Users" /> -> **Rewards** in the **Awaiting claim** status; time without **Claim at counter** waits in the **Pending** status. When the guest comes to the front desk, find their reward in the list, click <cmd text="Claim" /> and confirm. If the reward cannot be handed out, for example the product is out of stock, click <cmd text="Decline" />. For details, see [Rewards](./../../usage/gizmo-manager/users/rewards.md).
 
 ## Step 6. Add an image and save
 

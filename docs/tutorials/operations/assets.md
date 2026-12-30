@@ -80,8 +80,7 @@ Equipment is grouped by **asset type** -- for example, "Gamepad" or "Headset". E
    - **Number** -- the unit number, filled in automatically with the next free number;
    - **Tag** -- a label to tell units apart, for example a sticker number;
    - **Serial number** -- the manufacturer's serial number;
-   - **RFID** -- the ID of an RFID tag, if units are tagged; it can be read with a card reader;
-   - **Enable** -- whether the unit is in use.
+   - **RFID** -- the ID of an RFID tag, if units are tagged; it can be read with a card reader.
 4. Save the changes.
 
 The **Quantity** column in the asset type list shows how many units of each type are registered. For the tab description, see [Assets](./../../usage/gizmo-manager/stations/tipy-oborudovaniya.md).
@@ -144,7 +143,7 @@ A guest account holding equipment is not released:
 -  when a guest's session ends and Gizmo invoices it automatically, the guest account is released only if the guest owes nothing, is not in the queue and holds no equipment;
 -  otherwise the guest stays reserved on the station until an operator settles everything.
 
-To release such a guest, check the equipment in (step 4) or close the balance from the map (step 5): with the **Release guest** checkbox on, the guest is released after payment.
+To release such a guest, choose **Close balance** on the map (step 5) and leave the **Release guest** checkbox on. The equipment is checked in automatically. Checking the equipment in (step 4) is not enough for this.
 
 If a session ended while equipment was still out, the [Action Center](./action-center.md) shows the entry **Session ended with assets out** (or **Session ended with debt and assets out**) with the <cmd text="Return assets"/> button. It asks "Check N asset(s) back in for this customer?" and checks in everything the user holds. The entry closes on its own once the user owes nothing and has returned everything, or when they log in again.
 
@@ -152,7 +151,7 @@ If a session ended while equipment was still out, the [Action Center](./action-c
 
 The history of checkouts is in **Reports -> All reports -> Assets Log**. Each row is one checkout: the asset type, number and name, the customer, the checkout time and operator, the check-in time and operator, and **Lease Duration** -- how long the unit was out. A unit that has not been returned has an empty check-in time.
 
-Filters: **Asset Type**, **Asset**, **Check Out Operator**, **Check In Operator** and **User**. For example, filter by **Asset** to find who had a broken headset last.
+Filters: **Asset Type**, **Asset**, **Check Out Operator**, **Check In Operator** and **User**. For example, filter by **Asset** to find who had a broken headset last. For guest accounts, the log shows just "Guest".
 
 For more about reports, see [Reports](./../../usage/gizmo-manager/otchety/_index.md).
 
@@ -160,13 +159,13 @@ For more about reports, see [Reports](./../../usage/gizmo-manager/otchety/_index
 
 - Equipment is registered as units of asset types.
 - Operators check equipment out to a guest and check it in from the map, the user list or the user profile.
-- Equipment still out is checked in when the balance is closed from the map, and a guest holding equipment is not released automatically.
+- Equipment still out is checked in by the **Close balance** command, and a guest holding equipment is not released automatically.
 - The Assets Log shows who had each unit and for how long.
 
 ## Common problems
 
 **The Check out or Check in command is unavailable on the map.** Select exactly one station, and make sure a user is logged in on it. Without a logged in user, open the user in **Users** instead.
 
-**The unit is not in the check out dialog.** It is checked out to another user. Find who holds it in the Assets Log with the **Asset** filter and check it in.
+**The unit is not in the check out dialog.** It is checked out to another user. Find who holds it in the Assets Log with the **Asset** filter and check it in. Choose the period when it was checked out. If the log says **Guest**, look for the station with the assets icon on the map. The log requires the **Reports -> Access** permission, which is not part of the **Cashier** set.
 
-**The guest stays reserved on the station after the session.** Check the **Assets** tab of the guest's profile: while at least one unit is checked out, the guest is not released. Also check that the guest owes nothing and is not in the queue.
+**The guest stays reserved on the station after the session.** Check the **Assets** tab of the guest's profile: while at least one unit is checked out, the guest is not released. Also check that the guest owes nothing and is not in the queue. If everything is returned and paid, choose **Close balance** on the map and leave the **Release guest** checkbox on.

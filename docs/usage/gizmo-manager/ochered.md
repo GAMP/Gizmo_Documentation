@@ -14,7 +14,7 @@ The waiting line itself is set up in **Settings -> Policies -> Queue** -- see [Q
 
 ## Tabs
 
-Above the table are the tabs: **All** and one tab for each host group of the current branch that has a waiting line set up. They split the waiting line by type of gaming station: waiting for a specific zone is counted separately from waiting for any free host.
+Above the table are the tabs: **All** shows everyone who is waiting, and there is one tab for each host group of the current branch. If you add a user with the **All** option, they join the waiting line of every host group of the branch that is available to them.
 
 ## Waiting users table
 
@@ -28,17 +28,17 @@ Above the table are the tabs: **All** and one tab for each host group of the cur
 
 -  **Time in waiting line** -- how long the user has been waiting.
 
--  **Estimated time** -- the expected moment when a suitable host becomes free.
+-  **Estimated time** -- approximately how long is left to wait for a host.
 
 -  **Estimated host** -- the gaming station that will become free first.
 
-When the estimated host is known, the row shows the <cmd text="Login"/> button: it logs the user in to that host. The button is shown to operators with the **User -> Login users** permission.
+When the estimated host is known, the row shows the <cmd text="Login"/> button: it logs the user in to that host. Click it when the host is free: the user cannot be logged in to a busy host. The button is shown to operators with the **User -> Login users** permission.
 
 ## Row actions
 
 Right-click a row to open its context menu:
 
--  **Login to host** -- log the user in to a host. Requires the **User -> Login users** permission.
+-  **Login to host** -- log the user in to a host. Requires the **User -> Login users** permission and the **Manage waiting lines** permission -- without it the context menu does not open.
 
 -  **Move to top**, **Move up**, **Move down**, **Move to bottom** -- change the user's position in the line.
 
@@ -49,7 +49,7 @@ Right-click a row to open its context menu:
 Click <cmd text="Add to queue"/> in the top right corner. In the **Add to waiting line** window:
 
 1. In **Select a host group**, select a suitable [host group](./stations/station-groups/_index.md), or **All** if any host will do.
-2. Find the users with the search field and select them. You can add several users at once. Guests and users who are already logged in are not shown in the search.
+2. Find the users with the search field and select them. You can add several users at once. Guest accounts are not shown in the search. A user who is already playing can be added to the waiting line of another host group.
 3. Click <cmd text="Continue"/>.
 
 > [!WARNING]

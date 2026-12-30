@@ -233,7 +233,7 @@ Combines the gaming stations of one zone: sets their app group, security profile
 </td>
 <td>
 
-A set of apps available to the guest. It is assigned to a host group, a user group or a time product
+A set of apps available to the guest. It is assigned to a host group or a user group
 
 </td>
 </tr>
@@ -461,7 +461,7 @@ How a purchase is paid: cash, card, deposit, points, online payment. See [How to
 </td>
 <td>
 
-Permission to buy or play on credit: set for a user group separately for purchases and for time (limited or unlimited); a user can also have a personal credit limit. See [How to enable postpay](./../tutorials/staff/postpay.md)
+Permission to play on credit after the money on the deposit runs out: set for a user group, up to a set amount or without a limit. Selling on credit is allowed not by the credit but by the operator's **Pay later** permission. See [How to enable postpay](./../tutorials/staff/postpay.md)
 
 </td>
 </tr>
@@ -473,7 +473,7 @@ Permission to buy or play on credit: set for a user group separately for purchas
 </td>
 <td>
 
-Settling up with the guest: an invoice for the time is issued, the guest is logged out, issued assets are returned, and the guest pays all unpaid invoices. Points can't be used here; several payment methods can be combined only when there is a single invoice
+Settling up with the guest: an invoice for the time is issued (if auto payment is on, it is first paid from the deposit), the guest is logged out, issued assets are returned, and the guest pays the remaining unpaid invoices. Points can't be used here; one payment uses one payment method
 
 </td>
 </tr>

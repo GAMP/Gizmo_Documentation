@@ -47,7 +47,7 @@ The **Back** link returns to the list.
 
 Click an executable -- on the quick launch bar, in a card, on the application page or in the search results. Before launching, the shell checks:
 
--  **age rating** -- if the guest does not meet the age requirement, the "Age rating" warning appears and the launch is cancelled;
+-  **age rating** -- checked if the **Age restrictions for applications** option is on (it is off by default, see [Age restrictions](./../../../configure/policies/age-restrictions.md)). The check can be turned on or off separately for a user group -- **Age rating override** in the [user group card](./../../gizmo-manager/users/user-groups/user-group-card.md). If the guest does not meet the age requirement, the "Age rating" warning appears and the launch is cancelled. Guest accounts are not checked;
 -  **limit of simultaneous applications** -- if **Limit multiple App launches** is on in the shell settings and the guest already has an application running, the shell asks "You are already running an application. Do you want to terminate it and continue?". The limit does not apply to executables with the **Ignore Execution Limit** option, see [Executable card](./../../gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/_index.md).
 
 While the application is being prepared for launch (deployment, tasks, licenses), the icon shows progress. If the application is already running, clicking it again switches to its window.

@@ -76,14 +76,14 @@ For details, see [Layouts](./../../usage/gizmo-manager/stations/sloi-karty/_inde
 
 ## Step 2. Assign gaming stations to layouts
 
-A gaming station appears on the map only if it has a **Branch**, a **Host Group** and **Layouts** set.
+A gaming station appears on the map only if it has **Layouts** set. Check the **Host Group** field too: without a group nobody can log in on the station. The branch of a station is set by its host group.
 
 1. Open **Hosts -> Computers** and double-click a PC to open its card.
 2. Check the **Branch** and **Host Group** fields.
 3. In the **Layouts** field, choose one or more layouts where this PC should be shown.
 4. Save the card.
 
-To avoid opening each card one by one, check several hosts in the list and click **Edit** above the list. The **Branch**, **Host Group** and **Layout** filters above the list help you find the hosts you need quickly.
+To avoid opening each card one by one, check several hosts in the list and click **Edit** above the list. The **Edit hosts** dialog opens: the group and the layouts in it are replaced for all the selected hosts at once. Always select a group in **Host Group** and check all the layouts the hosts must stay on. The **Branch**, **Host Group** and **Layout** filters above the list help you find the hosts you need quickly.
 
 Consoles, pool tables and other gaming stations added as endpoints are assigned to layouts the same way -- in **Hosts -> Endpoints**, the **Layouts** field.
 
@@ -98,7 +98,7 @@ For all card fields, see [Computer card](./../../usage/gizmo-manager/stations/co
 
 > [!TIP]
 >
-> If the arrangement did not work out, click **Reset** -- all gaming stations return to their initial position. The button is available only while the map lock is off.
+> If the arrangement did not work out, click **Reset** -- all the gaming stations of the layout line up in rows from left to right, and you can arrange them again. The positions you set by hand are lost. The button is available only while the map lock is off.
 
 **Reset** and **Map lock** are shown only in graphic mode and only to an operator with the **Edit** permission in the **Host layouts** category.
 
@@ -108,17 +108,17 @@ If you do not need a graphical plan, switch the **map view mode** to list mode -
 
 Counters are shown above the plan:
 
-- **Total** -- how many gaming stations are available to the operator;
+- **Total** -- how many gaming stations there are on the selected layout;
 - **Available** -- how many seats are free for login;
-- **Occupied** -- how many seats are currently taken by guests;
-- **Available Soon** -- how many seats will be free within 5 minutes. Handy when a guest asks how long they have to wait.
+- **Busy** -- how many seats are currently taken by guests;
+- **Available soon** -- how many seats will be free within 5 minutes. Handy when a guest asks how long they have to wait.
 
 The tile color shows the seat state: green -- the host is free, and you can log a guest in on it; gray -- the host is turned off, so turn it on first with **Hosts -> Turn on**. The info button on the map explains the other statuses and icons on the tiles.
 
 The info window has two lists:
 
 - **Host statuses** -- **Offline**, **Online**, **In use**, **In use – disconnected**, **In use – maintenance** and **Maintenance** (admin mode);
-- **Host indicators** -- icons on the tile: **Reserved**, **Reservation on going**, **Reservation active**, **Session paused**, **5 min left**, **Reserved guest**, **Security disabled**, **Out of order** and **Locked**.
+- **Host indicators** -- icons on the tile: **Reserved**, **Reservation on going**, **Reservation active**, **Session paused**, **5 min left**, **Reserved guest**, **Security disabled**, **Out of order**, **Locked** and **Seated user is not in the reservation**. The last one is a clock icon: the guest is sitting at a reserved station but is not in the reservation. The time next to them is shown until the session ends because of the reservation; if **Keep running sessions when a reservation starts** is on, the time is not cut short.
 
 ## Step 5. Work with gaming stations
 
@@ -134,11 +134,11 @@ Select one gaming station on the map or several at once -- the actions become av
 
 - **Move User** -- moves the guest to another seat: choose where to move them. The logout action set in the shell settings runs on the PC that became free.
 - **Logout** (CTRL+ALT+L) -- ends the guest's session on the PC.
-- **Close balance** (**Other actions**, CTRL+B) -- logs out of the guest's account and puts all their invoices up for payment.
+- **Close balance** (**Other actions**, CTRL+B) -- ends the guest's session, marks the assets issued to them as returned and puts all their invoices up for payment. If automatic payment is on, the invoice for the session is first paid from the deposit.
 
 **Something is wrong with the PC**
 
-- **Restart shell** (**Shell**) -- restarts Gizmo Client without restarting the computer itself. The first thing to try if the shell froze or did not pick up new settings.
+- **Restart shell** (the **Hosts** group) -- restarts Gizmo Client without restarting the computer itself. The first thing to try if the shell froze or did not pick up new settings.
 - **Restart** (CTRL+R), **Turn off** (CTRL+ALT+O), **Turn on** (CTRL+O) -- the **Hosts** group, they control PC power. **Turn on** works through Wake On LAN and works only if it is set up on the client PC.
 - **Out of order** (**System**) -- marks the PC as faulty: the shell interface is covered with an "out of order" message, and a guest will not sit at a broken machine. **In order** puts the PC back into service.
 - **Lock** and **Unlock** (**System**) -- locks the PC with a "Locked" message over the shell and removes the lock.
@@ -160,7 +160,7 @@ Select one gaming station on the map or several at once -- the actions become av
 
 > [!TIP]
 >
-> Some actions require permissions in the **Management** category of the operator's permission set: for example, **Turn on endpoints** for the **Turn on** command, **Remote control** and **Remote control view** for remote access. For all permissions, see [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md).
+> Some actions require permissions in the **Management** category of the operator's permission set: for example, **Turn on endpoints** for turning on terminals (consoles), **Remote control** and **Remote control view** for remote access. For all permissions, see [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md).
 
 For a description of all map actions and elements, see [Map](./../../usage/gizmo-manager/map/_index.md) and [Remote access](./../../usage/gizmo-manager/map/remote-access.md).
 

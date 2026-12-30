@@ -19,9 +19,9 @@ On the left of the page there are two lists:
 
 -  **All reports** -- all available reports, sorted by name: Applications, Assets Log, [Financial](./finansovyy.md), Hosts, Invoices Log, Licenses, Orders Log, Orders Statistics, Overview, Products, Products log, Sessions, Shifts Log, Stock, Top Users, Transactions Log, User Registration, Z Log. For example:
 
-   -  **Applications** -- statistics of app and executable launches: the most and least popular ones, with a name filter and the number of rows to show.
+   -  **Applications** -- for each app: the number of users and runs, the total time, the average time per day and the percentage. The filters are **User** and **Hide Unused**.
 
-   -  **Products** -- what was sold during the period: products and time products, gaming time by tariff that was invoiced, and time products removed from guests.
+   -  **Products** -- how many products, time products and bundles were sold and returned, and how many points were awarded.
 
    -  **Sessions** -- guest logins and logouts with filters by host, operator and user.
 
@@ -37,7 +37,7 @@ On the left of the page there are two lists:
 
    -  **Transactions Log** -- money transactions.
 
-   -  **Z Log** -- Z reports, that is, the totals of closed shifts per register.
+   -  **Z Log** -- the totals by business day for all registers. The totals of closed shifts are in the **Shifts Log** report.
 
    -  **Stock** -- warehouse stock.
 
@@ -47,7 +47,7 @@ The **Stock** and **Products log** reports are shown only to an operator with th
 
 ## Time in report charts
 
-Report charts, for example in **Overview** and **Hosts**, show time in the time zone of the operator's branch. If the branch has no time zone of its own, the time zone from **Settings -> Organization -> General** is used. Daily and monthly charts start at the start of the working day by local time. For the time zone and working schedule, see [General](./../../../configure/organization/general.md) and [Branch card](./../../../configure/organization/branches/branch.md).
+Report charts, for example in **Overview** and **Hosts**, show time in the time zone of the operator's branch. If the branch has no time zone of its own, the time zone from **Settings -> Organization -> General** is used. The daily and monthly charts of **Overview** and **Hosts** start at the start of the working day, those of the other reports -- at midnight by local time. For the time zone and working schedule, see [General](./../../../configure/organization/general.md) and [Branch card](./../../../configure/organization/branches/branch.md).
 
 ## Overview
 
@@ -61,7 +61,7 @@ One row per operator for the whole selected period. An operator is listed if the
 
 -  **Name** -- the operator.
 
--  **Shift hours** -- the time worked: the total length of the operator's shifts within the period.
+-  **Shift hours** -- the time worked: the total length of the operator's shifts within the period (closed shifts only).
 
 -  **Hours sold** -- how much gaming time was sold.
 

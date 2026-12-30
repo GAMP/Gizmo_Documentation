@@ -9,7 +9,7 @@ This section is where you create and manage host groups. These are groups of gam
 
 > [!IMPORTANT]
 >
-> The branch of a host is the branch of its host group. A PC that was added automatically when it first connected has no host group: assign one so that the group settings apply to it.
+> The branch of a host is the branch of its host group. A PC that was added automatically when it first connected has no host group: until you assign one, nobody can log in on it.
 
 ## Group list
 

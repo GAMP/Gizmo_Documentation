@@ -72,7 +72,7 @@ Open **Settings -> Operators and permissions -> Permissions**, choose the operat
 - **Access tasks** -- running tasks on hosts.
 - **Remote control view** -- viewing host screens without control.
 - **Remote control** -- full remote control of hosts.
-- **Turn on endpoints** -- turning hosts on remotely.
+- **Turn on endpoints** -- turning on terminals (consoles) remotely. Computers can be turned on without this permission.
 - **Restart client module** -- restarting Gizmo Client on hosts.
 
 **"Tasks" and "Client tasks" categories** -- the parent **Access** permission and, under it, **Create**, **Edit** and **Delete**. Whoever prepares tasks in step 6 needs them. Without **Client tasks -> Access**, the **Task Activations** tab from step 8 is unavailable.
@@ -83,7 +83,7 @@ Save the permission set. For all permissions, see [Permission card](./../../conf
 
 1. Open the **Management** section on the left panel. The section has three tabs -- **Tasks**, **Files** and **Processes** -- and opens on the first one available to the operator, usually **Tasks**.
 2. The left column has the list of hosts, grouped by host group. It is the same on all three tabs of the section. The **Branch** and **Host group** filters above the work area help narrow the list, and the **Clear all** link removes them.
-3. Check the hosts you need. A group expands when you click its name, and the **Select all Hosts** checkbox selects all hosts in the list.
+3. Check the hosts you need. A group expands with the arrow button on the right, and the **Select all Hosts** checkbox selects all hosts in the list.
 
 A counter of selected hosts and action icons appear above the list: **Turn off**, **Turn on**, **Restart**, **Remote control** and **View**. The **...** icon opens the same actions by group and adds **Restart shell** and **View user**. The actions are unavailable until at least one host is selected.
 
@@ -94,12 +94,12 @@ Before you close anything, it helps to see what is happening on the guest's side
 - **View** -- shows the host screen without control. You will not take over the guest's cursor and keyboard by accident.
 - **Remote control** -- opens the host's remote desktop in control mode: you control the cursor and keyboard.
 
-You can switch between control and view modes right in the remote access window. For details, see [Remote access](./../../usage/gizmo-manager/map/remote-access.md).
+You can switch between control and view modes right in the remote access window if the operator has the **Remote control** permission. For details, see [Remote access](./../../usage/gizmo-manager/map/remote-access.md).
 
 ## Step 4. Close a frozen program
 
 1. On the **Processes** tab, click **Expand all** on the left and check the host you need. The **Host** field above the list shows the host whose processes are displayed.
-2. Find the frozen program: start typing its name in the **Process name** filter.
+2. Find the frozen program in the list or enter its full process name in the **Process name** filter.
 3. On the right of the same row you can see **CPU** -- the host's CPU load in percent -- and the number of running **Processes**. If a game has "eaten" the whole CPU, you will notice right away.
 4. Click **"…"** on the right of the process row and choose **Terminate**. **Terminate on selected** and **Terminate on all** close this process on several hosts at once.
 

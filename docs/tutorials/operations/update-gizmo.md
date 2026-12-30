@@ -43,7 +43,7 @@ Manually: install the new version over the old one -- steps 3--5
 </td>
 <td>
 
-No update needed. The Manager opens in a browser and is updated together with the server, also when it is [installed as an app](./../gizmomanager-as-an-app.md)
+Together with the server, also when the Manager is [installed as an app](./../gizmomanager-as-an-app.md). After the update, clear the browser cache -- step 5
 
 </td>
 </tr>
@@ -112,7 +112,9 @@ If you do not know how your server runs, see [Run Modes](./../../usage/gizmo-ser
 - **Service** -- in ConfigurationTool (the **Gizmo Server Configuration Wizard** shortcut), in the **"Manage Gizmo Service"** section, start the service.
 - **Console application** -- start the server with the desktop shortcut or from the `C:\Program Files\NETProjects\Gizmo Server` folder.
 
-Open Gizmo Manager in a browser and check the version in **Settings -> Other -> About**. If the browser still shows the old page, reload it (Ctrl + F5).
+Open Gizmo Manager and press **Ctrl + Shift + R**: the page reloads bypassing the browser cache, which may still hold files of the old version. Do this on every PC where Gizmo Manager is used. Do not confuse it with **Ctrl + R**: on the **Map**, this shortcut restarts the selected PCs.
+
+Then check the version in **Settings -> Other -> About**.
 
 ## Step 6. Update the client PCs
 

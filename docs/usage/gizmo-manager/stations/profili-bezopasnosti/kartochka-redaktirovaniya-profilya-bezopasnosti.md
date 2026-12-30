@@ -122,7 +122,7 @@ Language
 
 You can use wildcards (\*, ?) to restrict several executables with one restriction. For example, adding **Cheat Engine\*** as a Windowname blocks all versions of [Cheat engine](https://www.cheatengine.org/).
 
-Which type to choose: **File name** is the simplest, but renaming the file gets around it; **Class name** is more reliable, but several programs can share one class; **Window name** is a good alternative to the file name, but some programs change their title on the fly, so use wildcards. Ready-made restrictions for common cases are in [Security profiles](./../../../../tutorials/client-shell/security-profiles.md).
+Which type to choose: **File name** is the simplest option; **Class name** is more reliable, but several programs can share one class; **Window name** is a good alternative to the file name, but some programs change their title on the fly, so use wildcards. Ready-made restrictions for common cases are in [Security profiles](./../../../../tutorials/client-shell/security-profiles.md).
 
 
 ### File system

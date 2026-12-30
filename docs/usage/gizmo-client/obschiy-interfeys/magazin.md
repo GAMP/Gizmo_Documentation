@@ -31,7 +31,7 @@ The price on the card is in money, in points or in both:
 
 A points icon in the corner of the card means points are awarded for the purchase.
 
-The <cmd text="Add to cart"/> button puts the product in the order. After that, quantity buttons replace it. If the product cannot be bought right now, the button is disabled and a tooltip explains why, for example: "Available to members only.", "Not available for your user group.", "Not available for purchase right now." A time package that cannot be used on this PC can be bought for later: the shell asks "This time product cannot be used right now. Buy it for later?".
+The <cmd text="Add to cart"/> button puts the product in the order. After that, quantity buttons replace it. If the product cannot be bought right now, the button is disabled and a tooltip explains why, for example: "Available to members only.", "Not available for your user group.", "Not available for purchase right now." A time package that is valid on other days or at other hours can be bought for later: the shell asks "This time product cannot be used right now. Buy it for later?". A time package for another host group cannot be bought from this PC.
 
 Clicking a card opens the product page with a detailed description and the **Related products** block. The page can be turned off with the **Product details** option of the skin profile.
 
@@ -51,9 +51,9 @@ Discount codes and discounts are set up in [Promotions](./../../gizmo-manager/ma
 
 1. Click <cmd text="Place order"/> in the **My order** block.
 2. In the **Checkout** window check the items (**Product name**, **Price**, **Quantity**, **Subtotal**) and the **Total**.
-3. Select the **Payment method**. The list is shown only if the order is not free. It contains the payment methods available in Gizmo Client, see [Payment methods](./../../../configure/finance/paymet-methods/_index.md). If the deposit is selected and it is not enough, "Your deposit balance is not enough to cover this order." appears.
+3. Select the **Payment method**. The list is shown only if the order is not free. It contains the payment methods available in Gizmo Client, see [Payment methods](./../../../configure/finance/paymet-methods/_index.md). Online methods and points are not in the list: payment with points is chosen for the item in the **My order** block, and online you can only top up the balance and then pay for the order from the deposit. If the deposit is selected and it is not enough, "Your deposit balance is not enough to cover this order." appears.
 4. Click <cmd text="Place order"/>.
 
-If the order is accepted, a success message appears and the cart is cleared. The order goes to Gizmo Manager, where the operator sees it in the notifications, see [Notifications](./../../gizmo-manager/interface/notifications.md). If the order could not be placed, the window shows the reason.
+If the order is accepted, a success message appears and the cart is cleared. The order goes to Gizmo Manager: the operator sees it in the Action Center and in the **Orders** section, see [How to handle guest requests in the Action Center](./../../../tutorials/operations/action-center.md). If the order could not be placed, the window shows the reason.
 
 The guest sees their orders and their statuses in the profile, the **Purchases** section, see [User Interface](./_index.md).

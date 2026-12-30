@@ -15,7 +15,7 @@ Permissions are grouped by category. Each category shows how many of its permiss
 
 -  The checkbox in the list header turns all permissions on or off at once.
 
--  The checkbox next to a category name turns on or off the access to the category and all its permissions. The access to a category is not shown as a separate row.
+-  The checkbox next to a category name turns on or off the access to the category and all its permissions. The access to a category is not shown as a separate row. In other articles this permission is written as **Category -> Access**, for example **Marketing -> Access**.
 
 -  To collapse or expand a category, click the arrow to the right of its name. The <cmd text="Collapse all" /> button collapses all categories at once; when they are collapsed, the button changes to <cmd text="Expand all" />.
 
@@ -38,12 +38,12 @@ All available categories and their permissions are described below.
 ### Sales
 
 - **Custom price** -- setting a custom price on a sale: an operator with this permission can edit the price field of an item in the cart.
-- **Pay later** -- deferring payment: the operator can place an order without paying it in full.
+- **Pay later** -- deferring payment: the operator can place an order without paying it in full, that is, sell on credit to any guest. The credit of the user group does not limit such sales. Whether operators keep this permission is up to the club owner.
 - **Void** -- voiding invoices.
 - **Void used time invoices** -- voiding invoices for time products that the guest has already used for at least one second.
-- **Void closed shift invoices** -- voiding invoices created in a closed shift. Without this permission the operator also cannot void invoices created outside a shift.
+- **Void closed shift invoices** -- voiding invoices created in a closed shift. Without this permission the operator also cannot void invoices created outside a shift. If the refund period has expired, the **Refund after the period has expired** permission is also needed.
 - **Void non owned invoices** -- voiding invoices of other operators.
-- **Void past day invoices** -- voiding invoices from previous days.
+- **Void past day invoices** -- voiding invoices from previous days. If the refund period has expired, the **Refund after the period has expired** permission is also needed -- see [Invoices](./../../finance/invoices.md).
 - **Void non current branch invoices** -- voiding invoices of other branches.
 - **Deposit** -- adding money to a user's deposit.
 - **Withdraw** -- returning money from a user's deposit.
@@ -67,9 +67,9 @@ All available categories and their permissions are described below.
 
 ### Stock
 
-- **Create** -- creating stock items.
-- **Edit** -- editing stock items.
-- **Delete** -- deleting stock items.
+- **Create** -- creating stocks.
+- **Edit** -- editing stocks.
+- **Delete** -- deleting stocks.
 - **View transactions** -- viewing stock transactions.
 - **View past day transactions** -- viewing transactions from the previous day.
 - **Count** -- performing stock counts.
@@ -157,13 +157,13 @@ Permissions to access the marketing tools.
 - **Security** -- managing security profiles on hosts.
 - **Input lock** -- locking the keyboard and mouse on hosts.
 - **Restart client module** -- restarting Gizmo Client on hosts.
-- **Turn on endpoints** -- turning hosts on remotely.
+- **Turn on endpoints** -- turning on terminals (consoles) remotely. Computers can be turned on without this permission.
 - **Remote control view** -- viewing host screens without control.
 - **Remote control** -- full remote control of hosts.
 
 ### Reservations
 
-- **Access** -- access to the **Reservations** section. It also shows the host's reservation and the **Add to reservation** check box in the **Advanced Login** window.
+- Access to the category opens the **Reservations** section. It also shows the host's reservation and the **Add to reservation** check box in the **Advanced Login** window.
 - **Create** -- creating reservations.
 - **Create reservations without payments** -- creating reservations without a linked payment.
 - **Create reservations for guests** -- creating reservations for unregistered users.

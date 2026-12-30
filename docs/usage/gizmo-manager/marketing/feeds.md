@@ -31,7 +31,7 @@ Double-click a row to open the feed card.
 
 The card opens with the <cmd text="Create feed" /> button or by double-clicking a row. Changes are saved with the save bar at the bottom of the screen.
 
--  **Title** -- the feed title the guest sees. Required, up to 45 characters.
+-  **Title** -- the name of the feed in the list, the guest does not see it. Required, up to 45 characters.
 
 -  **Maximum results** -- how many entries of the feed to show. The default is 0, which means no limit.
 

@@ -66,7 +66,7 @@ While the server restarts, client PCs lose connection to it. If guests are playi
 This defines how to restart it.
 
 - **Service** -- a Windows background process that starts with the system. This mode is recommended for permanent operation.
-- **Console application** -- the server is started manually, from a desktop shortcut or from the `C:\Program Files\NETProjects\Gizmo Server` folder. This mode is used for collecting errors, for a one-time start or when support asks for it.
+- **Console application** -- the server is started manually, from a desktop shortcut or from the `C:\Program Files\NETProjects\Gizmo Server` folder. This mode is used for a one-time start or when support asks for it.
 
 For how the modes differ and how to install the service, see [Run Modes](./../../usage/gizmo-server/run-modes.md).
 
@@ -84,11 +84,11 @@ On a new database, both options are **on**, so by default you have 180 seconds f
 
 If both options are off, guest sessions do not end automatically because of a lost connection. If at least one is on, the session ends when the connection is lost for longer than the **Timeout**.
 
-The same block has **Automatic relogin members** and **Automatic relogin guests**. They decide what happens when a PC reconnects to the server while a pending session of a member or a guest is still on it: if the option is on, the user is logged back in and the session continues; if it is off, the pending session ends. Both options are off by default.
+The same block has **Automatic relogin members** and **Automatic relogin guests**. They matter when a PC reconnects to the server with no guest logged in on it: after the PC itself restarts or when the timeout runs out. If the option is on, the guest is logged back in and the session continues; if it is off, the pending session ends. Both options are off by default. If the guest is still logged in on their PC, the session continues by itself with any values of these options.
 
 > [!IMPORTANT]
 >
-> **Terminate pending sessions** and the timeout on the server side apply right away. **Logout disconnected clients** and its timeout reach Gizmo Client when it connects to the server, so on PCs that are already running they apply only after the shell restarts. Set them up in advance, not right before restarting the server. To apply the settings without restarting the PCs themselves, select the gaming stations on the **Map** and click **Restart shell** -- Gizmo Client restarts without restarting the computer.
+> **Terminate pending sessions** and the timeout on the server side apply right away. **Logout disconnected clients** and its timeout reach Gizmo Client when it connects to the server and when a guest logs in, so on PCs that are already running they apply at the next guest login or after the shell restarts. Set them up in advance, not right before restarting the server. To apply the settings without restarting the PCs themselves, select the gaming stations on the **Map** and click **Restart shell** -- Gizmo Client restarts without restarting the computer.
 
 For details, see [Shell](./../../configure/client/shell.md).
 
@@ -96,6 +96,13 @@ For details, see [Shell](./../../configure/client/shell.md).
 
 - If the session-ending options are on, the server must be running again before the **Timeout** runs out. With the default value, you have 180 seconds.
 - If the options are off, guest sessions are not interrupted because of the lost connection, but client PCs still have no connection to the server during the restart.
+
+If the server did not come back in time and the sessions ended, what happens next depends on auto invoicing in **Settings -> Financial -> Invoices** -- the **Auto invoice** and **After minutes** fields:
+
+- Until the session is invoiced, the guest can log in again and keep playing. The starting fee is not charged again, and time products that expire at logout are not lost.
+- Once the **After minutes** time has passed, the invoice is issued automatically. A registered guest keeps the deposit and time products, except the started ones that expire at logout. A guest account without debt is released, and its unused time products and deposit are lost.
+
+On a new database, auto invoicing is on and **After minutes** is 0: the invoice is issued right away. Before a planned restart, set it to 15, for example, for both rows -- **Members** and **Guests**. The setting applies right away. For details, see [Invoices](./../../configure/finance/invoices.md#auto-invoicing).
 
 > [!TIP]
 >

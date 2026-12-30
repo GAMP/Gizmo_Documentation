@@ -26,7 +26,7 @@ This section sets up automatic backups of the Gizmo Server database:
 >
 > If the database is on another server or Gizmo Server runs in Docker, make backups with the database tools -- see [Manual backup and restore](#manual-backup-and-restore).
 >
-> Besides the database, the backup archive (`BACKUP_<date>.GBK.ZIP`) also contains the server configuration file and the templates.
+> Besides the database, the backup archive (`BACKUP_<date>.GBK.ZIP`) also contains the server configuration file and the templates. It does not contain guests' personal files, the pictures of achievements, challenges, levels and news, the shell logos and backgrounds, the sounds and the documents of stock operations. For the folders to copy separately, see step 1 of [How to move Gizmo to another server](./../../tutorials/operations/server-migration.md).
 
 ## Enable backup
 
@@ -122,7 +122,7 @@ Besides automatic backups, you can back up and restore the database manually, wi
 
 **With ConfigurationTool** -- if Microsoft SQL Server is installed on the same PC as Gizmo Server:
 
-1. Open **ConfigurationTool** -- with the desktop shortcut or from the `C:\Program Files\NETProjects\Gizmo Server\tools\configuration` folder.
+1. Open **ConfigurationTool** with the **Gizmo Server Configuration Wizard** shortcut on the desktop.
 2. Click **Backup database** to create a backup, or **Restore database** to restore the database from a backup.
 
 **With SQL Server Management Studio** -- if the database is on another server or you need more control.
@@ -144,7 +144,7 @@ Use [SQL Server Management Studio](https://learn.microsoft.com/en-us/sql/ssms/do
 
 <tab name="PostgreSQL">
 
-Use the `pg_dump` and `pg_restore` utilities that come with PostgreSQL.
+Use the `pg_dump` and `pg_restore` utilities that come with PostgreSQL. If the database is on the same PC as Gizmo Server and these utilities are available on it, **ConfigurationTool** also works -- with the same buttons as for Microsoft SQL Server.
 
 **Create a backup**
 

@@ -24,7 +24,7 @@ The list is shown in the display order of the groups. To change the order, drag 
 
 -  <cmd text="Create product group"/> -- opens an empty group card.
 
--  <cmd text="Delete"/> -- deletes the selected groups after confirmation. Deletion cannot be undone.
+-  <cmd text="Delete"/> -- deletes the selected groups. After you confirm, the **Move product group products** window opens, even if the group is empty: choose the group the products move to and click <cmd text="Save"/>. The only group cannot be deleted. Deletion cannot be undone.
 
 -  **Search** -- the button with the magnifier icon opens the search by name; <cmd text="Clear all"/> resets it.
 
@@ -44,7 +44,7 @@ Double-click a row to open the group card. Ctrl+A selects all rows.
 
 Products are added to a group from the product or bundle card (the **Product group** field), not from the group card.
 
--  <cmd text="Delete"/> -- at the bottom of the card of a saved group.
+-  <cmd text="Delete"/> -- at the bottom of the card of a saved group. Here too you choose the group the products move to and click <cmd text="Save"/>.
 
 -  <cmd text="Save"/> and <cmd text="Cancel"/> -- appear in the bottom bar once something is changed.
 

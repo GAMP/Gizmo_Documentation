@@ -133,9 +133,9 @@ Choose the **Transfer** operation type.
 
 > [!WARNING]
 >
-> A transfer does not check the stock, so the warehouse you transfer from can go negative.
+> For products without **Disallow sale out of stock**, a transfer does not check the stock, and the warehouse you transfer from can go negative.
 
-If you did not turn on **Automatically stock the inventory** when you created the transfer, the transfer gets the **Pending** status. To accept it, open <cmd text="Shop"/> -> <cmd text="Inventory"/> -> <cmd text="Create inventory"/> -> <cmd text="Inbound"/>, choose the **From transfer** receipt method and select the transfer in **Select transfer**.
+If you did not turn on **Automatically stock the inventory** when you created the transfer, the transfer gets the **Pending** status. To accept it, open <cmd text="Shop"/> -> <cmd text="Inventory"/> -> <cmd text="Create inventory"/> -> <cmd text="Inbound"/>, choose the **From transfer** receipt method, select the transfer in **Select transfer** and click <cmd text="Continue"/>. In the form that opens, in the **Inbound** block, select the destination warehouse in the **Branch** and **Stock** fields: by default they show the warehouse the products were sent from. The branch can be changed only with the **Inbound global** permission, and the warehouse -- only with **Inbound branch**.
 
 ## Step 7. Write off products from the warehouse
 

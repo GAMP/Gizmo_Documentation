@@ -17,7 +17,7 @@ The **Logs** section collects the logs of the Gizmo system:
 
 -  notifications about tasks run with a timer and a scenario, about script runs and more.
 
-The section opens from <cmd text="Logs"/> in the left menu. It is visible to operators with the **Log -> Access** permission. Clearing the log requires the **Log -> Clear** permission -- see [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md).
+The section opens from <cmd text="Logs"/> in the left menu. It is visible to operators who have the **Log** category checked in their permissions. Clearing the log requires the **Log -> Clear** permission -- see [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md).
 
 The screen has a filter bar at the top and the table of records below it.
 
@@ -111,7 +111,7 @@ Limits the records by time. The period is set on the left, and two calendars wit
 
 -  **Is Less Than** -- everything before the specified moment.
 
--  **Daily**, **Weekly**, **Monthly**, **Yearly** -- the previous full period, taking into account the business day start set for the club: **Daily** -- the previous business day, **Weekly** -- the previous week from the first day of the business week, **Monthly** -- the previous calendar month, **Yearly** -- the previous calendar year.
+-  **Daily**, **Weekly**, **Monthly**, **Yearly** -- the previous period and the first day of the current one, taking into account the business day start set for the club: **Daily** -- the previous and the current business day, **Weekly** -- the previous week from the first day of the business week and the first day of the current week, **Monthly** -- the previous calendar month and the first day of the current month, **Yearly** -- the previous calendar year and the first day of the current year.
 
 The selected period applies when you click <cmd text="Apply"/> and is discarded with <cmd text="Cancel"/>.
 

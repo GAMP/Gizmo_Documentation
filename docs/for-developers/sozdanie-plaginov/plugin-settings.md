@@ -93,7 +93,7 @@ Until an integration is created, the initial values of the class properties are 
 | `[ModuleConfigSensitive]` | Hides the value in the form: passwords, keys, tokens |
 | `[ModuleConfigAllowedValues("de", "en")]` | List of allowed values for a regular field |
 | `[JsonIgnore]` | Don't show the property in the form. Use the attribute from `System.Text.Json.Serialization`; the Newtonsoft.Json attribute doesn't hide the field |
-| `[JsonPropertyName("...")]` | Sets the key under which the setting is stored. Without it, the property name is used |
+| `[JsonPropertyName("...")]` | Sets the key under which the setting is stored. Without it, the property name is used. Add `[ConfigurationKeyName("...")]` with the same name, otherwise the plugin does not get the value |
 
 The length attributes `[MinLength]`, `[MaxLength]` and `[StringLength]` don't affect the form in version 3.0.117. Check the length in the plugin code.
 

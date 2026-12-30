@@ -27,7 +27,6 @@ Paths and arguments for other launchers are in the reference [Paths and launch a
 2. Click **+ Create new license** and select the launcher. You cannot change the launcher after the profile is created.
 3. Enter the profile **Name**.
 4. Click **+ Add license key** and enter the login and password of a club account. Repeat for each account.
-5. Save the profile.
 
 If an account should be assigned to a specific PC, select that PC in the key's **Host** field. Otherwise, the accounts are distributed between PCs automatically.
 
@@ -36,8 +35,9 @@ If an account should be assigned to a specific PC, select that PC in the key's *
 To have the launcher close and the account become free for the next guest after a guest exits the game:
 
 1. In the **Ignored processes in tree** field, enter the game's own process -- you can see its exact name in Windows Task Manager. For example, `cs2.exe` for Counter-Strike 2 or `TslGame_BE.exe` for PUBG. Separate several processes with `;`.
-2. Make sure **End session when process tree exits** is on (it is on by default).
-3. If needed, in the **Grace period after tree exit** field, set how many seconds to wait after the game exits before closing the launcher.
+2. Turn on **End session when process tree exits**: in a new profile the box is cleared.
+3. In the **Grace period after tree exit** field, set how many seconds to wait after the game exits before closing the launcher, for example 5. In a new profile it is 0.
+4. Save the profile.
 
 Then, as soon as the guest closes the game, Gizmo closes the launcher and returns the account to the pool of free accounts.
 

@@ -57,11 +57,11 @@ order: 2
 
 &nbsp;
 
-Not all your guests are the same -- and this is not only about personality, but also about the terms on which they play at your club. A regular customer, a one-time guest off the street, a tournament participant and your own employee who decided to play during a free shift -- all of them most likely need different rules: different tariffs, different discounts, different access to time products. User groups are exactly the tool that lets you sort all these people into different buckets and set up terms for each of them without touching the others.
+Not all your guests are the same -- and this is not only about personality, but also about the terms on which they play at your club. A regular customer, a one-time guest off the street, a tournament participant and your own employee who decided to play during a free shift -- all of them most likely need different rules: different prices, different points, different access to time products and stations. User groups are exactly the tool that lets you sort all these people into different buckets and set up terms for each of them without touching the others.
 
-Without groups, all customers in the system are equal -- the same tariffs and time products for everyone, no exceptions. With groups you can, for example:
+Without groups, all customers in the system are equal -- the same prices and time products for everyone, no exceptions. With groups you can, for example:
 
--  Give regular customers a separate price or loyalty points -- a simple way to show that you value their loyalty.
+-  Give regular customers a discount on tariffs, time products and products, or loyalty points -- a simple way to show that you value their loyalty. You cannot assign a separate tariff to a user group: a tariff is set for a host group, and a discount changes the price for different customers.
 
 -  Give employees a discount or free time, so that they can test a new game or just relax during a break -- for more details, see [Staff perks](./staff-perks.md).
 
@@ -83,14 +83,15 @@ If you have no groups at all yet, you do not have to plan a complex hierarchy ri
 
 5. In the **Access** block, check the host groups group members can sit at. In a new group all host groups are on -- turn off the ones that should be closed to the group.
 
-6. Set up the other blocks if needed:
+6. In the **Availability** block, check the products, time offers and bundles that can be sold to group members. In a new group nothing is checked, and until you do it, nothing can be sold to its members. Editing this block requires the **Products -> Edit** permission.
+
+7. Set up the other blocks if needed:
    - **Discount group** -- in the **Discount assignment** field, link a discount group if members are entitled to a discount;
-   - **Credit** -- whether members can be sold items on credit;
-   - **Loyalty** -- whether to award points: for money spent or for time at a host;
+   - **Credit** -- whether members can play on credit;
+   - **Loyalty** -- whether to award points: for the amount spent on time by tariff or for the time played by tariff;
    - **Settings** -- **Login from manager**, **Login from host** (both on in a new group), **Personal storage** and the logout button in the shell;
    - **Required user information** -- which fields of the customer card are required;
-   - **Overrides** -- a custom app group, security profile or age rating instead of the ones set for the host group;
-   - **Availability** -- which products, time offers and bundles are available to group members. Editing this block requires the **Products -> Edit** permission.
+   - **Overrides** -- a custom app group and security profile instead of the ones set for the host group, and turning the age check at app launch on or off.
 
 > [!WARNING]
 >

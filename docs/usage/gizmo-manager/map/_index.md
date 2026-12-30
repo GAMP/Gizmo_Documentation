@@ -16,7 +16,7 @@ When you select one or several gaming stations, the following actions are availa
 - **Login** (Ctrl+L) -- manually logs in a user account or a one-time guest account.
 - **Logout** (Ctrl+Alt+L) -- logs the user out.
 - **Move User** -- moves the user to another gaming station. When you click it, you are asked to select the gaming station the customer moves to. After the move, the station the user left runs the [logout action](./../../../configure/client/shell.md) -- the one set in the client shell settings.
-- **Guest login (multiple)** (Ctrl+G) -- logs a guest in on every selected gaming station at once, one guest per station. The guest gets the default guest group of the station's host group. If a station's host group has no default guest group, the guest group with the lowest ID is used. If no user group can be used for guests, the **Advanced Login** window opens instead. Requires the **Login guests** permission.
+- **Guest login (multiple)** (Ctrl+G) -- logs a guest in on every selected gaming station at once, one guest per station. The guest gets the default guest group of the station's host group. If a station's host group has no default guest group, the guest group with the lowest ID is used. If no user group can be used for guests, the **Advanced Login** window opens instead. The guest is logged in right away only if time credit is allowed for the guest group and **Time credit active by default** is on. Otherwise the guest is not logged in and the sales window opens, where you sell time to the guest. Requires the **Login guests** permission.
 
 ### Advanced Login window
 
@@ -36,7 +36,7 @@ The **Login** command opens the **Advanced Login** window for the selected gamin
 
 -  checked -- the user or guest is added to the reservation before login, stays logged in when the reservation starts and does not need to enter the reservation code in the client;
 
--  cleared -- the user stays outside the reservation: they have time only until the reservation starts and are logged out then.
+-  cleared -- the user stays outside the reservation and spends their own time. When login becomes blocked before the reservation, their session ends, unless the **Keep running sessions when a reservation starts** setting is on.
 
 From the moment other users are blocked from logging in to the reserved station (the **Block user login before** rule in [Reservations](./../../../configure/policies/reservations.md)) until the reservation ends, the box is checked by default; before that it is cleared. **Guest login (multiple)** uses the same default. If the user cannot be added to the reservation, the "User can’t be added to the reservation" error is shown and this user is not logged in. The reservation and the check box are shown only to operators with the **Reservations -> Access** permission.
 
@@ -47,12 +47,12 @@ From the moment other users are blocked from logging in to the reserved station 
 
 #### Other actions ->
 
-- **Close balance** (Ctrl+B) -- the system logs the customer out and automatically closes all their invoices and issues them for payment. Available when one gaming station is selected and a customer is logged in on it or a guest is reserved for it.
+- **Close balance** (Ctrl+B) -- the system logs the customer out and automatically closes all their invoices and issues them for payment. After you confirm, the session ends and the assets issued to the customer are marked as returned. If automatic payment is on, the invoice for the session is first paid from the deposit. Available when one gaming station is selected and a customer is logged in on it or a guest is reserved for it.
 - **Withdraw** (Ctrl+Alt+D) -- opens the [Withdraw](./../tochka-prodazh/withdraw.md) screen to pay money out of the user's deposit. Available when one gaming station is selected and a customer is logged in on it.
-- **Billing options** -- opens the **Billing Options** dialog for the logged-in user. In it you choose what can be used to pay for the user's time: **Time offer** and **Deposits**. By default the values come from the user's user group. Available when one gaming station is selected and a customer is logged in on it. Requires the **Modify user billing options** permission.
-- **Allow time credit** / **Disallow time credit** -- allows or forbids the logged-in user to use time credit. **Toggle time credit** appears if several users are logged in on the PC and credit is allowed for some of them and forbidden for others. The commands are shown only if the user's user group has a time credit limit, and require the **Allow time credit** permission.
+- **Billing options** -- opens the **Billing Options** dialog for the logged-in user. In it you choose what can be used to pay for the user's time: **Time offer** and **Deposits**. By default the values come from the user's user group. The choice is valid until the user logs out, then the group settings apply again. Available when one gaming station is selected and a customer is logged in on it. Requires the **Modify user billing options** permission.
+- **Allow time credit** / **Disallow time credit** -- allows or forbids the logged-in user to use time credit. The command is valid until the user logs out, then the group setting applies again. To make credit work all the time, turn on **Time credit active by default** in the group. **Toggle time credit** appears if several users are logged in on an endpoint and credit is allowed for some of them and forbidden for others. The commands are shown only if time credit is allowed for the user's user group, with or without a limit. They require the **Allow time credit** permission.
 
-If several users are logged in on the PC, Gizmo asks you to pick one for these commands.
+If several users are logged in on an endpoint, Gizmo asks you to pick one for these commands.
 
 ### Hosts
 
@@ -92,7 +92,7 @@ Both commands require the **Manage maintenance** permission.
 A separate group without a header:
 
 - **Remote control** -- opens the remote access page for this PC in control mode. Its interface is described in [Remote access](./remote-access.md). Requires the **Remote control** permission.
-- **View** -- opens the remote access page in view mode. You can switch between control and view modes with a button in the remote access interface. View mode prevents you from accidentally taking over the cursor or keyboard input, so you do not get in the user's way. Requires the **Remote control view** permission.
+- **View** -- opens the remote access page in view mode. You can switch between control and view modes with a button in the remote access interface; it is shown only with the **Remote control** permission. View mode prevents you from accidentally taking over the cursor or keyboard input, so you do not get in the user's way. Requires the **Remote control view** permission.
 
 ### Assets
 
@@ -110,13 +110,13 @@ The last menu item, **View user**, opens the card of the customer logged in on t
 ### Other elements on the map
 
 - **Layout switcher** for the layouts created in <cmd text="Hosts" /> -> <cmd text="Layouts" /> -- switches between layouts with gaming stations on them. This is a convenient way to separate, for example, the club's floors or zones.
-- The status of all gaming stations:
-  - **Total** -- how many gaming stations are available to the operator in total.
+- The status of the gaming stations on the selected layout:
+  - **Total** -- how many gaming stations there are on the selected layout.
   - **Available** -- how many gaming stations are free for login.
   - **Busy** -- how many gaming stations are taken by customers right now.
   - **Available soon** -- how many gaming stations will become free within 5 minutes: every user on them has 5 minutes or less left.
 - An info button that explains all the statuses and icons on the club map.
-- The **Reset** button, available only when the map lock is off. When available, it returns all gaming stations to their original positions on the map.
+- The **Reset** button, available only when the map lock is off. It lays out all the gaming stations of the layout in rows from left to right. The positions you set by hand are lost.
 - **Map lock** -- on by default. If you switch it off, the map is unlocked. In this mode you can move gaming stations around the map. After moving them, switch the lock back on.
 - **Map view switcher** -- by default the map is in graphic mode, where gaming stations are placed on a free-form map and can be moved around it. You can switch to list mode -- then all gaming stations are shown as a table filtered by the selected filter. The table columns: **Number**, **Name**, **Group**, **User**, **Session**, **Time**, **Balance**, **Usage**, **Next reservation**, **Conditions**.
 

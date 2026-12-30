@@ -29,7 +29,7 @@ In this section you set up the Gizmo Client shell:
 
 > [!NOTE]
 > 
-> Gizmo Server sends the client settings to Gizmo Client when the client connects to the server and every time a user logs in. Changes take effect on the next client connection or user login.
+> The language, registration, password recovery and password policy take effect after Gizmo Client restarts. The other settings reach Gizmo Client the next time the PC connects to the server or a guest logs in.
 
 ## General
 
@@ -91,7 +91,7 @@ The default value is `%PROGRAMDATA%\NETProjects\Gizmo Client\`.
 > 
 > For more about Gizmo Client maintenance mode, see [How to minimize, disable or remove the shell](./../../tutorials/client-shell/remove-shell.md).
 
-If the field is empty, the default manager password `password` is used (case-insensitive).
+If you have not set your own password, the field shows the "Default Password" hint and the password `password` is used (case-insensitive) -- change it right away. When your own password is set, the field also looks empty, but the hint is different -- "Custom Password". Saving with an empty field does not reset the password.
 
 ### Power saving
 
@@ -127,11 +127,11 @@ Options:
 
 -  timeout.
 
-**Automatic relogin members** -- when a computer reconnects to Gizmo Server while a member (a registered user, not a guest) still has a pending session on it, for example after an unexpected restart or a lost connection, the user is logged back in automatically and the session continues.
+**Automatic relogin members** -- when a computer reconnects to Gizmo Server with nobody logged in on it, while a member (a registered user, not a guest) still has a pending session there, for example after an unexpected restart, the member is logged in again automatically and the session continues.
 
 **Automatic relogin guests** -- the same for guest accounts.
 
-If the matching option is off, the pending session is ended when the computer reconnects.
+If the matching option is off, such a pending session is ended. If the user stayed logged in on the computer while the connection was lost, the session continues by itself with either value of the option.
 
 **Terminate pending sessions** -- automatically ends the client session in Gizmo Server and Gizmo Manager when the connection between Gizmo Server and Gizmo Client is lost.
 
@@ -151,13 +151,13 @@ The **User registration** block sets where clients can sign up on their own:
 
 -  **Mobile app registration** -- registration in the mobile app;
 
--  **Registration verification** -- shown only when **Client registration** or **Web portal registration** is on. When on, a client who signs up must confirm their email or phone with a code. When off, registration completes without verification.
+-  **Registration verification** -- shown only when **Client registration** or **Web portal registration** is on. When on, a client who signs up must confirm their email or phone with a code. When off, registration completes without verification. On in a new database. For the guest to see the sign-up link, add at least one method in [Verification methods](./verification-methods/_index.md), the **Registration** list, or turn the verification off, and then restart Gizmo Client.
 
 Which verification channels (email, SMS, Telegram and so on) are offered and in what order is set only in [Verification methods](./verification-methods/_index.md).
 
 > [!WARNING]
 > 
-> Remember to set up message delivery for the channels you use: for email -- [SMTP settings](./../server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../server/plugins/add-new-plugin.md).
+> Remember to set up message delivery for the channels you use: for email -- [SMTP settings](./../server/communication-methods.md) and the **System SMTP** integration, for phone -- an SMS or Telegram integration, see [Adding an integration](./../server/plugins/add-new-plugin.md).
 
 ## Password recovery
 
@@ -217,7 +217,7 @@ The **Miscellaneous** block holds the system behavior settings of Gizmo Client:
 
 -  `PowerOn` -- when the first session on the host starts; argument: host number;
 
--  `PowerOff` -- when the last session on the host ends or the computer is turned off; argument: host number.
+-  `PowerOff` -- when the last session on the host ends and when the computer is turned off or restarted; argument: host number.
 
 Scripts have the `.bat` extension on Windows and `.sh` on Linux. For endpoint hosts the scripts always run, regardless of this option.
 

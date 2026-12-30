@@ -111,7 +111,7 @@ To launch a specific game from the shell, not just the launcher, enter the game'
 
 In the **Executable organization** section, select **Auto Launch** and **Monitor Children** in the **Executable Options** field. We recommend these two options -- for the vast majority of games, this is enough for everything to work smoothly.
 
--  **Auto Launch** -- launches the app right after the preliminary actions (deployments, tasks). If it is off, the guest has to click launch twice: the first time to run the preliminary actions, the second time to confirm the launch. This is not an autostart of the app when the PC turns on.
+-  **Auto Launch** -- launches the app right after the preliminary actions (deployments, tasks). This is not an autostart of the app when the PC turns on.
 
 -  **Monitor Children** -- lets Gizmo Client track child processes started by the app (for example, separate launchers or anti-cheat modules), not just the executable itself.
 

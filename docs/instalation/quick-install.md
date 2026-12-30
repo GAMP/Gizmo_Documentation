@@ -199,7 +199,7 @@ It has a lot of settings, and it is easy to get lost in them at first -- so let'
 
 How to do that and how to find the server's local IP is covered in [Network access to Gizmo](./../tutorials/client-shell/network-access.md).
 
-- The sign-in window opens -- use the default credentials: **Login** -- admin, **Password** -- admin.
+- The sign-in window opens -- use the default credentials: **Login** -- admin, **Password** -- admin. Change the password right away: click the operator name in the top right corner and choose **Change password**.
 - Change the interface language to the one you prefer. Go to <cmd text="Settings" /> -> <cmd text="Organization" /> -> <cmd text="General" />, in the **Regional settings** block choose the language in the **Language** field, click <cmd text="Save" /> at the top of the screen and refresh the page.
 
 **IMAGE: Gizmo Manager, Settings -> Organization -> General with the Language field in the Regional settings block**
@@ -268,9 +268,9 @@ Go to <cmd text="Settings" /> -> <cmd text="Financial" /> -> <cmd text="Tariffs"
 
 - Open a tariff (or create a new one) and give it a clear name, for example Standard.
 - Set the branch (the main one by default) and the host group the tariff applies to. If the tariff is called Standard, link it to the Standard host group. If one price applies to several zones at once, select all the groups you need.
-- Fill in the **Starting fee** and the **Minimum fee**. The starting fee is a fixed amount charged at every sign-in, like a club fee, without adding any time. The minimum fee is the minimum amount charged for a session: if the guest was charged less for the session, the minimum fee is charged instead. By default, a tariff has a starting fee of 1 and a minimum fee of 2. Unless your club's model requires otherwise, **we recommend setting both fields to 0**.
+- Fill in the **Starting fee** and the **Minimum fee**. The starting fee is a fixed amount charged once per session, when the guest starts paying by the tariff, like a club fee, without adding any time. The minimum fee is the minimum amount charged for a session: if the guest was charged less for the session, the minimum fee is charged instead. In the ready-made tariffs the starting fee is 1 and the minimum fee is 2; in a new tariff both are 0. Unless your club's model requires otherwise, **we recommend setting both fields to 0**.
 - Enter the price per hour in the **Hourly rate** field -- this is the amount a guest is charged for an hour of play.
-- **Charge every (minutes)** is the billing step: the guest's time is charged in steps of this many minutes (5 by default). **Free minutes** are free minutes at the start of each session (1 by default). Both fields affect any tariff, not only free time, so check them. If you want to give a guest a little free time at the start of a session -- for example, so they have time to top up their balance -- set **Free minutes** to the amount you want (for example, 5 for five free minutes); if not, set 0. To charge for time as precisely as possible, set **Charge every (minutes)** to 1.
+- **Charge every (minutes)** is the billing step: the guest's time is charged in steps of this many minutes (5 in the ready-made tariffs, 1 in a new tariff). **Free minutes** are free minutes at the start of hourly charging (1 in the ready-made tariffs, 0 in a new tariff). Both fields affect any tariff, not only free time, so check them. If you want to give a guest a little free time at the start -- for example, so they have time to top up their balance -- set **Free minutes** to the amount you want (for example, 5 for five free minutes); if not, set 0. To charge for time as precisely as possible, set **Charge every (minutes)** to 1.
 
 **IMAGE: tariff card with the branch, host group, start fee, minimum fee, hourly rate and free minutes fields**
 
@@ -343,7 +343,7 @@ And three types of expiration:
 
 - **Expire after** -- the time product expires after a set period.
 - **Expire at day time** -- the time product expires the next time the specified time of day comes.
-- **Expire at logout** -- the time product expires right after the guest's session ends. Be careful: an accidental logout also removes the time product.
+- **Expire at logout** -- a time product that has been started expires after the guest logs out; one that has not been started stays. Be careful: on a new database this happens right away, so an accidental logout also removes the started time product. To give the guest time to come back, increase **After minutes** in [Invoices](./../configure/finance/invoices.md#auto-invoicing).
 
 The most common option is for the time product to expire after its own number of hours from the start of use. For example, for a 5-hour time product: **Expire after** -- 5, **Format** -- Hours, countdown -- **From use**.
 
@@ -468,12 +468,14 @@ You can change the other settings in this section as you like, but first find ou
 
 **Notifications**
 
-A guest should know in advance that their time is running out, rather than find out when they are suddenly dropped from the game. Open <cmd text="Settings" /> -> <cmd text="Client" /> -> <cmd text="Notifications" /> and check the two kinds: **Time alert** (when the session is about to end) and **Reservation alert** (when a reservation is about to start). Both are already created by default -- a time alert 5 minutes before the end of the session and a reservation alert 15 minutes before the reservation starts; adjust them if needed. Both work the same way:
+A guest should know in advance that their time is running out, rather than find out when they are suddenly dropped from the game. Open <cmd text="Settings" /> -> <cmd text="Client" /> -> <cmd text="Notifications" /> and check **Time alert** (when the session is about to end). One is already created by default -- 5 minutes before the end of the session; adjust it or add others if needed:
 
 - Enter the message text -- your own, or keep the default one. To insert the remaining time in minutes, use `{0}` in the text, for example "You have \{0} minutes left".
-- Set how many minutes before the event to show the notification -- you can add as many rules as you like.
+- Set how many minutes before the end of the session to show the notification -- you can add as many rules as you like.
 - Choose the type: **visual** (a banner at the top of the screen), **audio** (the text is read aloud by Windows -- the voice may not sound very natural) or both.
 - The **Minimize Windows** setting minimizes all the guest's open apps when the notification fires -- guests find this annoying, so turn it on with care.
+
+A different setting warns the guest about an upcoming reservation -- **Client reservation alert time** in <cmd text="Settings" /> -> <cmd text="Policies" /> -> <cmd text="Reservations" />: 30 minutes before the reservation starts by default.
 
 #### Look
 
@@ -527,7 +529,7 @@ How to find the path to a game, using Steam as an example:
 
 **IMAGE: executable with the Executable path and Working directory fields filled in for Steam**
 
-- In the **Executable organization** section, in the **Executable Options** field, we recommend selecting **Auto Launch** and **Monitor Children**. Note: Auto Launch does not start the app when the PC turns on. It starts the game right after the preliminary actions (deployments, tasks), so the guest does not have to click launch twice. **Monitor Children** lets Gizmo Client track the app's child processes -- for example, separate launchers or anti-cheat modules.
+- In the **Executable organization** section, in the **Executable Options** field, we recommend selecting **Auto Launch** and **Monitor Children**. Note: Auto Launch does not start the app when the PC turns on. It starts the game right after the preliminary actions (deployments, tasks). **Monitor Children** lets Gizmo Client track the app's child processes -- for example, separate launchers or anti-cheat modules.
 
 **IMAGE: Executable organization section with Auto Launch and Monitor Children selected in Executable Options**
 
@@ -562,7 +564,7 @@ The main settings are done -- what is left are details worth adjusting that do n
 
 - Open <cmd text="Settings" /> -> <cmd text="Server" /> -> <cmd text="Network" />.
 - The **Host name** field already contains `gizmo.local` by default -- keep it or enter the server's local IP. Why this matters and how to find the local IP is covered in [Network access to Gizmo](./../tutorials/client-shell/network-access.md).
-- In the **Connection rules** section, turn on **Auto discovery** and **Restore host name**.
+- In the **Connection rules** section, turn on **Auto discovery**, save the changes and restart Gizmo Server: the server reads this setting at startup. **Restore host name** does not affect the connection -- it only renames the PC to match its name in Gizmo.
 
 **Backup**
 
@@ -593,7 +595,7 @@ The licenses are bought (or the trial period is activated -- you can check this 
 
 In Gizmo Manager, open <cmd text="Settings" /> -> <cmd text="Other" /> -> <cmd text="About" /> and download Gizmo Client in the **Downloads** block.
 
-Before the next steps, make sure that **Auto discovery** and **Restore host name** are turned on in <cmd text="Settings" /> -> <cmd text="Server" /> -> <cmd text="Network" /> -> <cmd text="Connection rules" /> (we turned them on in "Finishing touches" above) -- otherwise the client PCs will not connect automatically.
+Before the next steps, make sure that **Auto discovery** is turned on in <cmd text="Settings" /> -> <cmd text="Server" /> -> <cmd text="Network" /> -> <cmd text="Connection rules" /> (we turned it on in "Finishing touches" above) and the server was restarted after that -- otherwise the client PCs will not connect automatically.
 
 - Copy the downloaded installer to all client PCs.
 - Run the installer and go through all the steps -- we recommend not changing anything. When the installation is finished, the shell starts on its own.

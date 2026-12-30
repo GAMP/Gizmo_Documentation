@@ -69,8 +69,8 @@ How to organize the source folder and update the game in it:
 
 - Keep each game in its own folder, for example `D:\Games\<game name>`. This folder is the **Source** of the deployment profile (step 3).
 - Update the game **only in the source folder** -- for example, with the game's launcher on the PC where the folder is. If you update the game on a client PC, its files stop matching the source, and the next deployment copies them again.
-- Gizmo does not check the game version or the integrity of its files: it only makes the folder on the client PC an exact copy of the source, even if a file in the source is older. Make sure the game in the source folder is up to date and works.
-- The first deployment copies the whole game, even if it is already installed on the client PC: the files on different PCs have different dates. After that, only the changed files are copied.
+- Gizmo does not check the game version or the integrity of its files: it only copies the files that differ to the client PC, even if a file in the source is older. Extra files on the client PC are deleted if **Mirror Destination** is on. Make sure the game in the source folder is up to date and works.
+- A new profile uses the **Fast** comparison mode: the first deployment copies only the files that differ. In the **Standard**, **Standard [No Attributes]** and **Thorough** modes, the first deployment copies the whole game, even if it is already installed on the client PC: the files on different PCs have different dates. After that, only the changed files are copied.
 
 ## Step 2. Limit disk usage on client PCs
 
@@ -95,7 +95,8 @@ The default is 0 %: Gizmo does not clean up the disk, and if a profile does not 
    - **Standard [No Attributes] | LastWriteTime - Length** -- by modification time and length;
    - **Thorough | LastWriteTime - Length - Attributes - Hash** -- the slowest and most reliable: it also calculates and compares the file hashes.
 5. If needed, limit what is deployed with the **Include files**, **Include directories**, **Exclude files** and **Exclude directories** fields -- wildcards are supported, and items are separated with ";". In the **Registry** field, you can specify a registry script that runs during deployment.
-6. Save the deployment card and the executable.
+6. Turn on **Include Sub-Directories** -- otherwise only the files from the root of the folder are copied.
+7. Save the deployment card and the executable.
 
 All fields are described in [Deployment card](./../../usage/gizmo-manager/stations/prilozheniya/kartochka-redaktirovaniya-ispolnyaemogo-fayla/razvertyvaniya.md).
 
@@ -105,7 +106,7 @@ All fields are described in [Deployment card](./../../usage/gizmo-manager/statio
 
 ## Step 4. Turn on launching the game right after the update
 
-On the executable's **Main** tab, in the **Executable organization** block, select **Auto Launch** in the **Executable Options** field. Then the game launches right after deployment. If this option is off, the guest has to click twice: the first time to run the deployment, the second time to confirm the launch.
+On the executable's **Main** tab, in the **Executable organization** block, select **Auto Launch** in the **Executable Options** field. Then the game launches right after deployment.
 
 ## Result
 

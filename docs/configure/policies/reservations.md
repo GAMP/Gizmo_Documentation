@@ -11,7 +11,9 @@ Here you set up the host reservation system. The defaults given below are the va
 
 -  **Block user login before** -- does not let other users log in to a reserved host for the set number of minutes (**Before reservation start [Minutes]**) before the reservation starts. Default: on, 15 minutes.
 
--  **Block user login after** -- does not let other users log in to the host for the set number of minutes (**After reservation start [Minutes]**) after the reservation ends. Default: on, 15 minutes.
+-  **Block user login after** -- how many minutes after a reservation ends (**After reservation start [Minutes]**) the host counts as busy when Gizmo looks for hosts for a new reservation. Users can log in to it right after the reservation ends. Default: on, 15 minutes.
+
+-  **Keep running sessions when a reservation starts** -- when on, a guest who is sitting at the reserved PC and is not part of the reservation is not logged out, and their time is not cut short: the operator decides whether to move them or add them to the reservation. Other guests still cannot log in to this PC. Default: off.
 
 -  **Expire if no login** -- the number of minutes (**Expiration timeout [Minutes]**) a user can be late before the reservation is canceled. Default: on, 20 minutes.
 
@@ -51,8 +53,6 @@ When a reservation is paid with time products, Gizmo picks the cheapest set of t
 
 -  **Min payment percentage [%]** -- the minimum share of the reservation cost, in percent, that the user must pay in advance.
 
--  **Reservation payment expiration time** -- the time in minutes within which the user must complete the payment after the reservation is created. Default: 15 minutes.
-
 -  **Enable discounts** -- when on, current discounts apply to reservations.
 
 ## Cancellation policy
@@ -63,8 +63,6 @@ When a reservation is paid with time products, Gizmo picks the cheapest set of t
 
 ## Notifications
 
--  **Client reservation alert time** -- how many minutes before the reservation starts a general reservation alert appears on the screen of the reserved PC.
-
-   This is not the same as **Reservation Notification** in [Notifications](./../client/notifications.md): there you set up messages for a guest already sitting at the PC, telling them that someone else's reservation will start soon.
+-  **Client reservation alert time** -- how many minutes before the reservation starts a reservation alert appears on the screen of the reserved PC. Default: 30 minutes.
 
 -  **Manager reservation alert time** -- how many minutes before the reservation starts the host is marked in Gizmo Manager as having an upcoming reservation. No separate notification is sent.

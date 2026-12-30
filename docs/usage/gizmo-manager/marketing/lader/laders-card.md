@@ -10,7 +10,7 @@ This page describes the ladder settings on the **Ladder** tab: the general param
 ## General settings
 
 - **Ladder system** (**Active**/**Inactive**) -- the switch that turns the ladder on and off. If the system is inactive, users' ladder levels are not calculated: achievement progress and point balances are kept, and users keep their current levels. Turning the system on or off asks for confirmation.
-- **Scoring mode** (**Points**/**Requirements**) -- the modes are described on the main [Ladder](./_index.md) page. The current mode is marked **Active**. If you select the other mode, you configure it without affecting the current one, and a button to activate it appears: <cmd text="Activate points mode" /> or <cmd text="Activate requirements mode" />. The button is available only when the configuration of the mode has no issues; otherwise the list of issues to resolve is shown. Activation asks for confirmation, and user levels are recalculated immediately under the new rules.
+- **Scoring mode** (**Points**/**Requirements**) -- the modes are described on the main [Ladder](./_index.md) page. The current mode is marked **Active**. If you select the other mode, you configure it without affecting the current one, and a button to activate it appears: <cmd text="Activate points mode" /> or <cmd text="Activate requirements mode" />. The button is available only when the configuration of the mode has no issues; otherwise the list of issues to resolve is shown. Activation asks for confirmation. The new rules apply immediately, but a user's level goes up at their next activity and can go down only at the end of the season. If **Promote on season end only** is on, the promotion also happens at the end of the season.
 
   Typical issues that block activation:
   - fewer than two levels;
@@ -32,7 +32,7 @@ This page describes the ladder settings on the **Ladder** tab: the general param
   > Qualification period -- year.\
   > Promote on season end only -- **off**.
   >
-  > The user got an achievement in 2025. In 2026 this achievement is not counted in the user's ladder level calculation.
+  > The user got an achievement in 2025, and their level went up right away, in 2025. The results of 2025 also determine the level the user starts 2026 with. Promotions within 2026 are based only on the achievements of 2026.
   >
   > \
   > **Example 2.**

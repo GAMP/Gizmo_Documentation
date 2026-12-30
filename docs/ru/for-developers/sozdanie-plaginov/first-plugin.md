@@ -79,8 +79,8 @@ dotnet build -c Release
 
 ## Шаг 4. Установите и включите
 
-1. Скопируйте содержимое `bin\Release\net10.0` в новую папку `plugins\MyCompany.Hello` в каталоге установки сервера. На Windows это `C:\Program Files\NETProjects\Gizmo Server\plugins\MyCompany.Hello`.
-2. Откройте **Настройки -> Сервер -> Плагины и Интеграции**. В блоке **Плагины** появится `MyCompany.Hello.dll`. Новый плагин всегда выключен -- включите его.
+1. Подготовьте папку плагина отдельно: создайте папку `MyCompany.Hello` и скопируйте в неё содержимое `bin\Release\net10.0`. Затем скопируйте готовую папку целиком в `plugins` в каталоге установки сервера. На Windows получится `C:\Program Files\NETProjects\Gizmo Server\plugins\MyCompany.Hello`.
+2. Откройте **Настройки -> Сервер -> Плагины и Интеграции**. В блоке **Плагины** появится `MyCompany.Hello.dll`. Если плагина в списке нет, перезапустите сервер. Новый плагин всегда выключен -- включите его.
 3. [Перезапустите сервер](./../../tutorials/operations/server-restart.md).
 
 ## Шаг 5. Проверьте

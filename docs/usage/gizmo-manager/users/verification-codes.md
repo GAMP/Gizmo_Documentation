@@ -7,7 +7,7 @@ searchPhrases:
   - SMS code
 ---
 
-The tab shows the latest verification codes the club sent to guests: when registering an account, confirming a phone number or email, and recovering a password. If the message did not reach the guest, the operator can find the code here and give it to the guest.
+The tab shows the latest verification codes the club sent to guests: when registering an account, confirming a phone number or email, and recovering a password. If the message did not reach the guest, the operator can find the code here and give it to the guest. Give the code only after checking the guest's identity.
 
 The tab opens from <cmd text="Users" /> in the left menu, the **Verification codes** tab.
 
@@ -41,4 +41,4 @@ The icon on the right above the table opens the search field. It looks for codes
 
    -  **Expired** -- the code expired without being used.
 
-Which methods are used to send codes, and the code length and makeup, are set in [Shell](./../../../configure/client/shell.md), the **User Registration** block.
+Which methods are used to send codes is set in [Verification methods](./../../../configure/client/verification-methods/_index.md), and the code length and characters are set in Shell, the [Confirmation code length and characters](./../../../configure/client/shell.md#confirmation-code-length-and-characters) block.

@@ -59,7 +59,7 @@ order: 1
 
 The shop is the club's range of goods (drinks, snacks, accessories) and the warehouse that counts the stock. Each product is set up once through its card -- after that it is simply sold at the register or in the client shell.
 
-You can combine several products into a bundle -- a combo at a lower price, or a composite product: when it is sold, all the items in it are written off from the warehouse.
+You can combine several products into a bundle -- a combo at a lower price, or a composite product: when it is sold, all the items in it are written off from the warehouse if **Stock control** is on both in the bundle card and for the products themselves.
 
 ## Step 1. Create a product and fill in the basic data
 
@@ -102,13 +102,13 @@ In the **Stock** block:
 
 ## Step 5. Put together a bundle if needed
 
-Bundles let you combine several products into one combo. For example, "Energy drink + Night time product at a lower price". Bundles are also useful for composite products from your real range -- say, you have a sandwich that guests can add an extra portion of cheese to, and the cheese is tracked as a separate product. In this case, create a bundle of the "Sandwich" and "Cheese" products -- when the bundle is sold, both items are written off from the warehouse.
+Bundles let you combine several products into one combo. For example, "Energy drink + Night time product at a lower price". Bundles are also useful for composite products from your real range -- say, you have a sandwich that guests can add an extra portion of cheese to, and the cheese is tracked as a separate product. In this case, create a bundle of the "Sandwich" and "Cheese" products -- when the bundle is sold, both items are written off from the warehouse if **Stock control** is on both in the bundle card and for the products themselves.
 
 1. Open <cmd text="Shop"/> -> <cmd text="Bundles"/> -> <cmd text="Create bundle"/>.
 2. Set up the bundle the same way as a regular product, with these differences:
    - Below the availability block, use the search field to select which products or time products are included in this bundle. Each pick adds the product with quantity 1 and its current price.
    - The bundle **Price** cannot be entered: it is calculated automatically as the sum of the **Total** column of the bundle contents. To give a discount on the combo, lower the **Cost** of the included products.
-   - By default, selling a bundle writes off the products included in it from the warehouse. If instead the bundle should be tracked in the warehouse as a separate item, regardless of the stock of its products, turn on **Stock control** at the bottom of the bundle card and select the **Self stock** option.
+   - To write off the included products when the bundle is sold, turn on **Stock control** at the bottom of the bundle card and leave the **Default** option. Stock control must also be on for the products themselves (step 4). If stock control of the bundle is off, the bundle writes off nothing, and in a new bundle it is off. If the bundle should be tracked in the warehouse as a separate item, regardless of the stock of its products, select the **Self stock** option.
 
 ## Result
 

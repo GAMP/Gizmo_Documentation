@@ -29,4 +29,4 @@ When a new database is created, Gizmo creates five presets: **Cashier**, **Manag
 >
 > Presets are filled only when a database is created. A permission that appears in an update is not added to existing presets: for example, after an update nobody has **Refund after the period has expired** (see [Invoices](./../../finance/invoices.md)) or the permissions of the **Orders** group (see [Permission card](./permission-card.md#orders)), not even the owner, until you turn them on in the preset.
 
-The built-in operator **Admin** is created with the **Owner** preset.
+The built-in operator **Admin** is created with the **Owner** preset. Change its default password right away.

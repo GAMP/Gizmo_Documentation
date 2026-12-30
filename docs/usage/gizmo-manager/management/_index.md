@@ -51,7 +51,7 @@ Both conditions are cleared with the <cmd text="Clear all"/> link.
 
 ### Selecting hosts
 
-Hosts are grouped by host group; click a group's name to expand or collapse it. The <cmd text="Collapse all"/> link collapses all groups at once (when they are collapsed, the link changes to <cmd text="Expand all"/>), and the **Select all Hosts** checkbox checks all hosts in the list.
+Hosts are grouped by host group; expand or collapse a group with the arrow button on the right. The <cmd text="Collapse all"/> link collapses all groups at once (when they are collapsed, the link changes to <cmd text="Expand all"/>), and the **Select all Hosts** checkbox checks all hosts in the list.
 
 ### Actions
 

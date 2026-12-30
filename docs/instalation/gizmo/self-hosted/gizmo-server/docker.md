@@ -17,7 +17,7 @@ Instead of `latest`, you can pin a specific version tag -- then the server versi
 
 ## Step 2. Prepare an external folder
 
-The external folder (volume) is mounted into the container at `/app/mount`. It is required: the server stores the license (`license.bin`), the account link, settings, data, files and templates there, and the folder is kept when the container is restarted or recreated. Without a mounted folder, the container does not start.
+The external folder (volume) is mounted into the container at `/app/mount`. It is required: the server stores the license (`license.bin`), the account link, settings, data, files and templates there, as well as the logs (the `logs` folder) and their settings (`logging.json`), and the folder is kept when the container is restarted or recreated. Without a mounted folder, the container does not start.
 
 Gizmo checks this folder on startup: if it contains `skins` or `plugins` folders or a `service.json` file, the server uses them instead of the built-in ones.
 
@@ -77,7 +77,7 @@ Inside the container, Gizmo Server always uses ports `8080` (HTTP), `8081` (HTTP
 
 If you published the ports to different host ports, in Gizmo Manager open **Settings -> Server -> Network** and enter the host name or IP address of the Docker host and the external ports -- see the [Network](./../../../../configure/server/network.md) article.
 
-Auto discovery by the name `gizmo.local` (mDNS) is turned off in the container. In Gizmo Client, enter the IP address of the Docker host as the server address.
+Auto discovery by the name `gizmo.local` (mDNS) is turned off in the container. In Gizmo Client, enter the IP address of the Docker host as the server address: see step 3 of [How to minimize, disable or remove the shell](./../../../../tutorials/client-shell/remove-shell.md).
 
 How to restrict access to ports -- see [Ports](./../databases/_index.md#ports).
 

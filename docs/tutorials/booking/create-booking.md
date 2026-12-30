@@ -68,8 +68,9 @@ You set the rules once, and they apply to all reservations. Open **Settings -> P
 **General rules**
 
 - **Block user login before** -- how many minutes before the reservation starts other guests can no longer log in to this station. Set a time that is enough for a guest to free the PC -- for example, 15 minutes.
-- **Block user login after** -- how many minutes after the reservation **ends** the station stays closed to other guests, so that the next guest does not sit down right when the reservation is over.
-- **Expire if no login** -- after how many minutes of delay the reservation is canceled and the station becomes free for others. This is how long the station waits for a late owner.
+- **Block user login after** -- how many minutes after the reservation **ends** the station counts as busy when Gizmo looks for stations for a new reservation. Guests can log in to it right away.
+- **Keep running sessions when a reservation starts** -- turn it on if the operator should decide whether to move a guest who is sitting at the reserved station or add them to the reservation. Off by default: the session of such a guest is ended.
+- **Expire if no login** -- after how many minutes of delay the reservation is canceled and the station becomes free for others. On by default, 20 minutes. This is how long the station waits for the owner or other participants of the reservation.
 - **Allow multi-host reservations** -- turn it on if guests reserve stations as a group, for example for five people at once.
 
 The same block also has **Deficit factor** and **Expected session time** -- they affect how Gizmo calculates which hosts are free; you can usually leave them as they are.
@@ -80,7 +81,6 @@ The same block also has **Deficit factor** and **Expected session time** -- they
 - **Min time [Minutes]** and **Max time [Minutes]** -- the period a reservation can be made for.
 - **Select fee type** -- whether the club charges for the reservation itself: a fixed amount, a percentage of the cost, or nothing.
 - **Min payment percentage [%]** -- what part of the cost the guest must pay in advance.
-- **Reservation payment expiration time** -- how many minutes the guest has to complete the payment after the reservation is created. Default: 15 minutes.
 - **Enable discounts** -- turn it on if current discounts should apply to reservations.
 
 **Cancellation policy**
@@ -96,12 +96,12 @@ Save the settings. Each field is described in the [Reservations](./../../configu
 
 ## Step 2. Set up reservation notifications
 
-A guest sitting at a reserved station should know in advance that the station will soon be taken. When the **Block user login before** window starts, Gizmo Server ends the session of any guest on the station who is not in the reservation. If the guest belongs to the reservation, log them in from the **Advanced Login** window with the **Add to reservation** check box -- see [Map](./../../usage/gizmo-manager/map/_index.md).
+A guest sitting at a reserved station should know in advance that the station will soon be taken. When the **Block user login before** window starts, Gizmo Server ends the session of any guest on the station who is not in the reservation, unless the **Keep running sessions when a reservation starts** setting is on. If the guest belongs to the reservation, log them in from the **Advanced Login** window with the **Add to reservation** check box -- see [Map](./../../usage/gizmo-manager/map/_index.md).
 
-There are two different settings here:
+In **Settings -> Policies -> Reservations**, in the **Notifications** block, set:
 
-- In **Settings -> Policies -> Reservations**, in the **Notifications** block, set how many minutes before the reservation starts a general reservation alert appears on the screen of the reserved PC (**Client reservation alert time**) and when the host is marked in Gizmo Manager as having an upcoming reservation (**Manager reservation alert time**). The operator does not get a separate notification.
-- In **Settings -> Client -> Notifications**, in the **Reservation alert** block, you set up the alerts for the guest who is already sitting at this PC: that another customer's reservation will start soon. The text (**Reservation alert message**) is one for the whole block, and for each alert in the list you set **Minutes before alert**, **Minimize windows** and **Notification type** -- visual, audible or both. For more details, see [Notifications](./../../configure/client/notifications.md).
+- **Client reservation alert time** -- how many minutes before the reservation starts the guest sitting at the reserved PC sees the warning. Default: 30 minutes.
+- **Manager reservation alert time** -- when the host is marked in Gizmo Manager as having an upcoming reservation. The operator does not get a separate notification.
 
 ## Step 3. Create the reservation
 
@@ -115,7 +115,7 @@ There are two different settings here:
 6. If needed, add a note in the **Notes** block -- for example, "coming with a friend, needs adjacent stations".
 7. The list of **Available hosts** appears on the right -- the hosts that are free at that time. Mark one or several, if reservations for several hosts are allowed in the rules. The **Expand all** button expands all host groups.
 8. Check the details and click **Continue** in the top right corner.
-9. If you chose **With offer**, the **Offers** step opens: select one of the offers (each shows **Total**, **Discount**, **Fee** and **Minimal payment**) and click **Continue**.
+9. If you chose **With offer**, the **Offers** step opens: select one of the offers (each shows the total amount; **Discount**, **Fee** and **Minimal payment** are shown below for the selected offer) and click **Continue**.
 10. Check the reservation summary and click **Save**. With **With offer**, the payment of the reservation in the POS opens next.
 
 > [!NOTE]
@@ -130,8 +130,8 @@ All form fields are described in the [Reservation card](./../../usage/gizmo-mana
 
 ## Step 4. Check the reservation
 
-- **In the calendar** -- the reservation appears in the grid as a rectangle where the host and the time cross. The **User** filter leaves only the selected guest's reservations in the grid. Right-click the reservation and choose **Edit** to open its card: it shows who created the reservation and when, and the **Reservation users** block lists everyone in the reservation.
-- **In the reservation log** -- the next tab collects all the club's reservations, future and past, with two statuses: the **reservation status** and the **payment status**. A reservation you have just created gets the "Waiting" status, and a reservation that has ended gets "Completed", and one where the guest did not show up gets "Expired". The payment status is "Without payment", "Unpaid" or "Paid".
+- **In the calendar** -- the reservation appears in the grid as a rectangle where the host and the time cross. The **User** filter leaves only the selected guest's reservations in the grid. Click the "…" button on the reservation and choose **Edit** to open its card: it shows who created the reservation and when, and the **Reservation users** block lists everyone in the reservation.
+- **In the reservation log** -- the next tab collects all the club's reservations, future and past, with two statuses: the **reservation status** and the **payment status**. A reservation you have just created gets the "Waiting" status, and a reservation that has ended gets "Completed", and one where the guest did not show up gets "Expired" if **Expire if no login** is on. The payment status is "Without payment", "Unpaid" or "Paid".
 
 > [!NOTE]
 >
@@ -143,6 +143,6 @@ For more details, see the [Calendar](./../../usage/gizmo-manager/reservations/ca
 
 The station is assigned to the guest for the selected time. When the reservation time comes:
 
-- Other guests can no longer log in to the reserved station for the time set in the rules, and the session of a guest who is still sitting at it is ended, unless the guest is in the reservation.
+- Other guests can no longer log in to the reserved station for the time set in the rules, and the session of a guest who is still sitting at it is ended, unless the guest is in the reservation or the **Keep running sessions when a reservation starts** setting is on.
 - Before that, the guest sitting at this station gets a reservation notification.
-- If the reservation owner does not arrive within the **Expire if no login** time, the reservation is canceled and the station is available to everyone again.
+- If none of the participants of the reservation logs in within the time set in the **Expire if no login** rule, the reservation is canceled and the station is available to everyone again. The rule must be turned on.

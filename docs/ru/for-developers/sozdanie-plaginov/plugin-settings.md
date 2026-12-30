@@ -93,7 +93,7 @@ public sealed class HelloController : ControllerBase
 | `[ModuleConfigSensitive]` | Скрывает значение в форме: пароли, ключи, токены |
 | `[ModuleConfigAllowedValues("ru", "en")]` | Список допустимых значений для обычного поля |
 | `[JsonIgnore]` | Не показывать свойство в форме. Нужен атрибут из `System.Text.Json.Serialization`, атрибут из Newtonsoft.Json поле не скроет |
-| `[JsonPropertyName("...")]` | Задаёт ключ, под которым хранится параметр. Без него используется имя свойства |
+| `[JsonPropertyName("...")]` | Задаёт ключ, под которым хранится параметр. Без него используется имя свойства. Вместе с ним укажите `[ConfigurationKeyName("...")]` с тем же именем, иначе плагин не получит значение |
 
 Атрибуты длины `[MinLength]`, `[MaxLength]` и `[StringLength]` на форму в версии 3.0.117 не влияют. Проверяйте длину в коде плагина.
 

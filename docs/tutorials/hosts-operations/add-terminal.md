@@ -97,7 +97,7 @@ If you prefer to create the record beforehand:
 2. Power it: through the Type-C port from a power adapter of at least 5 V, 2 A -- or through an Ethernet cable with passive PoE 12--24 V, in which case you do not need Type-C.
 3. Connect the controller to the club network with an Ethernet cable. Wi-Fi also works, but Ethernet is more reliable.
 4. Find the controller's IP address -- the router assigns it via DHCP. You can find it in the router's client list or with a network scanner, for example [Advanced IP Scanner](https://www.advanced-ip-scanner.com/).
-5. Open the controller's IP address in a browser and sign in to the web interface. The default password is `password`.
+5. Open the controller's IP address in a browser and sign in to the web interface. The default password is `password`, change it right away.
 
 For the device's specifications and features, see [Gizmo HDMI Controller](./../../articles/gizmo-hdmi-controller.md). If the web interface does not open or you forgot the password, see [How to update or restore controller firmware](./controller-firmware.md).
 

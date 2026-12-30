@@ -109,7 +109,7 @@ If the app has several pages with their own addresses:
 
 A Blazor WebAssembly app needs no extra setup: it takes the address from `<base>` by itself. After `dotnet publish`, copy the contents of the `publish\wwwroot` folder to `apps\<app name>\wwwroot`.
 
-For a progressive web app (PWA): if `manifest.json` contains `"start_url": "/"` and `"scope": "/"`, the server replaces `/` with the app's address, just like in `<base>`. The server sends `manifest.json`, `service-worker.js` and `service-worker-assets.js` with caching disabled, so browsers pick up a new version of the app.
+For a progressive web app (PWA): if `manifest.json` contains `"start_url": "/"` and `"scope": "/"`, written exactly like this, with a space after the colon, the server replaces `/` with the app's address, just like in `<base>`. The server sends `manifest.json`, `service-worker.js` and `service-worker-assets.js` with caching disabled, so browsers pick up a new version of the app.
 
 ## Security
 

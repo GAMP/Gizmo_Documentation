@@ -9,6 +9,10 @@ order: 1
 
 **Name** -- the name of the skin profile.
 
+> [!IMPORTANT]
+>
+> In a new profile, **User login**, **Home page** and **Shop page** are off. Turn them on before you assign the profile to a host group: otherwise guests will not see the login form, the home page and the shop.
+
 ## Login page
 
 This subsection sets the look and behavior of the Gizmo Client login screen.
@@ -54,8 +58,8 @@ To upload a file, drag it to the matching area or click <cmd text="Upload file" 
 
 When this option is on, the login screen shows images and videos from the folder you specify, switching them at the set interval.
 
-- **Rotate every \[Seconds\]** -- the interval in seconds between media file changes. If you leave 0, the client uses 5 seconds.
-- **Screensaver folder on the server** -- the absolute path to an existing folder with images and videos on the PC with Gizmo Server. If the folder does not exist or the path is not absolute, the profile cannot be saved. When Gizmo Server runs in Docker, the folder must be inside `/app/mount`.
+- **Rotate every \[Seconds\]** -- the interval in seconds between images; a video is played to the end. If you leave 0, the client uses 5 seconds.
+- **Screensaver folder on the server** -- the absolute path to an existing folder with images and videos on the PC with Gizmo Server. JPG, PNG, BMP, MP4, M4V, WMV, AVI, WEBM and MKV files are supported; `.jpeg` and `.webp` files are not shown. If the folder does not exist or the path is not absolute, the profile cannot be saved. When Gizmo Server runs in Docker, the folder must be inside `/app/mount`.
 - **Media transition animation** -- how one file replaces another: Left to right (default), Top to bottom, Right to left, Bottom to top, In sequence.
 
 How to add your own images and videos:

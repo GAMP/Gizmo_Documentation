@@ -53,7 +53,7 @@ The card opens from this tab, from the Deposits tab of the [user card](./../user
 
 -  **Deposit** -- the operation amount.
 
--  The payments block. In fiscal mode it has a **Receipts** section (visible only with the **View transactions** permission) with the status of each receipt (**Printed** or **Print required**) and a <cmd text="Print Receipt"/> button for an unprinted one. Printing is available only while a shift is open.
+-  The payments block. In fiscal mode it has a **Receipts** section (visible only with the **View transactions** permission) with the status of each receipt (**Printed** or **Print required**) and a <cmd text="Print Receipt"/> button for an unprinted one. Printing is available only while the operator's own shift is open.
 
 -  History -- the events of the operation: creation, payment and, if the operation was voided, the void.
 
