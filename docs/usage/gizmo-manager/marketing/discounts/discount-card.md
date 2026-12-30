@@ -75,7 +75,7 @@ The activation conditions for group objects differ from the group activation con
 
 -  **Amount** -- the **Minimum amount** parameter appears. To activate the target group, the user's order must contain objects of this target group worth that amount or more.
 
-**All** is selected by default. Together with **Include all**, select **Any**: with the **All** condition, such a discount does not apply.
+**All** is selected by default. Together with **Include all**, select **Any**.
 
 ## Reward
 

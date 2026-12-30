@@ -88,7 +88,7 @@ In the **Target groups** block, you set which items in the order earn the custom
    - **Amount** -- the group's objects in the order must add up to at least the **Minimum amount**.
 4. If you added several target groups, be sure to set the **Group activation**: **All** -- the order must contain all groups, **Any** -- at least one.
 
-Both fields are set to **All** by default. For most simple discounts, select **Any** in both: otherwise the order must contain all the added items at once, and with **Include all** the discount does not work. To remove an item added by mistake, click the trash icon; to remove an extra target group, click **Delete group**.
+Both fields are set to **All** by default: the order must contain all the added groups and items at once. For most simple discounts, select **Any** in both. To remove an item added by mistake, click the trash icon; to remove an extra target group, click **Delete group**.
 
 ## Step 3. Set up the reward
 
