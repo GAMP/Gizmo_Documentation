@@ -81,7 +81,7 @@ Click <cmd text="Save"/>. The Companion service restarts.
 
 ## Receipt Printers
 
-The section is a list of numbered printers for non-fiscal receipts. Any printer installed in Windows can be used. A register addresses a printer by the number from its **Receipt Printer Number** field.
+The section is a list of numbered printers for non-fiscal receipts. Any printer installed in Windows can be used. A register addresses a printer by the number from its **Receipt Printer Number** field. If the number is set, a receipt is printed automatically after an order is paid in full, a deposit is topped up or money is refunded -- see [Register card](./../../configure/finance/registers/register-card.md). This requires Gizmo Companion from version 3.0.119 or later.
 
 The section opens with <cmd text="Receipt Printers"/> in the left menu of the Companion interface.
 

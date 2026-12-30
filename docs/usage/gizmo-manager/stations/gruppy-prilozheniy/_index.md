@@ -17,9 +17,9 @@ To open the [edit card](./kartochka-redaktirovaniya-gruppy-prilozheniya.md) of a
 
 ## Actions
 
--  **{0} Selected** -- the number of selected groups.
+-  The counter, for example **2 Selected**, shows how many groups are selected.
 
--  **Delete** -- deletes the selected app groups.
+-  **Delete** -- deletes the selected app groups. A group assigned to a host group or a user group cannot be deleted. First remove the app group where it is assigned.
 
 -  **Create application group** -- opens the card of a new group.
 

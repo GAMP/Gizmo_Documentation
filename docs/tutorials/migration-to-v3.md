@@ -132,6 +132,7 @@ The guide has three parts -- go through them in order:
 >
 > Before installing, make sure everything is ready for the migration.
 
+- **The latest V2 version** -- update V2 to the latest version and start the server once: Gizmo Server V3 upgrades the database only from the latest V2 version. Make the database backup after that.
 - **V2 database backup** -- **be sure** to make one before you start: if something goes wrong, the backup lets you return the club to its original state. If you do not know how to make a backup in V2, [contact support](./../about/support.md) before you start the upgrade.
 - **The server meets the system requirements** -- for Windows, that is an 8th-generation Intel Core i3 processor or better, 16 GB of DDR4 and a 40 GB NVMe SSD. Requirements for other installation options are in [Quick install](./../instalation/quick-install.md).
 - **Database** -- Gizmo Server works with Microsoft SQL or PostgreSQL. More about the supported database systems is in [Databases](./../instalation/gizmo/self-hosted/databases/_index.md).
@@ -149,7 +150,7 @@ The guide has three parts -- go through them in order:
 You can start the server in two ways -- both are described in detail in [Run Modes](./../usage/gizmo-server/run-modes.md).
 
 - **As a service (recommended)** -- the server runs in the background and starts with the system. Open the **Gizmo Server Configuration Wizard** shortcut on the desktop (it starts ConfigurationTool), go to the **Manage Gizmo Service** section, install the service and start it. Start the tool with this shortcut, not by running the file from its folder -- see [Configuration Tool](./../usage/gizmo-server/configuration-tool.md).
-- **As a console application** -- from the desktop shortcut. The server does not start automatically with the system, so this mode is suitable for one-off runs and for collecting errors.
+- **As a console application** -- from the desktop shortcut. The server does not start automatically with the system, so this mode is suitable for one-off runs.
 
 > [!WARNING]
 >
@@ -158,7 +159,7 @@ You can start the server in two ways -- both are described in detail in [Run Mod
 ### 1\.4 First sign-in to Gizmo Manager
 
 1. On the server PC, open `https://gizmo.local/apps/manager/signin` in the browser -- this is the address you will use to sign in to Gizmo Manager. If you prefer desktop applications, [install the Manager as an app](./gizmomanager-as-an-app.md).
-2. Sign in with the operator account and password you used in V2. Permission sets are new in V3, and the upgrade does not assign them to operators -- you will do this in item 2.4.
+2. Sign in with the V2 username and password of an operator who had the **Settings** permission in V2 -- otherwise you will not be able to complete part 2. Permission sets are new in V3, and the upgrade does not assign them to operators -- you will do this in item 2.4.
 
 **IMAGE: Gizmo Manager sign-in page at gizmo.local**
 
@@ -178,7 +179,7 @@ Gizmo Manager has been completely redesigned: some features have moved, some hav
 
 **How to find your way around the Manager.** On the left is the navigation panel with the sections: Map, Hosts, POS, Users, Marketing, Shop and others. Almost everything you need in this part is in the **Settings** section at the very bottom of the panel. What each section is for is described in [Navigation panel](./../usage/gizmo-manager/interface/navigation-panel.md), and the general screen layout in [Interface](./../usage/gizmo-manager/interface/_index.md).
 
-**What you must set up again.** The upgrade does not carry over: operator permissions, client PC connection rules, client shell options and automatic guest re-login. All of them are covered below -- go through the items in order.
+**What you must set up again.** The upgrade does not carry over client PC connection rules, client shell options and automatic guest re-login. Operators need permission sets: an operator's old personal permissions apply until you assign a set to them. All of this is covered below -- go through the items in order.
 
 ### 2\.1 Language and organization details
 
@@ -221,8 +222,8 @@ Without connection rules, client PCs will not connect to the server automaticall
 
 1. Open **Settings -> Server -> Network**.
 2. In the **Host name** field, enter the server's local IP or DNS name, or `gizmo.local` if you are not sure what to enter. The hostname is required for [remote access](./../usage/gizmo-manager/map/remote-access.md) and [remote management](./../usage/gizmo-manager/management/_index.md) of client PCs. How to find the server's local IP is explained in [Network access to Gizmo](./client-shell/network-access.md).
-3. In the **Connection rules** block, turn on **Auto discovery** and **Restore host name**. Leave **Registered only** turned off -- otherwise the server rejects the connection of every new PC, and you will have to add each one manually.
-4. Save the changes.
+3. In the **Connection rules** block, turn on **Auto discovery**. **Restore host name** does not affect the connection -- it only renames the PC to match its name in Gizmo. Leave **Registered only** turned off -- otherwise the server rejects the connection of every new PC, and you will have to add each one manually.
+4. Save the changes and restart Gizmo Server: it turns on auto discovery at startup.
 
 > [!NOTE]
 >
@@ -288,10 +289,11 @@ More about tariffs and schedules is in [Tariffs](./sales/pricing/tariffs-guide.m
 
 With support for several branches, you can now split the warehouse between them:
 
-1. Go to **Shop -> Stocks**. After the upgrade there are two stocks here: **Selling point** (the V2 stock is carried over into it) and **Warehouse**. Both are already tied to the default branch.
-2. Rename the stocks if needed and delete the one you do not need. Change the **Branch** only if you have several branches.
-3. Save the changes.
-4. Open **Settings -> Financial -> Registers**, select a register and select the stock in its **Stock** field -- so sales from this register are deducted from this stock.
+1. Go to **Shop -> Stocks**. After the upgrade there are two stocks here: **Selling point** (the V2 stock is carried over into it) and **Warehouse**.
+2. Open the **Selling point** stock and select its **Branch**: without it, you will not be able to select this stock in the register card. The **Warehouse** stock already has a branch.
+3. Rename the stocks if needed and delete the one you do not need.
+4. Save the changes.
+5. Open **Settings -> Financial -> Registers**, select a register and select the stock in its **Stock** field -- so sales from this register are deducted from this stock.
 
 **IMAGE: stock card with the name and Branch fields**
 
@@ -305,7 +307,7 @@ Restocking, write-offs, transfers and stocktaking are covered in [Warehouse](./s
 
 Shell options -- hiding sections in the client, the background image and other settings from Gizmo Server Configuration Wizard -- have moved to the Manager, and you need to set them again.
 
-1. Go to **Settings -> Client -> Skins** and create a new skin profile with the **Create skin profile** button, with the settings you need for the host groups. Save it and leave the settings. All profile settings are in [Skin profile card](./../configure/client/skins/skin-profile.md).
+1. Go to **Settings -> Client -> Skins** and create a new skin profile with the **Create skin profile** button, with the settings you need for the host groups. In a new profile, **User login**, **Home page** and **Shop page** are off -- turn them on, otherwise guests will not see the login form, the home page and the shop. Save the profile and leave the settings. All profile settings are in [Skin profile card](./../configure/client/skins/skin-profile.md).
 
 **IMAGE: Settings -> Client -> Skins page with a new skin profile**
 

@@ -30,10 +30,10 @@ The <cmd text="..."/> icon opens the full list of actions. The same menu opens w
 -  **Deposit** -- tops up the money deposit. Shortcut `CTRL+D`. Requires the **Sales -> Deposit** permission.
 
 -  **Other actions** -- a submenu of sale-related actions:
-   -  **Close balance** -- opens the window with the user's unpaid orders to pay off the debt. Shortcut `CTRL+B`. Requires the **Sales -> Access** permission.
+   -  **Close balance** -- opens the window with the user's unpaid orders to pay off the debt. If the user is logged in or has assets checked out, Gizmo asks for confirmation, then ends the session, invoices it and marks the assets as returned. Shortcut `CTRL+B`. Requires the **Sales -> Access** permission.
    -  **Withdraw** -- returns money from the user's deposit. Shortcut `CTRL+ALT+D`. Requires the **Sales -> Withdraw** permission.
    -  **Billing options** -- billing settings of the user. Requires the **Sales -> Modify user billing options** permission.
-   -  **Allow time credit** / **Disallow time credit** -- lets the user play on time credit or takes this away. Only the item that applies to the user's current state is shown. Requires the **Sales -> Allow time credit** permission.
+   -  **Allow time credit** / **Disallow time credit** -- lets the user play on time credit or takes this away. Valid until the user logs out, then the group setting applies again. Only the item that applies to the user's current state is shown. Requires the **Sales -> Allow time credit** permission.
 
 -  **Ban** (permission **User -> Ban user**), **Unban** (**User -> Unban user**), **Delete** and **Restore** (**User -> Delete**), **Hard delete** (**User -> Hard delete**). **Delete** moves the account to the deleted ones, from where it can be restored; **Hard delete** removes it for good.
 
@@ -129,7 +129,7 @@ The window has three blocks.
 >
 > Merging is permanent: the accounts are combined into one, and this cannot be undone. The window shows this warning when **Merge duplicates** is selected.
 
-At the bottom of the window are two buttons: <cmd text="Cancel"/> closes the window without changes, and <cmd text="Run audit"/> starts the check. Keep the window open while the audit is running. When it finishes, the window shows how many duplicates were found or merged and by which criterion; the <cmd text="Download results"/> button saves the result to a file.
+At the bottom of the window are two buttons: <cmd text="Cancel"/> closes the window without changes, and <cmd text="Run audit"/> starts the check. Keep the window open while the audit is running. When it finishes, the window shows how many duplicates were found or merged and by which criterion.
 
 ## The "Import Users" window
 
@@ -150,7 +150,7 @@ At the bottom of the window are two buttons: <cmd text="Cancel"/> closes the win
 The import goes in several steps:
 
 1. The file is checked: format and required fields. Keep the window open while the check is running.
-2. If the file has duplicate rows, the window says so; fix or remove them and upload the file again with <cmd text="Upload a different file"/>.
+2. If the file has duplicate rows, the window says so. Rows with a phone number or email that already exists in the database also count as duplicates. Fix or remove them and upload the file again with <cmd text="Upload a different file"/>.
 3. If some rows have errors, the window shows their list. The <cmd text="Download errors report"/> button saves the report. You can fix the file and upload it again, or import only the valid users.
-4. When the file is ready, the window shows how many new users will be imported and how many rows will be skipped. Exact matches with existing accounts are merged automatically. The merge cannot be undone.
+4. When the file is ready, the window shows how many new users will be imported and how many rows will be skipped. A row with the username of an existing user is merged with their account if its phone number and email are not in the database yet (including in their own account); otherwise it counts as a duplicate (step 2). The merge cannot be undone.
 5. The **Import N users** button (N is the number of users) starts the import. When it finishes, the window shows how many users were imported, created and merged, and how many rows failed or were skipped.

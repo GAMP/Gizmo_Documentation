@@ -49,7 +49,7 @@ The token is valid for 24 hours and gives the same permissions the operator has 
 GET /api/v3/auth/accesstoken/refresh?Token=<token>&RefreshToken=<refresh token>
 ```
 
-The response contains a new pair: `token` and `refreshToken`. A refresh token can be used only once, so save the new `refreshToken` each time.
+The response contains a new pair: `token` and `refreshToken`. A refresh token can be used only once, so save the new `refreshToken` each time. If you set a branch and a register when logging in, pass `BranchId` and `RegisterId` in the refresh request too: they are not carried over to the new token by themselves.
 
 The login and password are sent in the request URL, so request tokens over HTTPS only.
 
@@ -112,7 +112,7 @@ The key can be viewed later in the key list, so access to the API with an operat
 
 ### What an API key can access
 
-A type `0` key is intended for reading and exporting data: with it you can get lists and records of the operator API (users and user groups, invoices, products, hosts, applications and others) and create some records, for example users.
+A type `0` key is intended for reading and exporting data: with it you can get lists and records of the operator API (users and user groups, invoices, products, hosts, applications and others) and create some records. You cannot create a user with a key: this requires an operator token.
 
 Requests that require a specific operator permission in Gizmo are **not available** with a key (response `403`). For them, use the token of an operator who has the permission. These include:
 

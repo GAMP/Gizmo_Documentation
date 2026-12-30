@@ -45,7 +45,7 @@ From the sales screen you can also use <cmd text="Open cash drawer"/> -- it open
 
 If shifts are not disabled, the **Actions** menu on the sales screen has the **Open Shift** item, or **Close Shift** if the operator already has an open shift.
 
-The totals of closed shifts are available in the [Reports](./../otchety/_index.md) section, in the **Z Log** report.
+The totals of closed shifts are available in the [Reports](./../otchety/_index.md) section, in the **Shifts Log** report.
 
 ## Shift management
 

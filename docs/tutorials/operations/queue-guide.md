@@ -109,12 +109,12 @@ For all permissions, see [Permission card](./../../configure/operators-and-permi
 1. Open the **Queue** section on the left panel.
 2. Click **Add to queue** in the upper-right corner. The **Add to waiting line** window opens.
 3. In **Select a host group**, choose the group whose seats the guest is ready to take, or **All** if any host will do.
-4. Find the users with the search field and select them -- you can add several at once. Guest accounts and users who are already logged in are not shown in the search.
+4. Find the users with the search field and select them -- you can add several at once. Guest accounts are not shown in the search. A user who is already playing can be added to the waiting line of another host group.
 5. Click **Continue**.
 
 > [!WARNING]
 >
-> The narrower the selected group, the longer the wait: a guest who agrees to any seat gets one sooner than a guest waiting for a specific zone. If the guest does not mind where they play, choose the widest group.
+> The narrower the selected group, the longer the wait: a guest who agrees to any seat gets one sooner than a guest waiting for a specific zone. If the guest does not mind where they play, choose **All**.
 
 ## Step 7. Watch the line
 
@@ -122,7 +122,7 @@ Above the table of waiting guests there are tabs: **All** and one for each host 
 
 - **Position** -- the guest's place in the line: the smaller the number, the sooner their turn comes;
 - **Time in waiting line** -- how long the guest has been waiting;
-- **Estimated time** -- when a suitable seat is expected to be free -- you can tell the guest right away;
+- **Estimated time** -- approximately how long is left to wait for a seat -- you can tell the guest right away;
 - **Estimated host** -- the gaming station that will be free first.
 
 For all table columns, see [Queues](./../../usage/gizmo-manager/ochered.md) in the "Usage" section.

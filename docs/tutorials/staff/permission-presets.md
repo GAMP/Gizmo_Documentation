@@ -65,7 +65,7 @@ When a new database is created, Gizmo creates five sets: **Cashier**, **Manager*
 
 ## Step 1. Choose a set for the employee's role
 
-For a regular point-of-sale operator -- an employee who welcomes guests, sells time products and products and works with the shift at the register -- we recommend the **Cashier** set. For most new front desk employees, this set is enough from day one.
+For a regular point-of-sale operator -- an employee who welcomes guests, sells time products and products and works with the shift at the register -- we recommend the **Cashier** set. For most new front desk employees, this set is enough from day one. If the operator logs guests in from Gizmo Manager or on consoles, turn on the **Login users** and **Login guests** permissions in the set.
 
 ## Step 2. Check what is in the set
 

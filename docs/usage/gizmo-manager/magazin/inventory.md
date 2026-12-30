@@ -63,11 +63,11 @@ Receiving products into a warehouse. First choose how to receive:
 
 -  **Manual** -- enter the products yourself.
 
--  **From transfer** -- receive a pending transfer; choose it in **Select transfer**. The products of the transfer are filled in, and the form shows a block with the transfer details: **Branch**, **Stock**, **Transfer Id**, **Operator**, **Created**.
+-  **From transfer** -- receive a pending transfer; choose it in **Select transfer**. The products of the transfer are filled in, and the form shows a block with the transfer details: **Branch**, **Stock**, **Transfer Id**, **Operator**, **Created**. Before you click <cmd text="Continue"/>, select the destination branch and warehouse in the **Inbound** block: by default it shows the warehouse the products were sent from.
 
 Then press <cmd text="Continue"/> and fill in the form:
 
--  **Inbound** -- **Branch** and **Stock** that receive the products. Required.
+-  **Inbound** -- **Branch** and **Stock** that receive the products. Required. When you receive a transfer, select the destination warehouse here.
 
 -  Product table:
 
@@ -103,7 +103,7 @@ Moving products from one warehouse to another.
 
 -  **Reason for transfer** -- **In demand**, **Not in demand** or **For adjustment**.
 
-The transfer removes the products from the source warehouse (**Remove**); the receipt adds them to the destination (**Add**).
+The transfer removes the products from the source warehouse (**Remove**); the receipt adds them to the warehouse selected in the inbound form (**Add**). Select the destination warehouse there: if you leave the source warehouse, the products return to it and the transfer is closed as received.
 
 ### Adjustment
 
@@ -113,11 +113,9 @@ Removing products from a warehouse.
 
 -  **Adjustment Type** -- **Write off**, **Sale by cost** or **Sale by price**. Required. Each option is shown only if the operator has the matching permission (**Write-off**, **Sale by cost**, **Sale by price**).
 
--  Product table:
+-  Product table (check the stock of the product on the [Stock Items](./stock-items.md) tab):
 
    -  **Name** and **Group** -- the product.
-
-   -  **Available at stock** -- the current stock of the product in the selected warehouse.
 
    -  **Adjustment reason** -- **Expired**, **Damaged packaging**, **Damaged item**, **Lost**, **Not in demand** or **Force majeure**. Required.
 
@@ -131,7 +129,7 @@ A write-off shows up in [Stock Transactions](./stock-transactions.md) as **Remov
 
 > [!NOTE]
 > 
-> The cost of written-off products is calculated by the server from the purchase cost of the stock (or the product cost from its card), not from the **Cost** column of the form.
+> The cost of written-off products is calculated by the server from the purchase cost of the stock (0 if it is unknown), not from the **Cost** column of the form.
 
 ## Reviewing an operation
 
@@ -139,9 +137,7 @@ Double-clicking a row opens a read-only page with the same blocks as the form:
 
 -  the **Inbound** or **Source** block and, for a transfer, the **Destination** block -- with the **Branch**, **Stock**, **Inbound Id**, **Date received** and **Transfer received by operator** fields;
 
--  for an adjustment -- the **Adjustment Type**;
-
--  the **Products** table;
+-  the **Products** table; for an adjustment it also shows the reason for each product;
 
 -  for an inbound received from a transfer -- the block with the transfer details;
 
@@ -153,7 +149,7 @@ Double-clicking a row opens a read-only page with the same blocks as the form:
 
 The tab is shown if the operator has at least one of the **Inbound**, **Transfer** or **Adjustment** permissions.
 
-In the form, the **Branch** field of the **Inbound**, **Source** and **Destination** blocks can be changed only with the *... global* permission for this operation type (**Inbound global**, **Transfer global**, **Adjustment global**), and the **Stock** field -- only with the *... branch* permission (**Inbound branch**, **Transfer branch**, **Adjustment branch**); otherwise the operator's current branch and warehouse are used. See [Permissions](./../../../configure/operators-and-permissions/permissions/_index.md).
+In the form, the **Branch** field of the **Inbound**, **Source** and **Destination** blocks can be changed only with the *... global* permission for this operation type (**Inbound global**, **Transfer global**, **Adjustment global**), and the **Stock** field -- only with the *... branch* permission (**Inbound branch**, **Transfer branch**, **Adjustment branch**); otherwise the operator's current branch and warehouse are used. When a transfer is received, these fields hold the source warehouse, so only an operator with the **Inbound branch** permission can receive the products to the destination warehouse; if it is in another branch, **Inbound global** is needed too. See [Permissions](./../../../configure/operators-and-permissions/permissions/_index.md).
 
 ## Related pages
 

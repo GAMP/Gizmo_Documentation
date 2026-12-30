@@ -22,7 +22,7 @@ It opens in <cmd text="Shop"/> -> <cmd text="Bundles"/>.
 
 -  **Award** -- the points the user earns for buying the bundle.
 
--  **Cost** -- the purchase cost of the bundle.
+-  **Cost** -- not filled in for bundles.
 
 -  **Price** -- the sale price.
 

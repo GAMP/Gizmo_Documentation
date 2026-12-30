@@ -15,11 +15,11 @@ The first block of the left column. It has a single **Name** field -- the group 
 
 ## Overrides
 
-Three separate checkboxes in the left column. Each lets the group override a setting made at the host level. When a checkbox is on, a field for the value appears under it.
+Three separate checkboxes in the left column. Each lets the group override a host group setting or a general club setting. When a checkbox is on, a field for the value appears under it.
 
 - **App group override** -- the group members get their own [app group](./../../stations/gruppy-prilozheniy/_index.md) instead of the one set for the host group. The group is selected in the **App group** field.
 - **Security profile override** -- the members get their own [security profile](./../../stations/profili-bezopasnosti/_index.md), selected in the **Security profile** field.
-- **Age rating override** -- the members get their own age restriction, set in the **Age rating** field.
+- **Age rating override** -- for the group members, the age check at app launch is turned on or off in the **Age rating** field regardless of the general **Age restrictions for applications** option (see [Age restrictions](./../../../../configure/policies/age-restrictions.md)). It does not affect login or product sales.
 
 ## Required user information
 
@@ -42,7 +42,7 @@ For groups used for **Guests only**, the **Personal storage** and **Login from h
 
 ## Availability
 
-The bottom block of the left column: "Choose the necessary products, time offers and bundles". It lists the club's products grouped by product group, with a search field and the **Collapse all** / **Expand all** link. The checked items are available to the group members.
+The bottom block of the left column: "Choose the necessary products, time offers and bundles". It lists the club's products grouped by product group, with a search field and the **Collapse all** / **Expand all** link. The checked items are available to the group members. In a new group nothing is checked: check the products, time products and bundles, otherwise nothing can be sold to its members.
 
 ## User category
 
@@ -73,10 +73,10 @@ The fourth block of the right column. It shows the current credit rule; with no 
 
 The window has two independent groups of radio buttons, each with the same three values.
 
-- **Allow sales credit** -- whether you can sell products to a group member on credit.
+- **Allow sales credit** -- credit for purchases. It does not limit sales made with the **Pay later** method: these are allowed or forbidden by the operator's **Pay later** permission (the **Sales** category). If **Limited** is selected, unpaid purchases reduce the time available to the guest: their amount is deducted from the deposit and the credit.
 - **Allow time credit** -- whether a group member can play on credit, that is use time at a host and pay for it later.
 
-Values: **No credit** -- no credit allowed; **Unlimited** -- no limit; **Limited** -- credit up to a set amount.
+Values for time credit: **No credit** -- the member cannot play on credit; **Unlimited** -- no limit; **Limited** -- the member can play on credit up to a set amount. What **Limited** does for sales credit is described above.
 
 -  **Limited credit total** -- the credit limit. The field appears when **Limited** is selected in either group.
 -  **Time credit active by default** -- the switch appears when time credit is allowed (**Unlimited** or **Limited**): time credit is on by default for the group members.
@@ -87,9 +87,11 @@ At the bottom of the window are the <cmd text="Cancel" /> and <cmd text="Save" /
 
 The fifth block of the right column. It shows the linked loyalty program; with none, it shows "No loyalty". The pencil icon opens the **Loyalty** window with three options:
 
-- **No loyalty** -- group members do not earn points;
-- **Money** -- points are earned for money spent;
-- **Time** -- points are earned for time spent at a host.
+- **No loyalty** -- group members do not earn points for time by tariff;
+- **Money** -- points are earned for the amount spent on time by tariff;
+- **Time** -- points are earned for the time played by tariff, per minute.
+
+The points for products and time products are set in their cards.
 
 For **Money** and **Time**, set **Points** -- how many points are awarded -- and **For every** -- for what amount of money. For **Time** the **For every** field is fixed at 1 hour.
 

@@ -31,9 +31,9 @@ Above the list are the **Branch**, **Host Group** and **Layout** filters. The **
 
 ## Actions
 
--  **Edit** -- opens the [edit card](./computer-card.md) of the selected PC. If several PCs are selected, it opens the **Edit hosts** dialog, where you set the **Branch**, **Host Group** and layouts for all of them at once. You can also open a PC's card by double-clicking it.
+-  **Edit** -- opens the [edit card](./computer-card.md) of the selected PC. If several PCs are selected, it opens the **Edit hosts** dialog. The **Host Group** and the layouts are replaced in it for all the selected PCs at once, and **Branch** only narrows down the group and layout lists. Always select a group and check all the layouts the PCs must stay on. You can also open a PC's card by double-clicking it.
 
--  **Delete** -- deletes the selected PCs.
+-  **Delete** -- deletes the selected PCs. A PC with an active session, a reserved guest or an upcoming reservation is not deleted. If Gizmo Client is running on a deleted PC, the PC returns to the list at the next connection, without a group and usually with a new number. So if you no longer need the PC, first uninstall Gizmo Client from it.
 
 -  **Create computer** -- creates a card for a new PC.
 

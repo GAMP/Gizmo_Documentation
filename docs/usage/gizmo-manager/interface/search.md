@@ -45,7 +45,7 @@ Clicking the user's name opens the user profile.
 
 ### For guests
 
-The same buttons as for users: **Login** (requires the **User -> Login guests** permission), **Logout**, **Close balance**, **Deposit** and **Sell**. **Close balance**, **Deposit** and **Sell** are shown when the guest is logged in or has a reservation.
+The same buttons as for users: **Login** (requires the **User -> Login guests** permission), **Logout**, **Close balance**, **Deposit** and **Sell**. **Close balance**, **Deposit** and **Sell** are shown when the guest is logged in or a gaming station is reserved for them.
 
 ### For products
 

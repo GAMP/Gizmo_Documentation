@@ -45,11 +45,11 @@ The license profile fields depend on the launcher. Here they are for Steam.
 
 The **License plugin options** block:
 
--  **End session when process tree exits** -- if this is on and a process is listed in **Ignored processes in tree** (for example, `cs2.exe`), the launcher closes automatically and the license is released when that process ends. On by default.
+-  **End session when process tree exits** -- if this is on and a process is listed in **Ignored processes in tree** (for example, `cs2.exe`), the launcher closes automatically and the license is released when that process ends. In a new profile the box is cleared and **Grace period after tree exit** is 0. Check the box and set the time, for example 5 seconds.
 
 -  **Ignored processes in tree** -- processes whose exit closes the launcher and releases the license. Enter the exact process name, which you can check in Windows Task Manager. Separate several processes with `;`.
 
--  **Grace period after tree exit** -- how many seconds Gizmo waits after the user exits the game before it closes the launcher and releases the license. The default is 5 seconds.
+-  **Grace period after tree exit** -- how many seconds Gizmo waits after the user exits the game before it closes the launcher and releases the license.
 
 -  **License keys** -- the block with the accounts for the license. Add them with the <cmd text="+ Add license key"/> button:
 
@@ -57,7 +57,7 @@ The **License plugin options** block:
 
    -  **Password** -- the account password.
 
-   -  **Account id** -- the Steam account ID. It is no longer used, so you can leave the field empty.
+   -  **Account id** -- the Steam account ID. It is not needed for login. Fill it in only if you use the [%LICENSEKEYUSERID%](./../../../../../articles/variables-how-to-use/internal-variables.md) variable.
 
 -  After you add a key, a row with it appears in the table with the **License key**, **Host** and **Enable** columns:
 
@@ -71,9 +71,9 @@ Launchers change their login screens regularly, so the **BaseLmPlugin** license 
 
 If Gizmo support sends you a fixed version of the plugin separately, replace it manually:
 
-1. Back up the current file `C:\Program Files\NETProjects\Gizmo Server\plugins\BaseLmPlugin.dll`.
+1. Back up the current file `C:\Program Files\NETProjects\Gizmo Server\plugins\baselmplugin\BaseLmPlugin.dll` to a place outside the `plugins` folder.
 2. Stop Gizmo Server -- see [How to restart the Gizmo server](./../../../../../tutorials/operations/server-restart.md).
-3. Replace `BaseLmPlugin.dll` with the new file. Do not leave the old file in the `plugins` folder -- not even under a different name.
+3. Replace `BaseLmPlugin.dll` in the `plugins\baselmplugin` folder with the new file. Do not put it directly in the `plugins` folder and do not leave the old file next to it -- not even under a different name: a second `.dll` file in the same folder turns the plugin off.
 4. Open the new file's **Properties** and, if there is a file block notice at the bottom, clear it (**Unblock**).
 5. Start Gizmo Server, then restart Gizmo Manager and Gizmo Client on the client PCs.
 

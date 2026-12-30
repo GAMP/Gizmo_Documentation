@@ -32,7 +32,7 @@ On the left are the payment details: **Amount**, for a deposit -- **Payment meth
 
 **Refund amount** -- a field with a maximum. Shown only if a partial refund is allowed: for an order paid with one payment, and for a top-up unless the full-amount rule applies (see below). Otherwise the whole amount is refunded.
 
-<cmd text="Refund"/> -- makes the operation. While it runs you cannot leave the screen. On success "Refund was successful" or "Void was successful" is shown, and <cmd text="OK"/> returns you to the original screen.
+<cmd text="Refund"/> -- makes the operation. While it runs you cannot leave the screen. On success "Refund was successful" or "Void was successful" is shown, and <cmd text="OK"/> returns you to the original screen; after a top-up is voided, the Deposits tab opens.
 
 ## Limitations
 
@@ -48,7 +48,7 @@ On the left are the payment details: **Amount**, for a deposit -- **Payment meth
 
 If fiscal mode is enabled for the branch:
 
--  refunding to **Deposit** is not available;
+-  only what was paid from the deposit can be refunded to **Deposit**;
 
 -  if **Treat Deposits as Service** is on, a top-up is refunded only in full;
 

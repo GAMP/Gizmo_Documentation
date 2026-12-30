@@ -87,7 +87,7 @@ Points for hourly billing are set up for individual user groups.
 
 > [!NOTE]
 >
-> Points are awarded only when the invoice is paid in full, not right after the customer spends money. For hourly billing, the time invoice is issued when the balance is closed -- by the operator or automatically, if auto invoicing is turned on for the group.
+> Points are awarded only when the invoice is paid in full, not right after the customer spends money. For hourly billing, the time invoice is issued when the balance is closed -- by the operator or automatically, if this is turned on in **Settings -> Financial -> Invoices**.
 
 ## Step 3. Set up payment with points
 

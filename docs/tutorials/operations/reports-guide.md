@@ -77,7 +77,7 @@ Open the **Reports** section on the left panel -- **Overview** opens first.
 
 1. Choose a period: **Daily**, **Weekly**, **Monthly**, **Yearly**, **Custom** for any range, or **Is Greater Than** / **Is Less Than** for open-ended ranges.
 2. Study the summary blocks:
-   - **Operators** -- one row per operator for the whole period: who worked, the total length of their shifts (**Shift hours**), how many hours, products, time products and bundles were sold, how many invoices were voided, and the **Total**;
+   - **Operators** -- one row per operator for the whole period: who worked, the total length of their closed shifts (**Shift hours**), how many hours, products, time products and bundles were sold, how many invoices were voided, and the **Total**;
    - **Utilization (%)** -- the average load of gaming stations (**AVG utilization**) and attendance: unique logins and the average session length (**AVG daily member visit** / **AVG daily guest visit**), separately for registered users and for guests;
    - **Users** -- how many accounts there are in total, how many were created in the period and how many of them are banned now;
    - **Average revenue** -- the revenue per session from guests and registered users;
@@ -112,8 +112,8 @@ For all report blocks, see [Financial report](./../../usage/gizmo-manager/otchet
 
 Besides the summary and the financial report, the **All reports** list contains operation logs. The most useful ones in everyday work:
 
-- **Shifts Log** -- opening and closing of shifts;
-- **Z Log** -- Z-reports, that is, the totals of closed shifts per register;
+- **Shifts Log** -- opening and closing of shifts, the totals of closed shifts;
+- **Z Log** -- the totals by business day for all registers;
 - **Transactions Log** -- money operations;
 - **Orders Log** -- order history;
 - **Invoices Log** -- issued invoices;
@@ -139,15 +139,16 @@ To send emails, Gizmo needs a mail server. Without these settings, no mail leave
 
 For details, see [Communication methods](./../../configure/server/communication-methods.md).
 
-## Step 6. Connect the "System SMTP" integration
+## Step 6. Connect the "System SMTP" integration if guests need emails
 
-Gizmo sends the emails themselves through the **System SMTP** integration. It takes the mail server parameters from step 5 and does not store its own.
+Gizmo sends scheduled reports directly through the settings from step 5, no integration is needed for them. If guests also need registration and password recovery emails, create the **System SMTP** integration: it takes the mail server parameters from step 5 and does not store its own.
 
 1. Open **Settings -> Server -> Plugins and Integrations**.
 2. In the **Integrations** block, click **Add**.
 3. In the "Select integration type" window, choose **System SMTP** and fill in its parameters.
 4. Save the integration.
 5. Restart Gizmo Server.
+6. Add an **Email** verification method -- see [Verification methods](./../../configure/client/verification-methods/_index.md).
 
 > [!WARNING]
 >
@@ -177,5 +178,5 @@ For a description of all fields, see [Report schedules](./../../configure/polici
 ## Result
 
 - The summary, the financial report and the logs show revenue, room occupancy and operator work for any period.
-- The mail server and the "System SMTP" integration are set up -- Gizmo can send emails.
+- The mail server is set up -- Gizmo can send emails.
 - The selected reports reach the recipients by email on their own at the set time and frequency.

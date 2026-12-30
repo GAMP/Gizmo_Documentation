@@ -33,7 +33,7 @@ The interface language follows the Windows regional settings. The house icon in 
 
 -  **Database cleaner** -- deletes financial data, products, users, hosts, operators and the log from the database.
 
--  **Reset operator password** -- sets the `admin` password for the selected operator.
+-  **Reset operator password** -- sets the `admin` password for the selected operator; change it right away.
 
 -  **Reset operator permissions** -- gives the selected operator all permissions.
 
@@ -43,7 +43,7 @@ The interface language follows the Windows regional settings. The house icon in 
 
 -  **User cleaner** -- permanently deletes users that were already deleted in Gizmo Manager.
 
-All tools except the configuration wizard take the database connection from `service.json`. If the file does not exist yet, run **Configuration wizard** first.
+All tools except the configuration wizard and restoring the database take the database connection from `service.json`. If the file does not exist yet, run **Configuration wizard** first.
 
 ## Manage Gizmo Service
 
@@ -91,10 +91,10 @@ Clears the database, for example to start working with a clean database after te
 
 1. In **TARGET DATABASE**, check the database name. The list shows the databases on the database server; the one from `service.json` is selected.
 2. Select what to delete:
-   -  **DELETE FINANCIAL DATA** -- all financial transactions: deposits, payments and so on;
+   -  **DELETE FINANCIAL DATA** -- invoices, payments, deposits, points and orders, as well as registers, shifts, stocks and stock levels, reservations, and the history of sessions and achievements. After the cleanup, set up the registers, their Companion and the stocks again;
    -  **DELETE USERS** -- users and guests with all related data: statistics, ratings and so on;
    -  **DELETE HOSTS** -- hosts and all related data;
-   -  **DELETE OPERATORS** -- all operators; the default administrator account is created again: username `Admin`, password `admin`, all permissions, linked to the first branch;
+   -  **DELETE OPERATORS** -- all operators; the default administrator account is created again: username `Admin`, password `admin` (change it right away), all permissions, linked to the first branch. The host group of all hosts is reset, and the recipients of scheduled reports are deleted. Set the host groups again after the cleanup: without them guests cannot log in;
    -  **DELETE PRODUCTS** -- products and all related settings;
    -  **DELETE LOG** -- all log records.
 3. Click <cmd text="START"/> and confirm.
@@ -147,7 +147,7 @@ How to move the server to another PC with a backup -- see [How to move Gizmo to 
 
 ## User cleaner
 
-Users deleted in Gizmo Manager stay in the database. **User cleaner** deletes them permanently, together with their statistics, ratings and other related data.
+Users deleted in Gizmo Manager stay in the database. **User cleaner** deletes them permanently, together with their invoices, payments, deposits, orders, reservations and sessions. It does not touch active users. Reports for past periods will change, so make a backup first.
 
 1. In **TARGET DATABASE**, check the database name.
 2. Select **PERMANENT DELETION OF DELETED USERS**.

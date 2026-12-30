@@ -31,8 +31,8 @@ The folder can have any name, but it is easier to give it the same name as the p
 
 ## Installation
 
-1. Copy the plugin folder to `plugins`.
-2. Open **Settings -> Server -> Plugins and Integrations** and turn the plugin on in the **Plugins** block. New plugins are always turned off. The plugin appears in the list without a server restart, as soon as its folder is in `plugins`.
+1. Copy the ready plugin folder to `plugins` as a whole, with all its files at once.
+2. Open **Settings -> Server -> Plugins and Integrations** and turn the plugin on in the **Plugins** block. New plugins are always turned off. The plugin appears in the list without a server restart, as soon as its folder is in `plugins`. If the plugin is not in the list, restart the server.
 3. Restart Gizmo Server -- see [How to restart the Gizmo server](./../../tutorials/operations/server-restart.md). The server loads plugins only at startup.
 4. If the plugin has settings, create an integration and restart the server again -- see [Adding an integration](./../../configure/server/plugins/add-new-plugin.md).
 

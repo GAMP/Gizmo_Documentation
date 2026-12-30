@@ -17,7 +17,7 @@ The <cmd text="Create reservation"/> button is in the top right corner and offer
 
 Both options open the same [reservation form](./reservation-card.md). After <cmd text="Continue"/> the paths differ:
 
--  **With offer** -- the **Offers** step opens: select one of the offers calculated for the reservation (with **Total**, **Discount**, **Fee** and **Minimal payment**). Then comes the reservation summary, and after it the payment in the POS.
+-  **With offer** -- the **Offers** step opens: select one of the offers calculated for the reservation. Each offer shows the total amount; **Discount**, **Fee** and **Minimal payment** are shown below for the selected offer. Then comes the reservation summary, and after it the payment in the POS.
 
 -  **Without offer** -- the reservation summary opens right away; the reservation is created when you save it.
 
@@ -47,7 +47,7 @@ Selection in the grid is available only with the **Reservations -> Create** perm
 
 They are in the bar above the calendar and work together: if you set several, the grid keeps only the hosts and reservations that match all the conditions.
 
--  **Date** -- the period the grid shows. Next to the filter is a field with the start date and time, and to its right is the calendar icon.
+-  **Date** -- the day the grid shows (and 4 hours before and after it).
 
 -  **Branch** -- leaves the hosts of the selected branch.
 
@@ -75,7 +75,7 @@ The grid header has two rows: the top one shows dates, the bottom one shows half
 
 ## Reservation menu
 
-Right-click a reservation in the grid to open its menu. Only the items that apply to the reservation's current state are available.
+The menu of a reservation opens with the "…" button on it. Only the items that apply to the reservation's current state are available.
 
 -  **Edit** -- opens the reservation card: booking details, owner details, hosts with their status, the **Policy** block (when the reservation expires without a login, the cancellation grace period, the refund on cancellation), the PIN and the note, and **Payment details**. The <cmd text="Release all"/> button frees all the reservation's hosts.
 

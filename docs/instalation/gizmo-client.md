@@ -17,12 +17,12 @@ Minimum requirements for a gaming PC:
 Also check that:
 
 - Gizmo Server is installed and running, and the club is set up in Gizmo Manager -- see [Quick install](./quick-install.md).
-- In **Settings -> Server -> Network -> Connection Rules**, **Auto Discovery** and **Hostname Recovery** are turned on -- otherwise the PCs will not connect to the server automatically. See the [Network](./../configure/server/network.md) article.
+- In **Settings -> Server -> Network -> Connection rules**, **Auto discovery** is turned on, and Gizmo Server was restarted after that -- otherwise the PCs will not connect to the server automatically. See the [Network](./../configure/server/network.md) article.
 - The gaming PCs are on the same local network as the server.
 
 > [!NOTE]
 >
-> You can also connect Gizmo Client to a server outside the local network, but then you need to enter the server address in Gizmo Client. For details, see **[LINK: connecting Gizmo Client to a server outside the local network]**.
+> You can also connect Gizmo Client to a server outside the local network, but then you need to enter the server address in Gizmo Client.
 
 ## Where to download
 

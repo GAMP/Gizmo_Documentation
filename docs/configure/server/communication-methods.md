@@ -23,7 +23,7 @@ The section opens in **Settings -> Server -> SMTP Settings**.
 
 -  **Reply to address** -- the address all emails are sent from: Gizmo puts it in both the sender (From) and the "Reply to" fields, and uses the club name as the sender name. Guests' replies go to this address too. The field is required in practice: without it, emails are not sent. Many mail services accept an email only if the sender address matches the mail account, so usually it is the same address as in **Username**.
 
--  **SMTP Authentication** -- turn it on if the mail server requires you to sign in before it accepts an email. Most external mail services require it. Off by default. When it is on, the **Username** and **Password** fields of the mail account appear.
+-  **SMTP Authentication** -- turn it on if the mail server requires you to sign in before it accepts an email. Most external mail services require it. Off by default. Turn it on and use a mailbox with authentication: it is needed to send emails with codes. When it is on, the **Username** and **Password** fields of the mail account appear.
 
 Click <cmd text="Save"/> to apply the changes or <cmd text="Cancel"/> to discard them. The server uses the new settings for the next email, no restart is needed.
 
@@ -149,6 +149,6 @@ the same Gmail address
 
 ## Why you need it
 
-Registration, password recovery, verification codes and scheduled reports send emails directly through these settings -- no integration is needed for them. When SMTP is enabled, email is also available as a built-in verification provider.
+Scheduled reports are sent directly through these settings, no integration is needed for them.
 
-The **System SMTP** integration is needed only where a communication method is chosen from the list of integrations, for example in [Verification methods](./../client/verification-methods/_index.md). This integration has no settings of its own and sends email through the server configured here. The order is: first fill in this section, then add the System SMTP integration in **Plugins and Integrations** -- see [Plugins and Integrations](./plugins/_index.md).
+For registration, password recovery and verification code emails these settings are not enough. First fill in this section, then add the **System SMTP** integration in [Plugins and Integrations](./plugins/_index.md) and restart Gizmo Server, and after that add an **Email** verification method -- see [Verification methods](./../client/verification-methods/_index.md). The integration has no settings of its own: it sends email through the server configured here.

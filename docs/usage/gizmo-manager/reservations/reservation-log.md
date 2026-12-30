@@ -5,7 +5,7 @@ order: 3
 
 The tab holds the list of all the club's reservations -- both upcoming and past -- with their status and payment status.
 
-Use this tab to review the history: find a specific guest's reservation, see whether it took place and whether it was paid, and how many hosts were reserved over a period. Unlike the [calendar](./calendar.md), which shows occupancy for the selected dates, the log shows the reservation records themselves.
+Use this tab to review the history: find a specific guest's reservation, see whether it took place and whether it was paid, and how many hosts were reserved over a period. Unlike the [calendar](./calendar.md), which shows occupancy for the selected day, the log shows the reservation records themselves.
 
 ## Filters
 
@@ -39,10 +39,10 @@ Each row is one reservation.
 
 -  **User** -- the guest the reservation is for.
 
--  **Phone** -- the guest's phone from their [user account](./../users/users/user-card.md).
+-  **Phone** -- the contact phone specified in the reservation.
 
 -  **PIN** -- the reservation code, created together with the reservation. The reservation owner does not need the PIN, but a guest who sits at a host from someone else's reservation, for example the owner's friend, must enter it. See [Reserving gaming stations](./../../../articles/booking.md).
 
--  **Booking status** -- the state of the reservation, shown as a colored label. For example, **Completed** for a reservation that has ended, or **Expired** if the guest did not show up.
+-  **Booking status** -- the state of the reservation, shown as a colored label. For example, **Completed** for a reservation that has ended. **Expired** means that none of the reservation participants logged in in time and **Expire if no login** is on in the [reservation settings](./../../../configure/policies/reservations.md); otherwise such a reservation also becomes **Completed**.
 
 -  **Payment status** -- the payment state, shown as a label with an icon. For example, "Without payment" for a reservation made without taking money.

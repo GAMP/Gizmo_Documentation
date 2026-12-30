@@ -71,7 +71,7 @@ The password policy sets the requirements for a customer's password. It applies 
 
 > [!NOTE]
 >
-> Gizmo Server sends the **Shell** settings to Gizmo Client when the client connects to the server and every time a user logs in. Changes take effect on the next client connection or user login.
+> The language, registration, password recovery and password policy from the **Shell** section take effect after Gizmo Client restarts. The other settings reach Gizmo Client the next time the PC connects to the server or a guest logs in.
 
 > [!TIP]
 >
@@ -115,25 +115,31 @@ A guest can register on their own, without an operator. Open **Settings -> Clien
 - **Mobile app registration** -- registration in the mobile app;
 - **Registration verification** -- shown only when **Client registration** or **Web portal registration** is on. When on, the guest confirms their email or phone with a code at registration.
 
+While **Registration verification** is on (as in a new database) and the **Registration** list in **Settings -> Client -> Verification methods** is empty, the guest does not see the sign-up link. Add at least one method -- see [Verification methods](./../../configure/client/verification-methods/_index.md) -- or turn the verification off, and then restart Gizmo Client.
+
 Password recovery is turned on in the separate **Password recovery** block: **Client password recovery** adds a password recovery screen to Gizmo Client, **Mobile app password recovery** -- to the mobile app.
 
 Which channels (email, SMS, Telegram) are used for the codes and in what order is set only in **Settings -> Client -> Verification methods**.
 
 > [!WARNING]
 >
-> Set up message delivery for the channels you use: for email -- [SMTP Settings](./../../configure/server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../../configure/server/plugins/add-new-plugin.md).
+> Set up message delivery for the channels you use: for email -- [SMTP Settings](./../../configure/server/communication-methods.md) and the **System SMTP** integration, for phone -- an SMS or Telegram integration, see [Adding an integration](./../../configure/server/plugins/add-new-plugin.md). Then add the methods you need in [Verification methods](./../../configure/client/verification-methods/_index.md).
 
-**Email and SMS templates with the confirmation code.** You can change the text of the message the guest gets at registration:
+**Email and SMS templates with the confirmation code.** You can change the text of the message the guest gets at registration.
+
+The email (the same one is sent for password recovery, so write a text that fits both cases):
 
 1. On the server, open the `templates` folder in the Gizmo Server folder (by default `C:\Program Files\NETProjects\Gizmo Server\templates`).
-2. For the email, rename the `registerbycodewithemail.example.cshtml` file to `registerbycodewithemail.cshtml`; for SMS, rename `registerbycodewithmobile.example.txt` to `registerbycodewithmobile.txt`. Keep the file extensions.
+2. Rename the `verificationemail.example.cshtml` file to `verificationemail.cshtml`. Keep the file extension.
 3. Change the text in any text editor and save the file.
+
+The SMS: open **Settings -> Client -> Verification methods**, the **Templates** tab, change the text in the **Registration template** field and click **Save**. The text must include the `{0}` token -- it is replaced with the code. For details, see [Verification methods](./../../configure/client/verification-methods/_index.md).
 
 To make the guest accept the club rules at registration, set up the [user agreement](./../client-shell/user-agreement.md).
 
 **Many customers at once**
 
-If you already have a customer database in an Excel spreadsheet, upload it with **Actions -> Import users** (while the list is empty, the page also shows an **Import users** button): specify the **Phone number country code** and drag the file into the upload area (`.xls`, `.xlsx` and other formats, up to 50 MB). To prepare the file, use the **Download template** link in the same window -- a spreadsheet with the right column headers -- and **Download example** -- three sample users that show the format of each column (the link is active after you choose the country code). The **User audit** window (**Actions -> Audit users**) finds and merges duplicate records of the same person.
+If you already have a customer database in an Excel spreadsheet, upload it with **Actions -> Import users** (while the list is empty, the page also shows an **Import users** button): specify the **Phone number country code** and drag the file into the upload area (`.xls`, `.xlsx` and other formats, up to 50 MB). To prepare the file, use the **Download template** link in the same window -- a spreadsheet with the right column headers -- and **Download example** -- three sample users that show the format of each column (the link is active after you choose the country code). The **User audit** window (**Actions -> Audit users**) finds and merges duplicate records of the same person. Merging cannot be undone -- check the list before you start it.
 
 ## Step 4. Assign a group to the customer
 

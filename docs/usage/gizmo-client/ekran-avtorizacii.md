@@ -43,7 +43,7 @@ You can replace the block's title and caption with your own text -- the **QR Cod
 
 When the reservation on this PC is close, the screen shows the warning "This computer is reserved starting {time}." and the login form gets a **Reservation code** field. The warning appears when the notification time set in the reservation settings is reached, and changes when the login block time is reached:
 
--  before the block time -- "If you log in now, your session will end automatically when the reservation begins.";
+-  before the block time -- "If you log in now, your session will end automatically when the reservation begins.", or, if **Keep running sessions when a reservation starts** is on, "Staff may ask you to move when the reservation begins.";
 -  after the block time -- "Only the reservation owner, or guests with the reservation code, can log in now."
 
 The reservation owner and the users already added to the reservation log in without the code. Other guests enter the reservation code along with the username and password: with the right code they log in and are added to the reservation.
@@ -59,7 +59,7 @@ How to create a reservation and how many minutes before it starts to block login
 If **Client Registration** is on in the shell settings, the link **Not a member? Sign up now** is shown above the login form. Sign-up goes like this:
 
 1. If the club has user agreements, each agreement opens in a separate **Privacy Policy and Terms of Use** window with the agreement name. The guest reads it, ticks "I have read and agree to the Privacy Policy and Terms of Use." and clicks <cmd text="Continue"/>. If the guest does not accept a required agreement, the shell returns to the login form.
-2. If **Registration Verification** is on, the **Choose a registration method** screen opens with the available verification methods -- by email, by phone or through an external service. The guest picks a method, enters their email or phone number, clicks <cmd text="Send code"/> and enters the code they received. Some methods ask the guest to confirm a request on their phone, make a call or scan a QR code instead of a code. If a method fails, the guest can choose another one. If verification is on but no method is available, the **Authorization Failed** screen opens right away.
+2. If **Registration Verification** is on, the **Choose a registration method** screen opens with the available verification methods -- by email, by phone or through an external service. The guest picks a method, enters their email or phone number, clicks <cmd text="Send code"/> and enters the code they received. Some methods ask the guest to confirm a request on their phone, make a call or scan a QR code instead of a code. If a method fails, the guest can choose another one. If verification is on but no method is available, the guest does not see the sign-up link.
 3. On the **Sign up** screen the guest fills in **Username**, **Password** and **Confirm your password**. The hint next to the password shows the password policy requirements. The form also asks for the fields marked as required in the default user group: first name, last name, date of birth, gender, phone, email, country, address, city, postal code. Address fields are shown on a separate second step.
 4. The guest clicks <cmd text="Sign up"/>. After a successful sign-up the shell returns to the login form, where the guest logs in with the new username and password.
 
@@ -79,7 +79,7 @@ If **Password Recovery** is on in the shell settings, the **Forgot your password
 
 > [!WARNING]
 >
-> Sign-up with verification and password recovery only work if message sending is set up in the club: for email -- [SMTP Settings](./../../configure/server/communication-methods.md), for phone -- an SMS or Telegram integration, see [Adding an integration](./../../configure/server/plugins/add-new-plugin.md).
+> Sign-up with verification and password recovery only work if message sending is set up in the club: for email -- [SMTP Settings](./../../configure/server/communication-methods.md) and the **System SMTP** integration, for phone -- an SMS or Telegram integration, see [Adding an integration](./../../configure/server/plugins/add-new-plugin.md). The method must also be added in [Verification methods](./../../configure/client/verification-methods/_index.md). If you added an integration, restart Gizmo Server, and after all the changes restart Gizmo Client.
 
 ## What can happen right after login
 

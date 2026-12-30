@@ -25,7 +25,7 @@ This section sets how invoices are issued and paid in Gizmo.
 
 ## Payment
 
--  **Default payment method** -- the method selected automatically when the cart payment screen opens on the [Sales](./../../usage/gizmo-manager/tochka-prodazh/prodazhi.md) tab. The operator can still switch to another method. You can choose **Pay later**, **Deposit** or any enabled payment method that is available in the Manager. If the method cannot be used for this cart -- for example, the customer does not have enough deposit, or **Pay later** is unavailable -- nothing is selected. **Do not set** (the default) leaves the choice to the operator. The setting is common for all branches and applies only to the cart payment screen: it is not used when paying an existing order or unpaid invoices.
+-  **Default payment method** -- the method selected automatically when the cart payment screen opens on the [Sales](./../../usage/gizmo-manager/tochka-prodazh/prodazhi.md) tab. The operator can still switch to another method. You can choose **Pay later**, **Deposit** or any enabled payment method that is available in the Manager, except points. If the method cannot be used for this cart -- for example, the customer does not have enough deposit, or **Pay later** is unavailable -- nothing is selected. **Do not set** (the default) leaves the choice to the operator. The setting is common for all branches and applies only to the cart payment screen: it is not used when paying an existing order or unpaid invoices.
 
 ## Auto Invoicing
 

@@ -98,7 +98,7 @@ You may have connected more gaming stations than the subscription allows, or the
 
 -  Open <cmd text="Hosts"/> -> <cmd text="Computers"/> -- the PC should appear here at least once after it successfully connects to the server. If the PC does not appear at all, the problem is at the network or client installation level, not the assignment, and there is no point looking further in the host settings.
 
--  If the PC appears but does not work as expected, check that it has a **Host Group** and a **layout** -- without them, the PC is not shown on the club map in the <cmd text="Map"/> section. The PC's branch is defined by its host group; the **Branch** field in the computer card only narrows down the **Host Group**, **Layouts** and **Controller** lists.
+-  If the PC appears but does not work as expected, check that it has a **Host Group** and a **layout**: without a layout, the PC is not shown on the club map in the <cmd text="Map"/> section, and without a host group nobody can log in on it. The PC's branch is defined by its host group; the **Branch** field in the computer card only narrows down the **Host Group**, **Layouts** and **Controller** lists.
 
 ## Step 5. If nothing helped, contact support
 

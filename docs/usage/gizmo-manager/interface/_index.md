@@ -25,6 +25,6 @@ The static elements of the interface let you:
 
 -  Action Center -- to the left of the bell icon. Guests' help requests and other tasks waiting for the operator arrive here. See [How to handle guest requests in the Action Center](./../../../tutorials/operations/action-center.md).
 
--  [Notifications](./notifications.md) -- the bell icon in the top right corner, to the left of the operator's name. It opens the list of notifications. The number of notifications is shown in a badge on the bell.
+-  [Notifications](./notifications.md) -- the bell icon in the top right corner, to the left of the operator's name. It opens the notifications window. The notifications themselves pop up on the screen: about the connection to the server, the license and failed actions.
 
 -  [Operator menu](./operator-menu.md) -- the account name in the top right corner. It opens a list of actions: open or close a shift, change the password, change the page zoom, switch between the light and dark theme, sign out.

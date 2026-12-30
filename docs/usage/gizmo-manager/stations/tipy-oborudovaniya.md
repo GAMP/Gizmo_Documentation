@@ -16,9 +16,7 @@ The **Assets** tab keeps track of what physically sits at the gaming stations: m
 
 ## Actions
 
--  Double-click an asset type to open its card.
-
--  **Delete** -- deletes the selected asset types. The action bar also shows how many types are selected.
+-  Double-click an asset type to open its card. To delete an asset type, open its card and click <cmd text="Delete"/> at the bottom.
 
 -  **Create asset type** -- opens the card of a new type.
 

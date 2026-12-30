@@ -88,10 +88,11 @@ Which values work for the hostname and how to set up network access to the serve
 1. On the same **Settings -> Server -> Network** page, find the **PFX Certificate** block. The block is shown only when **Https** or **Http & Https** is selected.
 2. Click **Browse** and select the certificate file.
 3. If the PFX file is password-protected, Gizmo Manager reports a loading error and offers to set the password -- enter it in the **Set Password** dialog.
+4. Click **Save** -- only then does the certificate reach the server.
 
 > [!NOTE]
 >
-> To go back to the built-in self-signed certificate, click **Clear** in the same block. The button appears after a certificate is uploaded.
+> To go back to the built-in self-signed certificate, click **Clear** in the same block, then **Save**, and restart Gizmo Server. The **Clear** button appears after a certificate is uploaded.
 
 ## Step 4. Restart Gizmo Server
 

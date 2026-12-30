@@ -16,12 +16,12 @@ For this, Gizmo Server runs server scripts, and the scripts send a command to th
 The server's `batch` folder contains scripts that Gizmo Server runs on the server itself:
 
 - `PowerOn.bat` -- when the first guest logs in on the seat, and when you click **Turn on** for the seat in Gizmo Manager;
-- `PowerOff.bat` -- when the last guest on the seat logs out, and when you click **Turn off** for the seat;
+- `PowerOff.bat` -- when the last guest on the seat logs out, and when you click **Turn off** for the seat. For PCs, also when you click **Restart**, so do not cut the power of a PC with this script;
 - `UserLogin.bat` and `UserLogout.bat` -- when any guest logs in on the seat or logs out.
 
 So the relay turns the console on when a guest's session starts and turns it off when the session ends -- the operator does not have to do anything. For endpoints the scripts always run. For PCs they run only if the **Execute batch files on computers** option is on in **Settings -> Client -> Shell** -- see [Shell](./../../configure/client/shell.md).
 
-Gizmo passes the seat number to the script -- in the script, it is available as `%1`. The script uses this number to decide which device to control. `UserLogin` and `UserLogout` also get the slot number (`%2`) and the username (`%3`).
+Gizmo passes the seat number to the script -- in the script, it is available as `%1`. The script uses this number to decide which device to control. `UserLogin` and `UserLogout` also get the slot number (`%2`) and the username (`%3`). In `.sh` files, these are `$1`, `$2` and `$3`.
 
 The folder is `batch` in the Gizmo Server folder; on Windows by default it is `C:\Program Files\NETProjects\Gizmo Server\batch`. In Docker, the folder is in the mount folder. On Linux and in Docker, `.sh` files are used instead of `.bat`.
 

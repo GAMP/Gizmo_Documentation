@@ -29,17 +29,13 @@ The **Stock** and **Products log** reports are in the list only for an operator 
 
 -  **Time** -- the time of day when reports are sent, in 30-minute steps.
 
--  **Type** -- how often reports are sent. The schedule depends on the working days of the week set in [General](./../../organization/general.md) (Monday to Friday by default):
+-  **Type** -- how often reports are sent. Choose **Daily**: reports are sent on every working day and not on days off. The working days of the week are set in [General](./../../organization/general.md) (Monday to Friday by default). Other options:
 
-   -  **Daily** -- on every working day; reports are not sent on days off;
+   -  **Monthly** -- on the last day in the month that ends a working week; with the default working days, this is the last Friday of the month;
 
-   -  **Weekly** -- on the last working day of the week;
+   -  **Yearly** -- the same, but only in December.
 
-   -  **Monthly** -- on the last working day of the month;
-
-   -  **Yearly** -- on the last working day of December;
-
-   -  **One Time**.
+   To change how often reports are sent, or to change anything in a **Monthly** or **Yearly** rule, delete the rule and create a new one.
 
 The report period ends at the end of the working day by the schedule.
 
@@ -59,6 +55,6 @@ The table has these columns:
 
 The menu at the end of a row has the **Edit** and **Remove** commands.
 
-To add a recipient, click <cmd text="Add recipient"/>, choose an operator from the list (this field is required) and click <cmd text="Save"/>.
+To add a recipient, click <cmd text="Add recipient"/>, choose an operator from the list (this field is required) and click <cmd text="Save"/>. Then turn on the **Enable** switch for the recipient: it is off for a new recipient, and the report is not sent to them.
 
 To delete the rule, click <cmd text="Delete"/> at the bottom of the card. The button is not shown when you create a new rule.

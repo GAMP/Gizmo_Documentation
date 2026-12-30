@@ -145,7 +145,7 @@ All register fields are described in the [Register card](./../../../configure/fi
 
 The technical connection of the card terminal and the receipt printer is a separate process, and support helps with it remotely. On the Gizmo Manager side, do the following:
 
-1. In **Settings -> Financial -> Registers**, open the register of the point of sale and enter the **Payment Terminal Number** and/or the **Receipt Printer Number**. Receipt printers are numbered in the Companion interface, on the **Receipt Printers** page: add a printer, set its number and select the device -- the register addresses the printer by this number.
+1. In **Settings -> Financial -> Registers**, open the register of the point of sale and enter the **Payment Terminal Number** and/or the **Receipt Printer Number**. Receipt printers are numbered in the Companion interface, on the **Receipt Printers** page: add a printer, set its number and select the device -- the register addresses the printer by this number. If the number is set, a receipt is printed automatically after an order is paid in full, a deposit is topped up and money is refunded. For this, update Gizmo Companion to version 3.0.119 or later.
 2. In **Settings -> Organization -> Taxes & Currency**, set the currency and fill in the tax settings -- these parameters are used when receipts are printed. If the branches belong to different legal entities, their taxes are reassigned in the **Branches** section. For more details, see [Taxes & Currency](./../../../configure/organization/taxes-and-currency.md).
 3. Save the changes.
 

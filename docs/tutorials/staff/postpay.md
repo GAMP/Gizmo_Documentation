@@ -57,11 +57,11 @@ order: 2.5
 
 &nbsp;
 
-A regular guest comes for the whole evening and wants to pay once -- at the end, instead of topping up the deposit before every match. For such guests, the club can open credit: the guest plays and buys on credit and settles the debt later.
+A regular guest comes for the whole evening and wants to pay once -- at the end, instead of topping up the deposit before every match. For such guests, the club can open credit for playing and allow operators to sell on credit, and the guest settles the debt later.
 
-In Gizmo, credit is set up for a user group, in the **Credit** block of its card: members of the group can be allowed to buy on credit -- without a limit or up to a set amount. The debt is shown in the customer's **Balance**: a negative value means a debt. In the overview of loyalty tools, this feature is called a "credit line" -- it is opened for privileged users.
+In Gizmo, credit is set up for a user group, in the **Credit** block of its card: members of the group can be allowed to play on credit -- without a limit or up to a set amount. Sales on credit do not depend on the group's credit: they are allowed by the operator's **Pay later** permission (step 4). The debt is shown in the customer's **Balance**: a negative value means a debt. In the overview of loyalty tools, this feature is called a "credit line" -- it is opened for privileged users.
 
-Credit is **allowed** at the group level: without it, a guest cannot play or buy on credit. Time credit is then **turned on** for a specific guest either automatically (the **Time credit active by default** switch in the group's **Credit** window) or by the operator with the **Allow time credit** command -- see step 4.
+Credit for playing is **allowed** at the group level: without it, a guest cannot play on credit. Time credit is then **turned on** for a specific guest either automatically (the **Time credit active by default** switch in the group's **Credit** window) or by the operator with the **Allow time credit** command -- see step 4.
 
 ## Step 1. Set aside a group for postpay guests
 
@@ -74,9 +74,9 @@ How to create a group and move a customer into it is described in [User groups](
 1. Open **Users -> User Groups** and open the group card by double-clicking its row.
 2. Find the **Credit** block in the right column -- without credit, it says "No credit". Click the pencil icon -- the **Credit** window opens.
 3. Set two independent switches:
-   - **Allow sales credit** -- whether a group member can be sold products and time offers on credit;
+   - **Allow sales credit** -- credit for purchases. It does not limit sales made with the **Pay later** method, see step 4;
    - **Allow time credit** -- whether a member can use a host on credit, that is, play now and pay for the time later.
-4. For each, choose a value: **No credit** -- no credit allowed; **Unlimited** -- no limit; **Limited** -- credit is allowed up to a set amount.
+4. Choose a value for each. For time credit: **No credit** -- the member cannot play on credit; **Unlimited** -- no limit; **Limited** -- the member can play on credit up to a set amount. For sales credit, **Limited** means that unpaid purchases reduce the time available to the guest.
 5. If at least one switch is set to **Limited**, enter the amount in the **Limited credit total** field. It is one amount for both kinds of credit.
 6. If time credit is allowed (**Unlimited** or **Limited**), the **Time credit active by default** switch appears. Turn it on so that time credit is active for group members right away; otherwise the operator turns it on for each guest separately (see step 4).
 7. Click **Save**.
@@ -88,7 +88,7 @@ In the same group card, in the **Billing** block, the **Allowed Time Sources** t
 - **Time offer** -- time is taken from purchased time offers;
 - **Deposits** -- money is taken from the deposit.
 
-If **Deposits** is off, time is not paid from the deposit. If both sources are off, group members have nothing to pay for time with.
+Time credit requires the **Deposits** source to be on. If it is off, time is not paid from the deposit and the guest cannot play on credit: when the purchased time offers run out, the session ends even if credit is allowed. If both sources are off, group members have nothing to pay for time with.
 
 All card fields are described in the [User group card](./../../usage/gizmo-manager/users/user-groups/user-group-card.md) article.
 
@@ -97,7 +97,7 @@ All card fields are described in the [User group card](./../../usage/gizmo-manag
 1. Open **Settings -> Operators and permissions -> Permissions** and open the permission set assigned to the operators.
 2. In the **Sales** category, check the permissions:
    - **Allow time credit** -- the **Allow time credit** / **Disallow time credit** commands for a user;
-   - **Pay later** -- access to the **Pay later** payment method (deferred payment).
+   - **Pay later** -- access to the **Pay later** payment method (deferred payment). With this permission, the operator can sell on credit to any guest, without a limit on the amount. Decide whether operators should keep it: this depends on how the club works.
 3. Save the permission set.
 
 For more details, see the [Permission card](./../../configure/operators-and-permissions/permissions/permission-card.md) article.
@@ -114,11 +114,11 @@ The **Pay later** method does not take any money: the invoice stays unpaid, and 
 
 **Time credit for a specific guest**
 
-If time credit is allowed in the guest's group, the operator can turn it on or off for that guest with the **Allow time credit** / **Disallow time credit** commands. They are available:
+If time credit is allowed in the guest's group, the operator can turn it on or off for that guest with the **Allow time credit** / **Disallow time credit** commands. A command is valid until the guest logs out, then the group setting applies again. To make credit work all the time, turn on **Time credit active by default** in the group (step 2). The commands are available:
 
 - in **Users** -> the guest's row -> **Other actions**;
 - in the user profile, in the **Actions** menu;
-- on the **Map** -> the guest's host -> **POS** -> **Other actions**; there is also **Toggle time credit** there.
+- on the **Map** -> the guest's host -> **POS** -> **Other actions**. If several guests are logged in on one host and credit is not on for all of them, **Toggle time credit** appears there too.
 
 The commands require the **Allow time credit** permission and are shown only if the guest's group allows time credit. To give postpay to a guest from a group without credit, move them to a group with credit -- see step 1.
 
@@ -146,7 +146,8 @@ All parameters are described in the [Invoices](./../../configure/finance/invoice
 
 ## Result
 
-- Members of a group with credit can play and buy on credit -- without a limit or up to a set amount.
+- Members of a group with credit can play on credit -- without a limit or up to a set amount.
+- Operators with the **Pay later** permission can sell on credit.
 - The debt is shown as a negative **Balance** of the customer.
 - When the balance is closed, the guest's invoices are shown for payment, and with the options turned on in **Settings -> Financial -> Invoices**, unpaid time can be taken from the deposit automatically.
 

@@ -29,7 +29,7 @@ For a new group, products and bundles are available by default, and time offers 
 
 -  **Skin profile** -- a specific profile within the selected theme. It lets you style the shell differently for different host groups.
 
--  **Application Group** -- the apps available on the hosts in this group. If no app group is set, the client shows all apps. A user group can override this setting with **App group override** (see [User group card](./../../users/user-groups/user-group-card.md)). If an app from the group is missing at the specified path on a particular PC, it is not shown in that PC's shell.
+-  **Application Group** -- the apps available on the hosts in this group. If no app group is set, the client shows all apps. A user group can override this setting with **App group override** (see [User group card](./../../users/user-groups/user-group-card.md)). If an app from the group is missing at the specified path on a particular PC, it is not shown in that PC's shell, unless a deployment is attached to its executable.
 
 -  **Security Profile** -- the profile applied to all PCs in this group. A user group can override it with **Security profile override**.
 

@@ -58,8 +58,6 @@ Next to the payment status label is the <cmd text="Payment"/> button -- it is sh
 
 -  **Refunded** -- the amount refunded.
 
-**Fee**, **Discount** and **Minimal payment** are shown only if they are set for the order.
-
 Below the breakdown are the order receipts (visible to an operator with the **View transactions** permission) and the order event history.
 
 ## User information

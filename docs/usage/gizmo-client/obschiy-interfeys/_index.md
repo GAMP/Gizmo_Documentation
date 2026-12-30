@@ -44,7 +44,7 @@ When a reservation on this PC is close (its notification time has been reached),
 -  **Confirm reservation** -- if the guest is not in the reservation: "This host is reserved for another user. Enter the reservation code to continue the session." The <cmd text="Confirm reservation"/> button opens a window with the **Reservation code** field. With the right code the guest is added to the reservation and the session continues.
 -  **Complete payment** -- if the guest is in the reservation, but it requires payment: "This reservation requires payment to continue. Continue the payment to unlock the session." The <cmd text="Go to payment"/> button opens the payment window.
 
-If the guest clicks <cmd text="Ignore"/>, a reservation icon appears on the top bar to reopen the window. When the reservation starts, the window opens by itself and can no longer be ignored.
+If the guest clicks <cmd text="Ignore"/>, a reservation icon appears on the top bar to reopen the window. When the reservation starts, the window opens by itself and can no longer be ignored. If the **Keep running sessions when a reservation starts** setting is on, the session continues without the code: instead of the second sentence the guest sees "If you are part of the reservation, enter its code.", and the code window can be closed even after the reservation starts.
 
 ### Paying for a reservation
 
@@ -61,9 +61,9 @@ Reservation settings are in [Reservations](./../../../configure/policies/reserva
 
 The top-up icon is shown if the club has an online payment method available in Gizmo Client, see [Payment methods](./../../../configure/finance/paymet-methods/_index.md). It opens the **Top Up** window:
 
-1. The guest picks an amount in the **Quick select** block or enters their own in the **Or enter amount*** field (if the payment service settings allow it). The minimum and maximum amounts also come from there.
+1. The guest picks an amount in the **Quick select** block or enters their own in the **Or enter amount*** field, if this is allowed in **Settings -> Financial -> Payment methods**, the **Online deposit settings for Shell** block. The minimum and maximum amounts are set there too -- they apply only to an amount the guest enters by hand.
 2. Clicks <cmd text="Continue to payment"/>.
-3. Pays: scans the **QR code for mobile payment** with a phone or clicks <cmd text="Pay from PC"/>. The <cmd text="Clear"/> button cancels the top-up.
+3. Pays: scans the **QR code for mobile payment** with a phone or clicks <cmd text="Pay from PC"/>. The <cmd text="Clear"/> button returns to choosing the amount; it does not cancel a payment that has already been created.
 
 After payment the amount is credited to the balance.
 
@@ -71,7 +71,7 @@ After payment the amount is credited to the balance.
 
 The grid icon opens the **Active applications** list -- the programs the guest has launched. Each has a <cmd text="Terminate"/> button (or <cmd text="Launch"/> if the application can run in several copies) and a menu with actions:
 
--  **Auto-launch** -- launch the application right after preparation (deployment, tasks and so on). If the box is cleared, the launch has to be confirmed with a second click after preparation;
+-  **Auto-launch** -- the application starts right after preparation (deployment, tasks and so on);
 -  **Repair** -- run the application preparation again (for example, deploy the files again) if it stopped launching. The shell asks for confirmation first;
 -  **Personal files** -- open the folder with the guest's saves and settings, if personal files are set up for the application, see [How to keep guests' game progress between sessions](./../../../tutorials/client-shell/personal-files.md);
 -  **Terminate** -- close the application.
@@ -103,10 +103,10 @@ If the guest has a ladder level, the level name and a progress bar are shown to 
 
 ## Profile
 
-The profile opens via **My profile**. At the top are the avatar, username, ladder level and a summary: **Balance**, **Points**, **Time** (and **Credit** if the guest plays on credit). Below are the sections:
+The profile opens via **My profile**. At the top are the avatar, username, ladder level and a summary: **Balance**, **Points**, **Time** (and **Credit** if it is allowed for the guest's group). Below are the sections:
 
 -  **User details** -- the **Basic information** (username, first and last name), **Contact info** (**Email address**, **Phone**) and **Security** blocks. The button next to **Update password** opens the **Change password** window with the **Current password**, **New password** and **Confirm new password** fields.
--  **Available time** -- the **Your time products** table: **Time product**, **Remaining time**, **Usable on this PC**, **Purchase date**, **Expires on**, **Properties**, **Hosts**.
+-  **Available time** -- the **Your time products** table: **Time product**, **Remaining time**, **Usable on this PC**, **Purchase date**, **Properties**, **Hosts**. The expiration of a time product is shown in the **Properties** column.
 -  **Purchases** -- **Purchase history**: orders with date, order status, payment method and status, price and earned points. The section can be hidden with the **Hide purchase history** option of the skin profile.
 -  **Ladder** -- current level, points for the period, requirements for the next level, level perks and level history. Setup -- [Ladder](./../../gizmo-manager/marketing/lader/_index.md).
 -  **Achievements** -- earned and available achievements with progress. Setup -- [Achievements](./../../gizmo-manager/marketing/achievements/_index.md).

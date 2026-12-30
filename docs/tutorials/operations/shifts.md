@@ -65,8 +65,8 @@ First, we will set whether a shift is required for each operator and prepare the
 
 1. Open **Settings -> Operators and permissions -> Operators** and choose an operator.
 2. In the **Shift (required)** block, choose a mode:
-   - **Disabled** -- shifts are not used for this operator, and they work without opening a shift;
-   - **Optional** -- the operator can open and close a shift, and sales are available without it. Pay ins and pay outs, **Open cash drawer** and X reports work only while a shift is open on the register;
+   - **Disabled** -- shifts are not used for this operator, and they work without opening a shift. Pay ins and pay outs, **Open cash drawer** and X reports are not available to them;
+   - **Optional** -- the operator can open and close a shift, and sales are available without it. Pay ins and pay outs, **Open cash drawer** and X reports work only while the operator's own shift is open;
    - **Mandatory** -- the operator must open a shift before starting work and cannot sell anything until they open it.
 3. Save the operator card.
 
@@ -92,7 +92,7 @@ If an operator lacks permissions, some register operations are not available to 
 
 - the **Shift** category -- the **View expected** permission, that is, viewing the expected shift figures when closing a shift;
 - the **Register** category -- **View transactions**, **View past day transactions**, **Make pay-ins** and **Make pay-outs**;
-- the **Sales** category -- permissions for sales, for example **Open cash drawer**. The **Void closed shift invoices** permission allows voiding invoices created in a shift that is already closed -- give it only to senior staff.
+- the **Sales** category -- permissions for sales, for example **Open cash drawer**. The **Void closed shift invoices** permission allows voiding invoices created in a shift that is already closed -- give it only to senior staff. If the refund period set in [Invoices](./../../configure/finance/invoices.md) (720 minutes after the last payment by default) has expired, the **Refund after the period has expired** permission is also needed.
 
 The "Search" field helps you find the permission you need. If a permission is grayed out, first turn on the parent permission it depends on.
 
@@ -130,7 +130,7 @@ During a shift, the following service actions are available from the sales scree
 - **X Report Terminal** -- an interim report on card payments;
 - **Open cash drawer** -- opens the drawer without making a sale.
 
-These buttons are active only while a shift is open.
+These buttons are active only while your own shift is open.
 
 An X-report does not close the shift, and you can take it as many times as you want -- for example, to reconcile cash in the middle of the day.
 
@@ -139,7 +139,7 @@ An X-report does not close the shift, and you can take it as many times as you w
 Pay ins and pay outs record money that comes into the register or leaves it other than through sales. For example, an operator takes money from the register to buy milk for the bar -- that is a pay out; when they return the change, that is a pay in.
 
 1. Open **POS -> Sales** and click the **Actions** button.
-2. Choose **Pay In-Out**, set the operation type and the amount. The item is active only while a shift is open.
+2. Choose **Pay In-Out**, set the operation type and the amount. The item is active only while your own shift is open.
 
 Pay ins and pay outs are cash only. They are included in the shift totals, in **Financial total** of the summary report and as a separate line in the [financial report](./../../usage/gizmo-manager/otchety/finansovyy.md). The operations require the **Make pay-ins** and **Make pay-outs** permissions in the operator's permission set.
 
@@ -168,9 +168,9 @@ If the **Open Shift** and **Close Shift** items are missing from the **Actions**
 
 Shift totals are collected in the **Reports** section on the left panel:
 
-- **Overview**, the **Operators** block -- one row per operator for the whole selected period: the operator's **Name**, **Shift hours** -- the total length of their shifts in the period, hours, products, time products and bundles sold, **Voids**, **Pay Ins-Outs** and the **Total**;
+- **Overview**, the **Operators** block -- one row per operator for the whole selected period: the operator's **Name**, **Shift hours** -- the total length of their shifts in the period (closed shifts only), hours, products, time products and bundles sold, **Voids**, **Pay Ins-Outs** and the **Total**;
 - **Shifts Log** -- opening and closing of shifts. For a closed shift, it shows the **Expected** amount saved at closing, the **Counted** amount the operator entered and the **Difference** between them -- this is where a shortage or surplus shows up;
-- **Z Log** -- Z-reports, that is, the totals of closed shifts per register;
+- **Z Log** -- totals by business day across all registers;
 - **Financial** in the **All reports** list -- cash turnover with the **Operator** and **Register** filters, to analyze a specific shift or register.
 
 Also, in the order log -- **POS -> Orders** -- each order shows the **Shift Number** it belongs to. For details, see [Orders](./../../usage/gizmo-manager/tochka-prodazh/zakazy/_index.md).

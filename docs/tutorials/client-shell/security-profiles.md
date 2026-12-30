@@ -92,6 +92,7 @@ A security profile does not apply by itself -- you need to link it to a host gro
 
 1. Go to <cmd text="Hosts"/> -> <cmd text="Host Groups"/>.
 2. Open each group and link the security profile to it.
+3. For the profile to take effect, restart the PCs of the group or run **Restart shell** on the map. Do this after every change to a profile and after creating a new one, too -- including after steps 4 and 5.
 
 > [!TIP]
 > 
@@ -113,9 +114,9 @@ This lets you do the following: on the login screen the PC is locked with the st
 
 To block a specific program, in the security profile, in the **Restrictions** section, click **+ Create Restriction** and select the **Restriction Type**:
 
-- **File Name** -- the simplest option: enter the name of the executable, for example `chrome.exe`. But it is easy to bypass by renaming the file.
+- **File Name** -- the simplest option: enter the name of the executable, for example `chrome.exe`. To be on the safe side, add a restriction by **Class Name** or **Window Name** as well.
 - **Class Name** -- more reliable: the guest cannot change the window class. Keep in mind that several programs can have the same class. You can find the window class with the free [WinLister](https://www.nirsoft.net/utils/winlister.html) utility.
-- **Window Title** -- the window title as it appears on the taskbar (in WinLister, the **Title** column). Some programs change their title on the fly -- use the `*` and `?` wildcards.
+- **Window Name** -- the window title as it appears on the taskbar (in WinLister, the **Title** column). Some programs change their title on the fly -- use the `*` and `?` wildcards.
 
 Ready-made restrictions for common cases:
 
@@ -146,7 +147,7 @@ Network (network neighborhood)
 </td>
 <td>
 
-Window Title
+Window Name
 
 </td>
 <td>
@@ -214,7 +215,7 @@ All versions of Cheat Engine
 </td>
 <td>
 
-Window Title
+Window Name
 
 </td>
 <td>

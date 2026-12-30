@@ -17,7 +17,7 @@ Instead of `latest`, you can pin a specific version tag -- then the server versi
 
 ## Step 2. Prepare an external folder
 
-The external folder (volume) is mounted into the container at `/app/mount`. It is required: the server stores the license (`license.bin`), the account link, settings, data, files and templates there, and the folder is kept when the container is restarted or recreated. Without a mounted folder, the container does not start.
+The external folder (volume) is mounted into the container at `/app/mount`. It is required: the server stores the license (`license.bin`), the account link, settings, data, files and templates there, as well as the logs (the `logs` folder) and their settings (`logging.json`), and the folder is kept when the container is restarted or recreated. Without a mounted folder, the container does not start.
 
 Gizmo checks this folder on startup: if it contains `skins` or `plugins` folders or a `service.json` file, the server uses them instead of the built-in ones.
 

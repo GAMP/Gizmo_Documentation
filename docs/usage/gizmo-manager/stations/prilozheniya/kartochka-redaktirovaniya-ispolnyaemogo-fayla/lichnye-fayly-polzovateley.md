@@ -29,9 +29,9 @@ The card opens when you create a new personal user file (PUF) or edit an existin
 
    -  **Registry** -- whether the PUF is a registry entry. If this is on, enter the path to the registry entry in the **Source** field.
 
-   -  **Cleanup** -- if this is on, Gizmo deletes all contents of the destination directory before restoring the user's files.
+   -  **Cleanup** -- if this is on, before restoring the user's files Gizmo deletes the files in the destination directory that match **Inclusions & Exclusions** (for the registry, the whole key). Subfolders are cleaned only if **Include Sub-Directories** is on.
 
-   -  **Storeable** -- when the user logs out, Gizmo Client saves the PUF contents to the server. If this is off, the PUF is not saved on logout.
+   -  **Storeable** -- when the user logs out, Gizmo Client saves the PUF contents to the server. If this is off, the PUF is not saved on logout. Files are not saved for guest accounts.
 
    -  **Include Sub-Directories** -- whether to save subfolders and files inside the source folder.
 

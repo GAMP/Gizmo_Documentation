@@ -11,9 +11,9 @@ This section is where you set up the apps that users see in the client shell. An
 
 -  **Create application** -- opens the [card](./kartochka-redaktirovaniya-prilozheniya.md) of a new app.
 
--  **{0} Selected** -- the number of selected apps.
+-  The counter, for example **2 Selected**, shows how many apps are selected.
 
--  **Delete** -- deletes the selected apps.
+-  **Delete** -- deletes the selected apps. All the executables (the records in Gizmo; the game files on the PCs stay), links and launch statistics of an app are permanently deleted together with it.
 
 To open the [edit card](./kartochka-redaktirovaniya-prilozheniya.md) of an app, double-click it.
 
@@ -25,7 +25,7 @@ The arrow next to a category name opens its menu:
 
 -  **Rename category** -- opens the **Edit app category** dialog where you change the name.
 
--  **Delete category** -- deletes the category after confirmation. Then the **Move app category apps** dialog opens: choose the **Application Category** the apps of the deleted category are moved to.
+-  **Delete category** -- after you confirm, the **Move app category apps** dialog opens. Choose another **Application Category** and click <cmd text="Save"/> -- only then is the category deleted and its apps moved to the selected one.
 
 ## Search and view
 

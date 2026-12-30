@@ -25,7 +25,7 @@ The **Customer** block above the cart. In the **Search or create a user/guest** 
 
 -  **Product** -- the item name.
 
--  **Price** -- the unit price. An operator with the **Custom price** permission can edit it right in the cart -- see [Permission card](./../../../configure/operators-and-permissions/permissions/permission-card.md).
+-  **Price** -- the unit price. An operator with the **Custom price** permission can edit it right in the cart (only for products, not for time products and bundles) -- see [Permission card](./../../../configure/operators-and-permissions/permissions/permission-card.md).
 
 -  **Quantity** -- the number of units.
 
@@ -47,7 +47,7 @@ Below the cart:
 
 **IMAGE: Review and pay screen with the payment type, the amount breakdown, payment methods and the Received amount field**
 
--  **Payment type** -- **Single** or **Split**.
+-  **Payment type** -- only **Single** is available: one payment, one method.
 
 -  **Remaining to pay** and the amount breakdown: **Subtotal**, **Taxes**, **Fee**, **Discount**, **Total**.
 

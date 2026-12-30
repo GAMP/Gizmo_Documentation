@@ -115,9 +115,9 @@ If Gizmo Server is installed on an external VPS or a cloud provider's server, it
 
 Here you can install your own SSL certificate.
 
-To choose and upload a certificate, click <cmd text="Browse" />. If the PFX file is password-protected, Gizmo Manager reports a loading error and offers to enter the password in the **Set Password** dialog.
+To choose and upload a certificate, click <cmd text="Browse" />. If the PFX file is password-protected, Gizmo Manager reports a loading error and offers to enter the password in the **Set Password** dialog. Then click <cmd text="Save" />: only then does the certificate reach the server.
 
-To go back to the self-signed certificate, click <cmd text="Clear" />. The button appears after a certificate is uploaded.
+To go back to the self-signed certificate, click <cmd text="Clear" />, then <cmd text="Save" />, and restart Gizmo Server. The <cmd text="Clear" /> button appears after a certificate is uploaded.
 
 > [!WARNING]
 >

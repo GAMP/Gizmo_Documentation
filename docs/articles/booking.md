@@ -37,14 +37,14 @@ A reservation does not work on its own -- it relies on hosts, users, sales and o
 
 **Operator permissions.** Four permissions in the **Reservations** group of the permission set control reservations: **Access**, **Create**, **Create reservations without payments** and **Create reservations for guests**. Without **Create**, the operator cannot make a reservation; without **Create reservations without payments**, they cannot make one without payment. For details, see [Permission card](./../configure/operators-and-permissions/permissions/permission-card.md).
 
-**Client shell.** There are two kinds of reservation alerts. The general alert is shown on the screen of the reserved PC -- how many minutes before the start is set in the reservation policy. A guest who is sitting at the reserved station at that time gets a separate Gizmo Client notification that someone else's reservation will start soon -- its text, timing and type are set in [Notifications](./../configure/client/notifications.md).
+**Client shell.** A reservation alert appears on the screen of the reserved PC in advance. A guest who is sitting at this PC at that time sees it too. How many minutes before the start to show it is set in the [reservation policy](./../configure/policies/reservations.md), the **Client reservation alert time** field. 30 minutes by default.
 
 ## Reservation lifecycle
 
 1. **Creation.** The operator creates the reservation -- with or without payment -- with the **Create reservation** button or by selecting free cells in the calendar grid. The reservation appears in the calendar and in the reservation log with the "Waiting" status.
-2. **Before the start.** For the time set in the **Block user login before** rule, other guests can no longer log in to the reserved station. The reserved PC shows an alert about the coming reservation, and in Gizmo Manager the host is marked as having an upcoming reservation -- the set number of minutes in advance. If another guest is already sitting at the station, they get a warning in advance, and their session ends when the login block starts.
+2. **Before the start.** For the time set in the **Block user login before** rule, other guests can no longer log in to the reserved station. The reserved PC shows an alert about the coming reservation, and in Gizmo Manager the host is marked as having an upcoming reservation -- the set number of minutes in advance. If another guest is already sitting at the station, they get a warning in advance, and their session ends when the login block starts, unless the **Keep running sessions when a reservation starts** setting is on.
 3. **Start.** During the whole reservation, only the owner and the reservation participants can log in to the station without a PIN; other guests have to enter the reservation PIN. If the reservation is unpaid or partly paid, the owner has to pay the rest when logging in. Time paid as part of the reservation counts for logging in to the reserved station once the reservation has started: the guest can log in even if their balance has no other time. Before the start, this time cannot be used yet.
-4. **No-show.** If the owner does not log in within the time set in the **Expire if no login** rule, the reservation gets the "Expired" status and the station is available to everyone again.
+4. **No-show.** If the **Expire if no login** rule is on and none of the reservation participants logs in within the time set in it, the reservation gets the "Expired" status and the station is available to everyone again.
 5. **End.** When the reservation time has passed, it gets the "Completed" status and stays in the reservation log -- there you can check whether the reservation took place and whether it was paid.
 
 ## Payment and cancellation
@@ -53,7 +53,6 @@ A reservation can be made **with payment** -- the guest pays right away -- or **
 
 - **Select fee type** -- the club can charge a fixed amount for the reservation itself, a percentage of the cost, or nothing.
 - **Min payment percentage [%]** -- what part of the cost the guest pays in advance.
-- **Reservation payment expiration time** -- how many minutes the guest has to complete the payment after the reservation is created.
 - **Min time [Minutes]** and **Max time [Minutes]** -- for how long a station can be reserved at all.
 
 Two rules control cancellation: **Cancellation grace period** -- how many minutes before the start the guest has to cancel the reservation to get a refund, and **Refund on cancellation** -- what percentage of the payment is returned in this case. If the reservation is canceled later or has already been activated, no money is returned. After a reservation is canceled, the reserved PC stops asking for the reservation code, usually within a few seconds.
@@ -65,7 +64,7 @@ When it looks for free hosts, Gizmo takes two parameters into account:
 - **Expected session time** -- used for sessions paid by the minute: Gizmo uses this value to estimate when a busy host becomes free.
 - **Deficit Factor** -- a percentage that accounts for a possible shortage of stations.
 
-Both parameters affect which hosts the system offers for a reservation at the selected time. In addition, after a reservation ends, the host stays closed to other guests for the **Block user login after** time, so the next reservation can start no earlier than that.
+Both parameters affect which hosts the system offers for a reservation at the selected time. In addition, after a reservation ends, the host counts as busy for the **Block user login after** time, so the next reservation can start no earlier than that. Guests can log in to this host right away.
 
 ## Where to find what
 
@@ -127,7 +126,7 @@ Guest notification in the shell
 </td>
 <td>
 
-**Settings -> Client -> Notifications** -- see [Notifications](./../configure/client/notifications.md)
+**Settings -> Policies -> Reservations**, the **Client reservation alert time** field -- see [Reservations](./../configure/policies/reservations.md)
 
 </td>
 </tr>

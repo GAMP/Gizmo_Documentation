@@ -41,7 +41,7 @@ Both panes have the same elements.
 
 -  **Counter** -- the line under the list, shows how many files and folders the folder contains, for example "12 files, 3 folders".
 
-The pane header has the counter of checked items, the new folder icon, the <cmd text="..."/> icon with more actions and the transfer button: <cmd text="Upload"/> in the **This device** pane sends the checked files to the host, <cmd text="Download"/> in the host pane takes them from the host.
+The pane header has the counter of checked items, the new folder icon, the <cmd text="..."/> icon with more actions and the transfer button: <cmd text="Upload"/> in the **This device** pane sends the checked files to the host, <cmd text="Download"/> in the host pane takes them from the host. Files with the same names are overwritten without confirmation.
 
 ## Commands
 
@@ -53,7 +53,7 @@ The <cmd text="..."/> menu in the pane header and the right-click context menu c
 
 -  **New folder** -- creates a folder in the open folder.
 
--  **Copy** -- copies the checked files to the folder open in the other pane.
+-  **Copy** -- copies the checked files to the folder open in the other pane. Files with the same names are overwritten without confirmation.
 
 -  **Copy path** -- copies the path of the selected file or folder to the clipboard.
 
@@ -63,7 +63,7 @@ The <cmd text="..."/> menu in the pane header and the right-click context menu c
 
 The **Mass actions** group applies a command to all hosts checked in the left column at once, in the folder open in the host pane:
 
--  in the **This device** pane -- **Copy**: copies the checked files to all checked hosts;
+-  in the **This device** pane -- **Copy**: copies the checked files to all checked hosts. Files with the same names on them are overwritten without confirmation;
 
 -  in the host pane -- **Execute**, **Rename**, **New folder** and **Delete**. Before a mass delete, Gizmo asks you to confirm the deletion on N selected hosts.
 
@@ -95,6 +95,6 @@ The log columns:
 
 -  **Status** -- how the operation ended. Only on the **All** tab.
 
--  **Date** -- when the operation started.
+-  **Date** -- when the operation was completed or, until it is completed, when it was queued.
 
 -  **Error** -- why the operation failed. On the **Failed** and **All** tabs.

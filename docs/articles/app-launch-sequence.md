@@ -18,15 +18,9 @@ All the tabs of an executable are described in [Executable card](./../usage/gizm
 7. **Pre Launch** -- the tasks assigned to this event run.
 8. **Launch** -- the executable starts.
 
+All the steps run one after another after a single click.
+
 After the app closes, the tasks assigned to the **Post Termination** event run.
-
-## Auto Launch
-
-If **Auto Launch** is on for the executable, all the steps run one after another and the executable starts right away.
-
-If **Auto Launch** is off, the first click runs only steps 1--5: preparation and account reservation. Steps 6--8 run after the guest clicks the executable again. On the second click the **Pre Deploy** and **Pre License Management** tasks are not run again.
-
-In Gizmo Client the guest can switch this behaviour with the **Auto-launch** checkbox on the launch button. Its initial value is taken from the **Auto Launch** option of the executable.
 
 ## What you need to know
 

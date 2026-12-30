@@ -51,29 +51,21 @@ The server reads `service.json` only at startup. After you edit the file, restar
 
 ## Logs
 
-The server writes its log to the console:
+The server writes its log to files by itself, also when it runs as a Windows service. The files are in the `logs` folder:
 
--  **Windows, console mode** -- the messages are shown in the server window;
+-  **Windows** -- `C:\Program Files\NETProjects\Gizmo Server\logs`;
 
--  **Linux** -- the messages go to the system journal: `sudo journalctl -u gizmo.service`;
+-  **Linux** -- `/opt/gizmo-service/logs` if you installed it by the instructions;
 
--  **Docker** -- `docker logs gizmo-server`.
+-  **Docker** -- the `logs` folder in the external folder mounted to `/app/mount`.
 
-When the server runs as a Windows service, it does not write a log by default. To see the errors, stop the service and start the server in console mode -- see [Run Modes](./run-modes.md).
+A new `server-<date>.log` file starts every day, one file is up to 50 MB, and the files are kept for 30 days. If support asks for a log, send all the files for the day the problem happened.
 
-To save the log to a file, start the server with the `--log-to-file` parameter and the file path, for example:
+The same messages are also shown outside the files: in the server window if it runs in Windows console mode; on Linux -- `sudo journalctl -u gizmo.service`; in Docker -- `docker logs gizmo-server`.
 
-```
-"C:\Program Files\NETProjects\Gizmo Server\GizmoService.exe" --log-to-file C:\GizmoLogs\server.log
-```
+The log settings are in the `logging.json` file next to the `logs` folder. The server creates it on the first start and applies your edits within a few seconds, without a restart. To collect a detailed log for support, find the `Technical` stream in the file and change its `Level` from `Information` to `Debug`. When the log is collected, set the previous value back.
 
-The log is written in JSON format. Each file grows up to 1 MB, then a new one starts; the server keeps the last 5 files. Use it when support asks you to collect a log.
-
-Other start parameters:
-
--  `--log-level` -- the minimum level of messages in the log: `Verbose`, `Debug`, `Information` (the default), `Warning`, `Error`, `Fatal`. For a detailed log for support use `--log-level Debug`;
-
--  `--log-to-console false` -- turns off log output to the console window.
+The start parameters `--log-to-file`, `--log-level` and `--log-to-console` work only while there is no `logging.json` file.
 
 If the server stops on a fatal error in console mode, the window does not close: the error stays on the screen until you press Enter.
 

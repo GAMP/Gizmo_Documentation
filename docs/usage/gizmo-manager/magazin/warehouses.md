@@ -33,7 +33,7 @@ The <cmd text="Create stock"/> button opens an empty warehouse card; double-clic
 
 -  **Branch** -- the branch the warehouse belongs to.
 
-At the bottom of the card of a saved warehouse there is the <cmd text="Delete"/> button; for an archived warehouse the <cmd text="Reactivate"/> button is shown instead. The <cmd text="Delete"/> button above the list deletes the selected warehouses.
+At the bottom of the card of a saved warehouse there is the <cmd text="Delete"/> button; for an archived warehouse the <cmd text="Reactivate"/> button is shown instead. The <cmd text="Delete"/> button above the list deletes the selected warehouses. First move or write off the stock: a warehouse with products in stock cannot be deleted.
 
 The button with the magnifier icon opens the search and the **Type**, **Branch** and **Status** filters; <cmd text="Clear all"/> resets them.
 

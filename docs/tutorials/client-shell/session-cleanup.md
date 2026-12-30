@@ -84,12 +84,14 @@ For launchers that remember the sign-in even after a restart, set up a script th
 
 1. Open <cmd text="Hosts"/> -> <cmd text="Tasks"/> and create a task of the **Script** type. More in [Tasks](./../../usage/gizmo-manager/stations/zadachi.md).
 2. Select the **Script Type**: **Batch** for commands or **Registry Script** for `.reg` scripts, and paste the script for the launcher you need from the list below.
-3. Turn on **Invisible**.
+3. Turn on **Invisible** and **Wait for exit**. Without the second option, Gizmo Client does not wait for the script, and the cleanup may not finish before the PC restarts.
 4. On the **Task Activations** tab, assign the task to the **Logout** event -- see [Task Activations](./../../usage/gizmo-manager/stations/task-activations.md).
 
 > [!WARNING]
 >
 > The scripts delete files on the client PC. Check the paths -- especially if the launcher is not installed in the default folder -- and run the task on one PC first.
+>
+> Do not use a script on **Logout** to delete folders that are saved as [personal files](./personal-files.md): the guest's saves will be lost. For example, if the Steam `userdata` folder is saved as personal files, remove the line with it from the script below.
 
 <note type="hotfixes" title="Steam" collapsed="true">
 

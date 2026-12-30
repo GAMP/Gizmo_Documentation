@@ -29,7 +29,7 @@ The card opens when you create a new executable in an app or open an existing on
 
    -  **Executable Options** -- additional launch options:
 
-      -  **Auto Launch** -- launches the executable right after the preparatory actions are done (deployment profiles, tasks and so on). If it is off, the user has to click twice: the first time to run the preparatory actions, the second time to confirm the launch.
+      -  **Auto Launch** -- launches the executable right after the preparatory actions are done (deployment profiles, tasks and so on).
 
       -  **Monitor Children** -- Gizmo Client tracks not only the executable itself but also the child processes the app starts (for example, separate launchers or anti-cheat modules).
 

@@ -25,7 +25,7 @@ It opens in <cmd text="Shop"/> -> <cmd text="Stock Count"/>.
 
 -  **Operator** -- who created the stock count.
 
--  **Type** -- **Manual** (created on this tab), **Shift Open** or **Shift Close** (counts tied to opening or closing a shift; only one count of each type is allowed per shift).
+-  **Type** -- **Manual**. Currently stock counts are created only manually, on this tab.
 
 -  **Entries** -- the number of counted products.
 

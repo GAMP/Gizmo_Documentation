@@ -81,7 +81,9 @@ The maximum file size is 10 MB.
 2. Enter the profile **Name** -- a clear one, such as "VIP zone" or "Main".
 3. In the **Media** block, upload the prepared files: **Home screen background**, **Login screen background** and **Logo**. Drag the file to the right area or click **Upload file**.
 
-Set up the other blocks as you like:
+In a new profile, **User login**, **Home page** and **Shop page** are off. Turn them on, otherwise guests will not see the login form, the home page and the shop.
+
+Where these switches are and what else you can set:
 
 **Login page**
 - **User login** -- shows the sign-in form on the login screen.

@@ -93,6 +93,8 @@ Click <cmd text="Save"/> to apply the template changes or <cmd text="Cancel"/> t
 
 ## Before you start
 
+While the **Registration** list is empty and **Registration verification** is on (as in a new database), the guest does not see the sign-up link. Add at least one method or turn the verification off, and then restart Gizmo Client.
+
 For users to see the methods, turn on the matching options in [Shell](./../shell.md), the **User registration** block:
 
 -  for the **Registration** list -- **Client registration** and **Registration verification**; for the mobile app -- **Mobile app registration**;

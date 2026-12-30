@@ -31,7 +31,7 @@ Above the list are the **Branch**, **Host Group** and **Layout** filters. The **
 
 ## Actions
 
--  **Edit** -- opens the [edit card](./terminal-card.md) of the selected endpoint. If several endpoints are selected, it opens the **Edit hosts** dialog, where you set the **Branch**, **Host Group** and layouts for all of them at once. You can also open an endpoint's card by double-clicking it.
+-  **Edit** -- opens the [edit card](./terminal-card.md) of the selected endpoint. If several endpoints are selected, it opens the **Edit hosts** dialog. The **Host Group** and the layouts are replaced in it for all the selected endpoints at once, and **Branch** only narrows down the group and layout lists. Always select a group and check all the layouts the endpoints must stay on. You can also open an endpoint's card by double-clicking it.
 
 -  **Delete** -- deletes the selected endpoints.
 

@@ -3,7 +3,7 @@ title: How to move Gizmo to another server
 order: 1.9
 ---
 
-You need to move Gizmo when you replace the server PC, reinstall the system or move to a VPS. All club data -- users, balances, tariffs, sales history and settings -- is stored in the database, and guests' game saves are stored in the personal files folder on the server. Move them, and the club continues working from where it left off.
+You need to move Gizmo when you replace the server PC, reinstall the system or move to a VPS. All club data -- users, balances, tariffs, sales history and settings -- is stored in the database, and guests' game saves are stored in the personal files folder on the server. Some of the uploaded pictures, the sounds and documents, as well as your own skins and plugins, are stored in the folders of Gizmo Server itself. Move all of this (step 1), and the club continues working from where it left off.
 
 > [!TIP]
 >
@@ -11,9 +11,13 @@ You need to move Gizmo when you replace the server PC, reinstall the system or m
 
 ## Step 1. Save the data from the old server
 
-1. Make a database backup -- manually with the DBMS tools, as described in [Backup](./../../configure/server/backup.md), or take the latest automatic copy. The automatic copy is a Gizmo archive `BACKUP_<date>.GBK.ZIP` with the database, the server configuration file and the templates. The built-in backup works if the DBMS (MS SQL or PostgreSQL) is installed on the same PC as the server, and does not work in Docker.
-2. Copy the users' personal files folder. Its location is shown in **Settings -> Client -> File System**, the **User storage path** field. If the field is empty, the default `UserData` folder in the Gizmo Server folder is used -- copy it. For details, see [File System](./../../configure/client/file-system.md).
-3. Move the database copy and the folder to the new server or to external storage.
+1. In Gizmo Manager, open **Settings -> Client -> File System** and write down the paths from the **User storage path** (guests' personal files) and **User defaults path** (default files) fields. If the first field is empty, the personal files are in the `UserData` folder. Relative paths are counted from the Gizmo Server folder. For details, see [File System](./../../configure/client/file-system.md).
+2. Stop the old Gizmo Server. After this, Gizmo Manager no longer opens.
+3. Make a fresh database backup with the DBMS tools, as described in [Backup](./../../configure/server/backup.md). Take the latest automatic copy only if the club has not been open since it was made: it does not contain later sales, top-ups and guests' time. The automatic copy is a Gizmo archive `BACKUP_<date>.GBK.ZIP` with the database, the server configuration file and the templates. The built-in backup works if the DBMS (MS SQL or PostgreSQL) is installed on the same PC as the server, and does not work in Docker.
+4. Copy both folders from item 1.
+5. From the Gizmo Server folder, copy the `files`, `newsimages` and `skinprofiles` folders. They hold the pictures of achievements, challenges, levels and news, the shell logos and backgrounds, the Action Center sounds and the documents of stock operations: these are not in the database.
+6. If you installed your own skins, plugins, scripts or templates, copy them too: they are in the same place, in the `skins`, `plugins`, `batch` and `templates` folders, and plugin data is in the `plugins-data` folder. If a skin profile has a **Screensaver folder on the server**, copy that folder as well.
+7. Move the database copy and the folders to the new server or to external storage.
 
 ## Step 2. Prepare the new server
 
@@ -33,10 +37,10 @@ When you restore from a Gizmo archive (`.ZIP`), `service.json` is replaced with 
 
 You can also restore a `.BAK` or `.DUMP` copy with the DBMS tools -- see the "Manual backup and restore" section in [Backup](./../../configure/server/backup.md). Then run the setup wizard in ConfigurationTool and, on the **Database Settings** page, clear the **Create New Database** checkbox and select the restored database from the list. For details, see [Gizmo Server setup wizard](./../../instalation/gizmo/self-hosted/gizmo-server/windows/setup-wizard.md).
 
-## Step 4. Bring back personal files
+## Step 4. Bring back the files
 
-1. Copy the personal files folder to the new server.
-2. Start Gizmo Server, open Gizmo Manager and, in **Settings -> Client -> File System**, check that the **User storage path** points to this folder. If you copied the default `UserData` folder into the Gizmo Server folder, the field can stay empty.
+1. Copy the folders with the personal files and the default files to the new server. Put the `files`, `newsimages` and `skinprofiles` folders into the new Gizmo Server folder under the same names, and your own skins, plugins, scripts and templates into the same folders inside it.
+2. Start Gizmo Server, open Gizmo Manager and, in **Settings -> Client -> File System**, check that **User storage path** and **User defaults path** point to the folders you moved. If you copied the default `UserData` folder into the Gizmo Server folder, the first field can stay empty.
 
 ## Step 5. Check the subscription
 

@@ -5,11 +5,7 @@ order: 2
 
 **IMAGE: Settings -> Client -> Notifications page with the Time alert and Reservation alert blocks**
 
-In this section you set up the guest notifications in Gizmo Client:
-
--  time alert;
-
--  reservation alert.
+In this section you set up the time alerts that the guest sees or hears in Gizmo Client. When to warn the guest about a reservation is set in another section -- see below.
 
 ## Time alert
 
@@ -31,12 +27,8 @@ After installation the list has one alert: 5 minutes before the time runs out, v
 
 ## Reservation alert
 
-The block has the same fields as **Time alert**: **Reservation alert message** (one for the whole block) and a list of alerts with **Minutes before alert**, **Minimize windows** and **Notification type**.
+The time of the warning about an upcoming reservation is set in another section: **Settings -> Policies -> Reservations**, the **Client reservation alert time** field, 30 minutes by default. For details, see [Reservations](./../policies/reservations.md).
 
-## If a notification is not visible or not audible
+## If a notification is not audible
 
 -  **Audio notifications** are spoken by the Windows speech synthesizer (Text-to-Speech). The client PC must have a voice installed for the language you need: **Windows Settings -> Time & Language -> Speech**. Not all languages support speech.
-
--  **The notification does not appear during a game.** In Windows 10 and 11, Focus Assist (Do Not Disturb) hides notifications while a full-screen game is running. Turn it off for games or add Gizmo to the list of priority apps.
-
--  **The notification disappears too quickly.** How long notifications stay on screen is set in **Windows Settings -> Accessibility**. You can change it on all PCs at once with a task -- see [Useful task scripts](./../../articles/useful-task-scripts.md#change-how-long-pop-up-notifications-stay-on-screen).

@@ -15,7 +15,7 @@ They are in the bar above the process list.
 
 -  **Host** -- the host whose processes are shown.
 
--  **Process name** -- leaves the processes whose name matches the text you enter.
+-  **Process name** -- enter the full process name; letter case does not matter.
 
 ## Indicators
 
@@ -47,7 +47,7 @@ The <cmd text="..."/> button in a process row opens the menu:
 
 -  **Terminate on selected** -- ends the process with the same name on all hosts checked in the left column.
 
--  **Terminate on all** -- ends the process with the same name on all hosts in the list.
+-  **Terminate on all** -- ends the process with the same name on all hosts in the list, including the unchecked ones, without confirmation.
 
 ## Refreshing the list
 

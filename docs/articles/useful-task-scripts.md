@@ -102,16 +102,6 @@ By hand: press **Win + R**, type `regedit`, back up the registry (**File -> Expo
 
 Restart the PC after the change. To turn UAC back on, set **EnableLUA** to `1`.
 
-## Change how long pop-up notifications stay on screen
-
-How many seconds Windows shows notifications (including the Gizmo notification that time is running out):
-
-```
-REG add "HKCU\Control Panel\Accessibility" /v "MessageDuration" /t REG_DWORD /d "10" /f
-```
-
-Replace `10` with the number of seconds you need.
-
 ## More scripts
 
 - Clearing launcher and browser logins after a session -- see [Cleaning up game and launcher sessions](./../tutorials/client-shell/session-cleanup.md).

@@ -31,7 +31,7 @@ Double-click a row to open the news card.
 
 -  **Title** -- the news title.
 
--  **Publishing** -- **Active** if today falls between the start and end dates (an empty date means no limit), otherwise **Inactive**. The status does not take branches into account.
+-  **Publishing** -- **Active** if today falls between the start and end dates (an empty date means no limit), otherwise **Inactive**. On the end date the news is already **Inactive**. The status does not take branches into account.
 
 -  **Start date**, **End date** -- the display period.
 
@@ -47,7 +47,7 @@ The card opens with the <cmd text="Create news" /> button or by double-clicking 
 
 ### News details
 
--  **Title** -- the news title, required, up to 255 characters. With a custom template, the title can be inserted into the template.
+-  The first field, labeled **Custom template**, is the news title, required, up to 255 characters. With a custom template, the title can be inserted into the template.
 
 -  **Custom template** -- the switch. When on, the slide shows only the HTML from the **Data** block, and the background, **URL** and **Media URL** fields are unavailable: the template draws the whole slide and provides its own links.
 
@@ -75,7 +75,7 @@ The card opens with the <cmd text="Create news" /> button or by double-clicking 
 
 -  **Start date** -- from what day the news is shown. Empty means immediately.
 
--  **End date** -- until what day the news is shown. Empty means with no end date.
+-  **End date** -- until what day the news is shown: on the end date the news is no longer shown. Empty means with no end date.
 
 ### Status
 

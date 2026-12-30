@@ -62,8 +62,8 @@ Besides the setup wizard and service management, the ConfigurationTool main menu
 - **Database cleaner** -- deletes data from the Gizmo database, for example to start working with a clean database after testing (see below).
 - **Reset Operator Password** -- if the only administrator forgot the Gizmo Manager password and no one else can log in. After the reset, the password is `admin`; change it in Gizmo Manager right away.
 - **Reset Operator Permissions** -- restores the operator's permissions to the defaults if the administrator lost access to the settings.
-- **Backup database** and **Restore database** -- a manual copy of the database and restoring from it. They work only if Microsoft SQL Server is installed on the same PC as Gizmo Server; see the [Backup](./../../../../../configure/server/backup.md) article.
-- **User cleaner** -- permanently erases users that were already deleted in Gizmo Manager.
+- **Backup database** and **Restore database** -- a manual copy of the database and restoring from it. They work only if the database (Microsoft SQL Server or PostgreSQL) is on the same PC as Gizmo Server; for PostgreSQL, this PC needs the `pg_dump` and `pg_restore` utilities. See the [Backup](./../../../../../configure/server/backup.md) article.
+- **User cleaner** -- permanently erases users that were already deleted in Gizmo Manager, together with their invoices, payments and sessions. Reports for past periods will change, so make a backup first.
 
 **Database cleanup**
 
@@ -71,11 +71,11 @@ Besides the setup wizard and service management, the ConfigurationTool main menu
 
 1. In the **Target Database** field, check the name of the database you want to clean up.
 2. Select what to delete:
-   - **Delete Financial Data** -- all financial operations: deposits, payments and so on;
+   - **Delete Financial Data** -- invoices, payments, deposits, points and orders, as well as registers, shifts, stocks and stock levels, reservations, and the history of sessions and achievements. After the cleanup, set up the registers, their Companion and the stocks again;
    - **Delete Products** -- products and all related settings;
    - **Delete Users** -- users and guests with all related data, including statistics;
    - **Delete Hosts** -- hosts (gaming stations) and all related data;
-   - **Delete Operators** -- all operators; after the cleanup, the default administrator account is created again;
+   - **Delete Operators** -- all operators; the default administrator account is created again: username `Admin`, password `admin` (change it right away). The host group of all hosts is reset, and the recipients of scheduled reports are deleted. Set the host groups again after the cleanup: without them guests cannot log in;
    - **Delete Log** -- all log records.
 3. Click **Start**.
 

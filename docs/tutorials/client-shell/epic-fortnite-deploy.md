@@ -69,7 +69,7 @@ Fortnite game files
 </tr>
 </table>
 
-These are the default paths -- if the launcher or the game is installed in other folders, enter your own. How to fill in a profile is explained in [How to set up automatic game updates](./game-auto-update.md).
+These are the default paths -- if the launcher or the game is installed in other folders, enter your own. Turn on **Include Sub-Directories** in each profile -- otherwise only the files from the root of the folder are copied. How to fill in a profile is explained in [How to set up automatic game updates](./game-auto-update.md).
 
 > [!WARNING]
 >

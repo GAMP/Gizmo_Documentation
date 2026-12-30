@@ -134,11 +134,12 @@ For https, Gizmo Server uses a built-in self-signed certificate by default, and 
 
 1. Open **Settings -> Server -> Network**.
 2. In the **PFX Certificate** block, click **Browse** and select the certificate file.
-3. Restart Gizmo Server -- the new certificate is not applied until you do.
+3. Click **Save** -- only then does the certificate reach the server.
+4. Restart Gizmo Server -- the new certificate is not applied until you do.
 
 > [!NOTE]
 > 
-> To go back to the built-in self-signed certificate, click **Clear** in the same block.
+> To go back to the built-in self-signed certificate, click **Clear** in the same block, then **Save**, and restart Gizmo Server.
 
 > [!TIP]
 > 
@@ -185,7 +186,7 @@ You can turn on a PC that is off right from Gizmo Manager -- this uses Wake On L
 
 1. Turn on Wake On LAN on the client PC itself -- in BIOS/UEFI and in the network adapter settings.
 2. Make sure the computer's card (**Hosts -> Computers**) has a **MAC Address** -- the power-on signal is sent to it.
-3. In the **Map** section, select one or more gaming stations and click **Turn on** in the **Hosts** group. The same action is in the right-click menu. The operator needs the **Turn on endpoints** permission (**Management** category) for this.
+3. In the **Map** section, select one or more gaming stations and click **Turn on** in the **Hosts** group. The same action is in the right-click menu. To turn on terminals (consoles), the operator needs the **Turn on endpoints** permission (**Management** category); computers do not require it.
 
 > [!WARNING]
 > 
@@ -227,7 +228,7 @@ While the server restarts, client PCs lose the connection to it. What happens to
 
 > [!IMPORTANT]
 > 
-> **Terminate Pending Sessions** and **Timeout** apply on the server right away, but **Log Out Disconnected Clients** reaches Gizmo Client only after the client restarts. Don't change these options "on the fly" right before a restart -- set them up in advance.
+> **Terminate Pending Sessions** and **Timeout** apply on the server right away, but **Log Out Disconnected Clients** reaches Gizmo Client the next time the PC connects or a guest logs in. Don't change these options "on the fly" right before a restart -- set them up in advance.
 
 > [!TIP]
 > 
@@ -297,7 +298,7 @@ In Gizmo V3, a barcode scanner works through **Gizmo Companion** -- an app that 
 
 1. In Gizmo Manager, open **Settings -> Server -> Companions**, click **Create Companion** and give it a clear name (for example, after the location of the point of sale). Open the new companion and copy its token.
 2. In **Settings -> Other -> About**, download Gizmo Companion and install it on the operator PC that the scanner is connected to.
-3. Open Companion on this PC (the desktop shortcut, or `https://localhost:8000` in a browser). Enter the **Protocol**, **Host** (the server IP) and **Port**, paste the token into the **ID** field and save. In the Manager, the companion status should change to **Connected**.
+3. Open Companion on this PC (the desktop shortcut, or `https://localhost:8000` in a browser). Enter the **Protocol**, **Hostname** (the server IP) and **Port**, paste the token into the **ID** field and save. In the Manager, the companion status should change to **Connected**.
 4. In Companion, open **POS Devices** in the left panel and set the COM port of the barcode scanner.
 5. Go to **Settings -> Financial -> Registers**, open the register of this PC and set the **Branch**, **Companion** (the one you just created), **Number** and **Name**. Save the changes.
 
@@ -348,7 +349,7 @@ You can give free time with a **100% discount** on tariffs and/or time products.
 
 > [!NOTE]
 > 
-> In the new user group, check the **Billing** and **Access** blocks. If they don't have time payment sources and host groups turned on, the guest can't play.
+> In the new user group, check the **Billing** and **Access** blocks. If they don't have time payment sources and host groups turned on, the guest can't play. In the **Availability** block, select the products, time products and bundles: nothing is selected for a new group, and until you do it, nothing can be sold to its members.
 
 > [!TIP]
 > 
@@ -385,9 +386,9 @@ In V3, special prices for groups are set in the **Marketing** section, with disc
 
 A customer has two different values: **Deposits** -- the amount on deposit, and **Balance** -- the state of the customer's money account. A negative balance means a debt. Check the settings:
 
-1. **Credit in the user group.** In **Users -> User Groups**, open the customer's group and look at the **Credit** block. If **Allow sales credit** or **Allow time credit** is set to **Unlimited** or **Limited**, the customer can go negative.
-2. **Payment from deposit.** The invoice settings (**Settings -> Financial -> Invoices**) have the **Withhold Deposits for Unpaid Session Time** option. When it is on, the amount for unpaid time is automatically taken from the deposit when the balance is closed. In the same place, you can turn on **Auto Pay from Deposits** for automatically issued invoices -- separately for registered users and for guests (not per user group).
-3. **Time payment sources.** In the **Billing** block of the user group, check whether **Time offer** and **Deposits** are turned on. If **Deposits** is off, time is not paid from the deposit.
+1. **Credit in the user group.** In **Users -> User Groups**, open the customer's group and look at the **Credit** block. If **Allow time credit** is set to **Unlimited** or **Limited**, the customer can play on credit after the money on the deposit runs out. A debt also appears after a sale with the **Pay later** method: it does not depend on the group's credit and is allowed by the operator's **Pay later** permission.
+2. **Payment from deposit.** The invoice settings (**Settings -> Financial -> Invoices**) have the **Withhold Deposits for Unpaid Session Time** option. When it is on, the part of the deposit that equals the cost of the unpaid time is blocked: it can't be spent at the register or withdrawn. The money is taken not by this option but by **Auto Pay from Deposits** in the same place: it pays automatically issued invoices from the deposit -- separately for registered users and for guests (not per user group). If it is off, the debt remains until you settle up with the guest.
+3. **Time payment sources.** In the **Billing** block of the user group, check whether **Time offer** and **Deposits** are turned on. If **Deposits** is off, time is not paid from the deposit and the guest cannot play on credit.
 
 > [!TIP]
 > 
@@ -400,7 +401,7 @@ A customer has two different values: **Deposits** -- the amount on deposit, and 
 Points are the club's internal currency: a guest earns them for purchases or gaming time, saves them up and spends them on later purchases.
 
 1. **Points for products and time products** are set in the item's card, in the **Award** block.
-2. **Points for hourly pay** are set for user groups: **Users -> User Groups**, the **Loyalty** section of the group card. You can award points for money spent or for time played.
+2. **Points for hourly pay** are set for user groups: **Users -> User Groups**, the **Loyalty** section of the group card. You can award points for the amount spent on time by tariff or for the time played by tariff.
 3. **Spending points** is set in the **Pricing** block of the product or time product card: you can set a price in points and choose whether the guest pays with money "AND" points or with money "OR" points.
 
 > [!NOTE]
@@ -466,7 +467,7 @@ Use **deployment profiles** for this. You update the game once in a folder on th
 3. In the **Source** field, enter the folder with the current version of the game on the Gizmo Server PC, and in the **Destination** field, enter the game folder on the client PC.
 4. Select the **Comparison Mode**. The more thorough the comparison, the lower the chance of an error, but the slower the update. The fastest option is **Fast**, the most reliable is **Thorough** (it also checks the file hash).
 
-The deployment runs before the game starts. If the **Auto Launch** option is on, the game starts right after it, without a second click.
+The deployment runs before the game starts, and the game starts right after it, without a second click.
 
 > [!IMPORTANT]
 > 
@@ -488,7 +489,7 @@ Open **Settings -> Client -> Shell** and, in the **General** block, enter a new 
 
 > [!WARNING]
 > 
-> The changes take effect only after Gizmo Client restarts.
+> The new manager password takes effect on a PC the next time it connects to the server or a guest logs in.
 
 > [!TIP]
 > 
@@ -501,7 +502,7 @@ Open **Settings -> Client -> Shell** and, in the **General** block, enter a new 
 The look of the shell is set with **skin profiles**. You can make different profiles for different host groups, for example a separate one for the VIP zone.
 
 1. Open **Settings -> Client -> Skins**. Create a profile with the **Create Skin Profile** button, or open an existing one with **"..." -> Edit**.
-2. Set up the sections you need: background and logo (**Media**), the login screen, the home page, the shop and the apps page. For fine-tuning the look, use the **Custom CSS** field in the **Other** section.
+2. Set up the sections you need: background and logo (**Media**), the login screen, the home page, the shop and the apps page. In a new profile, **User login**, **Home page** and **Shop page** are off -- turn them on, otherwise guests will not see the login form, the home page and the shop. For fine-tuning the look, use the **Custom CSS** field in the **Other** section.
 3. Assign the profile to hosts: **Hosts -> Host Groups** -> the **Skin** and **Skin Profile** fields. To make a profile the default one, click **"..." -> Set default**.
 
 > [!TIP]
@@ -520,7 +521,7 @@ Most likely the password does not meet the club's **password policy**. The polic
 
 > [!WARNING]
 > 
-> Changes in the **Shell** section take effect only after Gizmo Client restarts.
+> The new password policy takes effect after Gizmo Client restarts.
 
 > [!TIP]
 > 

@@ -9,7 +9,7 @@ searchPhrases:
 
 The screen records cash that enters or leaves the register outside of sales: the change float at the start of a shift, money for purchases, the change brought back.
 
-The screen opens from the **Sales** tab: <cmd text="Actions"/> -> **Pay In-Out**. The item is visible to an operator who has at least one of the **Make pay-ins** or **Make pay-outs** permissions, and is available only while a shift is open.
+The screen opens from the **Sales** tab: <cmd text="Actions"/> -> **Pay In-Out**. The item is visible to an operator who has at least one of the **Make pay-ins** or **Make pay-outs** permissions, and is available only while the operator's own shift is open.
 
 **IMAGE: Pay In-Out screen with the type switch, note and sum**
 

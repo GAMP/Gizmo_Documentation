@@ -11,9 +11,9 @@ In this section you set up the server-side file system, users' personal storage,
 
 -  **User storage path** -- the path to the directory on the server where users' personal files are stored. Empty means the default path `UserData`.
 
--  **User defaults path** -- the directory on the server with default copies of [personal user files](./../../tutorials/client-shell/personal-files.md): one file per personal file profile, named after the profile. Empty means the default path `DefaultUserFiles`.
+-  **User defaults path** -- the directory on the server with default copies of [personal user files](./../../tutorials/client-shell/personal-files.md): one file per personal file profile, named after the profile. The default is `DefaultUserFiles`. Do not leave the field empty: the default files will no longer be provided.
 
-Relative paths are counted from the Gizmo Server folder. An empty field shows the **System Default Path** placeholder.
+Relative paths are counted from the Gizmo Server folder. If **User storage path** is empty, the field shows the **System Default Path** placeholder.
 
 ## User personal storage
 

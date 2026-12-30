@@ -27,7 +27,7 @@ Main row:
 
 -  **Barcode** -- the product barcode.
 
--  **Branch**, **Stock** and **Stock type** -- the branch, warehouse and warehouse type (**Selling Point** or **Warehouse**) if the product is stored in one warehouse. If it is stored in several, the **Stock** column shows **Multiple**.
+-  **Branch**, **Stock** and **Stock type** -- the branch, warehouse and warehouse type (**Selling Point** or **Warehouse**) if the product is stored in one warehouse. If it is stored in several, the **Stock type** column shows **Multiple** and **Stock** is empty.
 
 -  **Available** -- the total stock in all shown warehouses. Highlighted in red if the stock alert threshold is reached in at least one warehouse.
 

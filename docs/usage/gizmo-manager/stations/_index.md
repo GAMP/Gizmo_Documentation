@@ -57,9 +57,9 @@ This is where the club manages its gaming floor. On this page you:
 > 
 > A computer is added **automatically or by you**: when Gizmo Client connects to the server for the first time, the PC appears in the list. This works only if **Registered only** is turned off in <cmd text="Settings"/> -> <cmd text="Server"/> -> <cmd text="Network"/>, in the **Connection rules** block (see [Network](./../../../configure/server/network.md)). If it is turned on, a PC that is not in the list cannot connect: create its card manually and enter its MAC address.
 >
-> A PC added automatically has no host group. Assign one so that the group settings apply to the PC.
+> A PC added automatically has no host group and no layout. Without a layout, the PC does not appear on the map, and without a host group nobody can log in on it. Assign both to the PC.
 
-**Action bar** -- above the list on the left. Shows how many hosts are selected and has the <cmd text="Edit"/> and <cmd text="Delete"/> buttons. They require the **Hosts -> Edit** and **Hosts -> Delete** permissions. If one host is selected, <cmd text="Edit"/> opens its card. If several are selected, it opens the **Edit hosts** dialog, where you set the **Branch**, **Host Group** and layouts for all of them at once.
+**Action bar** -- above the list on the left. Shows how many hosts are selected and has the <cmd text="Edit"/> and <cmd text="Delete"/> buttons. They require the **Hosts -> Edit** and **Hosts -> Delete** permissions. If one host is selected, <cmd text="Edit"/> opens its card. If several are selected, it opens the **Edit hosts** dialog. The **Host Group** and the layouts are replaced in it for all the selected hosts at once, and **Branch** only narrows down the group and layout lists. Always select a group and check all the layouts the hosts must stay on.
 
 **Filters** -- above the list on the right: **Branch**, **Host Group**, **Layout**. They narrow the list down to the part of the floor you need.
 
@@ -99,7 +99,7 @@ Besides the hosts themselves and the settings sections, you can sort and filter 
 
 1. Click the **Number**, **Name** or **Host Name** column header to sort the list by that column. Click again to reverse the order.
 
-2. Select hosts by checking the boxes next to them: this way you can edit several hosts at once -- for example, move them from one host group to another or delete them. The edit and delete buttons are above the main host list.
+2. Select hosts by checking the boxes next to them: this way you can edit several hosts at once -- for example, move them from one host group to another or delete them. When you move hosts, check the layouts again too: the group and the layouts are replaced completely. The edit and delete buttons are above the main host list.
 
 3. Double-click a host to open its edit window.
 

@@ -132,7 +132,7 @@ One discount can be part of several discount groups: for example, a discount on 
 
 > [!NOTE]
 >
-> If you created a new user group, check the **Billing** and **Access** blocks in its card. If no time payment sources and no host groups are turned on in them, a guest from this group will not be able to play.
+> If you created a new user group, check the **Billing** and **Access** blocks in its card. If no time payment sources and no host groups are turned on in them, a guest from this group will not be able to play. In the **Availability** block, select the products, time products and bundles: nothing is selected for a new group, and until you do it, nothing can be sold to its members.
 
 All blocks of the group card are described in the [User group card](./../../usage/gizmo-manager/users/user-groups/user-group-card.md) article.
 

@@ -75,7 +75,7 @@ The manager password opens maintenance mode on any client PC, so first of all, r
 
 > [!WARNING]
 >
-> Changes in the **Shell** section take effect only after Gizmo Client restarts.
+> The new manager password takes effect on a PC the next time it connects to the server or a guest logs in. The language, registration, password recovery and password policy from the **Shell** section take effect only after Gizmo Client restarts.
 
 ## Step 2. Minimize the shell from Gizmo Manager
 
