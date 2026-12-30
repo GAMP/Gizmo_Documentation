@@ -66,7 +66,7 @@ In this guide we will go through setting up a loyalty program based on points. T
 
 ## Step 1. Set up points for products and time products
 
-Points rewards are set up right in the time product or product card, in the **Award** block -- there you specify how many points the customer gets for each unit of this particular item. The reward is a whole number of points, not a percentage of the price. Nothing stops you from giving a different number of points for different time products -- for example, more points for more expensive and longer sessions, to encourage guests to choose them. If you want cashback as a percentage of the purchase, use a discount with a bonus reward -- see [Discounts and promotions](./discounts-and-promotions.md).
+Points rewards are set up right in the time product or product card, in the **Award** block -- there you specify how many points the customer gets for each unit of this particular item. The award is a whole number of points, not a percentage of the price: for example, for 5% cashback on a time product that costs 400, enter 20. All customers who buy this item for money get it. Nothing stops you from giving a different number of points for different time products -- for example, more points for more expensive and longer sessions, to encourage guests to choose them. If the percentage has to be calculated automatically, or only some customers should get cashback, use a discount with the **Bonus** reward type: it applies only to the user groups you assign it to -- see [Discounts and promotions](./discounts-and-promotions.md).
 
 **IMAGE: the Reward block of a time product card with the number of points the customer gets for the purchase**
 

@@ -22,7 +22,7 @@ Also check that:
 
 > [!NOTE]
 >
-> You can also connect Gizmo Client to a server outside the local network, but then you need to enter the server address in Gizmo Client.
+> You can also connect Gizmo Client to a server outside the local network, but then you need to enter the server address in Gizmo Client -- see step 3 of [How to minimize, disable or remove the shell](./../tutorials/client-shell/remove-shell.md).
 
 ## Where to download
 

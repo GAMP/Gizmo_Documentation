@@ -83,7 +83,7 @@ Here you set how long a purchased time product stays valid.
 
 -  **Expire at day time** -- when on, the time product becomes invalid at the nearest occurrence of the set time of day after the starting point, but no later than 24 hours after it.
 
--  **Expire at logout** -- when on, the time product is voided after the session in which it was used ends. A time product that was bought but not used yet does not expire at logout.
+-  **Expire at logout** -- when on, a time product that has been started is voided after the guest logs out, when their billing period is closed. With auto invoicing, this happens after the time set in **After minutes** (0 on a new database, that is, right away) -- see [Invoices](./../invoices.md#auto-invoicing). If the guest logs in again before that, the time product stays valid. A time product that was bought but not used yet does not expire at logout.
 
 -  **Expires as of** -- sets the starting point for the **Expire after** and **Expire at day time** options:
 

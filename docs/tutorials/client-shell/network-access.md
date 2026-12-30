@@ -107,7 +107,7 @@ When you set up Gizmo Companion, it asks for exactly this address -- in its inte
 
 > [!TIP]
 > 
-> If the server's IP address changes over time (for example, the router assigns it dynamically, and after a reboot it is different), it is more convenient to give the server a permanent address once: reserve it in the router's DHCP settings (an address reservation by MAC address) or set a static IP in the network adapter properties. Then you do not have to change the address for the Manager and Companion after every reboot.
+> If the server's IP address changes over time (for example, the router assigns it dynamically, and after a reboot it is different), it is more convenient to give the server a permanent address once: reserve it in the router's DHCP settings (an address reservation by MAC address) or set a static IP in the network adapter properties. Then you do not have to change the address for the Manager, Companion and client PCs after every reboot.
 
 ## Result
 

@@ -74,7 +74,7 @@ You may have connected more gaming stations than the subscription allows, or the
 
 -  Check the rules in <cmd text="Settings"/> -> <cmd text="Server"/> -> <cmd text="Network"/>, **Connection rules** block (all rules are off by default):
 
-   -  **Auto discovery** -- the server broadcasts its address on the club network, so client PCs find it by themselves. If it is off, the client connects only if the server address is set in the client manually. The server reads this rule at startup: after turning it on, restart Gizmo Server. The rule is not shown when the server runs in a container.
+   -  **Auto discovery** -- the server broadcasts its address on the club network, so client PCs find it by themselves. If it is off, the client connects only if it already has a saved server address: found earlier or set manually. The server reads this rule at startup: after turning it on, restart Gizmo Server. The rule is not shown when the server runs in a container.
 
    -  **Registered only** -- when it is on, the server rejects new computers. Such a PC does not appear in <cmd text="Hosts"/> -> <cmd text="Computers"/>: add it manually or turn the rule off for a while.
 
@@ -85,6 +85,8 @@ You may have connected more gaming stations than the subscription allows, or the
 ## Step 3. Check the client itself
 
 -  Make sure the installed Gizmo Client version is compatible with the current Gizmo Server version -- we recommend downloading the installer from <cmd text="Settings"/> -> <cmd text="Other" /> -> <cmd text="About"/>, **Downloads** block, in Gizmo Manager itself, rather than using an old installer from another PC.
+
+-  Check which address the PC connects to. Enter maintenance mode on it -- see step 3 of [How to minimize, disable or remove the shell](./remove-shell.md) -- and look at the **Server connection** block. A PC remembers the server address even if it found it automatically, and does not look for another one. If the server address has changed, enter the new one and click **Save connection**.
 
 -  Restart Gizmo Client and the PC itself -- some connection problems are solved by a simple restart, however trivial it sounds.
 

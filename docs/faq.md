@@ -152,7 +152,7 @@ For https, Gizmo Server uses a built-in self-signed certificate by default, and 
 Signs of the problem: Gizmo Client never finishes loading, the server icon is red, or the PC does not appear in **Hosts -> Computers**. Before you contact [support](./about/support.md), go through this short checklist:
 
 1. **Licenses.** Open **Settings -> Organization -> Subscription**: the subscription must be active. You need at least as many licenses as connected gaming stations, consoles included.
-2. **Network.** The client PC must be on the same local network as the server. If the server address is not set manually in Gizmo Client, **Auto Discovery** must be turned on in **Settings -> Server -> Network -> Connection Rules** (**Restore host name** only renames the PC to the name stored in Gizmo and does not affect the connection). Also check that an antivirus or firewall is not blocking the connection.
+2. **Network.** The client PC must be on the same local network as the server. If the server address is not set manually in Gizmo Client, **Auto Discovery** must be turned on in **Settings -> Server -> Network -> Connection Rules** (**Restore host name** only renames the PC to the name stored in Gizmo and does not affect the connection). If the server's IP address has changed, enter the new one on every PC: the client remembers the old one, even if it found the server automatically. Also check that an antivirus or firewall is not blocking the connection.
 3. **Client.** Download the Gizmo Client installer from **Settings -> Other -> About**, so that its version is compatible with the server. Then restart the client and the PC, and make sure only one copy of the client is running.
 4. **Assignment.** If the PC appears in **Hosts -> Computers** but is not on the map, add it to a **Layout** that belongs to the current branch. Also set its **Host Group**: without it the PC connects, but guests can't log in on it.
 
@@ -172,7 +172,9 @@ It depends on the network settings of your Gizmo Server. Clients can connect ove
 
 > [!NOTE]
 > 
-> For **ws** and **wss**, the ports are set in **Settings -> Server -> Network**: by default http (port 80) and https (port 443). The **TCP** connection uses port **44966** -- it is set in the server configuration file (service.json) and is not available in Gizmo Manager.
+> For **ws** and **wss**, the ports are set in **Settings -> Server -> Network**: by default http (port 80) and https (port 443). The **TCP** connection uses port **44966** -- it is set in the server configuration file (service.json) and is not available in Gizmo Manager. PCs that found the server automatically also connect over TCP.
+>
+> The protocol and port of a particular PC can be seen only on that PC, in maintenance mode -- see step 3 of the [How to minimize, disable or remove the shell](./tutorials/client-shell/remove-shell.md) guide.
 
 > [!TIP]
 > 
@@ -204,9 +206,10 @@ You can turn on a PC that is off right from Gizmo Manager -- this uses Wake On L
 
 Club settings and data are stored in the database, so updates within V3 usually keep them. When you move from V2, you will have to enter some settings again -- see the [Migration to v3](./tutorials/migration-to-v3.md) guide. Keep in mind that Gizmo V3 is currently in beta and under active development: from version to version, some settings may move to another section, change or appear for the first time. So after every update:
 
-1. Open the [Change log](./change-log/_index.md) section and read what changed in the new version: which bugs were fixed, which features were added and what moved in the interface.
-2. Check the settings that the changes affect.
-3. Make sure the client PCs were updated too. If **Automatically update client module** is turned on in **Settings -> Client -> Shell -> Miscellaneous**, Gizmo Client updates itself whenever a new server version requires a client update.
+1. On every PC where Gizmo Manager is used, open it and press **Ctrl + Shift + R**. Otherwise the browser may show the interface of the old version from its cache.
+2. Open the [Change log](./change-log/_index.md) section and read what changed in the new version: which bugs were fixed, which features were added and what moved in the interface.
+3. Check the settings that the changes affect.
+4. Make sure the client PCs were updated too. If **Automatically update client module** is turned on in **Settings -> Client -> Shell -> Miscellaneous**, Gizmo Client updates itself whenever a new server version requires a client update.
 
 > [!WARNING]
 > 
@@ -224,7 +227,8 @@ While the server restarts, client PCs lose the connection to it. What happens to
 
 1. Check the **Log Out Disconnected Clients** and **Terminate Pending Sessions** options. If at least one of them is on, a customer's session ends when the connection to the server is lost for longer than the **Timeout** field (180 seconds by default): in Gizmo Client when **Log Out Disconnected Clients** is on, and on the server and in Gizmo Manager when **Terminate Pending Sessions** is on.
 2. If these options are on, restart the server so that it is back up before the timeout runs out. If they are off, customer sessions do not end automatically because of the lost connection.
-3. Restart the server. If it runs as a service, stop and start it again in ConfigurationTool, in the **Manage Gizmo Service** section. If it runs as a console application, close it and start it again.
+3. In case the server does not come back in time, increase **After minutes** in **Settings -> Financial -> Invoices**, for example to 15. Until this time has passed, a customer can log in again and keep playing. If it is 0, as on a new database, the invoice is issued right away, and guest accounts without debt lose their unused time products and deposit.
+4. Restart the server. If it runs as a service, stop and start it again in ConfigurationTool, in the **Manage Gizmo Service** section. If it runs as a console application, close it and start it again.
 
 > [!IMPORTANT]
 > 
@@ -374,7 +378,7 @@ In V3, special prices for groups are set in the **Marketing** section, with disc
 
 > [!IMPORTANT]
 > 
-> The fixed amount is applied per order, not per unit, so when a guest buys several items the total may differ from what you expect. Before you launch, check the calculation with a test sale.
+> The fixed amount is subtracted once, no matter how many units of the product are in the order: with a 0.50 discount, one $3.00 energy drink costs $2.50, and two cost $5.50. To apply the discount to every unit, select the **Percentage** calculation type -- 16.67 in this example. Before you launch, check the calculation with a test sale.
 
 > [!TIP]
 > 
@@ -400,7 +404,7 @@ A customer has two different values: **Deposits** -- the amount on deposit, and 
 
 Points are the club's internal currency: a guest earns them for purchases or gaming time, saves them up and spends them on later purchases.
 
-1. **Points for products and time products** are set in the item's card, in the **Award** block.
+1. **Points for products and time products** are set in the item's card, in the **Award** block: enter the number of points, and everyone who buys this item for money gets them. Percentage cashback, or cashback only for certain groups, is set in **Marketing -> Discounts**: create a discount with the **Bonus** reward type.
 2. **Points for hourly pay** are set for user groups: **Users -> User Groups**, the **Loyalty** section of the group card. You can award points for the amount spent on time by tariff or for the time played by tariff.
 3. **Spending points** is set in the **Pricing** block of the product or time product card: you can set a price in points and choose whether the guest pays with money "AND" points or with money "OR" points.
 

@@ -71,10 +71,12 @@ Default ports are listed below.
 |---|---|---|
 | PostgreSQL | 5432 | On the database server, for the Gizmo Server address |
 | Microsoft SQL Server | 1433 | On the database server, for the Gizmo Server address |
-| Gizmo Server -- web | 80 (HTTP), 443 (HTTPS) | On the Gizmo Server PC: Gizmo Manager and client connections over HTTP/HTTPS (WS/WSS) |
-| Gizmo Server -- clients | 44966 (`BindPort`) | On the Gizmo Server PC. Optional: one connection method is enough for the client |
+| Gizmo Server -- web | 80 (HTTP), 443 (HTTPS) | On the Gizmo Server PC: Gizmo Manager, client connections over WS/WSS, and registration, password recovery and achievements in the shell |
+| Gizmo Server -- clients | 44966 (`BindPort`) | On the Gizmo Server PC. Needed for clients that find the server automatically or connect over TCP. Not needed if all PCs are connected over WS/WSS |
 | Gizmo Server -- mDNS | UDP 5353 | On the Gizmo Server PC: clients find the server by the name `gizmo.local` |
 | Gizmo Server in Docker | 8080 (HTTP), 8081 (HTTPS), 44966 | On the Docker host, see [Docker](./../gizmo-server/docker.md) |
+
+Ports 80 and 443 may have been changed: the current ones are in **Settings -> Server -> Network**. For how to find out which port a client PC uses, see [Network](./../../../../configure/server/network.md#access-protocol-and-ports).
 
 If the database and Gizmo Server are installed on the same PC, you don't need to open the database port.
 

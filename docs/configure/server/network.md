@@ -33,7 +33,15 @@ Gizmo Server and Gizmo Manager can be reached over http, https or both. The prot
 
 By default, **Http & Https** is selected and the port fields are empty -- the server uses ports 80 and 443.
 
-Client PCs (Gizmo Client) connect to the server over TCP port 44966 (it is not set in the interface), and also over ws and wss.
+Client PCs (Gizmo Client) connect to the server in one of three ways:
+
+- **Socket (TCP)** -- port 44966, it is not set in Gizmo Manager. PCs that found the server through **Auto discovery** connect this way;
+- **WebSocket** (ws) -- the http port;
+- **WebSocket (secure)** (wss) -- the https port.
+
+Whichever way is used, client PCs also need the http or https port: registration, password recovery and achievements in the shell work through it.
+
+The address, port and connection type of a particular PC can be seen only on that PC, in maintenance mode -- see step 3 of [How to minimize, disable or remove the shell](./../../tutorials/client-shell/remove-shell.md).
 
 > [!WARNING]
 >
@@ -140,5 +148,5 @@ This block is at the bottom of the page. It is a table with two columns -- **Fea
   > [!WARNING]
   >
   > Important: when this option is on, the server automatically rejects the connection of a new computer with the client installed. To register the client, [add it manually](./../../usage/gizmo-manager/stations/computers/computer-card.md) or turn the option off for a while. A computer that was deleted earlier (with the same MAC address) is still restored when it connects, and its host group is reset.
-- **Auto discovery** -- the server broadcasts its address on the club network every 3 seconds, so client PCs find it without a manually set server address. A client with the server address set manually connects without auto discovery. The server reads this setting at startup -- restart Gizmo Server after changing it. The row is shown only when the server is installed directly on the computer, not in a container.
+- **Auto discovery** -- the server broadcasts its address on the club network every 3 seconds, so client PCs find it without a manually set server address. The PC remembers the address it found. If a server address is already saved -- found earlier or set manually -- the client connects to it without auto discovery and does not look for another one. The server reads this setting at startup -- restart Gizmo Server after changing it. The row is shown only when the server is installed directly on the computer, not in a container.
 - **Restore host name** -- when on, Gizmo changes the device name in Windows to the value of the **Host Name** field in the computer card in Gizmo Manager. When off, the server does the opposite: on each connection, it saves the current Windows name of the PC to the **Host Name** field.

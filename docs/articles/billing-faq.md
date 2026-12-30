@@ -22,12 +22,19 @@ A time product counts as available if it can be used in the host group where the
 
 **Why does the guest have infinite time (∞) in the shell?**
 
-Gizmo Client shows how much time is left before the guest is logged out. The shell shows ∞ if the guest's group has unlimited time credit (**Allow time credit** -- **Unlimited**) and time credit is on for the guest: either **Time credit active by default** is on in the group, or the operator used the **Allow time credit** command on the **Map**. In this case the guest can keep playing after the paid time runs out. With limited time credit, the shell shows a finite time that includes the credit amount. **Allow sales credit** does not add time, but if this credit is limited to an amount, unpaid purchases reduce the available time. Check the **Credit** block in the user group card.
+Gizmo Client shows how much time is left before the guest is logged out. The ∞ sign means that nothing limits this time. There are three possible reasons:
+
+- **Unlimited time credit.** In the user group card, in the **Credit** block, **Allow time credit** is set to **Unlimited**, and credit is on for this guest: either **Time credit active by default** is on in the group, or the operator used the **Allow time credit** command on the **Map**. In this case the guest can keep playing after the paid time runs out. With limited time credit, the shell shows a finite time that includes the credit amount.
+- **A 100% discount on the tariff.** It applies to the guest if it is part of the discount group set in the **Discount group** block of their user group.
+- **The tariff costs 0.** Check the tariff of the host group where the guest is sitting.
+
+**Allow sales credit** does not add time, but if this credit is limited to an amount, unpaid purchases reduce the available time.
 
 **Why does the guest keep playing although their time has run out?**
 
 - **Time credit is on for the guest** -- the guest plays on credit and pays at the end. If you do not need this, turn time credit off in the group card or with the **Disallow time credit** command on the **Map**. How postpay works is described in [How to enable postpay](./../tutorials/staff/postpay.md).
-- **The tariff costs 0** -- check the tariff that applies to the guest's group and host group. For details, see [Tariffs](./../tutorials/sales/pricing/tariffs-guide.md).
+- **A 100% discount applies to the tariff** -- check the **Discount group** block in the guest's user group card.
+- **The tariff costs 0** -- check the tariff of the host group where the guest is sitting. A tariff is not assigned to a user group: the price for a user group is changed with a discount. For details, see [Tariffs](./../tutorials/sales/pricing/tariffs-guide.md).
 
 **Can a guest log in on time paid as part of a reservation?**
 

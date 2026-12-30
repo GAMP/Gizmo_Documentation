@@ -107,7 +107,7 @@ In the **Package lifetime** block, you set the conditions under which the time p
 
 - **Expire after** -- the time product expires after the set period.
 - **Expire at day time** -- the time product expires the next time the set time of day comes.
-- **Expire at logout** -- the time product expires after the session in which it was used ends. A time product that was bought but not used yet does not expire at logout.
+- **Expire at logout** -- a time product that has been started expires after the guest logs out: right away or after the time set in **After minutes** in [Invoices](./../../../configure/finance/invoices.md#auto-invoicing). A time product that was bought but not used yet does not expire at logout.
 
 In **Expires as of**, choose when the countdown for **Expire after** and **Expire at day time** starts:
 

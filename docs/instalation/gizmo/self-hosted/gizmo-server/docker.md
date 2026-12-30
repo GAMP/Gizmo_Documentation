@@ -77,7 +77,7 @@ Inside the container, Gizmo Server always uses ports `8080` (HTTP), `8081` (HTTP
 
 If you published the ports to different host ports, in Gizmo Manager open **Settings -> Server -> Network** and enter the host name or IP address of the Docker host and the external ports -- see the [Network](./../../../../configure/server/network.md) article.
 
-Auto discovery by the name `gizmo.local` (mDNS) is turned off in the container. In Gizmo Client, enter the IP address of the Docker host as the server address.
+Auto discovery by the name `gizmo.local` (mDNS) is turned off in the container. In Gizmo Client, enter the IP address of the Docker host as the server address: see step 3 of [How to minimize, disable or remove the shell](./../../../../tutorials/client-shell/remove-shell.md).
 
 How to restrict access to ports -- see [Ports](./../databases/_index.md#ports).
 

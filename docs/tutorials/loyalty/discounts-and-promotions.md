@@ -102,13 +102,13 @@ In the **Reward** block, you set what the customer gets when the conditions are 
    - **Order** -- the discount applies to the whole order, including items that are not in the target groups.
 3. **Calculation type**:
    - **Percentage** -- a discount percentage;
-   - **Fixed** -- a fixed amount of discount or of points awarded for the order.
+   - **Fixed** -- a fixed amount of discount or bonus points that is not multiplied by the quantity.
 4. Enter the value in the **Amount** field -- 10 in our example.
 5. Save the discount.
 
 > [!IMPORTANT]
 >
-> A fixed amount applies per order, not per unit of a product. If the customer buys several units, the final price may differ from what you expect -- before launching, check the calculation with a test sale.
+> With **Order Line**, a fixed amount applies once to each product or time product from the target groups, no matter how many units the customer buys; with **Order**, it applies once to the whole order. For example, with a 0.50 discount, one $3.00 energy drink costs $2.50, and two cost $5.50. To apply the discount to every unit, choose **Percentage**. Before launching, check the calculation with a test sale.
 
 All fields are described in the [Discount card](./../../usage/gizmo-manager/marketing/discounts/discount-card.md) article.
 

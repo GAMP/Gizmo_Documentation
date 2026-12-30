@@ -48,12 +48,13 @@ Open **Settings -> Organization -> Subscription** and make sure the subscription
 
 ## Step 6. Reconnect clients and Companion
 
-If the new server has a different IP address or host name:
+The easiest way is to give the new server the old IP address: then you do not have to change it on the client PCs, in Companion and on the router. If the IP address or the host name is different:
 
 1. Check **Settings -> Server -> Network** -- the server's host name and addresses. For details, see [Network](./../../configure/server/network.md).
 2. On the point-of-sale PCs, enter the new server address in the Companion settings -- see step 3 of [How to connect Companion and set up a register](./../sales/register/companion-and-register.md).
-3. Check that the client PCs have connected: on the **Map**, the gaming stations must be online. If a PC does not connect, go through the checklist in [Client PC connection issues](./../client-shell/client-connection-troubleshooting.md).
-4. If you forwarded ports on the router (for online payments or remote access), point them to the new server -- see [Port forwarding -- what it is and why you need it](./../../articles/port-forwarding.md).
+3. Enter the new address on the client PCs: they remember the old one, even if they found the server automatically, and do not look for the new one. Enter maintenance mode on the PC -- see step 3 of [How to minimize, disable or remove the shell](./../client-shell/remove-shell.md) -- change the address in the **Server connection** block and click **Save connection**.
+4. Check that the client PCs have connected: on the **Map**, the gaming stations must be online. If a PC does not connect, go through the checklist in [Client PC connection issues](./../client-shell/client-connection-troubleshooting.md).
+5. If you forwarded ports on the router (for online payments or remote access), point them to the new server -- see [Port forwarding -- what it is and why you need it](./../../articles/port-forwarding.md).
 
 ## Result
 

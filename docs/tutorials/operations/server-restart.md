@@ -97,6 +97,13 @@ For details, see [Shell](./../../configure/client/shell.md).
 - If the session-ending options are on, the server must be running again before the **Timeout** runs out. With the default value, you have 180 seconds.
 - If the options are off, guest sessions are not interrupted because of the lost connection, but client PCs still have no connection to the server during the restart.
 
+If the server did not come back in time and the sessions ended, what happens next depends on auto invoicing in **Settings -> Financial -> Invoices** -- the **Auto invoice** and **After minutes** fields:
+
+- Until the session is invoiced, the guest can log in again and keep playing. The starting fee is not charged again, and time products that expire at logout are not lost.
+- Once the **After minutes** time has passed, the invoice is issued automatically. A registered guest keeps the deposit and time products, except the started ones that expire at logout. A guest account without debt is released, and its unused time products and deposit are lost.
+
+On a new database, auto invoicing is on and **After minutes** is 0: the invoice is issued right away. Before a planned restart, set it to 15, for example, for both rows -- **Members** and **Guests**. The setting applies right away. For details, see [Invoices](./../../configure/finance/invoices.md#auto-invoicing).
+
 > [!TIP]
 >
 > If the restart is not urgent, choose a time when the club has the fewest guests.

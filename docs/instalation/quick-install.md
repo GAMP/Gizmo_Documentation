@@ -343,7 +343,7 @@ And three types of expiration:
 
 - **Expire after** -- the time product expires after a set period.
 - **Expire at day time** -- the time product expires the next time the specified time of day comes.
-- **Expire at logout** -- a time product that has been started expires right after the guest's session ends; one that has not been started stays. Be careful: an accidental logout also removes the started time product.
+- **Expire at logout** -- a time product that has been started expires after the guest logs out; one that has not been started stays. Be careful: on a new database this happens right away, so an accidental logout also removes the started time product. To give the guest time to come back, increase **After minutes** in [Invoices](./../configure/finance/invoices.md#auto-invoicing).
 
 The most common option is for the time product to expire after its own number of hours from the start of use. For example, for a 5-hour time product: **Expire after** -- 5, **Format** -- Hours, countdown -- **From use**.
 
