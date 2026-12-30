@@ -211,8 +211,7 @@ Permissions are now tied not to a specific operator but to a **permission set** 
 
 **IMAGE: Settings -> Operators and permissions -> Permissions page with the ready-made permission sets**
 
-2. Go to the **Operators** section. For each operator, select the **branch** the operator belongs to and the **permission preset**. All card fields are in [Operator card](./../configure/operators-and-permissions/operators/operators-card.md).
-3. Sign out and sign in again -- the current operator's new permissions apply only after you sign in again.
+2. Go to the **Operators** section. For each operator, select the **branch** the operator belongs to and the **permission preset**. All card fields are in [Operator card](./../configure/operators-and-permissions/operators/operators-card.md). The new permissions apply right away, there is no need to sign in again.
 
 > [!WARNING]
 >

@@ -67,7 +67,12 @@ You will need an SSL certificate file in PFX (PKCS#12) format together with its 
 
 - The certificate must be issued for the name from the **Host name** field (see step 2) -- the name you will use to open the server in the browser.
 - Public certificate authorities issue certificates only for domain names you own, so a trusted certificate for the default name gizmo.local cannot be obtained from them. Use your own domain name, or a certificate from your organization's certificate authority that is trusted on the PCs from which Gizmo Manager is opened.
-- If the certificate came as separate files (a certificate and a private key), combine them into a PFX file with any certificate tool, for example OpenSSL.
+- If the certificate came as separate files (a certificate and a private key), combine them into a PFX file with any certificate tool, for example OpenSSL. Put your own file names into the command; it asks you to set a password for the new file:
+
+  ```bash
+  openssl pkcs12 -export -out server.pfx -inkey private.key -in certificate.crt
+  ```
+
 - The PFX file may be password-protected -- you will enter the password when uploading it.
 - Check the validity period: if the certificate cannot be loaded or expires in less than a day, the server uses the built-in self-signed certificate instead.
 
