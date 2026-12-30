@@ -27,7 +27,9 @@ jobs:
           node-version: "20"
 
       - name: Install Gramax CLI
-        run: npm install -g gramax-cli
+        # Pinned: 1.0.58 breaks the search of the site (the search window crashes on any result).
+        # Before raising the version, build the site locally and try the search.
+        run: npm install -g gramax-cli@1.0.57
 
       - name: Build static site
         run: gramax-cli build --source ./docs --destination ./build --base-url https://docs.gizmopowered.net
