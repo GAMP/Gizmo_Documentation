@@ -157,7 +157,7 @@ If you want to compare the quantity of a product the system expects (calculated 
 3. Enter the actual quantity of all products in the warehouse, and fill in comments and notes if needed. The expected quantity, the total stock match and the color marks next to the products are shown only to operators with the **View expected quantity** permission.
 4. Click <cmd text="Continue"/>, check the data and click <cmd text="Confirm"/> -- the stock count appears in the list of the **Stock Count** section.
 
-A stock count only records shortages and surpluses and does not change the stock. To bring the stock in line with the actual quantity, create an **Inbound** or an **Adjustment** (steps 5 and 7). For details, see [Stock Count](./../../../usage/gizmo-manager/magazin/stock-counts.md).
+A stock count only records shortages and surpluses and does not change the stock. To bring the stock in line with the actual quantity, add the surplus with an **Inbound** (step 5) and write off the shortage with an **Adjustment** (step 7). For details, see [Stock Count](./../../../usage/gizmo-manager/magazin/stock-counts.md).
 
 ## Step 9. Keep track of stock and product movements
 

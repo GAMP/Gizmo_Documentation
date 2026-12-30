@@ -21,7 +21,7 @@ This section sets how invoices are issued and paid in Gizmo.
 
 > [!IMPORTANT]
 >
-> The **Refund card payments without delay** and **Refund after the period has expired** permissions are in the **Sales** group -- see [Permission card](./../operators-and-permissions/permissions/permission-card.md). **Refund card payments without delay** is not in any preset by default. **Refund after the period has expired** is included in the owner and manager presets only in a new installation; after an update of an existing installation nobody has it, not even the owner, and the 720-minute limit applies at once. Turn the permissions on in the presets of the operators who need them; the operators must then sign in again.
+> The **Refund card payments without delay** and **Refund after the period has expired** permissions are in the **Sales** group -- see [Permission card](./../operators-and-permissions/permissions/permission-card.md). **Refund card payments without delay** is not in any preset by default. **Refund after the period has expired** is included in the owner and manager presets only in a new installation; after an update of an existing installation nobody has it, not even the owner, and the 720-minute limit applies at once. Turn the permissions on in the presets of the operators who need them. They take effect at once, without signing in again.
 
 ## Payment
 

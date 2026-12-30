@@ -179,6 +179,8 @@ Gizmo Manager has been completely redesigned: some features have moved, some hav
 
 **How to find your way around the Manager.** On the left is the navigation panel with the sections: Map, Hosts, POS, Users, Marketing, Shop and others. Almost everything you need in this part is in the **Settings** section at the very bottom of the panel. What each section is for is described in [Navigation panel](./../usage/gizmo-manager/interface/navigation-panel.md), and the general screen layout in [Interface](./../usage/gizmo-manager/interface/_index.md).
 
+**What is kept.** Customer accounts and the money on their deposits move to V3 together with the database.
+
 **What you must set up again.** The upgrade does not carry over client PC connection rules, client shell options and automatic guest re-login. Operators need permission sets: an operator's old personal permissions apply until you assign a set to them. All of this is covered below -- go through the items in order.
 
 ### 2\.1 Language and organization details

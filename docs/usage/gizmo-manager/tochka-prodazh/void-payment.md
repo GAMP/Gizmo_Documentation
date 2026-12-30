@@ -32,6 +32,8 @@ On the left are the payment details: **Amount**, for a deposit -- **Payment meth
 
 **Refund amount** -- a field with a maximum. Shown only if a partial refund is allowed: for an order paid with one payment, and for a top-up unless the full-amount rule applies (see below). Otherwise the whole amount is refunded.
 
+A partial refund changes only the amount the guest gets back: the order is still voided as a whole. To remove one item from an order, refund the whole amount and sell the other items again.
+
 <cmd text="Refund"/> -- makes the operation. While it runs you cannot leave the screen. On success "Refund was successful" or "Void was successful" is shown, and <cmd text="OK"/> returns you to the original screen; after a top-up is voided, the Deposits tab opens.
 
 ## Limitations

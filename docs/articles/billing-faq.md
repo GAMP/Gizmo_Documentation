@@ -90,7 +90,7 @@ An invoice for a product or a time product is created at the moment of sale -- w
 
 **How do I cancel a sale?**
 
-You cancel a sale by voiding the invoice. Only the whole invoice can be voided: to remove one item, void the invoice and sell the rest again. When you void, choose how to return the payment: by the same method, to the guest's deposit (not available for the shared guest account, for example for a sale made without selecting a customer) or with no refund. If the invoice was paid with one payment, you can refund part of the amount. If it was paid with several payments, the refund is made only in full, each payment by its own method. Points spent on the purchase are returned to the guest, and points awarded for it are taken back. The right to void is set in the operator's permission set -- see [Permission card](./../configure/operators-and-permissions/permissions/permission-card.md). By default, an invoice can be voided within 720 minutes after the last payment, and later only with the **Refund after the period has expired** permission. The period is set in [Invoices](./../configure/finance/invoices.md).
+You cancel a sale by voiding the invoice. Only the whole invoice can be voided: to remove one item, void the invoice with a full refund and sell the rest again. When you void, choose how to return the payment: by the same method, to the guest's deposit (not available for the shared guest account, for example for a sale made without selecting a customer) or with no refund. If the invoice was paid with one payment, you can refund part of the amount, but the invoice is still voided as a whole. If it was paid with several payments, the refund is made only in full, each payment by its own method. Points spent on the purchase are returned to the guest, and points awarded for it are taken back. The right to void is set in the operator's permission set -- see [Permission card](./../configure/operators-and-permissions/permissions/permission-card.md). By default, an invoice can be voided within 720 minutes after the last payment, and later only with the **Refund after the period has expired** permission. The period is set in [Invoices](./../configure/finance/invoices.md).
 
 **Can the balance be closed automatically?**
 
@@ -108,6 +108,6 @@ No. Products and time products paid with points do not bring new points.
 
 **Can I award points to a guest by hand?**
 
-You cannot change the number of points directly in Gizmo Manager. The workaround is to create a product with a points reward and sell it to the guest for $0: the guest gets the reward points.
+You cannot change the number of points directly in Gizmo Manager. The workaround is to create a product with a points reward and sell it to the guest for $0: the guest gets the reward points. Turn off **Show in client Shell** for this product so that guests do not order it themselves.
 
 How to set up awarding and spending points is described in [Loyalty points for customers](./../tutorials/loyalty/loyalty-program.md).

@@ -72,7 +72,7 @@ For a regular point-of-sale operator -- an employee who welcomes guests, sells t
 Before you assign any set other than **Cashier** to an employee, open it in <cmd text="Settings"/> -> <cmd text="Operators and permissions"/> -> <cmd text="Permissions"/> and check its contents by hand -- each category shows the number of permissions turned on (for example, 19/22), so you can compare the sets in a couple of minutes without even reading the description of each item.
 
 > [!IMPORTANT]
-> The sets are filled only when the database is created. Permissions that appear in Gizmo updates are not added to existing sets, even to **Owner**. Check the sets after an update and turn on what your operators need -- for example, the **Orders** group (access to the **Orders** section in the left menu) and **Refund after the period has expired** in the **Sales** group (refunds after the time set in [Invoices](./../../configure/finance/invoices.md)). Operators get the changed permissions after they sign in again.
+> The sets are filled only when the database is created. Permissions that appear in Gizmo updates are not added to existing sets, even to **Owner**. Check the sets after an update and turn on what your operators need -- for example, the **Orders** group (access to the **Orders** section in the left menu) and **Refund after the period has expired** in the **Sales** group (refunds after the time set in [Invoices](./../../configure/finance/invoices.md)). The changed permissions take effect at once, without signing in again.
 
 ## Step 3. Create your own set if the ready-made ones do not fit
 

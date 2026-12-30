@@ -7,7 +7,7 @@ searchPhrases:
   - Stocktaking
 ---
 
-The tab lists stock counts (stock audits) -- records that compare the quantity of products the system expects in a warehouse with the quantity actually counted. A stock count records shortages and surpluses but does not change the stock: to bring the stock in line, create an inbound or an adjustment on the [Inventory](./inventory.md) tab.
+The tab lists stock counts (stock audits) -- records that compare the quantity of products the system expects in a warehouse with the quantity actually counted. A stock count records shortages and surpluses but does not change the stock: to bring the stock in line, on the [Inventory](./inventory.md) tab write off the shortage with an **Adjustment** and add the surplus with an **Inbound**.
 
 It opens in <cmd text="Shop"/> -> <cmd text="Stock Count"/>.
 

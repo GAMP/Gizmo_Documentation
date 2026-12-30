@@ -9,7 +9,7 @@ order: 1
 
 Minimum requirements for a gaming PC:
 
-- Windows 10 (version 2004 or later) or Windows 11, 64-bit only;
+- Windows 10 (version 2004 or later) or Windows 11, 64-bit only. Gizmo Client does not run on Linux or macOS;
 - screen resolution of at least 1280×1024;
 - the Microsoft Edge WebView2 Runtime -- the Gizmo Client shell runs on it. The installer does not install WebView2: install it in advance, otherwise the client shows the error "WebView runtime not found";
 - a CPU with 4 or more cores at 2.6 GHz, 4 GB of RAM and 8 GB of free disk space -- not counting games.
