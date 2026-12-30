@@ -70,7 +70,7 @@ So a guest does not have "one correct" amount of time: how long they can play de
 - **Deposits** -- the money the guest has put into their account.
 - **Balance** -- the state of the guest's accounts with the club: deposits minus unpaid invoices and used but unpaid time.
 
-A positive balance means the guest has money to spend. A negative one means the guest owes the club.
+A positive balance means the guest has money to spend. A negative one means the guest owes the club. For example, the deposit is 500 and an unpaid invoice is 800: the balance is -300. The guest owes 800 in total, 300 more than there is on the deposit.
 
 **Can I change the balance by hand?**
 
